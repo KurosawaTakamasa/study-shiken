@@ -12,10 +12,10 @@ export const MOCK_MINUTES = 130;
 /** アプリの名前（ヘッダー・トップの見出し） */
 export const APP_NAME = "AWS デベロッパー アソシエイト模試";
 /**
- * 検索に載せる設定か（src/lib/site.ts の indexable と同じ値にする）。公開の前なので false。
+ * 検索に載せる設定か（src/lib/site.ts の indexable と同じ値にする）。2026-12-21 に公開したので true。
  * 公開すると、ページの noindex の印と robots.txt の中身が変わるので、テストの確かめ方もこの値で変える。
  */
-export const INDEXABLE = false;
+export const INDEXABLE = true;
 /**
  * 回がもうあるか（content/sets/sets.json の回の数で決める）。
  * 2026-12-21 にサイトを作ったときは、問題がまだない（別の担当が変換する）ので、回は0です。

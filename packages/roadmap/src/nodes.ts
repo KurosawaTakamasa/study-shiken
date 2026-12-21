@@ -362,6 +362,33 @@ export const NODES: readonly ExamNode[] = [
     },
   },
   /*
+    AWS 認定 デベロッパー アソシエイト（DVA-C03。2026-12-21 に足した。docs/spec/25-aws-dva.md）。
+    同じ日に問題 451問がそろい、開発者の「DVA を本番に出して」で公開した（live）。
+    やさしさの目安は、SAA と同じアソシエイト（3）。
+  */
+  {
+    id: "dva",
+    name: "AWS 認定 デベロッパー アソシエイト",
+    sub: "AWS 認定（DVA-C03）",
+    url: "https://study-shiken.com/dva",
+    status: "live",
+    category: "cloud-ai",
+    level: 3,
+    tags: ["cloud", "programming", "security"],
+    badges: ["アソシエイト", "第1回は登録なしで解ける"],
+    features: [
+      "本番と同じ65問・130分の模擬試験",
+      "4つの分野ごとの練習と、1問ずつ解けるモード",
+      "全問に解説。コードやログを読む問題も",
+    ],
+    coverage: {
+      label: "試験 DVA-C03 に対応",
+      note: "試験ガイドの4分野と配点に合わせています。",
+      checkedOn: CHECKED_ON,
+      sources: awsSources("certified-developer-associate", "developer-associate-03"),
+    },
+  },
+  /*
     AI Business Strategist（2026-12-03）。ベータ試験の最中なので、問題数・時間はベータ試験の値（85問・170分）。
     技術の試験ではなく、AI の使い道・戦略・ガバナンスをビジネスの立場で判断する認定。
   */
@@ -479,21 +506,6 @@ export const NODES: readonly ExamNode[] = [
     category: "business",
     level: 4,
     tags: ["business"],
-  },
-  /*
-    AWS 認定 デベロッパー アソシエイト（DVA-C03。2026-12-21 に足した。docs/spec/25-aws-dva.md）。
-    サイト（apps/dva）は作ったが、問題がまだないので予定（planned）のまま。planned の試験は、入口のカード・
-    「次のステップ」・おすすめの順番のどれにも出ない（recommendNext・liveNodes が外す）。
-    問題がそろって公開するときに live にし、url・sub・badges・features・coverage を足す。
-    やさしさの目安は、SAA と同じアソシエイト（3）。
-  */
-  {
-    id: "dva",
-    name: "AWS 認定 デベロッパー アソシエイト",
-    status: "planned",
-    category: "cloud-ai",
-    level: 3,
-    tags: ["cloud", "programming", "security"],
   },
   /*
     Python 3 エンジニア認定試験（2026-12-15。docs/spec/22-python-jissen.md）。

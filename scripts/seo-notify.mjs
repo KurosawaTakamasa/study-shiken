@@ -46,6 +46,7 @@ const ORIGINS = {
   sc: "https://study-shiken.com/sc",
   gk: "https://study-shiken.com/gkentei", // G検定（2026-12-13 に検索に載せた。GK-6）
   pyj: "https://study-shiken.com/python-jissen", // Python 3 実践試験（2026-12-15 に検索に載せた。PY-6）
+  dva: "https://study-shiken.com/dva", // AWS デベロッパー アソシエイト（2026-12-21 に公開。docs/spec/25-aws-dva.md）
 };
 
 /** IndexNow の鍵（apps/fe/scripts/indexnow.ts と、各アプリの public/<鍵>.txt と同じ。公開してよい値） */

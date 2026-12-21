@@ -85,7 +85,7 @@ C02 からの主な変更：配点 32/26/24/18 → 30/26/22/22。AI を使った
 
 1. （済み 2026-12-21）R2 のバケットを作る: `cf r2 buckets create --name study-shiken-dva-cache` と `cf r2 buckets create --name study-shiken-dva-cache-dev`（名前は apps/dva/wrangler.jsonc の bucket_name と同じ）。
 2. （済み 2026-12-21）問題が reviewed になったら `npm run sets:build -w @study-shiken/cert-core -- --exam dva`。
-3. 公開してよいと決めたら次を変える。
+3. （済み 2026-12-21。開発者の「DVA を本番に出して」）公開してよいと決めたら次を変える。
    - .github/workflows/deploy.yml の `HOLD_APPS` から dva を外す。
    - apps/dva/src/lib/site.ts の `indexable` と apps/dva/tests/e2e/exam.ts の `INDEXABLE` を true に。
    - packages/roadmap/src/nodes.ts の dva を `status: "live"` にし、url・説明・バッジなどを SAA にそろえて足す。

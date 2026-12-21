@@ -41,10 +41,10 @@ export const SITE: CertSite = {
   */
   portalOrigin: portalOriginFrom(process.env.NEXT_PUBLIC_PORTAL_ORIGIN),
   /*
-    検索に載せてよいか。問題がまだなく、公開の前なので false（すべてのページに noindex が付き、sitemap を知らせない）。
-    公開するとき（開発者の指示があってから。25-aws-dva.md の 6章）に true にする。tests/e2e/exam.ts の INDEXABLE も一緒に変える。
+    検索に載せてよいか。2026-12-21 に開発者の「DVA を本番に出して」で公開したので true（25-aws-dva.md の 6章）。
+    false にすると、すべてのページに noindex が付き、sitemap を知らせない。tests/e2e/exam.ts の INDEXABLE も同じ値にする。
   */
-  indexable: false,
+  indexable: true,
 };
 
 /**

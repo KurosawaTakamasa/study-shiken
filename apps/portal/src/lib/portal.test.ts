@@ -46,7 +46,8 @@ describe("試験の一覧（EXAMS）", () => {
     const HOSTS: Record<string, string> = { "g-kentei": "gkentei", pyj: "python-jissen" };
     // 入口の下（study-shiken.com/<住所>）へ移した試験（2026-12-20〜。docs/spec/23-path-migration.md）
     // 2026-12-21 の PM-4 で、基本情報・情報Ⅰ・生物も移した（これで公開中の試験はすべて入口の下）
-    const MOVED = ["clf", "aib", "saa", "sc", "g-kentei", "pyj", "aif", "fe", "joho1", "bio"];
+    // AWS デベロッパー アソシエイト（dva。2026-12-21）は、はじめから入口の下
+    const MOVED = ["clf", "aib", "saa", "sc", "g-kentei", "pyj", "aif", "fe", "joho1", "bio", "dva"];
     for (const e of EXAMS) {
       const host = HOSTS[e.id] ?? e.id;
       expect(e.url).toBe(MOVED.includes(e.id) ? `https://study-shiken.com/${host}` : `https://${host}.study-shiken.com`);
@@ -87,7 +88,8 @@ describe("分野（EXAM_CATEGORIES）と、分野ごとのまとめ（2026-11-29
     const steps = aws.path!.steps.map((s) => s.examId);
     expect(steps).toEqual(["clf", "aif", "saa"]);
     // AIB はビジネスの立場の認定なので、技術の段階の順番には入れず、カードだけ最後に並べる（exams.ts の説明）
-    expect(groupExamsByCategory().find((g) => g.category.id === "cloud-ai")!.exams.map((e) => e.id)).toEqual([...steps, "aib", "g-kentei"]);
+    // デベロッパー アソシエイト（dva。2026-12-21）は、SAA と同じアソシエイトなので SAA のすぐ後ろ（おすすめの順番には入れない）
+    expect(groupExamsByCategory().find((g) => g.category.id === "cloud-ai")!.exams.map((e) => e.id)).toEqual([...steps, "dva", "aib", "g-kentei"]);
     for (const id of steps) expect(examHref(EXAMS.find((e) => e.id === id)!), id).not.toBeNull();
   });
 

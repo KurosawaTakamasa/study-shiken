@@ -1639,3 +1639,4 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - 別の担当が正解を見ずに全問を解き、答えはすべて key と合った。指摘の dva-0232・0263 は直して解き直し、合った。dva-0261 は公式の文書で正解を確かめて factCheck を足した。451問すべて reviewed、模擬試験3回・練習44回。
 - R2 の入れ物（study-shiken-dva-cache・study-shiken-dva-cache-dev）を cf で作った。deploy.yml を、HOLD_APPS のアプリも dev には出すように変えた（本番は止めたまま）。
 - API の dva のテストを「回がない」前提から「模擬試験を解いて記録に残る」に書き直した。apps/dva 42件・API の dva 4件が通った。
+- 開発者の「DVA を本番に出して」で公開した：deploy.yml の HOLD_APPS を空にし、site.ts の indexable・e2e の INDEXABLE を true、道（roadmap）の dva を live にして SAA の後ろに並べ（札・説明つき）、robots.ts と seo-notify.mjs に /dva を足した。お知らせを1件足した。roadmap 42件・portal 88件・API 81件・fe shared 981件・ui 152件のテストが通った。

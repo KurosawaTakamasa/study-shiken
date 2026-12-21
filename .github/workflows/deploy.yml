@@ -159,11 +159,11 @@ jobs:
       # cf で作り、開発者の「本番に出してOK」で出すことにしたので、ここから外した（noindex のまま。入口のカード・検索は PY-6 の判断のあと）。
       # 住所 python-jissen.study-shiken.com は wrangler.jsonc の routes（custom_domain）で、最初の本番の deploy で付く。
       # AWS デベロッパー アソシエイト（dva）は 2026-12-21 に足した。問題（451問）と R2 の入れ物（study-shiken-dva-cache・
-      # study-shiken-dva-cache-dev）は同じ日にそろったが、開発者が「本番に出してよい」と言うまでは、ここに入れて本番に出さない
+      # study-shiken-dva-cache-dev）は同じ日にそろい、開発者の「DVA を本番に出して」で出すことにしたので、ここから外した
       # （docs/spec/25-aws-dva.md の 6章）。
       # 2026-12-21 から、ここに入れたアプリも dev には出す（本番の前に dev の画面で確かめられるように）。止めるのは main だけ。
       # matrix の値は job の if では使えない（matrix に分かれる前に評価される）ので、下の各 step の if で見る
-      HOLD_APPS: '["dva"]'
+      HOLD_APPS: '[]'
     defaults:
       run:
         working-directory: apps/${{ matrix.app }}
