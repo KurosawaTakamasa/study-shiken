@@ -13,13 +13,12 @@
     6. 知らない回の URL は 404
     7. 次のステップ（G-4。2026-12-06）：3 の結果の画面のいちばん下に、カード（packages/ui/src/NextSteps.tsx）が出る。
        中身は答え方（目安に届いたか）で変わるので、数は「1つ以上」だけ確かめる
-    8. 解説記事の一覧（/articles）は、記事を書くまで「準備中」のページ
+    8. 解説記事の一覧（/articles）に記事が並び、トップにも案内が出る。「〜とは？」の記事の最後に「次のステップ」が出る
+       （記事を書くまでは「準備中」のページだった。2026-12-21 の DVA-5 で記事を書いた）
 
   ■ DVA だけの扱い（2026-12-21。docs/spec/25-aws-dva.md）
     サイトを作ったときは、問題がまだない（回が0）。回を開いて解く 2〜4 と 5 の第2回は、回ができるまで飛ばす（exam.ts の HAS_SETS）。
-    道（roadmap）の dva が予定（planned）の間は「次のステップ」のカードの中身が変わりうるが、数は「1つ以上」だけ見るので影響しない。
-    「〜とは？」の記事の最後の「次のステップ」の確かめは、記事を書くまでない。
-*/
+    道（roadmap）の dva が予定（planned）の間は「次のステップ」のカードの中身が変わりうるが、数は「1つ以上」だけ見るので影響しない。*/
 import { expect, test } from "@playwright/test";
 
 import { APP_NAME, EXAM, HAS_SETS, INDEXABLE, MOCK_MINUTES } from "./exam";
@@ -93,10 +92,25 @@ test("ゲストで分野1の練習 第1回を解くと、採点されて解説�
   expect(await roadmap.getByTestId("roadmap-next-card").count()).toBeGreaterThan(0);
 });
 
-test("解説記事の一覧は、記事を書くまで「準備中」のページ（行き止まりにしない）", async ({ page }) => {
+test("解説記事の一覧に記事が並び、トップにも記事への案内が出る（2026-12-21 の DVA-5）", async ({ page }) => {
   await page.goto("/dva/articles");
-  await expect(page.getByTestId("articles-preparing")).toBeVisible();
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  await expect(page.getByTestId("article-list").getByRole("listitem").first()).toBeVisible();
+  await page.goto("/dva");
+  await expect(page.getByTestId("home-articles").getByRole("link").first()).toBeVisible();
+});
+
+test("次のステップ（G-4）：「〜とは？」の記事の最後、「関連する記事」の上にカードが出て、その記事そのものはすすめない", async ({ page }) => {
+  await page.goto(`/dva/articles/${EXAM}-overview`);
+  const roadmap = page.getByTestId("roadmap-next");
+  await expect(roadmap.getByRole("heading", { name: "次のステップ" })).toBeVisible();
+  const cards = roadmap.getByTestId("roadmap-next-card");
+  expect(await cards.count()).toBeGreaterThan(0);
+  // 今読んでいる記事へのリンクはない（exclude で外す）
+  await expect(roadmap.locator(`a[href$="/articles/${EXAM}-overview"]`)).toHaveCount(0);
+  // 「関連する記事」より上にある（ページの中の縦の位置で比べる）
+  const roadmapBox = await roadmap.boundingBox();
+  const relatedBox = await page.getByRole("heading", { name: "関連する記事" }).boundingBox();
+  expect(roadmapBox && relatedBox && roadmapBox.y < relatedBox.y).toBe(true);
 });
 
 test("模擬試験の第1回は、残り時間が出る", async ({ page }) => {

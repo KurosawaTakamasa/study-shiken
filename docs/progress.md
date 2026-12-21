@@ -1640,3 +1640,10 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - R2 の入れ物（study-shiken-dva-cache・study-shiken-dva-cache-dev）を cf で作った。deploy.yml を、HOLD_APPS のアプリも dev には出すように変えた（本番は止めたまま）。
 - API の dva のテストを「回がない」前提から「模擬試験を解いて記録に残る」に書き直した。apps/dva 42件・API の dva 4件が通った。
 - 開発者の「DVA を本番に出して」で公開した：deploy.yml の HOLD_APPS を空にし、site.ts の indexable・e2e の INDEXABLE を true、道（roadmap）の dva を live にして SAA の後ろに並べ（札・説明つき）、robots.ts と seo-notify.mjs に /dva を足した。お知らせを1件足した。roadmap 42件・portal 88件・API 81件・fe shared 981件・ui 152件のテストが通った。
+
+## 2026-12-21 DVA-5：解説記事（SEO の対策）
+
+- 開発者の「SEO対策で記事の執筆を進めて」で、記事が0本だった DVA に7本を書いた：dva-overview・dva-domains・dva-c02-c03・dva-study-method（試験の全体）と、dva-lambda・dva-dynamodb・dva-deployment（テーマ別。別の担当が書いた）。
+- 事実は AWS の公式（試験ガイド・認定のページ・受験料のページ・Lambda／DynamoDB／CodeDeploy／SAM／Elastic Beanstalk のガイド）を 2026-12-21 に開いて確かめたものだけ。出典は src/lib/aws-sources.ts（試験）と aws-sources-services.ts（サービス）。問題プールは使っていない。
+- しくみは SAA の写し：ArticlePage・Breadcrumbs・articles.ts・記事の一覧・sitemap・トップの「解説記事」・回の結果の画面の記事リンク。roadmap の topics.ts に dva の「〜とは？」の記事と練習の回（p1〜p3）を足した。E2E の「準備中」の確かめを、記事の一覧と「次のステップ」の確かめに置きかえた。
+- apps/dva 54件・roadmap 42件のテストが通った。

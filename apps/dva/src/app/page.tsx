@@ -2,16 +2,21 @@
   トップページ（/）。中身は共有の部品（packages/cert-ui/src/pages/Home.tsx）で、このサイトの設定・回の一覧・よくある質問を渡す。
   だれが見ても同じ内容なので、サーバーで HTML を作る部品（サーバーコンポーネント）。
 
-  ■ SAA のトップ（apps/saa/src/app/page.tsx）との違い（2026-12-21。Python 3 実践試験の PY-4 のときの形と同じ）
-    - 解説記事への案内は、まだ出さない（記事はまだない。記事がないのに案内を出すと、行き止まりになるため）
-  ■ 構造化データ（2026-12-21。本番に出して検索に載せる設定にしたので出し始めた）
-    WebSite（このサイト）・Organization（運営者）・FAQPage（よくある質問）。src/lib/seo.ts の説明。
-    よくある質問の構造化データは、画面に出す質問と同じ配列（src/lib/faq.ts の FAQ）から作ります。
+  ■ このファイルで足したもの（SAA のトップ apps/saa/src/app/page.tsx と同じ形）
+    共有の部品（packages/cert-ui）はほかのサイトと共有なので変えず、このサイトだけのものを、部品の外に並べています。
+    1. 解説記事への案内（記事の題名は src/lib/articles.ts から読む。2026-12-21 の DVA-5 で記事を書いたので出し始めた）
+    2. 検索エンジン向けの構造化データ（2026-12-21。本番に出して検索に載せる設定にしたので出し始めた）
+       WebSite（このサイト）・Organization（運営者）・FAQPage（よくある質問）。src/lib/seo.ts の説明。
+       よくある質問の構造化データは、画面に出す質問と同じ配列（src/lib/faq.ts の FAQ）から作ります。
 */
 
 import { homeMetadata, HomePage } from "@study-shiken/cert-ui/pages/Home";
+import { LinkButton } from "@study-shiken/ui/Button";
+import { Card } from "@study-shiken/ui/Card";
+import Link from "next/link";
 
 import { JsonLd } from "@/components/JsonLd";
+import { ARTICLES } from "@/lib/articles";
 import { FAQ } from "@/lib/faq";
 import { faqJsonLd, ORGANIZATION_JSON_LD, WEBSITE } from "@/lib/seo";
 import { SETS } from "@/lib/sets";
@@ -25,6 +30,30 @@ export default function Home() {
   return (
     <>
       <HomePage site={SITE} sets={SETS} faq={FAQ} />
+
+      {/*
+        解説記事（題名は src/lib/articles.ts から読む）。共有の部品の <main> の外に置くので、
+        同じ幅（max-w-4xl）と左右の余白にそろえ、上の余白は <main> の下の余白（py-10）があるので付けない
+      */}
+      <section aria-labelledby="home-articles" className="mx-auto mb-10 w-full max-w-4xl px-4">
+        <h2 id="home-articles" className="section-title mb-3">
+          解説記事
+        </h2>
+        <Card>
+          <ul className="list-disc space-y-2 pl-6" data-testid="home-articles">
+            {ARTICLES.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/articles/${a.slug}`} className="text-navy underline underline-offset-4 hover:no-underline">
+                  {a.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <LinkButton href="/articles" variant="secondary" className="mt-4 w-full sm:w-auto">
+            解説記事の一覧へ（全{ARTICLES.length}本）
+          </LinkButton>
+        </Card>
+      </section>
 
       {/* 検索エンジン向けの構造化データ（画面には出ない。src/components/JsonLd.tsx の説明） */}
       <JsonLd data={WEBSITE} />

@@ -79,7 +79,7 @@ C02 からの主な変更：配点 32/26/24/18 → 30/26/22/22。AI を使った
 | DVA-2 | 別の担当が正解を見ずに解いて確かめ、reviewed にする。`sets:build -- --exam dva` |
 | DVA-3 | 開発環境で確かめる（R2 のバケットを作ってから） |
 | DVA-4 | 本番に出す（下の 6 章。開発者の了承のあと） |
-| DVA-5 | 記事・用語集などを足す（SAA と同じ流れ） |
+| DVA-5 | 記事・用語集などを足す（SAA と同じ流れ）。記事は 2026-12-21 に7本（dva-overview・dva-domains・dva-c02-c03・dva-study-method・dva-lambda・dva-dynamodb・dva-deployment）。用語集はまだ |
 
 ## 6. 開発者が手でやること（公開のとき）
 

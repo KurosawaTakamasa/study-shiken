@@ -23,6 +23,11 @@ import { SetBody, setMetadata } from "@study-shiken/cert-ui/pages/SetPage";
 import { Suspense } from "react";
 
 import { startGuestExam, submitGuestExam } from "@/app/actions";
+/*
+  記事の一覧（結果の画面の「この分野を記事で復習する」に使う。docs/spec/19-mini-quiz-backlinks.md の M-1）。
+  2026-12-21 の DVA-5 で記事を書いたので、SAA と同じく ARTICLES を渡す（それまでは空だった）
+*/
+import { ARTICLES } from "@/lib/articles";
 import { POOL } from "@/lib/pool.server";
 import { SHORT_EXAM_NAME, SITE } from "@/lib/site";
 
@@ -56,12 +61,6 @@ export function generateStaticParams() {
   return params.length > 0 ? params : [{ setId: NO_SETS_YET }];
 }
 
-/*
-  記事の一覧（結果の画面の「この分野を記事で復習する」に使う。docs/spec/19-mini-quiz-backlinks.md の M-1）。
-  DVA の記事はまだないので、空（空なら、結果の画面に記事のリンクは出ない）。記事を書いたら、SAA と同じく src/lib/articles.ts の ARTICLES を渡す
-*/
-const NO_ARTICLES = [] as const;
-
 /** ゲストの出題・採点のサーバーアクションの組 */
 const GUEST = { start: startGuestExam, submit: submitGuestExam };
 
@@ -75,7 +74,7 @@ export default function SetPage({ params }: PageProps<"/sets/[setId]">) {
     <main className="mx-auto w-full max-w-5xl px-4 py-8">
       <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
         {params.then(({ setId }) => (
-          <SetBody site={SITE} pool={POOL} setId={setId} guest={GUEST} articles={NO_ARTICLES} />
+          <SetBody site={SITE} pool={POOL} setId={setId} guest={GUEST} articles={ARTICLES} />
         ))}
       </Suspense>
     </main>
