@@ -107,9 +107,9 @@ test("利用規約とプライバシーポリシーは入口のサイトにあ�
   await page.goto("/legal/terms");
   await expect(page.getByRole("heading", { level: 1, name: "利用規約" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "第3条（料金）" })).toBeVisible();
-  await expect(page.getByText(/aif\.study-shiken\.com/).first()).toBeVisible();
-  // 2026-12-06 に第2条へ未成年の項を足して改定した
-  await expect(page.getByText(/改定日：2026年12月6日/)).toBeVisible();
+  await expect(page.getByText(/study-shiken\.com\/aif\//).first()).toBeVisible();
+  // 2026-12-06 に第2条へ未成年の項を足し、2026-12-21 に「本サービス」の範囲の住所を書き直して改定した
+  await expect(page.getByText(/改定日：2026年12月21日/)).toBeVisible();
   await expect(page.getByText(/未成年の方は、親権者などの法定代理人の同意を得たうえで/)).toBeVisible();
   // 規約の中のプライバシーポリシーへのリンクは、同じ入口のサイトの中
   await page.getByRole("link", { name: "プライバシーポリシー" }).first().click();

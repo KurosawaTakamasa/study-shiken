@@ -29,6 +29,12 @@ describe("newLocationFor", () => {
     expect(newLocationFor(new URL("https://joho1.study-shiken.com/words/array"))).toBe("https://study-shiken.com/joho1/words/array");
     expect(newLocationFor(new URL("https://bio.study-shiken.com/history"))).toBe("https://study-shiken.com/bio/history");
   });
+  it("基本情報の前の規約・ポリシーは、入口のページへ1回で送る（2回の転送にしない）", () => {
+    expect(newLocationFor(new URL("https://fe.study-shiken.com/legal/terms"))).toBe("https://study-shiken.com/legal/terms");
+    expect(newLocationFor(new URL("https://fe.study-shiken.com/legal/privacy?x=1"))).toBe("https://study-shiken.com/legal/privacy?x=1");
+    // ほかのサイトの /legal/… は、ふつうどおり頭を付ける（そのサイトには規約のページがないので、404 になる）
+    expect(newLocationFor(new URL("https://aif.study-shiken.com/legal/terms"))).toBe("https://study-shiken.com/aif/legal/terms");
+  });
   it("知らないホストは null", () => {
     expect(newLocationFor(new URL("https://evil.example.com/"))).toBeNull();
     expect(newLocationFor(new URL("https://study-shiken.com/"))).toBeNull();
