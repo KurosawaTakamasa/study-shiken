@@ -14,6 +14,9 @@
       引数は、出したアプリの一覧（CI の test.yml の changes が作る JSON と同じ形）。
       一覧にあるアプリのサイトにだけ知らせる。変わっていないサイトまで毎回送ると、
       検索エンジンに「何度も同じものを送ってくる」と見られるおそれがあるため。
+    node scripts/seo-notify.mjs all
+      全部のサイトに知らせる（週に1回の見直し。.github/workflows/seo-weekly.yml。2026-12-21）。
+      また、毎回はじめに、各アプリの wrangler.jsonc の住所が ORIGINS と入口の robots.txt にそろっているかを確かめる。
 
   ■ 秘密の値（GitHub の Secrets。scripts/gsc-oauth-setup.mjs が入れる）
     GSC_OAUTH_JSON … {"client_id", "client_secret", "refresh_token"} の JSON。
@@ -32,6 +35,11 @@
     ここで要るのは「合い鍵で通行証（アクセストークン）をもらい、1回 PUT する」だけなので、
     Node に入っている fetch（通信）で書いている。
 */
+
+// Node に入っている道具（ファイルを読む・道をつなぐ）。登録の漏れを確かめるのに使う（下の findMissingSites）
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 /** アプリの名前 → サイトの頭の URL。ここにないアプリ（まだ検索に載せていないもの）には知らせない */
 const ORIGINS = {
@@ -129,17 +137,61 @@ async function sendSitemap(origin, token) {
   return response.ok;
 }
 
+/**
+ * 登録の漏れを見つける（2026-12-21。開発者の依頼「サイトの登録も自動的に行なって下さい」）。
+ * 各アプリの wrangler.jsonc の routes に書いた住所（"study-shiken.com/<住所>"）を集め、
+ * 上の ORIGINS と、入口の robots.txt の一覧（apps/portal/src/app/robots.ts の MOVED_SITE_PATHS）に
+ * 全部そろっているかを確かめる。新しい試験のサイトを足したときに、ここへ書き忘れると
+ * 検索エンジンに知らせられないので、知らせる前に毎回確かめ、漏れがあれば名前を出す。
+ *
+ * @returns 漏れの説明の一覧（なければ空）
+ */
+function findMissingSites() {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+  const robots = fs.readFileSync(path.join(root, "apps/portal/src/app/robots.ts"), "utf8");
+  const known = new Set(Object.values(ORIGINS));
+  const problems = [];
+  for (const app of fs.readdirSync(path.join(root, "apps"))) {
+    const file = path.join(root, "apps", app, "wrangler.jsonc");
+    if (!fs.existsSync(file)) continue;
+    // "pattern": "study-shiken.com/<住所>" の形（最後に /* のないほう）だけを拾う。env.dev の routes は空なので拾わない
+    for (const m of fs.readFileSync(file, "utf8").matchAll(/"pattern":\s*"study-shiken\.com(\/[a-z0-9-]+)"/g)) {
+      const sitePath = m[1];
+      if (!known.has(`https://study-shiken.com${sitePath}`)) problems.push(`scripts/seo-notify.mjs の ORIGINS に ${sitePath}（apps/${app}）がありません`);
+      if (!robots.includes(`"${sitePath}"`)) problems.push(`apps/portal/src/app/robots.ts の MOVED_SITE_PATHS に ${sitePath}（apps/${app}）がありません`);
+    }
+  }
+  return problems;
+}
+
+/**
+ * 引数から、知らせるサイトの一覧を作る。
+ * "all" なら全部（週に1回の見直し〈.github/workflows/seo-weekly.yml〉で使う）。それ以外はアプリの名前の JSON の配列。
+ *
+ * @param arg コマンドの1つめの引数
+ * @returns サイトの頭の URL の一覧
+ */
+function originsFor(arg) {
+  if (arg === "all") return Object.values(ORIGINS);
+  const apps = JSON.parse(arg ?? "[]");
+  return apps.filter((app) => ORIGINS[app]).map((app) => ORIGINS[app]);
+}
+
 /** コマンドとして動かしたときの処理 */
 async function main() {
-  const apps = JSON.parse(process.argv[2] ?? "[]");
-  const origins = apps.filter((app) => ORIGINS[app]).map((app) => ORIGINS[app]);
+  // 登録の漏れは、知らせる前に出しておく（漏れていても、分かっているサイトには知らせる。最後に失敗として終わる）
+  const missing = findMissingSites();
+  for (const problem of missing) console.error(`登録の漏れ：${problem}`);
+
+  const origins = originsFor(process.argv[2]);
   if (origins.length === 0) {
     console.log("知らせるサイトはありません");
+    if (missing.length > 0) process.exit(1);
     return;
   }
 
   // 1つのサイトで失敗しても、ほかのサイトには送る。失敗があれば、最後に失敗として終わる
-  let ok = true;
+  let ok = missing.length === 0;
   for (const origin of origins) ok = (await sendIndexNow(origin)) && ok;
 
   const json = process.env.GSC_OAUTH_JSON;

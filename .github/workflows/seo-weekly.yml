@@ -1,0 +1,41 @@
+# ================================================================
+# 週に1回、全部のサイトを検索エンジンに知らせる（2026-12-21。開発者の依頼「サイトの登録も自動的に行なって下さい」）
+# ================================================================
+# 本番に出すたび（deploy.yml の seo）には、変わったサイトだけを知らせています。
+# それだけだと、しばらく変えていないサイトや、送ったときに失敗したサイト（IndexNow が 403 を返すことがある）が
+# そのままになります。そこで週に1回、全部のサイトの sitemap.xml を送り直します。
+#   1. IndexNow … Bing・Yandex などに、sitemap.xml の URL をすべて送る
+#   2. Search Console … Google に、各サイトの sitemap.xml を送り直す（新しいサイトの sitemap の登録も、これで済む）
+# あわせて、新しいサイトを足したのに、知らせる一覧（scripts/seo-notify.mjs の ORIGINS）や
+# 入口の robots.txt に書き忘れていないかを確かめ、漏れがあれば赤くなります。
+#
+# schedule の cron は世界標準時（UTC）。"0 21 * * 0" ＝ 日曜 21:00（UTC）＝ 月曜 6:00（日本時間）。
+# workflow_dispatch ＝ GitHub の画面（Actions のタブ）から、いつでも手で動かせるようにする指定。
+
+name: 検索エンジンに知らせる（週に1回）
+
+on:
+  schedule:
+    - cron: "0 21 * * 0"
+  workflow_dispatch:
+
+# リポジトリを読むだけ（書き込みの権限は要らない）
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    name: 全部のサイトを知らせる
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      # パッケージは入れない（seo-notify.mjs は Node に入っている機能だけで動く）
+      - name: IndexNow と Search Console に送る
+        env:
+          # オーナー本人の OAuth の合い鍵（deploy.yml の seo と同じ）。ないときは Search Console の分だけ飛ばす
+          GSC_OAUTH_JSON: ${{ secrets.GSC_OAUTH_JSON }}
+        run: node scripts/seo-notify.mjs all
