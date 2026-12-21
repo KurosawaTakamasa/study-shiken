@@ -18,7 +18,7 @@ import { expectedPortalOrigin } from "./helpers/portal-origin";
 const PORTAL = expectedPortalOrigin();
 
 test("ログイン画面：新規登録には、利用規約とプライバシーポリシーへの同意のチェックが必要", async ({ page }) => {
-  await page.goto("/login");
+  await page.goto("/fe/login");
   // 新規登録のタブ（共通のログイン画面 AuthScreen。タブは role="tab"）
   await page.getByRole("tab", { name: "新規登録" }).click();
 

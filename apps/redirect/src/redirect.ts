@@ -31,6 +31,10 @@ export const SUBDOMAIN_TO_PATH: Readonly<Record<string, string>> = {
   "gkentei.study-shiken.com": "/gkentei",
   "python-jissen.study-shiken.com": "/python-jissen",
   "aif.study-shiken.com": "/aif",
+  // 2026-12-21 の PM-4 で足した（ゲストの記録の引き継ぎつき。/__migrate は migrate.ts）
+  "fe.study-shiken.com": "/fe",
+  "joho1.study-shiken.com": "/joho1",
+  "bio.study-shiken.com": "/bio",
 };
 
 /**

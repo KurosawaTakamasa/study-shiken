@@ -197,7 +197,7 @@ export type FeInput = {
   history: readonly HistoryRow[]; //            本人の解答の記録（模擬試験・練習・1問ずつのすべて。AnswerHistory）
   metas: readonly QuestionMeta[]; //            問題の分類（細かい分野を出すため）
   mockSets: readonly { id: string; title: string }[]; // 模擬試験の回（第1回から）
-  origin: string; //                            基本情報のサイトの URL（例："https://fe.study-shiken.com"）
+  origin: string; //                            基本情報のサイトの URL（例："https://study-shiken.com/fe"）
 };
 
 /**

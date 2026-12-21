@@ -23,7 +23,11 @@
     { "pattern": "sc.study-shiken.com", "custom_domain": true },
     { "pattern": "gkentei.study-shiken.com", "custom_domain": true },
     { "pattern": "python-jissen.study-shiken.com", "custom_domain": true },
-    { "pattern": "aif.study-shiken.com", "custom_domain": true }
+    { "pattern": "aif.study-shiken.com", "custom_domain": true },
+    // 2026-12-21 の PM-4 で足した（この3つは /__migrate で、ゲストの記録の引き継ぎのページも返す。src/migrate.ts）
+    { "pattern": "fe.study-shiken.com", "custom_domain": true },
+    { "pattern": "joho1.study-shiken.com", "custom_domain": true },
+    { "pattern": "bio.study-shiken.com", "custom_domain": true }
   ],
   "workers_dev": false
 }

@@ -30,6 +30,9 @@
 
 import { useEffect, useState } from "react";
 
+// withBasePath ＝ 住所の頭（/fe）を付ける関数。fetch・ふつうの <a>・自分で組み立てる URL には Next.js が頭を付けないため（2026-12-21）
+import { withBasePath } from "@study-shiken/ui/base-path";
+
 import { defaultShareText, SHARE_IMAGE_SIZE, xIntentUrl, type ShareCardContent } from "../../../shared/share-card";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { Notice } from "@/components/ui/Card";
@@ -112,12 +115,12 @@ function ShareReady({
   text: string;
   onTextChange: (text: string) => void;
 }) {
-  const imagePath = `/share/${shareId}/image`;
+  const imagePath = withBasePath(`/share/${shareId}/image`);
   /*
     シェアのページの URL。開いているサイト（本番・dev・手元）の URL を使う。
     本番の URL に決め打ちすると、dev で作ったカード（dev の DB にある）を本番で開こうとして、見つからなくなるため。
   */
-  const pageUrl = `${window.location.origin}/share/${shareId}`;
+  const pageUrl = `${window.location.origin}${withBasePath(`/share/${shareId}`)}`;
   const [image, setImage] = useState<File | null>(null); // 先に読み込んでおく画像
   const [saveMessage, setSaveMessage] = useState("");
 
@@ -204,7 +207,7 @@ function ShareReady({
         <Button variant="secondary" onClick={saveImage} disabled={!image} data-testid="share-save">
           画像を保存（Instagram 用）
         </Button>
-        <a href={`/share/${shareId}`} target="_blank" rel="noopener" className={buttonClass("secondary")}>
+        <a href={withBasePath(`/share/${shareId}`)} target="_blank" rel="noopener" className={buttonClass("secondary")}>
           シェアのページを見る
         </a>
       </div>

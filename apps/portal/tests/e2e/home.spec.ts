@@ -30,7 +30,7 @@ const SAMPLE: PortalOverview = {
       recentRate: 58,
       pass: { unit: "点", value: 550, target: 600 },
       weak: null,
-      next: [{ label: "模擬試験 第3回を解く", href: "https://fe.study-shiken.com/mock/3" }],
+      next: [{ label: "模擬試験 第3回を解く", href: "https://study-shiken.com/fe/mock/3" }],
     },
     {
       exam: "aif",
@@ -131,7 +131,7 @@ test.describe("ログインしているとき", () => {
     await expect(fe).toContainText("基本情報技術者試験 科目B");
     await expect(fe).toContainText("58%");
     await expect(fe).toContainText("あと50点");
-    await expect(page.getByTestId("home-resume-fe")).toHaveAttribute("href", "https://fe.study-shiken.com/mock/3");
+    await expect(page.getByTestId("home-resume-fe")).toHaveAttribute("href", "https://study-shiken.com/fe/mock/3");
   });
 
   test("どの試験も解いていなければ、「まずは試験を選ぶ」の案内が出る", async ({ page }) => {

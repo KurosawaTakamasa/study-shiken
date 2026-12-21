@@ -27,6 +27,7 @@ import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
 import { SiteFooter } from "@study-shiken/ui/SiteFooter";
 import { BottomTabBar, type TabBarItem } from "@study-shiken/ui/BottomTabBar";
 import { DisplayPrefsScript } from "@study-shiken/ui/DisplayPrefsScript";
+import { GuestDataMigration } from "@study-shiken/ui/GuestDataMigration";
 
 import { APP_DESCRIPTION, APP_NAME, DISCLAIMER, PORTAL_ORIGIN, PRIVACY_URL, SHORT_NAME, SITE_NAME, SITE_ORIGIN, SITE_PUBLIC, TERMS_URL } from "@/lib/brand";
 
@@ -101,6 +102,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           オフラインのときに、案内のページ（/offline）を出せるようにするためです（PWA）。
         */}
         <ServiceWorkerRegister />
+        {/*
+          ゲストの記録の引き継ぎ（画面には何も出さない。2026-12-21。docs/spec/23-path-migration.md の PM-4）。
+          前の住所（joho1.study-shiken.com）の端末の記録（joho1.guest-records.v1 など）を、新しい住所を初めて開いたときに写す。
+          本番の study-shiken.com のときだけ動く（packages/ui/src/GuestDataMigration.tsx）
+        */}
+        <GuestDataMigration />
         {/* iPhone の Safari で、日本語を文節の切れ目で折り返すための部品（画面には何も出さない。packages/ui/src/JpPhrase.tsx） */}
         <JpPhrase />
         {/*

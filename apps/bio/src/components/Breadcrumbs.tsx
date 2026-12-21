@@ -7,7 +7,7 @@
 
   ■ BreadcrumbList（構造化データ）
     schema.org の「パンくずの並び」の型です。Google は、パソコンの検索結果で URL の代わりに
-    この道のり（例：bio.study-shiken.com › 模擬試験 › 第1回）を出すことがあります（2026-11-16 の SEO の更新）。
+    この道のり（例：study-shiken.com › bio › 模擬試験 › 第1回）を出すことがあります（2026-11-16 の SEO の更新）。
     Google の決まりで、最後の項目（今いるページ）の URL は省いてもよいことになっていますが、
     ここでは分かりやすさのため、すべての項目に URL を入れます。
 
@@ -44,7 +44,8 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
       "@type": "ListItem",
       position: i + 1, // 1 から数える（schema.org の決まり）
       name: item.name,
-      item: `${SITE_ORIGIN}${item.href === "/" ? "/" : item.href}`,
+      // いちばん上は最後に / を付けない（住所の頭の下では /bio/ が /bio へ転送されるため）
+      item: `${SITE_ORIGIN}${item.href === "/" ? "" : item.href}`,
     })),
   };
 

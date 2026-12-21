@@ -8,11 +8,11 @@
 import { expect, test } from "@playwright/test";
 
 test("manifest：200 で、名前・起動のしかた・アイコンが正しい", async ({ request }) => {
-  const res = await request.get("/manifest.webmanifest");
+  const res = await request.get("/bio/manifest.webmanifest");
   expect(res.status()).toBe(200);
   const m = await res.json();
   expect(m.short_name).toBe("高校生物 演習");
-  expect(m.start_url).toBe("/");
+  expect(m.start_url).toBe("/bio/"); // 住所の頭の下（2026-12-21。packages/ui/src/pwa.ts が頭を付ける）
   expect(m.display).toBe("standalone");
   for (const icon of m.icons as { src: string }[]) {
     const img = await request.get(icon.src);
@@ -21,14 +21,14 @@ test("manifest：200 で、名前・起動のしかた・アイコンが正し�
 });
 
 test("ページの <head> に manifest・theme-color・iPhone 用の設定がある", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", "/manifest.webmanifest");
+  await page.goto("/bio");
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", "/bio/manifest.webmanifest");
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#1f3a68");
   await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute("content", "高校生物 演習");
 });
 
 test("/offline：オフラインの案内が出て、検索に出さない（noindex）", async ({ page }) => {
-  const res = await page.goto("/offline");
+  const res = await page.goto("/bio/offline");
   expect(res?.status()).toBe(200);
   await expect(page.getByRole("heading", { level: 1, name: "インターネットにつながっていません" })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);

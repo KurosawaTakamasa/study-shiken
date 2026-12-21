@@ -21,8 +21,15 @@ export const INDEXABLE = true; // 2026-11-29 公開（開発者の指示）
 
 /** サイトの名前（すべての試験で共通） */
 export const SITE_NAME = "スタディしけん";
-/** このサイトの正規の URL（正規の URL・sitemap・構造化データに使う） */
-export const SITE_ORIGIN = "https://bio.study-shiken.com";
+/**
+ * このサイトの住所の頭（Next.js の basePath。next.config.ts が読む）。
+ * 2026-12-21 に bio.study-shiken.com から study-shiken.com/bio/ へ移した（docs/spec/23-path-migration.md の PM-4）。
+ * 古い住所は、転送用の Worker（apps/redirect）が 301 で新しい住所へ送る。ゲストの記録（localStorage）は、
+ * 新しい住所を初めて開いたときに、古い住所から写す（packages/ui/src/GuestDataMigration.tsx。layout.tsx に置いている）。
+ */
+export const BASE_PATH = "/bio";
+/** このサイトの正規の URL（頭まで含める。正規の URL・sitemap・構造化データに使う） */
+export const SITE_ORIGIN = `https://study-shiken.com${BASE_PATH}`;
 /** このアプリの名前 */
 export const APP_NAME = "高校生物 演習";
 /** ホーム画面のアイコンの下に出る短い名前（PWA の manifest の short_name） */

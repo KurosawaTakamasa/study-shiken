@@ -16,7 +16,8 @@
     パスワードは AuthScreen から API へそのまま送られるだけで、このアプリでは保存もログへの書き出しもしません。
 
   ■ 戻り先（?next=）は、このサイトの中の画面と、決めたサイトだけ（オープンリダイレクトを防ぐ）
-    決めたサイト ＝ 情報Ⅰ・生物のサイト（G-6。ログインの画面がないので、ここでログインして戻る。src/lib/safe-next.ts の CROSS_SITE_ORIGINS）
+    決めたサイト ＝ 情報Ⅰ・生物のサイト（G-6。ログインの画面がないので、ここでログインして戻る。src/lib/safe-next.ts の CROSS_SITE_BASES。
+      2026-12-21 から study-shiken.com/joho1・/bio。入口と同じオリジンだが別の Worker なので、戻るときはページを読み直す）
     外のサイトの URL を受け付けると、「study-shiken.com のログイン画面」のリンクを使って、
     ログインのあとに偽のサイトへ連れて行く悪用（オープンリダイレクト）ができてしまいます。
     そこで src/lib/safe-next.ts の safeNext で確かめます（中身は共通の safeNextPath。"/" で始まり "//" で始まらず、
@@ -59,7 +60,9 @@ export function LoginScreen() {
     if (authStatus !== "authenticated") return;
     /*
       情報Ⅰ・生物のサイトへ戻るとき（G-6。safeNext が決めたサイトの URL だけを通す）は、別のサイトなので、
-      Next.js の router ではなく、ブラウザの移動（location.replace）を使う。replace なので、ここでも履歴にログイン画面を残さない
+      Next.js の router ではなく、ブラウザの移動（location.replace）を使う。replace なので、ここでも履歴にログイン画面を残さない。
+      2026-12-21 から study-shiken.com/joho1 のように入口と同じオリジンになったが、中身は別の Worker（別の Next.js のアプリ）なので、
+      router で動くと入口のアプリの中で画面を探してしまう。ブラウザの移動でページを読み直すのは、今も同じく必要（docs/spec/23-path-migration.md）
     */
     if (/^https?:\/\//.test(next)) window.location.replace(next);
     else router.replace(next);

@@ -6,7 +6,7 @@
   1ページずつ開き、次のことを確かめます。
     1. 検索に出したいページ（sitemap.xml に載っているもの）
        - 題名（<title>）と説明（<meta name="description">）がある。説明は 120 字以内（src/lib/seo.ts の SEO_DESCRIPTION_MAX_LENGTH）
-       - 正規の URL（canonical）が、本番の URL（https://fe.study-shiken.com/…）でそのページを指している
+       - 正規の URL（canonical）が、本番の URL（https://study-shiken.com/fe/…）でそのページを指している
        - noindex が付いていない（<meta name="robots"> にも、応答ヘッダーの X-Robots-Tag にも）
        - 題名と説明が、ほかのページと重なっていない
     2. 検索に出さないページ
@@ -94,7 +94,7 @@ function attr(tag: string, name: string): string | null {
  * @returns 読み取った設定
  */
 async function readHead(request: APIRequestContext, path: string): Promise<HeadInfo> {
-  const res = await request.get(path);
+  const res = await request.get(path === "/" ? "/fe" : `/fe${path}`); // 住所の頭 /fe を付けて開く（2026-12-21）
   const html = await res.text();
   // <meta …> と <link …> のタグを全部取り出し、その中から目的のものを探す（属性の並び順に左右されないように）
   const metas = html.match(/<meta\s[^>]*>/g) ?? [];
@@ -122,7 +122,7 @@ async function readHead(request: APIRequestContext, path: string): Promise<HeadI
  * @returns パスの一覧（例：["/", "/mock", …]）
  */
 async function sitemapPaths(request: APIRequestContext): Promise<string[]> {
-  const xml = await (await request.get("/sitemap.xml")).text();
+  const xml = await (await request.get("/fe/sitemap.xml")).text();
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(SITE_ORIGIN, "") || "/");
 }
 
@@ -148,7 +148,7 @@ test("sitemap.xml のページは、題名・説明・正規の URL があり、
       path,
       true,
     ]);
-    // 正規の URL：トップは「https://fe.study-shiken.com」（末尾の / なし）、ほかは「https://fe.study-shiken.com/mock」の形
+    // 正規の URL：トップは「https://study-shiken.com/fe」（末尾の / なし）、ほかは「https://study-shiken.com/fe/mock」の形
     expect([path, head.canonical]).toEqual([path, path === "/" ? SITE_ORIGIN : `${SITE_ORIGIN}${path}`]);
     expect([path, head.robots ?? ""]).not.toEqual([path, expect.stringContaining("noindex")]);
     expect([path, head.xRobotsTag ?? ""]).not.toEqual([path, expect.stringContaining("noindex")]);
@@ -176,7 +176,7 @@ test("検索に出さないページは noindex で、sitemap.xml に載って�
 
 test("知らない回・問題・形の違うシェアのカードは、HTTP の番号が 404（ソフト 404 にしない。src/proxy.ts）", async ({ request }) => {
   for (const path of ["/no-such-page", "/sets/no-such-set", "/q/no-such-question", "/q/sns-9999", "/share/no-such-card", "/articles/no-such-article"]) {
-    const res = await request.get(path);
+    const res = await request.get(`/fe${path}`); // 住所の頭 /fe を付けて開く（2026-12-21）
     expect(res.status(), path).toBe(404);
   }
 });

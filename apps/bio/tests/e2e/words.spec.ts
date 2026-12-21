@@ -31,7 +31,7 @@ const noOverflow = (page: Page) => page.evaluate(() => document.documentElement.
 const stored = (page: Page) => page.evaluate(() => JSON.parse(window.localStorage.getItem("study-shiken-bio-words-v1") ?? "{}") as Record<string, { box: number }>);
 
 test("カード：めくって「覚えた／まだ」で進み、記録がこの端末に残る", async ({ page }) => {
-  await page.goto("/words/cards?ch=1");
+  await page.goto("/bio/words/cards?ch=1");
   await expect(page.getByTestId("study-summary")).toContainText("第1章 生物の特徴");
   await expect(page.getByTestId("study-summary")).toContainText("今日の分は 10語");
   await page.getByRole("button", { name: "カードを始める" }).click();
@@ -60,7 +60,7 @@ test("カード：めくって「覚えた／まだ」で進み、記録がこ�
 });
 
 test("4択クイズ：4つの選択肢から選ぶと、正誤と意味が出て、記録が残る", async ({ page }) => {
-  await page.goto("/words/quiz?ch=3");
+  await page.goto("/bio/words/quiz?ch=3");
   await page.getByLabel("用語 → 意味").check();
   await page.getByRole("button", { name: "クイズを始める" }).click();
   await expect(page.getByTestId("quiz-prompt")).toContainText("この用語の意味は？");
@@ -73,15 +73,15 @@ test("4択クイズ：4つの選択肢から選ぶと、正誤と意味が出て
 });
 
 test("用語のページ：意味・構造化データ・正規の URL・SNS 画像・練習への案内", async ({ page, request }) => {
-  await page.goto("/words/atp");
+  await page.goto("/bio/words/atp");
   await expect(page.getByRole("heading", { level: 1, name: "ATPとは" })).toBeVisible();
   await expect(page.getByTestId("term-meaning")).not.toBeEmpty();
   await expect(page).toHaveTitle(/ATPとは.*生物基礎/);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://bio.study-shiken.com/words/atp");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://study-shiken.com/bio/words/atp");
   const lds = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
   const term = lds.find((d) => d["@type"] === "DefinedTerm");
   expect(term.name).toBe("ATP");
-  expect(term.inDefinedTermSet).toBe("https://bio.study-shiken.com/words/chapter/1#terms");
+  expect(term.inDefinedTermSet).toBe("https://study-shiken.com/bio/words/chapter/1#terms");
   expect(lds.some((d) => d["@type"] === "BreadcrumbList")).toBe(true);
   expect(lds.some((d) => d["@type"] === "FAQPage")).toBe(true);
   // 用語ごとの SNS 画像（PNG）
@@ -90,42 +90,42 @@ test("用語のページ：意味・構造化データ・正規の URL・SNS 画
   const img = await request.get(new URL(og!).pathname);
   expect(img.headers()["content-type"]).toContain("image/png");
   // 練習・覚える画面への案内
-  await expect(page.getByRole("link", { name: "カードで覚える" })).toHaveAttribute("href", "/words/cards?ch=1");
+  await expect(page.getByRole("link", { name: "カードで覚える" })).toHaveAttribute("href", "/bio/words/cards?ch=1");
   await expect(page.getByRole("navigation", { name: "パンくず" })).toContainText("第1章 生物の特徴");
 });
 
 test("章の用語の一覧：用語集の構造化データと、レクチャーの見出し", async ({ page }) => {
-  await page.goto("/words/chapter/4");
+  await page.goto("/bio/words/chapter/4");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("第4章「免疫」の用語");
   await expect(page.locator("#lec-4-2")).toBeVisible();
   const lds = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
   const set = lds.find((d) => d["@type"] === "DefinedTermSet");
   expect(set.hasDefinedTerm.length).toBeGreaterThan(20);
-  expect(set["@id"]).toBe("https://bio.study-shiken.com/words/chapter/4#terms");
+  expect(set["@id"]).toBe("https://study-shiken.com/bio/words/chapter/4#terms");
 });
 
 test("公開のあと（2026-11-29〜）：用語・記事のページは noindex がなく、sitemap.xml に載る", async ({ page, request }) => {
   test.skip(IS_DEV_SITE, "dev の Worker は、どのページも noindex にしてあるため（ファイル内の IS_DEV_SITE の説明）");
   for (const path of ["/words", "/words/atp", "/words/chapter/1", "/articles", "/articles/kyotsu-kiso-overview"]) {
-    const res = await page.goto(path);
+    const res = await page.goto(path === "/" ? "/bio" : `/bio${path}`); // 住所の頭 /bio を付けて開く（2026-12-21）
     // robots のメタタグがないページもあるので、待たずに今ある分だけを読む（なければ空の文字）
     const robots = await page.evaluate(() => document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "");
     expect(robots, path).not.toMatch(/noindex/);
     expect(res?.headers()["x-robots-tag"] ?? "", path).not.toContain("noindex");
   }
-  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const sitemap = await (await request.get("/bio/sitemap.xml")).text();
   for (const loc of ["/words/atp", "/words/chapter/1", "/articles/kyotsu-kiso-overview", "/sets/bio-kiso-mock-01"]) expect(sitemap).toContain(loc);
 });
 
 test("記事：出典と運営者の肩書き・記事の構造化データ", async ({ page }) => {
-  await page.goto("/articles/kyotsu-kiso-overview");
+  await page.goto("/bio/articles/kyotsu-kiso-overview");
   await expect(page.getByRole("heading", { name: "出典" })).toBeVisible();
   await expect(page.getByText("大学・大学院で生物を専攻した専門学校の教員")).toBeVisible();
   const lds = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
   const article = lds.find((d) => d["@type"] === "Article");
   expect(article.publisher["@id"]).toBe(`${PORTAL}/#organization`);
   // 著者は生物のサイトの中だけの @id（入口の Person と肩書きが食い違わないように。src/lib/seo.ts の AUTHOR）
-  expect(article.author["@id"]).toBe("https://bio.study-shiken.com/#author");
+  expect(article.author["@id"]).toBe("https://study-shiken.com/bio/#author");
   expect(article.author.jobTitle).toBe("大学・大学院で生物を専攻した専門学校の教員");
 });
 
@@ -134,17 +134,17 @@ test.describe("スマホ幅（375px）", () => {
 
   test("用語の入口・カード・クイズ・用語のページ・記事が横にはみ出さない", async ({ page }) => {
     for (const path of ["/words", "/words/chapter/3", "/words/semi-conservative-replication", "/articles/kiso-ch1-points", "/"]) {
-      await page.goto(path);
+      await page.goto(path === "/" ? "/bio" : `/bio${path}`); // 住所の頭 /bio を付けて開く（2026-12-21）
       expect(await noOverflow(page), path).toBe(true);
     }
-    await page.goto("/words/cards");
+    await page.goto("/bio/words/cards");
     await page.getByRole("button", { name: "カードを始める" }).click();
     await page.getByRole("button", { name: "めくる" }).click();
     expect(await noOverflow(page)).toBe(true);
     // ボタンは指で押しやすい高さ（44px 以上）
     const box = await page.getByRole("button", { name: "覚えた" }).boundingBox();
     expect(box!.height).toBeGreaterThanOrEqual(44);
-    await page.goto("/words/quiz");
+    await page.goto("/bio/words/quiz");
     await page.getByRole("button", { name: "クイズを始める" }).click();
     await page.getByTestId("quiz-choice").first().click();
     expect(await noOverflow(page)).toBe(true);

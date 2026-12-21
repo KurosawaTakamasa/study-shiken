@@ -48,7 +48,7 @@ export type Bindings = {
   SHARE_TOKEN_SECRET: string;
   /** 秘密：誤り報告などを知らせる管理者のメールアドレス（個人のアドレスをリポジトリに書かないため secret。空なら送らない） */
   ADMIN_NOTICE_EMAIL?: string;
-  /** 基本情報のサイトの URL（管理者へのメールに書くリンクに使う。本番は https://fe.study-shiken.com） */
+  /** 基本情報のサイトの URL（管理者へのメールに書くリンクに使う。本番は https://study-shiken.com/fe。2026-12-21 に住所の頭の下へ移した） */
   FE_ORIGIN: string;
   /** AWS AI・CLF・SAA・AIB・情報処理安全確保支援士（SC）のサイトの URL（入口のマイページの「次にやること」のリンクに使う。CF-5） */
   AIF_ORIGIN: string;

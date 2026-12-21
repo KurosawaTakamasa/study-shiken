@@ -18,9 +18,9 @@ for (const [name, width] of [
 
     test(`スクリーンショット ${name}px`, async ({ page }) => {
       test.setTimeout(240_000);
-      await page.goto("/");
+      await page.goto("/bio");
       await page.screenshot({ path: `${DIR}/${name}-top.png`, fullPage: true });
-      await page.goto("/sets/bio-kiso-mock-01");
+      await page.goto("/bio/sets/bio-kiso-mock-01");
       await page.getByRole("button", { name: "模擬試験を始める" }).click();
       await expect(page.getByTestId("question")).toBeVisible();
       const nav = page.getByRole("navigation", { name: "問題の一覧" }).getByRole("button");
@@ -51,35 +51,35 @@ for (const [name, width] of [
         ["articles", "/articles"],
         ["article-overview", "/articles/kyotsu-kiso-overview"],
       ] as const) {
-        await page.goto(path);
+        await page.goto(`/bio${path}`); // 住所の頭 /bio を付けて開く（2026-12-21）
         // 図は画面に近づいてから読む（lazy）ので、下までスクロールして読み終わるのを待ってから撮る
         await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
         await page.waitForLoadState("networkidle");
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.screenshot({ path: `${DIR}/${name}-${file}.png`, fullPage: true });
       }
-      await page.goto("/words/cards?ch=2");
+      await page.goto("/bio/words/cards?ch=2");
       await page.getByRole("button", { name: "カードを始める" }).click();
       await page.screenshot({ path: `${DIR}/${name}-cards-front.png` });
       await page.getByRole("button", { name: "めくる" }).click();
       await page.screenshot({ path: `${DIR}/${name}-cards-back.png` });
-      await page.goto("/words/quiz?ch=4");
+      await page.goto("/bio/words/quiz?ch=4");
       await page.getByRole("button", { name: "クイズを始める" }).click();
       await page.getByTestId("quiz-choice").nth(1).click();
       await page.screenshot({ path: `${DIR}/${name}-quiz.png`, fullPage: true });
-      const og = await page.request.get("/words/atp/opengraph-image");
+      const og = await page.request.get("/bio/words/atp/opengraph-image");
       const fs = await import("node:fs");
       if (name === "1280") fs.writeFileSync(`${DIR}/og-atp.png`, await og.body());
     });
 
     test(`タブと1問ずつのスクリーンショット ${name}px`, async ({ page }) => {
-      await page.goto("/");
+      await page.goto("/bio");
       const entry = page.getByTestId("home-entry");
       await entry.getByRole("tab", { name: "章別の練習" }).click();
       await entry.screenshot({ path: `${DIR}/${name}-top-tab-practice.png` });
       await entry.getByRole("tab", { name: "1問ずつ" }).click();
       await entry.screenshot({ path: `${DIR}/${name}-top-tab-single.png` });
-      await page.goto("/single");
+      await page.goto("/bio/single");
       await expect(page.getByTestId("single-setup-counts")).toContainText("この範囲の問題");
       const startButton = page.getByRole("button", { name: "開始する" });
       await expect(startButton).toBeEnabled();
@@ -94,7 +94,7 @@ for (const [name, width] of [
       await expect.poll(() => startButton.evaluate((e) => getComputedStyle(e).opacity)).not.toBe("1");
       await page.waitForTimeout(300); // 薄い色に変わり終わるまで（0.15秒）待つ
       await page.screenshot({ path: `${DIR}/${name}-single-setup-none.png`, fullPage: true });
-      await page.goto("/single?field=1,3");
+      await page.goto("/bio/single?field=1,3");
       await expect(page.getByTestId("single-setup-counts")).toContainText("この範囲の問題");
       await page.getByRole("button", { name: "開始する" }).click();
       await expect(page.getByTestId("question")).toBeVisible();

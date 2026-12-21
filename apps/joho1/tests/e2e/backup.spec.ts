@@ -31,7 +31,7 @@ const readAll = (page: Page) =>
 
 test.describe("記録の引っ越し・バックアップ", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/record");
+    await page.goto("/joho1/record");
     await page.evaluate((seed) => {
       for (const [k, v] of Object.entries(seed)) window.localStorage.setItem(k, JSON.stringify(v));
       window.localStorage.setItem("ss-theme", "dark"); // 表示の設定（ファイルに入らないことを確かめる）
@@ -109,7 +109,7 @@ test.describe("記録の引っ越し・バックアップ", () => {
   });
 
   test("ホームの「あなたの欄」から、欄へたどれる", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/joho1");
     await page.getByTestId("home-backup-link").click();
     await expect(page).toHaveURL(/\/record#backup$/);
     await expect(page.getByRole("heading", { name: "記録の引っ越し・バックアップ" })).toBeVisible();

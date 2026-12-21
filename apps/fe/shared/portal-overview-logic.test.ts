@@ -287,7 +287,7 @@ describe("portalOverview（まとめ）", () => {
 
   it("既定のリンクの先は本番のサイト", () => {
     expect(DEFAULT_ORIGINS).toEqual({
-      fe: "https://fe.study-shiken.com",
+      fe: "https://study-shiken.com/fe",
       aif: "https://study-shiken.com/aif",
       clf: "https://study-shiken.com/clf",
       saa: "https://study-shiken.com/saa",

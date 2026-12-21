@@ -32,7 +32,7 @@ export const ORGANIZATION = {
     @id は「どのページに書いても同じ1つのもの」を指す名札です。入口の /about の Person（同じ @id）は、
     肩書き（jobTitle）が「専門学校で情報処理技術者試験の授業を担当する教員」です。
     生物のページで同じ @id に別の jobTitle を書くと、検索エンジンからは「同じ人に肩書きが2つあり、食い違っている」と見えます。
-    そこで生物のサイトでは、このサイトの中だけの @id（https://bio.study-shiken.com/#author）にして、
+    そこで生物のサイトでは、このサイトの中だけの @id（https://study-shiken.com/bio/#author。2026-12-21 までは https://bio.study-shiken.com/#author）にして、
     name と jobTitle をここに書きます。生物の5本の記事は、この同じ @id で「同じ書き手」だと伝わります。
     url（入口の /about）も付けません。付けると、入口の Person と同じ人だと読まれ、やはり肩書きが食い違うためです
     （画面の「運営者について」のリンクは、ふつうのリンクとして残します）。
@@ -50,7 +50,7 @@ export const WEBSITE = {
   "@type": "WebSite",
   "@id": `${SITE_ORIGIN}/#website`,
   name: `${APP_NAME}｜${SITE_NAME}`,
-  url: `${SITE_ORIGIN}/`,
+  url: SITE_ORIGIN, // 最後に / を付けない（/bio/ は /bio へ転送されるため）
   inLanguage: "ja",
   publisher: ORGANIZATION,
 };
@@ -105,12 +105,12 @@ export function pageMetadata({
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: pageUrl(path) },
     openGraph: {
       type,
       siteName: SITE_NAME,
       locale: "ja_JP",
-      url: path,
+      url: pageUrl(path),
       title,
       description,
       images: [{ url: "/opengraph-image", ...OG_SIZE, alt: OG_ALT }],
@@ -132,4 +132,16 @@ export function pageMetadata({
  */
 export function noindexMetadata({ title, description }: { title: string; description: string }): Metadata {
   return { title, description, robots: { index: false, follow: true } };
+}
+
+/**
+ * ページの正規の URL（canonical・og:url）。
+ * トップ（"/"）だけは、サイトの住所をそのまま使う。"/" のままだと metadataBase とつないで「…/bio/」（最後に / あり）になり、
+ * Next.js がその住所を「/bio」へ転送するので、正規の URL が転送先を指す形になってしまう（2026-12-21。docs/spec/23-path-migration.md）。
+ *
+ * @param path ページの道（例 "/mock"）
+ * @returns metadata に渡す URL（トップはサイトの住所、ほかは道のまま）
+ */
+function pageUrl(path: string): string {
+  return path === "/" ? SITE_ORIGIN : path;
 }

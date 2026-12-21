@@ -65,13 +65,13 @@ async function expectNoOverflow(page: Page) {
 // ---------------------------------------------------------------
 
 test("ゲスト：学習日記の欄に、ログインの案内だけが出る", async ({ page }) => {
-  await page.goto("/mypage");
+  await page.goto("/fe/mypage");
   const diary = page.getByTestId("study-diary");
   await expect(diary.getByRole("heading", { name: "学習日記" })).toBeVisible();
   await expect(page.getByTestId("study-diary-login")).toContainText("ログインすると、学習日記を書けます");
   await expect(diary.getByRole("link", { name: "ログインして学習日記を書く" })).toHaveAttribute(
     "href",
-    "/login?next=/mypage",
+    "/fe/login?next=/mypage",
   );
   // すぐ上の成績の案内と同じ名前のボタンを、日記の欄にもう1つ並べない（同じ名前のリンクが続くと読みにくいため）
   await expect(diary.getByRole("link", { name: "ログイン・新規登録" })).toHaveCount(0);
@@ -81,7 +81,7 @@ test("ゲスト：学習日記の欄に、ログインの案内だけが出る",
 });
 
 test("ゲスト：マイページに、axe の serious・critical の問題がない", async ({ page }) => {
-  await page.goto("/mypage");
+  await page.goto("/fe/mypage");
   await expect(page.getByTestId("study-diary-login")).toBeVisible();
   // 題名（<title>）は画面の本体のあとから入ることがあるので、入るまで待つ（a11y.spec.ts と同じ理由）
   await expect(page).toHaveTitle(/.+/);
@@ -92,7 +92,7 @@ test.describe("ゲスト・スマホ幅（375px）", () => {
   test.use({ viewport: { width: 375, height: 740 } });
 
   test("学習日記の案内が出ても、マイページが横にはみ出さない", async ({ page }) => {
-    await page.goto("/mypage");
+    await page.goto("/fe/mypage");
     await expect(page.getByTestId("study-diary-login")).toBeVisible();
     await expectNoOverflow(page);
   });
@@ -148,7 +148,7 @@ test.describe("ログインした利用者", () => {
 
   test("今日の日記を書くと保存され、再読み込みしても残る。メモは文字のまま出る", async ({ page }) => {
     await login(page, member, "/mypage");
-    await page.goto("/mypage");
+    await page.goto("/fe/mypage");
     const day = page.getByTestId("diary-day");
     await expect(day.getByRole("heading", { name: "今日の日記を書く" })).toBeVisible();
 
@@ -175,7 +175,7 @@ test.describe("ログインした利用者", () => {
 
   test("カレンダーで前の日を選んで書き、書き直せる", async ({ page }) => {
     await login(page, member, "/mypage");
-    await page.goto("/mypage");
+    await page.goto("/fe/mypage");
     const yesterday = addDays(jstDate(new Date()), -1);
 
     // 昨日が先月なら、カレンダーを前の月にしてから選ぶ
@@ -204,17 +204,17 @@ test.describe("ログインした利用者", () => {
 
   test("1問ずつモードで1問解くと、今日の自動の記録が1問増える", async ({ page }) => {
     await login(page, member, "/mypage");
-    await page.goto("/mypage");
+    await page.goto("/fe/mypage");
     await expect(page.getByTestId("diary-auto-record")).toBeVisible();
     const before = await answeredCount(page);
 
-    await page.goto("/single");
+    await page.goto("/fe/single");
     await page.getByRole("button", { name: "開始する" }).click();
     await page.getByRole("button", { name: "ア", exact: true }).click();
     await page.getByRole("button", { name: "解答する" }).click();
     await expect(page.getByTestId("single-verdict")).toContainText(/正解です|不正解です/);
 
-    await page.goto("/mypage");
+    await page.goto("/fe/mypage");
     await expect(page.getByTestId("diary-auto-record")).toBeVisible();
     // expect.poll ＝ 値が期待どおりになるまで、関数を何回か呼び直して待つ（読み込みの途中で比べないように）
     await expect.poll(() => answeredCount(page)).toBe(before + 1);
@@ -226,7 +226,7 @@ test.describe("ログインした利用者", () => {
    * @returns 結果画面の受験ID
    */
   async function submitPracticeOnce(page: Page): Promise<string> {
-    await page.goto("/sets/practice-01");
+    await page.goto("/fe/sets/practice-01");
     await page.getByRole("button", { name: "開始する" }).click();
     await expect(page).toHaveURL(/\/exam\//);
     await page.getByRole("button", { name: "解答終了" }).click();
@@ -239,7 +239,7 @@ test.describe("ログインした利用者", () => {
     page,
   }) => {
     await login(page, member, "/mypage");
-    await page.goto("/mypage");
+    await page.goto("/fe/mypage");
     await expect(page.getByTestId("diary-auto-record")).toBeVisible();
     const before = await answeredCount(page);
 
@@ -284,7 +284,7 @@ test.describe("ログインした利用者", () => {
 
   test("3つとも空にして保存すると、その日の日記が消え、入力欄に戻り、カレンダーの ✎ が消える", async ({ page }) => {
     await login(page, member, "/mypage");
-    await page.goto("/mypage");
+    await page.goto("/fe/mypage");
     const today = jstDate(new Date());
     const day = page.getByTestId("diary-day");
 
@@ -312,7 +312,7 @@ test.describe("ログインした利用者", () => {
 
   test("まだ書いていない日に、3つとも空のまま保存すると「保存しませんでした」と出る", async ({ page }) => {
     await login(page, member, "/mypage");
-    await page.goto("/mypage");
+    await page.goto("/fe/mypage");
     const day = page.getByTestId("diary-day");
     await day.getByRole("button", { name: "保存する" }).click();
     await expect(page.getByTestId("diary-status")).toContainText("書いた項目がないので、保存しませんでした");
@@ -321,7 +321,7 @@ test.describe("ログインした利用者", () => {
 
   test("保存に失敗したとき、理由に合った文が出て、入力した値が残る", async ({ page }) => {
     await login(page, member, "/mypage");
-    await page.goto("/mypage");
+    await page.goto("/fe/mypage");
     const day = page.getByTestId("diary-day");
     await day.getByLabel("勉強した時間").fill("40");
     await day.getByLabel("メモ").fill("失敗しても消えないメモ");
@@ -358,7 +358,7 @@ test.describe("ログインした利用者", () => {
 
   test("時間に数字でない文字（1e）を書くと、その場でお知らせが出て、保存されない", async ({ page }) => {
     await login(page, member, "/mypage");
-    await page.goto("/mypage");
+    await page.goto("/fe/mypage");
     const day = page.getByTestId("diary-day");
     // まず 45分 で保存しておき、書き直しで打ちまちがえたときに、45分 が消えないことを確かめる
     await day.getByLabel("勉強した時間").fill("45");
@@ -377,7 +377,7 @@ test.describe("ログインした利用者", () => {
 
   test("キーボードだけで保存・書き直す・やめるをしても、フォーカスが見失われない", async ({ page }) => {
     await login(page, member, "/mypage");
-    await page.goto("/mypage");
+    await page.goto("/fe/mypage");
     const day = page.getByTestId("diary-day");
     await day.getByLabel("勉強した時間").fill("15");
 
@@ -411,7 +411,7 @@ test.describe("ログインした利用者", () => {
 
   test("カレンダーで日を選ぶと、日記の欄の見出しにフォーカスが移る", async ({ page }) => {
     await login(page, member, "/mypage");
-    await page.goto("/mypage");
+    await page.goto("/fe/mypage");
     /*
       上の欄（成績の概要など）が読み込み中のまま押すと、押したあとで上の欄が伸びて、見出しが下にずれてしまう。
       実際に使うときと同じように、読み込みが終わってから押す
@@ -430,7 +430,7 @@ test.describe("ログインした利用者", () => {
 
   test("日記の欄に、axe の serious・critical の問題がない（入力欄と、保存した内容の両方）", async ({ page }) => {
     await login(page, member, "/mypage");
-    await page.goto("/mypage");
+    await page.goto("/fe/mypage");
     await expect(page.getByTestId("diary-calendar")).toBeVisible();
     await expect(page.getByTestId("diary-day").getByLabel("勉強した時間")).toBeVisible();
     await expect(page).toHaveTitle(/.+/);
@@ -452,7 +452,7 @@ test.describe("ログインした利用者", () => {
 
     test("日記の欄とカレンダーが、横にはみ出さない", async ({ page }) => {
       await login(page, member, "/mypage");
-      await page.goto("/mypage");
+      await page.goto("/fe/mypage");
       await expect(page.getByTestId("diary-day")).toBeVisible();
       await expect(page.getByTestId("diary-calendar")).toBeVisible();
       await expectNoOverflow(page);

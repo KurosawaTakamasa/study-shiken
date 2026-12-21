@@ -29,7 +29,7 @@ import { expect, test, type APIRequestContext } from "@playwright/test";
 const IS_DEV_SITE = /^https:\/\/study-shiken-[a-z0-9]+-dev\./.test(process.env.E2E_BASE_URL ?? "");
 
 /** 本番の URL（src/lib/brand.ts の SITE_ORIGIN と同じ） */
-const ORIGIN = "https://joho1.study-shiken.com";
+const ORIGIN = "https://study-shiken.com/joho1";
 /** 検索結果の題名の幅の上限（src/lib/seo.ts の SEARCH_TITLE_MAX_WIDTH と同じ） */
 const TITLE_MAX_WIDTH = 33;
 /** 人ごとのページ・検索に出さないページ（検索に載せない。sitemap.xml にも載せない） */
@@ -57,13 +57,14 @@ function meta(head: string, key: string): string | undefined {
 
 /** ロボットの名前で HTML を読む */
 async function getHtml(request: APIRequestContext, path: string) {
-  const res = await request.get(path, { headers: { "user-agent": BOT_UA } });
+  // 住所の頭 /joho1 を付けて開く（2026-12-21。path は頭を外した道）
+  const res = await request.get(path === "/" ? "/joho1" : `/joho1${path}`, { headers: { "user-agent": BOT_UA } });
   return { status: res.status(), html: await res.text() };
 }
 
 /** sitemap.xml に載っているページのパスの一覧 */
 async function sitemapPaths(request: APIRequestContext): Promise<string[]> {
-  const res = await request.get("/sitemap.xml");
+  const res = await request.get("/joho1/sitemap.xml");
   expect(res.status()).toBe(200);
   const xml = await res.text();
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(ORIGIN, "") || "/");
@@ -98,7 +99,7 @@ test("sitemap.xml のすべてのページに、題名・説明・正規の URL�
       expect(descriptions.get(description), `説明が ${descriptions.get(description)} と同じ（${path}）`).toBeUndefined();
       descriptions.set(description, path);
 
-      // トップの正規の URL は、Next.js が末尾の「/」を付けずに書く（https://joho1.study-shiken.com）。どちらも同じページを指す
+      // トップの正規の URL は、Next.js が末尾の「/」を付けずに書く（https://study-shiken.com/joho1）。どちらも同じページを指す
       const canonical = head.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
       expect(canonical, `${path} の正規の URL`).toBe(path === "/" ? ORIGIN : `${ORIGIN}${path}`);
       expect(meta(head, "robots") ?? "", `${path} は検索に載せるページ`).not.toContain("noindex");
@@ -106,7 +107,7 @@ test("sitemap.xml のすべてのページに、題名・説明・正規の URL�
       expect(meta(head, "og:title"), `${path} の og:title`).toBeTruthy();
       expect(meta(head, "og:description"), `${path} の og:description`).toBeTruthy();
       expect(meta(head, "og:url"), `${path} の og:url`).toBe(canonical);
-      // 画像の URL は、頭から書いた完全な URL（本番は https://joho1.study-shiken.com/…。開発サーバーでは http://localhost:… になる）
+      // 画像の URL は、頭から書いた完全な URL（本番は https://study-shiken.com/joho1/…。開発サーバーでは http://localhost:… になる）
       expect(meta(head, "og:image"), `${path} の og:image`).toMatch(/^https?:\/\/[^/]+\/.*image/);
       expect(meta(head, "twitter:card"), `${path} の twitter:card`).toBe("summary_large_image");
 
@@ -117,8 +118,9 @@ test("sitemap.xml のすべてのページに、題名・説明・正規の URL�
         expect(data["@context"], `${path} の構造化データ`).toBe("https://schema.org");
       }
       // ページの中のリンク（サイトの中のもの）は、あるページを指す（?topic=… や #… は外して比べる）
+      // リンクには住所の頭（/joho1）が付いているので、外してから sitemap の道と比べる（2026-12-21）
       for (const m of html.matchAll(/<a [^>]*href="(\/[^"]*)"/g)) {
-        const to = m[1].replace(/[?#].*$/, "") || "/";
+        const to = m[1].replace(/^\/joho1(?=\/|$)/, "").replace(/[?#].*$/, "") || "/";
         expect(known.has(to), `${path} から ${m[1]} へのリンク切れ`).toBe(true);
       }
     });
@@ -143,10 +145,10 @@ test("知らない URL・知らない回・用語・論点は、HTTP の番号�
 
 test("robots.txt が sitemap.xml の場所を伝え、SNS のカードの画像が 200 で返る", async ({ request }) => {
   test.skip(IS_DEV_SITE, "dev の Worker は、どのページも noindex にしてあるため（ファイル内の IS_DEV_SITE の説明）");
-  const robots = await (await request.get("/robots.txt")).text();
+  const robots = await (await request.get("/joho1/robots.txt")).text();
   expect(robots).toContain(`Sitemap: ${ORIGIN}/sitemap.xml`);
   for (const path of ["/opengraph-image", "/twitter-image", "/words/array/opengraph-image", "/topics/P01/opengraph-image"]) {
-    const res = await request.get(path);
+    const res = await request.get(`/joho1${path}`); // 住所の頭 /joho1 を付けて開く（2026-12-21）
     expect(res.status(), path).toBe(200);
     expect(res.headers()["content-type"]).toContain("image/png");
   }

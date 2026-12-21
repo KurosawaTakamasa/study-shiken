@@ -1,6 +1,6 @@
 /*
   入口のサイト（study-shiken.com）の通し確認（MX-5）。
-    1. トップが開け、基本情報のカードのボタンが fe.study-shiken.com を指す
+    1. トップが開け、基本情報のカードのボタンが study-shiken.com/fe を指す（2026-12-21 に住所の頭の下へ移した）
     2. AWS AI プラクティショナーのカードも「公開中」で、aif.study-shiken.com を指す（2026-11-29 に公開）
     3. 運営者のページに肩書きが出て、名前は出ない
     4. スマホ幅（375px）で横にはみ出さない
@@ -12,7 +12,7 @@ import { NEWS } from "../../src/lib/news";
 // test・expect は、テストごとに別の送り元の IP を名乗る準備をしたもの（./fixtures.ts。手元の API の回数の制限のため）
 import { expect, test } from "./fixtures";
 
-test("トップ：基本情報のカードは fe.study-shiken.com へ、AWS AI のカードは aif.study-shiken.com へ（どちらも公開中）", async ({ page }) => {
+test("トップ：基本情報・AWS AI・情報Ⅰ・生物のカードは study-shiken.com/<住所> へ（どれも公開中）", async ({ page }) => {
   const res = await page.goto("/");
   expect(res?.ok()).toBe(true);
   await expect(page.getByRole("heading", { level: 1, name: "スタディしけん" })).toBeVisible();
@@ -21,7 +21,8 @@ test("トップ：基本情報のカードは fe.study-shiken.com へ、AWS AI �
   for (const id of ["fe", "aif", "joho1", "bio"]) {
     const card = page.getByTestId(`exam-${id}`);
     await expect(card.getByTestId("exam-status")).toHaveCount(0);
-    await expect(card.getByRole("link")).toHaveAttribute("href", `https://${id}.study-shiken.com`);
+    // 2026-12-20〜21 に、どれも入口の下（study-shiken.com/<住所>）へ移した（docs/spec/23-path-migration.md）
+    await expect(card.getByRole("link")).toHaveAttribute("href", `https://study-shiken.com/${id}`);
   }
   // 試験は分野ごとにまとまる：基本情報は情報処理技術者試験、AWS AI はクラウド・AI、情報Ⅰ・生物は共通テスト
   await expect(page.getByTestId("category-ipa").getByTestId("exam-fe")).toBeVisible();
@@ -169,12 +170,12 @@ test.describe("分野の札の列（2026-12-06 G-3）", () => {
     // 2026-12-13（案B）：開いて見せるのは1本だけ。2本め・3本めは「ほかの記事」の欄にたたむ（ページを短くするため）
     await expect(fe.locator('[data-testid^="featured-"]')).toHaveCount(1);
     await expect(fe.getByTestId("featured-kamoku-b-overview")).toBeVisible();
-    await expect(fe.getByTestId("featured-kamoku-b-overview")).toHaveAttribute("href", "https://fe.study-shiken.com/articles/kamoku-b-overview");
+    await expect(fe.getByTestId("featured-kamoku-b-overview")).toHaveAttribute("href", "https://study-shiken.com/fe/articles/kamoku-b-overview");
     // 「すべて見る」は、見た目は短く、読み上げでは「◯◯の記事をすべて見る（n本）」
     // （読み上げの名前は、隠した文字と見える文字の間に空白が入ることがあるので、\s* で許す）
     const all = fe.getByTestId("all-articles-fe");
     await expect(all).toHaveAccessibleName(/^基本情報技術者試験 科目Bの記事を\s*すべて見る（6本）$/);
-    await expect(all).toHaveAttribute("href", "https://fe.study-shiken.com/articles");
+    await expect(all).toHaveAttribute("href", "https://study-shiken.com/fe/articles");
     // 比べる表は、下にまとめず、関係する分野の中（たたんだ欄）
     await expect(page.getByTestId("category-ipa").getByTestId("compares-ipa")).toContainText("基本情報と AWS AI の比べ方");
     await expect(page.getByTestId("category-cloud-ai").getByTestId("compares-cloud-ai")).toContainText("AWS 認定の4つの比べ方");
@@ -190,11 +191,11 @@ test("SEO（2026-11-29）：トップに分野（比べる表は 2026-12-06 G-3 
   }
   await expect(page.getByRole("heading", { name: "基本情報と AWS AI の比べ方", level: 3 })).toBeVisible();
   // まず読む記事は開いた形で見える（2026-12-06 G-3）
-  const feArticle = page.locator('a[href="https://fe.study-shiken.com/articles/kamoku-b-overview"]');
+  const feArticle = page.locator('a[href="https://study-shiken.com/fe/articles/kamoku-b-overview"]');
   await expect(feArticle).toHaveCount(1);
   await expect(feArticle).toBeVisible();
   // まず読む3本に入らない記事は、分野の「ほかの記事」にたたんである。たたんでいても HTML にあり、開くと見える
-  const feRest = page.locator('a[href="https://fe.study-shiken.com/articles/kamoku-b-trace"]');
+  const feRest = page.locator('a[href="https://study-shiken.com/fe/articles/kamoku-b-trace"]');
   await expect(feRest).toHaveCount(1);
   await page.getByTestId("articles-ipa").locator("summary").click();
   await expect(feRest).toBeVisible();
@@ -205,7 +206,7 @@ test("SEO（2026-11-29）：トップに分野（比べる表は 2026-12-06 G-3 
   await expect(page.locator('a[href="https://study-shiken.com/clf/articles/clf-overview"]')).toHaveCount(1);
   await expect(page.locator('a[href="https://study-shiken.com/saa/articles/saa-overview"]')).toHaveCount(1);
   await expect(page.locator('a[href="https://study-shiken.com/aib/articles/aib-overview"]')).toHaveCount(1);
-  await expect(page.locator('a[href="https://bio.study-shiken.com/articles/kiso-study-plan"]')).toHaveCount(1);
+  await expect(page.locator('a[href="https://study-shiken.com/bio/articles/kiso-study-plan"]')).toHaveCount(1);
   // SEO を落とさない（2026-12-06 G-3）：どの試験の、どの記事へのリンクも、トップの HTML にちょうど1つある
   for (const { examId, items } of ARTICLE_LINKS) {
     const url = EXAMS.find((e) => e.id === examId)!.url;

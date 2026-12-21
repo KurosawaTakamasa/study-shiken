@@ -115,7 +115,7 @@ export const CATEGORIES: readonly Category[] = [
 /* ---------------------------------------------------------------- 試験 */
 
 /**
- * 試験の id。公開中の試験は、アプリの URL のサブドメインと同じ（fe → fe.study-shiken.com）。
+ * 試験の id。公開中の試験は、アプリの URL の住所の頭と同じ（fe → study-shiken.com/fe。2026-12-21 までは fe.study-shiken.com）。
  * 文字の組み合わせを型にしておくと、edges.ts・topics.ts で id を書きまちがえたとき、型チェックで見つかる。
  */
 export type ExamId =
@@ -243,7 +243,7 @@ export const NODES: readonly ExamNode[] = [
     id: "fe",
     name: "基本情報技術者試験 科目B",
     sub: "IPA（情報処理推進機構）の国家試験",
-    url: "https://fe.study-shiken.com",
+    url: "https://study-shiken.com/fe", // 2026-12-21 に fe.study-shiken.com から移した（docs/spec/23-path-migration.md の PM-4）
     status: "live",
     category: "ipa",
     level: 2,
@@ -429,7 +429,7 @@ export const NODES: readonly ExamNode[] = [
     id: "joho1",
     name: "共通テスト 情報Ⅰ",
     sub: "大学入学共通テスト「情報Ⅰ」",
-    url: "https://joho1.study-shiken.com",
+    url: "https://study-shiken.com/joho1", // 2026-12-21 に joho1.study-shiken.com から移した（PM-4）
     status: "live",
     category: "kyotsu",
     level: 1,
@@ -445,7 +445,7 @@ export const NODES: readonly ExamNode[] = [
     id: "bio",
     name: "高校生物（生物基礎）",
     sub: "大学入学共通テスト「生物基礎」・定期テスト",
-    url: "https://bio.study-shiken.com",
+    url: "https://study-shiken.com/bio", // 2026-12-21 に bio.study-shiken.com から移した（PM-4）
     status: "live",
     category: "kyotsu",
     level: 1,

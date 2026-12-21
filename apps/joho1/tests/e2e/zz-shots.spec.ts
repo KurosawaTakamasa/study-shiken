@@ -22,7 +22,7 @@ for (const [name, width] of [
 
     test("トップ・解答・結果", async ({ page }) => {
       const shot = (file: string) => page.screenshot({ path: path.join(DIR!, `${name}-${file}.png`), fullPage: true });
-      await page.goto("/");
+      await page.goto("/joho1");
       await shot("top");
       // 出題の入口のタブ（2026-12-01）：「論点の練習」「1問ずつ」を選んだところ
       await page.getByRole("tab", { name: "論点の練習" }).click();
@@ -31,7 +31,7 @@ for (const [name, width] of [
       await page.getByRole("tab", { name: "1問ずつ" }).click();
       await page.waitForTimeout(400);
       await page.getByTestId("home-entry").screenshot({ path: path.join(DIR!, `${name}-top-tab-single.png`) });
-      await page.goto("/sets/j1-mock-01");
+      await page.goto("/joho1/sets/j1-mock-01");
       await page.getByRole("button", { name: "模擬試験を始める" }).click();
       await expect(page.getByTestId("question")).toBeVisible();
       await page.getByRole("button", { name: "ア に ② をマーク" }).click();
@@ -46,7 +46,7 @@ for (const [name, width] of [
 
     test("1問ずつ（分野のチェック・答えたあとの解説）", async ({ page }) => {
       const shot = (file: string) => page.screenshot({ path: path.join(DIR!, `${name}-${file}.png`), fullPage: true });
-      await page.goto("/single?area=1,3");
+      await page.goto("/joho1/single?area=1,3");
       await expect(page.getByTestId("single-setup-counts")).toContainText("この範囲の問題");
       // 記録を読み終えると「開始する」が押せるようになる。色が変わる動きが終わってから撮る
       await expect(page.getByRole("button", { name: "開始する" })).toBeEnabled();
@@ -68,21 +68,21 @@ for (const [name, width] of [
 
     test("用語・論点・記事", async ({ page }) => {
       const shot = (file: string, fullPage = true) => page.screenshot({ path: path.join(DIR!, `${name}-${file}.png`), fullPage });
-      await page.goto("/words");
+      await page.goto("/joho1/words");
       await shot("words");
-      await page.goto("/words/array");
+      await page.goto("/joho1/words/array");
       await shot("word-page");
-      await page.goto("/words/cards");
+      await page.goto("/joho1/words/cards");
       await page.getByRole("button", { name: /カードで覚える/ }).click();
       await page.getByRole("button", { name: "めくって意味を見る" }).click();
       await shot("cards", false);
-      await page.goto("/words/quiz");
+      await page.goto("/joho1/words/quiz");
       await page.getByRole("button", { name: /4択で確かめる/ }).click();
       await page.getByTestId("quiz-choice").nth(1).click();
       await shot("quiz", false);
-      await page.goto("/topics/P01");
+      await page.goto("/joho1/topics/P01");
       await shot("topic");
-      await page.goto("/articles/joho1-program-notation");
+      await page.goto("/joho1/articles/joho1-program-notation");
       await shot("article");
     });
   });

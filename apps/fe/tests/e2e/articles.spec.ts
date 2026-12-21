@@ -38,7 +38,7 @@ const dayAfterTomorrow = jstDate(new Date(Date.now() + 2 * 24 * 60 * 60 * 1000))
 const futureId = queue.find((q) => q.date > dayAfterTomorrow && visible(q.questionId))?.questionId;
 
 test("記事の一覧から記事を開き、案内のボタンで模擬試験の開始画面へ進める", async ({ page }) => {
-  await page.goto("/articles");
+  await page.goto("/fe/articles");
   await expect(page.getByRole("heading", { level: 1, name: "科目Bの解説記事" })).toBeVisible();
 
   // 一覧には、src/lib/articles.ts の記事がすべて並ぶ
@@ -48,16 +48,16 @@ test("記事の一覧から記事を開き、案内のボタンで模擬試験�
 
   const first = ARTICLES[0];
   await page.getByRole("main").getByRole("link", { name: first.title }).click();
-  await expect(page).toHaveURL(`/articles/${first.slug}`);
+  await expect(page).toHaveURL(`/fe/articles/${first.slug}`);
   await expect(page.getByRole("heading", { level: 1, name: first.title })).toBeVisible();
 
   await page.getByRole("link", { name: "模擬試験 第1回を解く（無料）" }).click();
-  await expect(page).toHaveURL("/sets/mock-01");
+  await expect(page).toHaveURL("/fe/sets/mock-01");
 });
 
 for (const a of ARTICLES) {
   test(`記事 ${a.slug}：目次・出典・正規の URL・構造化データがある`, async ({ page }) => {
-    await page.goto(`/articles/${a.slug}`);
+    await page.goto(`/fe/articles/${a.slug}`);
     await expect(page.getByRole("heading", { level: 1, name: a.title })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "目次" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "出典" })).toBeVisible();
@@ -83,7 +83,7 @@ for (const a of ARTICLES) {
     // 書き手（2026-11-23）：本文の末尾に肩書きと運営者のページへのリンク、構造化データの著者は Person（名前は出さず肩書き）
     const author = page.locator("section", { has: page.getByRole("heading", { name: "この記事を書いた人" }) });
     await expect(author).toContainText(AUTHOR_TITLE);
-    await expect(author.getByRole("link", { name: "運営者について" })).toHaveAttribute("href", "/about");
+    await expect(author.getByRole("link", { name: "運営者について" })).toHaveAttribute("href", "/fe/about");
     const articleLd = await page
       .locator('script[type="application/ld+json"]')
       .evaluateAll((scripts) => scripts.map((s) => JSON.parse(s.textContent ?? "{}")).find((d) => d["@type"] === "Article"));
@@ -97,7 +97,7 @@ for (const a of ARTICLES) {
 
 for (const slug of ["kamoku-b-passing-score", "kamoku-b-past-questions", "kamoku-b-study-time", "kamoku-b-cbt-suspension"]) {
   test(`記事 ${slug}：FAQPage 構造化データ（mainEntity）が画面の質問とそろっている`, async ({ page }) => {
-    await page.goto(`/articles/${slug}`);
+    await page.goto(`/fe/articles/${slug}`);
     const faqLd = await page
       .locator('script[type="application/ld+json"]')
       .evaluateAll((scripts) => scripts.map((s) => JSON.parse(s.textContent ?? "{}")).find((d) => d["@type"] === "FAQPage"));
@@ -116,7 +116,7 @@ for (const slug of ["kamoku-b-passing-score", "kamoku-b-past-questions", "kamoku
   フッターから行け、sitemap.xml にも載る。
 */
 test("運営者のページ：肩書きがあり、名前は出ず、フッターと sitemap.xml から行ける", async ({ page, request }) => {
-  await page.goto("/");
+  await page.goto("/fe");
   await page.getByRole("contentinfo").getByRole("link", { name: "運営者について" }).click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole("heading", { level: 1, name: "運営者について" })).toBeVisible();
@@ -127,11 +127,11 @@ test("運営者のページ：肩書きがあり、名前は出ず、フッタ�
     .locator('script[type="application/ld+json"]')
     .evaluateAll((scripts) => scripts.map((s) => JSON.parse(s.textContent ?? "{}")["@type"]));
   expect(types).toContain("AboutPage");
-  expect(await (await request.get("/sitemap.xml")).text()).toContain("/about</loc>");
+  expect(await (await request.get("/fe/sitemap.xml")).text()).toContain("/about</loc>");
 });
 
 test("sitemap.xml に、記事の一覧と各記事の URL が載っている", async ({ request }) => {
-  const res = await request.get("/sitemap.xml");
+  const res = await request.get("/fe/sitemap.xml");
   expect(res.ok()).toBe(true);
   const xml = await res.text();
   expect(xml).toContain("/articles</loc>");
@@ -141,7 +141,7 @@ test("sitemap.xml に、記事の一覧と各記事の URL が載っている", 
 });
 
 test("記事の最後に「関連する記事」が並び、押すとその記事が開く（探索の記事 → アルゴリズムの記事）", async ({ page }) => {
-  await page.goto("/articles/kamoku-b-search");
+  await page.goto("/fe/articles/kamoku-b-search");
   const related = page.locator("section", { has: page.getByRole("heading", { name: "関連する記事", level: 2 }) });
   await expect(related).toBeVisible();
   const algorithm = getArticleTitle("kamoku-b-algorithm");
@@ -150,7 +150,7 @@ test("記事の最後に「関連する記事」が並び、押すとその記�
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(algorithm);
 
   // 分野が重ならない記事（情報セキュリティ）は「ほかの記事」の側に並ぶ
-  await page.goto("/articles/kamoku-b-search");
+  await page.goto("/fe/articles/kamoku-b-search");
   const others = page.locator("section", { has: page.getByRole("heading", { name: "ほかの記事", level: 2 }) });
   await expect(others.getByRole("link", { name: getArticleTitle("kamoku-b-security") })).toBeVisible();
 });
@@ -163,19 +163,19 @@ function getArticleTitle(slug: string): string {
 }
 
 test("トップページとフッターから、記事へ行ける", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/fe");
   await page.getByRole("main").getByRole("link", { name: ARTICLES[0].title }).click();
-  await expect(page).toHaveURL(`/articles/${ARTICLES[0].slug}`);
+  await expect(page).toHaveURL(`/fe/articles/${ARTICLES[0].slug}`);
 
   // フッター（contentinfo）のリンクから、記事の一覧へ
   await page.getByRole("contentinfo").getByRole("link", { name: "科目Bの解説記事" }).click();
-  await expect(page).toHaveURL("/articles");
+  await expect(page).toHaveURL("/fe/articles");
 });
 
 for (const a of ARTICLES) {
   test(`記事 ${a.slug}：最後に「今日の1問」へのリンクが並び、押すと問題ページが開く`, async ({ page, request }) => {
     test.skip(deliveredIds.length === 0, "配信した問題がまだありません");
-    await page.goto(`/articles/${a.slug}`);
+    await page.goto(`/fe/articles/${a.slug}`);
     const section = page.getByTestId("article-daily-questions");
     await expect(section.getByRole("heading", { level: 2, name: /今日の1問/ })).toBeVisible();
 
@@ -183,7 +183,8 @@ for (const a of ARTICLES) {
     const links = section.getByRole("link", { name: /^今日の1問 No\.\d+：/ });
     const hrefs = await links.evaluateAll((els) => els.map((l) => l.getAttribute("href") ?? ""));
     expect(hrefs.length).toBeGreaterThan(0);
-    for (const href of hrefs) expect(deliveredIds).toContain(href.slice("/q/".length));
+    // リンクには住所の頭（/fe）が付いているので、"/fe/q/" の後ろが問題の ID（2026-12-21）
+    for (const href of hrefs) expect(deliveredIds).toContain(href.slice("/fe/q/".length));
 
     /*
       記事に分野（relatedSubCategories）を書いてあり、その分野の問題を配信済みなら、並ぶのはその分野の問題だけ。
@@ -193,14 +194,14 @@ for (const a of ARTICLES) {
     const subCategoryOf = (id: string) => SNS_BODIES.find((b) => b.id === id)?.subCategory;
     if (related && deliveredIds.some((id) => related.some((s) => s === subCategoryOf(id)))) {
       await expect(section.getByRole("heading", { level: 2, name: "この分野の今日の1問" })).toBeVisible();
-      for (const href of hrefs) expect(related).toContain(subCategoryOf(href.slice("/q/".length)));
+      for (const href of hrefs) expect(related).toContain(subCategoryOf(href.slice("/fe/q/".length)));
 
       /*
         説明の文（「◯◯・△△の問題です。」）に出る分野は、リストに並んだ問題の分野と同じであること。
         記事に設定した分野のうち、まだ配信していない分野（リストにない分野）を書いてしまわないかを確かめる。
         順は、記事に設定した分野（relatedSubCategories）の順。
       */
-      const listed = related.filter((s) => hrefs.some((href) => subCategoryOf(href.slice("/q/".length)) === s));
+      const listed = related.filter((s) => hrefs.some((href) => subCategoryOf(href.slice("/fe/q/".length)) === s));
       const fieldsText = listed.map((s) => SUB_CATEGORY_LABELS[s]).join("・");
       await expect(section.getByText(`${fieldsText}の問題です。`)).toBeVisible();
     } else {
@@ -213,7 +214,7 @@ for (const a of ARTICLES) {
       解説の見出し（「出題のねらい」「選択肢ごとの解説」）も、正解・解説のデータの名前（choiceNotes）も入っていないこと。
       まだ配信していない問題へのリンクもないこと（これから投稿する問題を前もって見せないため）。
     */
-    const html = await (await request.get(`/articles/${a.slug}`)).text();
+    const html = await (await request.get(`/fe/articles/${a.slug}`)).text();
     expect(html).not.toContain("出題のねらい");
     expect(html).not.toContain("選択肢ごとの解説");
     expect(html).not.toContain("choiceNotes");

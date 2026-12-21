@@ -70,7 +70,7 @@ test("1問ずつ：解答の前に正解は届かず、3問解くと記録のペ
     if (r.request().method() === "POST") posts.push(await r.text().catch(() => ""));
   });
 
-  await page.goto("/single");
+  await page.goto("/bio/single");
   // 1. 開いただけでは読み込まない
   await expect(page.getByTestId("single-setup")).toBeVisible();
   await expect(page.getByTestId("single-setup-counts")).toContainText(`この範囲の問題 ${TOTAL}問`);
@@ -132,16 +132,16 @@ test("1問ずつ：解答の前に正解は届かず、3問解くと記録のペ
 });
 
 test("記録がなければ、記録のページに案内と1問ずつへのリンクが出る", async ({ page }) => {
-  await page.goto("/history");
-  await expect(page.getByTestId("single-record-empty").getByRole("link", { name: "1問ずつ解く" })).toHaveAttribute("href", "/single");
-  await page.goto("/single?order=unanswered");
+  await page.goto("/bio/history");
+  await expect(page.getByTestId("single-record-empty").getByRole("link", { name: "1問ずつ解く" })).toHaveAttribute("href", "/bio/single");
+  await page.goto("/bio/single?order=unanswered");
   await expect(page.getByRole("radio", { name: /未解答の問題だけ/ })).toBeChecked();
 });
 
 test("1問ずつ：分野をチェックの枠で選べ、URL の ?field= で選んだ状態になり、1つも選ばないと開始できない", async ({ page }) => {
   const tiles = page.locator('[data-check-tiles="single-fields"]');
   // はじめは、すべての分野が選ばれている
-  await page.goto("/single");
+  await page.goto("/bio/single");
   await expect(tiles.getByRole("checkbox")).toHaveCount(6);
   for (const box of await tiles.getByRole("checkbox").all()) await expect(box).toBeChecked();
   // 各分野の横に問題の数が出る
@@ -157,13 +157,13 @@ test("1問ずつ：分野をチェックの枠で選べ、URL の ?field= で選
   await expect(page.getByRole("button", { name: "開始する" })).toBeEnabled();
 
   // 前からの形（1つ）：?field=3 は分野3だけ
-  await page.goto("/single?field=3");
+  await page.goto("/bio/single?field=3");
   await expect(tiles.getByRole("checkbox", { name: /分野3：/ })).toBeChecked();
   await expect(tiles.getByRole("checkbox", { name: /分野1：/ })).not.toBeChecked();
   await expect(page.getByTestId("single-setup-counts")).toContainText(`この範囲の問題 ${countOf(3)}問`);
 
   // いくつかの形：?field=1,3 は分野1と3。解いて終了すると、出題範囲の文に2つの分野が出る
-  await page.goto("/single?field=1,3");
+  await page.goto("/bio/single?field=1,3");
   await expect(tiles.getByRole("checkbox", { name: /分野1：/ })).toBeChecked();
   await expect(tiles.getByRole("checkbox", { name: /分野3：/ })).toBeChecked();
   await expect(tiles.getByRole("checkbox", { name: /分野2：/ })).not.toBeChecked();
@@ -189,7 +189,7 @@ test.describe("スマホ幅（375px）", () => {
 
   test("1問ずつの画面と記録のページが横にはみ出さない", async ({ page }) => {
     const noOverflow = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
-    await page.goto("/single");
+    await page.goto("/bio/single");
     expect(await noOverflow()).toBe(true);
     await page.getByRole("button", { name: "開始する" }).click();
     await expect(page.getByTestId("question")).toBeVisible();
@@ -198,7 +198,7 @@ test.describe("スマホ幅（375px）", () => {
     expect(await noOverflow()).toBe(true);
     await page.getByRole("button", { name: "終了する" }).click();
     expect(await noOverflow()).toBe(true);
-    await page.goto("/history");
+    await page.goto("/bio/history");
     await expect(page.getByTestId("single-record-stats")).toBeVisible();
     expect(await noOverflow()).toBe(true);
   });

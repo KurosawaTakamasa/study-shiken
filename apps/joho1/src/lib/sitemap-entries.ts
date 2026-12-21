@@ -26,7 +26,8 @@ const UPDATED = "2026-11-29";
  * @returns ページの URL と更新日の並び
  */
 export function sitemapEntries(sitePublic: boolean): MetadataRoute.Sitemap {
-  const top = { url: `${SITE_ORIGIN}/`, lastModified: UPDATED };
+  // トップは最後に / を付けない（住所の頭の下では /joho1/ が /joho1 へ転送されるため。2026-12-21）
+  const top = { url: SITE_ORIGIN, lastModified: UPDATED };
   if (!sitePublic) return [top];
   const page = (path: string, lastModified = UPDATED) => ({ url: `${SITE_ORIGIN}${path}`, lastModified });
   return [

@@ -36,10 +36,10 @@
 /** アプリの名前 → サイトの頭の URL。ここにないアプリ（まだ検索に載せていないもの）には知らせない */
 const ORIGINS = {
   portal: "https://study-shiken.com",
-  fe: "https://fe.study-shiken.com",
+  fe: "https://study-shiken.com/fe", // 2026-12-21 に fe.study-shiken.com から移した（PM-4。鍵のファイルも /fe/ の下にある）
   aif: "https://study-shiken.com/aif",
-  joho1: "https://joho1.study-shiken.com",
-  bio: "https://bio.study-shiken.com",
+  joho1: "https://study-shiken.com/joho1", // 2026-12-21 に移した（PM-4）
+  bio: "https://study-shiken.com/bio", // 2026-12-21 に移した（PM-4）
   clf: "https://study-shiken.com/clf", // 2026-12-20 に clf.study-shiken.com から移した（住所の頭の下。鍵のファイルも /clf/ の下にある）
   saa: "https://study-shiken.com/saa",
   aib: "https://study-shiken.com/aib",
