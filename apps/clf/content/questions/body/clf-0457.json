@@ -1,0 +1,16 @@
+{
+  "id": "clf-0457",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "脅威検出と調査",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，取引先が Amazon S3 バケットにファイルをアップロードできる仕組みを運用しています。アップロードされたファイルにマルウェア（ウイルスなど）が含まれていないかを，自動でスキャンしたいと考えています。AWSのマネージドサービスで実現する方法として，最も適切なものはどれですか。",
+  "choices": [
+    "Amazon Macie で，ファイルに含まれる個人情報を検出する",
+    "Amazon GuardDuty の S3 向けマルウェア保護を有効にする",
+    "Amazon Inspector で，S3 バケットの脆弱性をスキャンする",
+    "AWS Shield Advanced で，S3 へのアップロードを保護する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0494",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "コスト管理（Savings Plansの推奨）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある企業は，EC2 と Fargate のコンピューティング費用を削減するために Savings Plans の購入を検討しています。しかし，1時間あたりいくらの利用額をコミットすればよいか判断できず，買いすぎて使い切れない事態を避けたいと考えています。過去の実際の利用実績に基づいて，推奨されるコミットメント額と削減見込み額を確認する最も適切な方法はどれですか。",
+  "choices": [
+    "AWS Compute Optimizer で，インスタンスのサイズの推奨事項を確認する",
+    "AWS Budgets で Savings Plans の使用率予算を作成する",
+    "Cost Explorer で Savings Plans の推奨事項を，期間と支払いオプションを指定して確認する",
+    "AWS Pricing Calculator で想定構成を入力し，Savings Plans の料金を見積もる"
+  ],
+  "answerCount": 1
+}

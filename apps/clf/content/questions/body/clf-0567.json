@@ -1,0 +1,16 @@
+{
+  "id": "clf-0567",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "AWS Health",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Basic サポートプランのある企業は，AWS Health のイベント情報を AWS Health API で取得し，社内のチケット管理システムに自動で登録したいと考えています。何が必要ですか。",
+  "choices": [
+    "Business Support+ 以上のサポートプランに契約する",
+    "AWS Trusted Advisor のコアチェックを有効にする",
+    "AWS re:Post で API の利用申請をする",
+    "AWS Trust & Safety チームに API キーの発行を依頼する"
+  ],
+  "answerCount": 1
+}

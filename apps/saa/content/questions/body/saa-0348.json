@@ -1,0 +1,16 @@
+{
+  "id": "saa-0348",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "RDS・Aurora（データベースアクティビティストリーム）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある証券会社は，Amazon Aurora PostgreSQL で取引データを管理しています。規制当局の要件により，データベース上で実行されたすべての SQL 操作をほぼリアルタイムで外部の監査ツールに送信し，データベース管理者（DBA）が監査ログを閲覧・改ざん・停止できないように職務を分離する必要があります。どの方法が要件を満たしますか。",
+  "choices": [
+    "Aurora の Performance Insights を有効にし，実行された SQL を監査ツールに連携する",
+    "データベースアクティビティストリームを有効にし，KMS で暗号化された記録を Kinesis Data Streams 経由で監査ツールへ送る",
+    "AWS CloudTrail の証跡を作成し，Aurora に対する API 呼び出しを監査ツールに送信する",
+    "pgAudit 拡張を有効にして監査ログを CloudWatch Logs に出力し，DBA にはロググループの閲覧権限だけを与える"
+  ],
+  "answerCount": 1
+}

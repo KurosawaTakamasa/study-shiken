@@ -1,0 +1,88 @@
+{
+  "id": "clf-0420",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS Shield は DDoS 攻撃から AWS 上のアプリケーションを守るマネージドサービスです。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "DDoS 攻撃",
+          "desc": "多数のコンピュータから大量の通信を送りつけ，サーバーやネットワークをパンクさせてサービスを止める攻撃。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**AWS Shield** は **DDoS 攻撃**から AWS 上のアプリケーションを守るマネージドサービスです。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**Shield Standard**：すべての AWS 利用者に**追加料金なしで自動的に**適用。よくあるネットワーク層・トランスポート層の攻撃から守る。",
+        "**Shield Advanced**：**有料**。より高度な検出と緩和，Shield Response Team（SRT）による支援，攻撃による利用料金の急増に対するコスト保護などが付く。"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（DDoS 対策は Inspector が…）",
+          "×",
+          "Inspector は脆弱性スキャンのサービスで，DDoS 攻撃の防御は行いません。"
+        ],
+        [
+          "B（Shield Standard は無料で…）",
+          "◯",
+          "Shield Standard は全利用者に無料で自動適用され，高度な保護は有料の Shield Advanced で提供されます。"
+        ],
+        [
+          "C（AWS Shield を使うには，専用の…）",
+          "×",
+          "Shield はマネージドサービスで，専用ハードウェアの購入は不要です。"
+        ],
+        [
+          "D（AWS Shield は，暗号鍵を管理す…）",
+          "×",
+          "暗号鍵の管理は AWS KMS の役割で，DDoS 対策とは関係ありません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Inspector は脆弱性スキャンのサービスで，DDoS 攻撃の防御は行いません。"
+    ],
+    [
+      "B",
+      "Shield Standard は全利用者に無料で自動適用され，高度な保護は有料の Shield Advanced で提供されます。"
+    ],
+    [
+      "C",
+      "Shield はマネージドサービスで，専用ハードウェアの購入は不要です。"
+    ],
+    [
+      "D",
+      "暗号鍵の管理は AWS KMS の役割で，DDoS 対策とは関係ありません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0121",
+    "clf-0122"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html",
+      "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary.html"
+    ]
+  }
+}

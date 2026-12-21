@@ -1,0 +1,96 @@
+{
+  "id": "clf-0539",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon Data Firehose（旧称 Amazon Kinesis Data Firehose）は，ストリーミングデータを受け取り，S3 や Amazon Redshift，Amazon OpenSearch Service などの保存先へ自動で配信するフルマネージドのサービスです。 「ストリーミングデータを保存先まで手間なく届けたい」ときに使います。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "クリックストリーム",
+          "desc": "Webサイトで利用者がどのページを見て，どこをクリックしたかという行動の記録。"
+        },
+        {
+          "term": "Parquet（パーケイ）",
+          "desc": "列ごとにデータをまとめて保存するファイル形式。分析のときに必要な列だけ読めるので高速で安く済む。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**Amazon Data Firehose**（旧称 Amazon Kinesis Data Firehose）は，ストリーミングデータを受け取り，**S3 や Amazon Redshift，Amazon OpenSearch Service などの保存先へ自動で配信**するフルマネージドのサービスです。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "受け取り・保存のプログラムを書く必要がない",
+        "データ量に合わせて自動でスケールする",
+        "配信の途中で形式の変換（JSON から Parquet など）ができる"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "「ストリーミングデータを保存先まで手間なく届けたい」ときに使います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Athena）",
+          "×",
+          "S3 に保存されたデータを SQL で分析するサービスで，データを受け取って S3 に配信する役割はありません。"
+        ],
+        [
+          "B（AWS Quick Sight）",
+          "×",
+          "データを可視化する BI サービスです（試験ガイドでは Amazon Quick Sight の名前で出てきます）。"
+        ],
+        [
+          "C（AWS Data Exchange）",
+          "×",
+          "サードパーティーのデータセットを購読するサービスです。"
+        ],
+        [
+          "D（Amazon Data Firehose）",
+          "◯",
+          "ストリーミングデータを，コードを書かずに S3 などへ自動配信でき，形式の変換もできます。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "S3 に保存されたデータを SQL で分析するサービスで，データを受け取って S3 に配信する役割はありません。"
+    ],
+    [
+      "B",
+      "データを可視化する BI サービスです（試験ガイドでは Amazon Quick Sight の名前で出てきます）。"
+    ],
+    [
+      "C",
+      "サードパーティーのデータセットを購読するサービスです。"
+    ],
+    [
+      "D",
+      "ストリーミングデータを，コードを書かずに S3 などへ自動配信でき，形式の変換もできます。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0250"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/whitepapers/latest/data-warehousing-on-aws/modern-analytics-and-data-warehousing-architecture.html",
+      "https://aws.amazon.com/what-is/database-analytics/"
+    ]
+  }
+}

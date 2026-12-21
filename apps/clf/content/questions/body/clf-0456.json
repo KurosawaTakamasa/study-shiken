@@ -1,0 +1,17 @@
+{
+  "id": "clf-0456",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "脅威検出と調査",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "セキュリティの要件と，その要件に適したサービスの組み合わせとして，正しいものはどれですか。（2つ選択）",
+  "choices": [
+    "EC2 のOSパッケージの脆弱性をスキャンする → GuardDuty",
+    "盗まれた認証情報による不審なAPI呼び出しを検出 → GuardDuty",
+    "Webアプリへの SQLインジェクションをブロックする → Inspector",
+    "EC2 のポートがネットから届く状態か調べる → Inspector",
+    "S3 内のクレジットカード番号を見つける → Amazon Detective"
+  ],
+  "answerCount": 2
+}

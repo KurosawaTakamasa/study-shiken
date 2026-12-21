@@ -1,0 +1,96 @@
+{
+  "id": "clf-0504",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon ElastiCache は，フルマネージドのインメモリデータストアです。エンジンとして Valkey，Redis OSS，Memcached を選べます。データをメモリ上に置くため，サブミリ秒（マイクロ秒単位）で読み書きできます。 主な用途は次のとおりです。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "セッション",
+          "desc": "ログイン中のユーザーを識別するために，サーバー側で一時的に保持する情報。"
+        },
+        {
+          "term": "負荷分散",
+          "desc": "アクセスを複数のサーバーに振り分けて，1台に処理が集中しないようにすること。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**Amazon ElastiCache** は，フルマネージドの**インメモリ**データストアです。エンジンとして Valkey，Redis OSS，Memcached を選べます。データをメモリ上に置くため，**サブミリ秒（マイクロ秒単位）**で読み書きできます。"
+    },
+    {
+      "t": "p",
+      "text": "主な用途は次のとおりです。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "データベースの前に置く**キャッシュ**（よく読まれるデータを保持し，DBの負荷を減らす）",
+        "ログイン状態などの**セッション情報**の保存",
+        "ゲームのランキング（リーダーボード）"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Redshift）",
+          "×",
+          "Redshiftは分析用のデータウェアハウスで，セッション情報の高速な読み書きには向きません。"
+        ],
+        [
+          "B（Amazon Neptune）",
+          "×",
+          "Neptuneはグラフデータベースで，セッション管理向けではありません。"
+        ],
+        [
+          "C（Amazon RDS for Oracle）",
+          "×",
+          "RDS for Oracleはディスクベースのリレーショナルデータベースで，サブミリ秒の読み書きを求める用途には向きません。"
+        ],
+        [
+          "D（Amazon ElastiCache）",
+          "◯",
+          "インメモリで高速に読み書きでき，複数サーバーで共有するセッションストアとしてよく使われます。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Redshiftは分析用のデータウェアハウスで，セッション情報の高速な読み書きには向きません。"
+    ],
+    [
+      "B",
+      "Neptuneはグラフデータベースで，セッション管理向けではありません。"
+    ],
+    [
+      "C",
+      "RDS for Oracleはディスクベースのリレーショナルデータベースで，サブミリ秒の読み書きを求める用途には向きません。"
+    ],
+    [
+      "D",
+      "インメモリで高速に読み書きでき，複数サーバーで共有するセッションストアとしてよく使われます。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0212"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/scale-performance-elasticache/scale-performance-elasticache.html"
+    ]
+  }
+}

@@ -1,0 +1,293 @@
+[
+  {
+    "id": "clf-0542",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "スポットは余剰容量を大幅な割引で使え、2分前の通知で中断されうる。契約不要、専有でもない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0543",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "常時の4台はRIかSavings Plans、中断に耐えるピークの追加分はスポットが最もコスト効率がよい。Aは常時分が中断される、Cは使わない時間も払う、Dは高い。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0544",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "1リージョン・1ファミリーに固定しサイズ・OSは変わってよい、3年ならEC2 Instance Savings Plansが最大の割引（最大72%）。Compute SPは柔軟だが割引は小さい。スポットは中断、キャパシティ予約は割引なし。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0545",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "期間が長く前払いが多いほど割引が大きいので3年・全額前払い。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0546",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "スタンダードRIはRIマーケットプレイスで売却でき、コンバーティブルRIはファミリー・OSが違うRIと交換できる。割引はスタンダードのほうが大きい、期間は1年か3年、中断はない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0547",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "どちらも他の顧客とハードウェアを共有せず、Dedicated Hostsはホストを指定でき、ソケット・コア単位のライセンス（BYOL）に向く。Aはホストの説明、Bは誤り、Dは共有しない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0548",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "他社とハードウェアを共有せず、コア管理不要でインスタンス単位の支払いならDedicated Instances。Dedicated Hostsはホスト単位の支払い。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0549",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AZ間の通信と不要なリージョン間の複製は転送料金がかかるので、同じAZに置く・複製を止めると減る。インターネットからの受信は無料なのでBは効かない。暗号化・サイズ変更は転送量を減らさない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0550",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 Standardは保存量が増えると段階的に1GBあたりの単価が下がる（50TB・500TBの区切り）。固定額・事前確保ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0551",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "IA・Glacier系は保存単価が安い代わりにデータの取り出し料金がかかる（最低保存期間もある）。受信は無料、IAMユーザー数・AZ数の課金はない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0552",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "EBSはプロビジョンした容量（500GiB）で課金、S3は実際の保存量で課金。EC2を止めてもEBSの料金はかかる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0553",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "Budgetsは実績が予算のしきい値を超えたときと、予測が超えそうなときに通知できる。自動で減額はしない、見積りはPricing Calculator、Dは Billing Conductor。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0554",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "一括請求では組織の管理アカウントがすべての利用料金を支払う。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0555",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "コスト配分タグは請求コンソールで有効化してから集計に使われ、AWS生成タグとユーザー定義タグがある。割引はない、数の制限は1種類ではない、請求書は分かれない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0556",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Savings Plansの利用率のしきい値で通知するのはBudgetsの利用率予算。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0557",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "過去の使用状況に基づくRIの購入推奨はCost Explorer。Pricing Calculatorは事前の見積り、Billing Conductorは請求の再計算、Cost Anomaly Detectionは異常検知。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0558",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "管理アカウントのCost Explorerでリンクされたアカウントごとにグループ化すれば比較できる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0559",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "費用をかけず、アカウント・請求の1対1の問い合わせだけならBasic。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0560",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "24時間365日の電話・チャットの技術サポートが要るがコストは抑えたいので、月29ドルからのBusiness Support+（公式: 24x7 phone, web, and chat access to Cloud Support Engineers）。Basicは技術サポートケースなし、Enterpriseは高い。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0561",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Basicでもアカウントと請求の1対1の回答とAWS Health Dashboardは使える。TAM・24時間の電話の技術サポート・Health APIは有料プラン。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0562",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "請求の質問はBasicでもSupport Centerでアカウントと請求のケースを作れる。技術サポートの契約は不要、re:Postはコミュニティ、Trust & Safetyは不正利用の報告先。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0563",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Support Centerでケースを作り、重要度を最も高い（ビジネスクリティカルなシステムのダウン）にする。公式: Business Support+ は business critical system down で30分以内。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0564",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "Enterprise Supportにあり Business Support+ にないのは専任のTAMとTrusted Advisor Priority（公式: Enterprise Support または Unified Operations が前提）。24時間の電話・チャット、Trusted Advisorの全チェック、Health APIは Business Support+ にもある。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0565",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Trusted Advisorのサービスクォータ（サービスの制限）のチェックはBasicでも使える。Health APIは有料プランが必要。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0566",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Trusted Advisorの全チェックはBusiness Support+以上で使えるので、最も安いのはBusiness Support+。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0567",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Health APIにはBusiness Support+・Enterprise Support・Unified Operationsが必要（公式のHealthユーザーガイド）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0568",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "自分のリージョンの障害や自分のEC2の予定メンテナンスを見るのはAWS Health Dashboard。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0569",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "HealthのイベントはBasicでもEventBridgeに届くので、ルールでSNS（メール）とLambdaに送る。TAMはEnterprise以上で、Business Support+にはいない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0570",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "AWSドキュメントとホワイトペーパーは誰でも無料。TAM・Professional Services・戦略的ビジネスレビューは有料の支援。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0571",
+    "answer": [
+      "C"
+    ],
+    "confidence": "medium",
+    "reasoning": "Aが導入・移行を支援するサービス側、Bがソフトウェア製品を提供する側なので、コンサルティングパートナーとテクノロジーパートナーの組み合わせ。ただし今のAPNの呼び名とずれている（下の指摘）。",
+    "concerns": [
+      "「コンサルティングパートナー」「テクノロジーパートナー」は2022年に廃止された旧APNの区分名。今のAPNは「サービス」「ソフトウェア」などのパス（AWS Partner Paths）で呼ぶ（https://aws.amazon.com/partners/paths/ ）。選択肢と解説を今の呼び名（サービスのパートナー／ソフトウェアのパートナー、または試験ガイドの SI・ISV）に直したほうがよい。"
+    ]
+  },
+  {
+    "id": "clf-0572",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "お客様と一緒にアーキテクチャを検討し技術的な助言をするのはAWSのソリューションアーキテクト。",
+    "concerns": []
+  }
+]

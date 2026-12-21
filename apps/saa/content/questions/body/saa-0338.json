@@ -1,0 +1,16 @@
+{
+  "id": "saa-0338",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "DynamoDB（LeadingKeysによる行レベル制御）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるフィットネスアプリは，ユーザーごとの運動記録を Amazon DynamoDB テーブルに保存しています。パーティションキーはユーザー ID です。モバイルアプリは Amazon Cognito ID プールから一時的な AWS 認証情報を取得し，DynamoDB に直接アクセスします。各ユーザーが自分の記録だけを読み書きでき，他人の記録にはアクセスできないようにする最も適切な方法はどれですか。",
+  "choices": [
+    "ユーザーごとに DynamoDB テーブルを作成し，テーブル名にユーザー ID を含めて個別に権限を付ける",
+    "DynamoDB のストリームを有効にし，Lambda 関数で他人のデータへのアクセスを検出して変更を取り消す",
+    "ID プールの認証済みロールのポリシーで，dynamodb:LeadingKeys 条件にユーザーの Cognito ID を指定する",
+    "テーブルを顧客管理の KMS キーで暗号化し，キーポリシーでユーザーごとに復号を許可する"
+  ],
+  "answerCount": 1
+}

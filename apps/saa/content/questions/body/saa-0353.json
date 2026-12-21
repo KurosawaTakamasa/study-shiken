@@ -1,0 +1,16 @@
+{
+  "id": "saa-0353",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "Organizations・SCP（SCPの適用範囲）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，AWS Organizations のすべてのメンバーアカウントで Amazon GuardDuty を有効にしています。メンバーアカウントの管理者や各アカウントのルートユーザーが GuardDuty の検出器を削除したり無効化したりできないようにしたいと考えています。ただし，セキュリティチームが使う特定の IAM ロール（SecurityAdminRole）だけは，これらの操作を例外的に実行できる必要があります。アカウントごとの設定を増やさず，運用の手間を最小にしたいと考えています。どの方法が要件を満たしますか。",
+  "choices": [
+    "OU に，GuardDuty の検出器の削除・更新を拒否し，aws:PrincipalArn が SecurityAdminRole なら除外する条件付きの SCP をアタッチする",
+    "各メンバーアカウントのすべての IAM ユーザーとロールに，GuardDuty の操作を拒否するアクセス許可の境界を設定する",
+    "管理アカウントに，GuardDuty の検出器の削除・更新を拒否する SCP をアタッチし，SecurityAdminRole だけを条件で除外する",
+    "AWS Config ルールで GuardDuty が無効化されたことを検出し，Amazon SNS でセキュリティチームに通知する"
+  ],
+  "answerCount": 1
+}

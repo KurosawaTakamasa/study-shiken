@@ -1,0 +1,21 @@
+{
+  "id": "clf-0489",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Auto Scaling",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある企業は，表の設定で Amazon EC2 Auto Scaling グループを作成しました。深夜になってアクセスがほとんどなくなり，CPU使用率が大きく下がった場合，インスタンスは何台まで減る可能性がありますか。",
+  "code": {
+    "lang": "text",
+    "text": "Auto Scaling グループの設定項目 ｜ 値\n最小キャパシティ ｜ 2\n希望するキャパシティ ｜ 4\n最大キャパシティ ｜ 6\nスケーリングの条件 ｜ CPU使用率に応じて自動で増減",
+    "caption": "表"
+  },
+  "choices": [
+    "6台",
+    "4台",
+    "0台",
+    "2台"
+  ],
+  "answerCount": 1
+}

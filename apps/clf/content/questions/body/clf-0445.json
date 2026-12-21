@@ -1,0 +1,16 @@
+{
+  "id": "clf-0445",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "フェデレーションとIdentity Center",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある開発チームは，GitHub Actions（GitHub上で動く自動化の仕組み）から，アプリをAWSに自動デプロイしています。現在はIAMユーザーのアクセスキーをGitHubに保存していますが，長期的な認証情報を外部に置かない方法に変えたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "アクセスキーはGitHubに置いたまま，毎月手作業で交換する",
+    "ルートユーザーのアクセスキーに切り替え，MFAを設定する",
+    "Identity Center の権限セットのパスワードをGitHubに保存する",
+    "GitHubをOIDCのIDプロバイダーとして登録し，IAMロールを引き受ける"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0460",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "情報源とサードパーティ製品",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある企業は，AWS が公表しているセキュリティ速報（特定の脆弱性に対する AWS の対応状況など）を確認し，あわせて AWS のセキュリティやコンプライアンスへの取り組みの全体像も把握したいと考えています。最も適した情報源はどれですか。",
+  "choices": [
+    "AWS Security Center",
+    "AWS Marketplace",
+    "Amazon Inspector",
+    "AWS re:Post"
+  ],
+  "answerCount": 1
+}

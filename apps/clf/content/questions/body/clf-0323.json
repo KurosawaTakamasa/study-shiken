@@ -1,0 +1,16 @@
+{
+  "id": "clf-0323",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "サービスモデル（IaaS・PaaS・SaaS）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある会社は，AWS上で自社開発した勤怠管理アプリを，ほかの企業にインターネット経由で月額料金で提供しています。利用する企業はWebブラウザでログインするだけで使え，サーバーの管理やアプリの開発・更新は一切行いません。利用する企業から見て，このサービスはどのモデルにあたりますか。",
+  "choices": [
+    "SaaS（Software as a Service）",
+    "PaaS（Platform as a Service）",
+    "IaaS（Infrastructure as a Service）",
+    "オンプレミス"
+  ],
+  "answerCount": 1
+}

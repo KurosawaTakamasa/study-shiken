@@ -1,0 +1,16 @@
+{
+  "id": "saa-0435",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "S3（S3 Express One Zone）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるAIスタートアップは，1つのアベイラビリティーゾーン内のEC2 GPUインスタンス群で機械学習モデルの学習を行っています。学習中は，数千万個の小さな学習データファイルに対して毎秒非常に多くの読み取りリクエストが発生し，S3 Standardのリクエストレイテンシーが学習時間を長引かせています。元データは別のS3 Standardバケットに保存済みで，学習用のコピーは再作成が可能です。S3のAPIを使い続けながら，データアクセスのレイテンシーを最も小さくできるストレージはどれですか。",
+  "choices": [
+    "S3 One Zone-Infrequent Access（S3 One Zone-IA）ストレージクラスに学習用データを保存する",
+    "S3 Glacier Instant Retrievalストレージクラスに学習用データを保存する",
+    "S3 Standardバケットでバージョニングを有効にし，プレフィックスを1つにまとめる",
+    "コンピューティングと同じアベイラビリティーゾーンにS3 Express One Zoneのディレクトリバケットを作成し，学習用データを保存する"
+  ],
+  "answerCount": 1
+}

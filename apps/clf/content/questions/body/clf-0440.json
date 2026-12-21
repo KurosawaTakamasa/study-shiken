@@ -1,0 +1,16 @@
+{
+  "id": "clf-0440",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "ロールと一時的な認証情報",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "IAMロールを引き受けたときや，外部のIDプロバイダーで認証されたユーザーがAWSを使うときに，有効期限つきの一時的な認証情報を発行するAWSのサービスはどれですか。",
+  "choices": [
+    "AWS Key Management Service（AWS KMS）",
+    "AWS Secrets Manager",
+    "AWS Certificate Manager（ACM）",
+    "AWS Security Token Service（AWS STS）"
+  ],
+  "answerCount": 1
+}

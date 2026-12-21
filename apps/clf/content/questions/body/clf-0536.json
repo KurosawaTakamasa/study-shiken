@@ -1,0 +1,17 @@
+{
+  "id": "clf-0536",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "生成AI・ML基盤",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある会社には機械学習の専門家がいません。そこで，自分たちでモデルを作ったり学習させたりせず，APIを呼び出すだけで使える「事前学習済み」のAIサービスを利用したいと考えています。このような AIサービスに当たるAWSサービスはどれですか。（2つ選択）",
+  "choices": [
+    "Amazon Rekognition",
+    "Amazon EMR",
+    "Amazon Translate",
+    "Amazon SageMaker AI",
+    "AWS Glue"
+  ],
+  "answerCount": 2
+}

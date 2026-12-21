@@ -1,0 +1,16 @@
+{
+  "id": "saa-0326",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "VPC・ネットワーク（VPCフローログの保存と分析）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある企業のセキュリティチームは，監査対応のため，VPC内のすべてのネットワークインターフェイスについて，許可・拒否された通信の記録を1年間保存し，必要なときにSQLでアドホックに検索できるようにしたいと考えています。ログの保存と分析のコストはできるだけ抑えたいと考えています。最もコスト効率の良い解決策はどれですか。",
+  "choices": [
+    "VPCフローログをAmazon S3に出力し，Amazon Athenaでクエリする",
+    "VPCフローログをAmazon CloudWatch Logsに出力し，保持期間を1年に設定してCloudWatch Logs Insightsで検索する",
+    "すべてのEC2インスタンスでトラフィックミラーリングを設定し，パケットキャプチャをAmazon EBSボリュームに保存する",
+    "AWS CloudTrailの証跡を作成し，管理イベントをAmazon S3に保存してAthenaでクエリする"
+  ],
+  "answerCount": 1
+}

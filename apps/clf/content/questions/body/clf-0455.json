@@ -1,0 +1,17 @@
+{
+  "id": "clf-0455",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Webアプリの保護（WAF・Shield）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS WAF のウェブACLを直接関連付けて保護できるリソースはどれですか。（2つ選択）",
+  "choices": [
+    "Amazon CloudFront ディストリビューション",
+    "Network Load Balancer",
+    "Application Load Balancer",
+    "Amazon EBS ボリューム",
+    "Amazon S3 バケット"
+  ],
+  "answerCount": 2
+}

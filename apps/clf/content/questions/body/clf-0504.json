@@ -1,0 +1,16 @@
+{
+  "id": "clf-0504",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "用途別データベース",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるWebアプリケーションは，複数の Amazon EC2 インスタンスで負荷分散しています。どのインスタンスにリクエストが届いてもログイン状態を保てるよう，ユーザーのセッション情報を共通の場所に保存し，サブミリ秒（1ミリ秒未満）で読み書きしたいと考えています。最も適したサービスはどれですか。",
+  "choices": [
+    "Amazon Redshift",
+    "Amazon Neptune",
+    "Amazon RDS for Oracle",
+    "Amazon ElastiCache"
+  ],
+  "answerCount": 1
+}

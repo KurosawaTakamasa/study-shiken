@@ -1,0 +1,16 @@
+{
+  "id": "saa-0309",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "IAM（iam:PassRoleの付与）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者の IAM ロールには ec2:RunInstances を含む EC2 の操作権限があります。開発者が IAM ロール AppS3Role をアタッチした EC2 インスタンスを起動しようとしたところ，「iam:PassRole を実行する権限がない」というエラーで失敗しました。最小権限の原則に従ってこの問題を解決する方法はどれですか。",
+  "choices": [
+    "開発者の IAM ロールに AWS 管理ポリシーの AdministratorAccess をアタッチし，すべての操作を許可する",
+    "AppS3Role の信頼ポリシーに，開発者の IAM ロールの ARN をプリンシパルとして追加し，引き受けを許可する",
+    "開発者の IAM ロールに，AppS3Role の ARN を Resource とした sts:AssumeRole の許可を追加する",
+    "開発者のロールに，AppS3Role の ARN だけを Resource とし，渡し先を EC2 に限る条件つきの iam:PassRole を許可する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0331",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "6つの柱の概要",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS Well-Architected フレームワークは，クラウド上のシステム（ワークロード）を設計・評価するときの考え方を「6つの柱」に整理しています。次のうち，6つの柱に「含まれない」ものはどれですか。",
+  "choices": [
+    "持続可能性",
+    "信頼性",
+    "俊敏性",
+    "パフォーマンス効率"
+  ],
+  "answerCount": 1
+}

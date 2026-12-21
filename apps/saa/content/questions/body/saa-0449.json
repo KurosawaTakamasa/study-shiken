@@ -1,0 +1,17 @@
+{
+  "id": "saa-0449",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "CloudFront・Global Accelerator（静的・動的の複数ビヘイビア）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある予約サイトは，us-west-2 リージョンの Application Load Balancer（ALB）の背後にあるEC2で，HTMLを返すAPI（/api/*）とJavaScript・CSS・画像などの静的ファイル（/static/*）の両方を配信しています。日本と欧州のユーザーからページ表示が遅いと苦情があります。APIのレスポンスはユーザーごとに異なり，キャッシュしてはいけません。既存のALBとEC2を生かして，グローバルなユーザーの表示速度を改善するために，どの対策を組み合わせるべきですか。（2つ選択）",
+  "choices": [
+    "EC2インスタンスをより大きなインスタンスタイプに変更する",
+    "静的ファイルを Amazon S3 に移し，CloudFront ディストリビューションの /static/* ビヘイビアのオリジンにして長めのTTLでキャッシュする",
+    "ALBのアイドルタイムアウトを延長する",
+    "同じディストリビューションに /api/* ビヘイビアを作り，オリジンをALB，キャッシュポリシーを CachingDisabled にする",
+    "Route 53 で日本と欧州のユーザー向けに位置情報ルーティングを設定し，us-west-2 のALBに誘導する"
+  ],
+  "answerCount": 2
+}

@@ -1,0 +1,17 @@
+{
+  "id": "clf-0409",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "コンプライアンス（Artifact）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS Artifact で入手・管理できるものはどれですか。（2つ選択）",
+  "choices": [
+    "自社の EC2 インスタンスで見つかったソフトウェア脆弱性の一覧",
+    "ISO 認証や SOC レポートなど，AWS の第三者監査レポート",
+    "自社アカウントで実行された API 呼び出しの履歴",
+    "BAA などの，AWS との契約の確認と受諾",
+    "自社のアプリが PCI DSS に準拠していると AWS が保証する証明書"
+  ],
+  "answerCount": 2
+}

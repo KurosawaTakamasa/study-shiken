@@ -1,0 +1,254 @@
+[
+  {
+    "id": "saa-0423",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "自前で複製するCassandraなのでノードのデータ消失は許容でき，最も高いランダムI/OはI系のローカルNVMeインスタンスストア。st1はHDDでランダムI/Oに不向き，EFS・S3はネットワーク越しでレイテンシーが大きい。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0424",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "日中ずっとCPU 70%でベースラインを超え，クレジットが枯渇している。課金を予測しやすく安定した性能なら固定性能のM系。gp3はCPUと無関係，再起動でクレジットは増えない，スケールイン無効も無関係。",
+    "concerns": [
+      "t3は既定でUnlimitedモードで起動し，その場合はクレジット0でも性能は落ちず追加課金になる。症状（午後に遅くなる）はStandardモード前提なので，問題文に「Standardモードで運用」と書くとよい"
+    ]
+  },
+  {
+    "id": "saa-0425",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "PPSとジッターの改善はENAによる拡張ネットワーキング。旧AMI・旧世代ではENAが使えないため，ENA対応AMIと現行世代へ移行する。EIP追加・io2・フローログは性能を上げない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0426",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ALBでTLSを終端すればインスタンスのCPU負荷が減り，ACMの証明書は自動更新で運用も減る。Aは負荷・作業が残る，NLBパススルーは各インスタンスで復号が続く，Cもオリジンで復号が続く。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0427",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "非常に高いIOPS・サブミリ秒のレイテンシー・99.999%の耐久性はio2 Block Express。gp3のRAID 1は性能上限が低く耐久性の要件にも合わない。st1・sc1はHDD。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0428",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ボリュームの合計がプロビジョニング値に届かずI/O待ちなので，インスタンス側のEBS帯域幅・IOPS上限がボトルネック。io2にバーストクレジットはない，EBSは別AZにアタッチできない，暗号化で性能はほぼ落ちない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0429",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "予測できない短時間の高スループットにはElasticスループット（使った分だけ自動で伸びる）。ダミーファイルは手間とコスト，gp3＋cron同期は運用が増える，IAはアクセスを遅く高くする。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0430",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "スナップショットからのボリュームはブロックの遅延読み込みで初回アクセスが遅い。FSRを該当AZで有効にするか，dd・fioで全ブロックを読んで初期化する。リージョンコピー・st1・暗号化は解決しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0431",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "毎日繰り返すパターンで起動に時間がかかるなら，過去の負荷から事前にキャパシティを確保する予測スケーリング。時刻のずれにも追随し手作業が少ない。Bは季節ごとの手動見直しが要る。Aは過剰，Cは無関係。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0432",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "CPUが上がらないのでALBRequestCountPerTargetで1,000未満を目標にしたターゲット追跡。スケールイン時の処理中リクエストは登録解除の遅延で完了を待つ。NLB置換は構成を生かさない，猶予0秒・スティッキーは逆効果。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0433",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "S3のリクエスト性能はプレフィックスごと（PUT 3,500・GET 5,500/秒）なので，キーにハッシュなどを入れて複数プレフィックスに分散する。バージョニング・Transfer Acceleration・One Zone-IAはリクエスト性能を上げない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0434",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Rangeヘッダーのバイト範囲フェッチでヘッダーだけ取得でき，範囲に分けた並列GETで本体も高速化できる。Transfer Accelerationは全体を取る前提，マルチパートアップロードはアップロード側，Glacier IRは取り出しが高くなるだけ。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0435",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "同一AZのコンピューティングから1桁ミリ秒の低レイテンシーで大量リクエストを処理できるのはS3 Express One Zoneのディレクトリバケット。再作成可能なので単一AZでもよい。One Zone-IA・Glacier IRは速くならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0436",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "medium",
+    "reasoning": "DXの手配期間を考えても期限に間に合うと明記されているので，初回移行も継続同期もDirect Connect＋DataSyncで行える。VPN・Transfer Accelerationは業務で混む500Mbps回線のままで安定しない。Snowballは継続同期に使えない。",
+    "concerns": [
+      "誤りの選択肢AがSnowball Edge（2-8で新規受付なし・2026-12-31提供終了）。また「初回はSnowball＋継続はDX（A＋C）」も組み合わせとして成り立つと読めるため，DXの帯域（例：10Gbps）を書くか，Aを範囲内の別の誤りの選択肢に差し替えるとよい"
+    ]
+  },
+  {
+    "id": "saa-0437",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "欧州からの読み取りレイテンシーを下げつつ書き込みは東京なら，Aurora Global Databaseで欧州リージョンにセカンダリ（読み取り専用）を置く。Route 53やレプリカ追加では東京から読むことに変わりない。夜間エクスポートは鮮度が落ち手間も大きい。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0438",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "CPUに余裕があり，IOPSが頭打ちでDiskQueueDepthが高いのでストレージがボトルネック。安定した高IOPSにはプロビジョンドIOPS（io2）。vCPU増は無関係，マグネティックは遅い，マルチAZは性能を上げない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0439",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "DAXは強い整合性の読み取り（ConsistentRead=true）をキャッシュせずテーブルへ素通しする。数秒前の値でよいので結果整合性の読み取りにすればDAXのキャッシュが効く。ノード追加・TTL・オンデマンドでは改善しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0440",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "毎日同じ形で徐々に増える負荷には，目標使用率と最小・最大を設定したDynamoDB Auto Scaling。固定値の引き上げは無駄，DAXは書き込みを速くしない，夜間まとめ書きは打刻の即時性を損なう。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0441",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "DynamoDBのアイテム上限は400KBで，数MBの画像は保存できない。大きなデータはS3に置き，アイテムにはキーとメタデータだけ持たせるのが定石。分割保存・別テーブルはサイズ上限とキャパシティ消費の問題が残る。オンデマンドは上限を変えない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0442",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "単純なキー・値，永続化・レプリケーション不要，マルチスレッドでマルチコアを活かし，ノード追加で水平スケールするのはMemcached。Aは要らない機能で過剰，DynamoDB・RDSクエリキャッシュはキャッシュとして劣る。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0443",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "リアルタイムのランキング（上位N件・自分の順位）はValkey/Redis OSSのソート済みセット（ZADD・ZREVRANGE・ZREVRANK）がミリ秒以下で返せる。RDSのインデックスでは数百万件の順位計算が重い，Memcachedの1時間ごとはリアルタイムでない，Athenaは遅い。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0444",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "価格が古いままになる問題は更新時にキャッシュも書くライトスルー，参照されないデータでメモリを無駄にしない・古いデータを残さないためにTTLを併用する。キャッシュ無効化は構成を生かさない，ノード拡大は解決しない，noevictionは書き込み失敗を招く。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0445",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "クラスターモード無効では書き込みは1台のプライマリだけ。メモリと書き込みを拡張するにはクラスターモード有効で複数シャードに分散する。レプリカ追加は読み取りだけ，Multi-AZは可用性，TTL短縮は根本解決でない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0446",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "キャパシティ計画を不要にし急増に自動で対応するのはElastiCache Serverless。最大ノード固定はコスト過大でも上限がある，EventBridge＋Lambdaは直前まで日時が決まらず手間，DynamoDB置換はキャッシュの要件を変える。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0447",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "書き込みは米国東部，東京ではローカルで読み取りたいので，Global Datastoreで東京にセカンダリクラスター（読み取り専用）を作る。二重書き込みはアプリの手間と不整合，リードレプリカは同一リージョン内，Global Acceleratorでは距離は変わらない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0448",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "更新の少ない静的コンテンツを世界に配るならCloudFront，バケットを公開せずに済むようOACで制限。CRRと地域別URLは手間がかかる，Transfer Accelerationは主にアップロード向けで公開が要る，ALBはS3をターゲットにできない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0449",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "同じディストリビューションで /static/* はS3オリジンで長めにキャッシュ，/api/* はALBをオリジンにCachingDisabledにすれば，動的もエッジ経由のAWSバックボーンで速くなる。インスタンス拡大・アイドルタイムアウト・位置情報ルーティングは距離の遅延を解決しない。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0488",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "EC2（バースト可能インスタンス）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある専門学校は，教職員が利用する社内 Wiki サーバーを汎用インスタンス（m6i.large）1台で運用しています。CloudWatch で確認すると，平均 CPU 使用率は5%程度で，ページの編集や検索のときだけ数分間 CPU 使用率が一時的に上がります。この一時的な負荷にも対応しつつ，コストを最も削減できるインスタンスの選択はどれですか。",
+  "choices": [
+    "コンピューティング最適化インスタンス（c6i.large）に変更する",
+    "メモリ最適化インスタンス（r6i.large）に変更する",
+    "同じ m6i.large を2台にして Application Load Balancer で負荷分散する",
+    "バースト可能パフォーマンスインスタンス（t4g.small や t3.small など）に変更する"
+  ],
+  "answerCount": 1
+}

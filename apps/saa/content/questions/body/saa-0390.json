@@ -1,0 +1,16 @@
+{
+  "id": "saa-0390",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "コンテナ（キャパシティプロバイダー戦略）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある会社は，Amazon ECSのAWS Fargateで社内向けAPIを運用しています。コスト削減のためFargate Spotを活用したいと考えていますが，Spotのタスクが中断されてもサービスが停止しないよう，少なくとも2つのタスクは常に通常のFargateで実行し，それを超える分は主にFargate Spotで実行したいと考えています。どの設定が最も適切ですか。",
+  "choices": [
+    "サービスのキャパシティプロバイダー戦略で，FARGATEにベース値2を設定し，FARGATE_SPOTにFARGATEより大きなウェイトを設定する",
+    "サービスのキャパシティプロバイダー戦略でFARGATE_SPOTのみを指定し，タスク数を通常の2倍に設定する",
+    "サービスのキャパシティプロバイダー戦略で，FARGATE_SPOTにベース値2を設定し，FARGATEにウェイトを設定する",
+    "Fargateの代わりにEC2スポットインスタンスのみで構成したAuto Scalingグループを使用する"
+  ],
+  "answerCount": 1
+}

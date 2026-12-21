@@ -1,0 +1,16 @@
+{
+  "id": "clf-0469",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "接続オプション",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，AWS Direct Connect を主回線として，オンプレミスと AWS を接続しています。Direct Connect の回線に障害が起きたときに備え，できるだけ低コストで，すぐに用意できるバックアップの接続を追加したいと考えています。最も適したものはどれですか。",
+  "choices": [
+    "Site-to-Site VPN で，障害時はインターネット経由に切り替える",
+    "Direct Connect の回線をもう1本，別の場所に新しく申し込む",
+    "Amazon CloudFront のディストリビューションを作成する",
+    "オンプレミスに AWS Outposts を設置する"
+  ],
+  "answerCount": 1
+}

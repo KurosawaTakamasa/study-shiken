@@ -1,0 +1,16 @@
+{
+  "id": "saa-0334",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "IAM（ALBのCognito認証）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，Application Load Balancer（ALB）の背後にあるEC2インスタンスで，取引先向けの受発注Webアプリケーションを運用しています。このアプリケーションには認証機能がなく，アプリケーションのコードを変えずに，ログインした利用者だけがアクセスできるようにしたいと考えています。利用者はAmazon Cognitoユーザープールで管理します。どの解決策が要件を満たしますか。",
+  "choices": [
+    "AWS WAFのWeb ACLをALBに関連付け，Cognitoユーザープールのユーザーのみを許可するルールを作成する",
+    "ALBをNetwork Load Balancerに置き換え，TLSリスナーでクライアント証明書による認証を行う",
+    "ALBのHTTPSリスナーのルールに，Cognitoユーザープールで認証するauthenticate-cognitoアクションを追加する",
+    "EC2インスタンスのセキュリティグループで，Cognitoのエンドポイントからの通信のみを許可する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,85 @@
+{
+  "id": "clf-0566",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Basic プランで使える Trusted Advisor のチェックはコアチェック（サービスクォータの全チェックと，セキュリティ・耐障害性の一部）だけです。すべてのチェックを使うには Business Support+ 以上のプランが必要で，そのうち最も低コストなのが Business Support+ です（旧プランでいう Business 以上に相当）。 ※2027年1月1日に Developer／Business／Enterprise On-Ramp の各プランが終了し，Business Support+・Enterprise Support・Unified Operations に再編されます（Basic は継続）。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "コアチェック",
+          "desc": "Basic プランでも使える Trusted Advisor の基本的なチェック。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Basic プランで使える Trusted Advisor のチェックは**コアチェック**（サービスクォータの全チェックと，セキュリティ・耐障害性の一部）だけです。**すべてのチェック**を使うには **Business Support+ 以上**のプランが必要で，そのうち最も低コストなのが Business Support+ です（旧プランでいう Business 以上に相当）。"
+    },
+    {
+      "t": "p",
+      "text": "※2027年1月1日に Developer／Business／Enterprise On-Ramp の各プランが終了し，Business Support+・Enterprise Support・Unified Operations に再編されます（Basic は継続）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Enterprise Support に…）",
+          "×",
+          "全チェックは使えますが，Business Support+ より高く，「最も低いコスト」に合いません。"
+        ],
+        [
+          "B（Trusted Advisor の画面で…）",
+          "×",
+          "更新ボタンはチェック結果を最新にするだけで，使えるチェックの数は増えません。"
+        ],
+        [
+          "C（Business Support+ に契…）",
+          "◯",
+          "Trusted Advisor の全チェックが使える，最も低コストなプランです。"
+        ],
+        [
+          "D（AWS Health Dashboard…）",
+          "×",
+          "AWS Health Dashboard は AWS のイベントを確認する画面で，Trusted Advisor のチェックを有効化する機能はありません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "全チェックは使えますが，Business Support+ より高く，「最も低いコスト」に合いません。"
+    ],
+    [
+      "B",
+      "更新ボタンはチェック結果を最新にするだけで，使えるチェックの数は増えません。"
+    ],
+    [
+      "C",
+      "Trusted Advisor の全チェックが使える，最も低コストなプランです。"
+    ],
+    [
+      "D",
+      "AWS Health Dashboard は AWS のイベントを確認する画面で，Trusted Advisor のチェックを有効化する機能はありません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0297",
+    "clf-0305"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html",
+      "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+    ]
+  }
+}

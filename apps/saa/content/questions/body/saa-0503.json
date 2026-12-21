@@ -1,0 +1,17 @@
+{
+  "id": "saa-0503",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "RDS・Aurora（Graviton化とリザーブドDB）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，Amazon RDS for MySQLのマルチAZ DBインスタンス（db.m5.2xlarge）で本番データベースを24時間365日運用しています。負荷は安定しており，今後少なくとも3年間は同じ規模で使い続ける予定です。使用しているMySQLのバージョンはGraviton（Armベース）のインスタンスクラスにも対応しています。可用性を下げずに，3年間の総コストを最も大きく削減するための組み合わせはどれですか。（2つ選択）",
+  "choices": [
+    "DBインスタンスクラスを同等サイズのGravitonベースのクラス（db.m7gなど）に変更する",
+    "3年間のCompute Savings Plansを購入し，RDSの料金に適用する",
+    "シングルAZ配置に変更し，障害時に備えて手動スナップショットを毎日取得する",
+    "変更後のインスタンスクラスで，マルチAZの3年・全額前払いのリザーブドDBインスタンスを購入する",
+    "Aurora Serverlessに移行し，負荷に応じて容量を自動調整させる"
+  ],
+  "answerCount": 2
+}

@@ -1,0 +1,93 @@
+{
+  "id": "saa-0325",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Secrets ManagerのようなS3・DynamoDB以外のサービスに閉域で接続するには，インターフェイスVPCエンドポイント（AWS PrivateLink）を使います。サブネット内にプライベートIPを持つENIが作られ，そこ経由でサービスに到達します。プライベートDNSを有効にすると，通常のサービス名（secretsmanager.<リージョン>.amazonaws.com）がこのENIのプライベートIPに解決されるため，アプリのコードを変更する必要がありません。エンドポイントのENIにはセキュリティグループを付けられるので，443での接続元を絞り込みます。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "AWS PrivateLink",
+          "desc": "VPC内のENIを通じて，AWSサービスや他のVPCのサービスへ閉域で接続する仕組みです。インターフェイスエンドポイントはこれを使います。"
+        },
+        {
+          "term": "プライベートDNS",
+          "desc": "サービスの標準のDNS名を，エンドポイントのプライベートIPに解決させる設定です。コード変更が不要になります。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Secrets ManagerのようなS3・DynamoDB以外のサービスに閉域で接続するには，インターフェイスVPCエンドポイント（AWS PrivateLink）を使います。サブネット内にプライベートIPを持つENIが作られ，そこ経由でサービスに到達します。プライベートDNSを有効にすると，通常のサービス名（secretsmanager.<リージョン>.amazonaws.com）がこのENIのプライベートIPに解決されるため，アプリのコードを変更する必要がありません。エンドポイントのENIにはセキュリティグループを付けられるので，443での接続元を絞り込みます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/saa/saa-0325.svg",
+      "alt": "図：［VPC（IGW・NATなし）：［プライベートサブネット：アプリ（EC2） →（443）→ インターフェイスエンドポイント ENI 10.0.1.25］］／DNS問い合わせ secretsmanager.ap-northeast-1.amazonaws.com →（プライベートDNS）→ 10.0.1.25 に解決 →（PrivateLink）→ Secrets Manager"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Secrets Manager用のゲート…）",
+          "×",
+          "ゲートウェイエンドポイントはS3とDynamoDBのみ対応で，Secrets Managerには使えません。"
+        ],
+        [
+          "B（VPCにNATゲートウェイを追加し，Se…）",
+          "×",
+          "インターネット経由の通信となり，閉じたVPCという要件に反します。"
+        ],
+        [
+          "C（Secrets Manager用のインタ…）",
+          "◯",
+          "PrivateLinkで閉域接続でき，プライベートDNSによりデフォルトのエンドポイント名のまま利用できます。"
+        ],
+        [
+          "D（認証情報をEC2インスタンスのユーザーデ…）",
+          "×",
+          "ユーザーデータは平文で参照できるため，認証情報の保管方法として不適切です。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "S3/DynamoDB以外の閉域接続はインターフェイスエンドポイント。「コード変更なし」ならプライベートDNS有効化がセットです。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ゲートウェイエンドポイントはS3とDynamoDBのみ対応で，Secrets Managerには使えません。"
+    ],
+    [
+      "B",
+      "インターネット経由の通信となり，閉じたVPCという要件に反します。"
+    ],
+    [
+      "C",
+      "PrivateLinkで閉域接続でき，プライベートDNSによりデフォルトのエンドポイント名のまま利用できます。"
+    ],
+    [
+      "D",
+      "ユーザーデータは平文で参照できるため，認証情報の保管方法として不適切です。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0045"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-secrets-manager.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.html"
+    ]
+  }
+}

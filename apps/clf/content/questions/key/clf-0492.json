@@ -1,0 +1,92 @@
+{
+  "id": "clf-0492",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Network Load Balancer（NLB）は，OSI参照モデルのレイヤー4（トランスポート層）で動作し，TCP・UDP・TLSのトラフィックを扱います。極めて低いレイテンシーで毎秒数百万リクエストを処理でき，アベイラビリティーゾーンごとに固定のIPアドレス（Elastic IPアドレスも可）を持てるのが特徴です。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "UDP",
+          "desc": "データを確認なしで素早く送る通信方式（プロトコル）。多少の欠けより速さが大事なゲームや動画通話で使われる。"
+        },
+        {
+          "term": "レイテンシー",
+          "desc": "データを送ってから届くまでの遅れ（遅延時間）。小さいほど反応が速い。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**Network Load Balancer（NLB）**は，OSI参照モデルの**レイヤー4（トランスポート層）**で動作し，TCP・UDP・TLSのトラフィックを扱います。**極めて低いレイテンシー**で**毎秒数百万リクエスト**を処理でき，アベイラビリティーゾーンごとに**固定のIPアドレス**（Elastic IPアドレスも可）を持てるのが特徴です。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "HTTP/HTTPSの中身で振り分けたい → ALB",
+        "TCP/UDPで超高速・大量・固定IP → NLB",
+        "ファイアウォールなどの仮想アプライアンスを通したい → GWLB"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Application Load Bal…）",
+          "×",
+          "ALBはHTTP/HTTPS向けのレイヤー7のロードバランサーで，UDPのゲーム通信には対応していません。"
+        ],
+        [
+          "B（Network Load Balancer）",
+          "◯",
+          "UDPに対応し，超低レイテンシー・大量のリクエスト・固定IPという要件をすべて満たします。"
+        ],
+        [
+          "C（Gateway Load Balancer）",
+          "×",
+          "GWLBはファイアウォールなどの仮想アプライアンスにトラフィックを通すためのものです。"
+        ],
+        [
+          "D（Classic Load Balancer）",
+          "×",
+          "Classic Load Balancer は旧世代のロードバランサーで，UDPには対応していません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ALBはHTTP/HTTPS向けのレイヤー7のロードバランサーで，UDPのゲーム通信には対応していません。"
+    ],
+    [
+      "B",
+      "UDPに対応し，超低レイテンシー・大量のリクエスト・固定IPという要件をすべて満たします。"
+    ],
+    [
+      "C",
+      "GWLBはファイアウォールなどの仮想アプライアンスにトラフィックを通すためのものです。"
+    ],
+    [
+      "D",
+      "Classic Load Balancer は旧世代のロードバランサーで，UDPには対応していません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0205"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html"
+    ]
+  }
+}

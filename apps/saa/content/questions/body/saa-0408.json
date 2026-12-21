@@ -1,0 +1,16 @@
+{
+  "id": "saa-0408",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "DR・バックアップ（AWS Backupでバックアップ一元管理）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある会社は1つの AWS アカウントで，Amazon EC2，Amazon EBS，Amazon RDS，Amazon DynamoDB，Amazon EFS を使っています。現在はサービスごとに別々のスクリプトでバックアップを取得しており，管理が煩雑になっています。すべてのリソースのバックアップを毎日取得して35日間保持し，さらに DR のために別リージョンへコピーする処理を，一元的かつ最小の運用負荷で実現したいと考えています。どの方法が最も適切ですか。",
+  "choices": [
+    "Amazon EventBridge のスケジュールで AWS Lambda 関数を毎日起動し，各サービスの API を呼び出してスナップショットを作成・コピーする",
+    "Amazon Data Lifecycle Manager のポリシーを作成し，すべてのサービスのバックアップを管理する",
+    "各サービスの組み込みバックアップ機能（RDS の自動バックアップ，DynamoDB の PITR など）をそれぞれ有効にし，保持期間を個別に設定する",
+    "AWS Backup でバックアッププランを作成し，毎日のルール・35日の保持期間・別リージョンのバックアップボールトへのコピーアクションを設定して，タグでリソースを割り当てる"
+  ],
+  "answerCount": 1
+}

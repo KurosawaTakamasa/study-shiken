@@ -1,0 +1,16 @@
+{
+  "id": "saa-0443",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "ElastiCache（ソート済みセットでランキング）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "あるオンラインゲームでは，数百万人のプレイヤーのスコアからリアルタイムのランキング（上位100位と，各プレイヤー自身の順位）を表示したいと考えています。現在は Amazon RDS for MySQL で ORDER BY を使った集計クエリを実行していますが，プレイヤー数の増加に伴い応答が数秒かかるようになりました。ランキング表示をミリ秒以下で返すために最も適した方法はどれですか。",
+  "choices": [
+    "RDS のインスタンスクラスを大きくし，スコア列にインデックスを作成する",
+    "ElastiCache（Valkey または Redis OSS）のソート済みセットでスコアを管理する",
+    "Amazon ElastiCache for Memcached にランキング結果を1時間ごとに保存する",
+    "スコアを Amazon S3 に保存し，Amazon Athena で順位を計算する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,123 @@
+{
+  "id": "saa-0496",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS Compute Optimizerは，CloudWatchのメトリクスを機械学習で分析し，EC2インスタンスやAuto Scalingグループ，EBS，Lambdaなどの適正サイズを推奨するサービスです。ただし，EC2のメモリ使用率はハイパーバイザーの外からは見えないため，標準メトリクスには含まれません。インスタンス内にCloudWatchエージェントを入れてメモリ使用率を送ると，Compute Optimizerがそれも考慮した精度の高い推奨を出してくれます。分析ロジックを自作する必要がないため，運用負荷も最小です。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "Compute Optimizer",
+          "desc": "過去の使用状況から，EC2・EBS・Lambda・ECS on Fargateなどのサイズが過剰か不足かを判定し，最適な構成を推奨するサービスです。"
+        },
+        {
+          "term": "CloudWatchエージェント",
+          "desc": "EC2やオンプレミスサーバーに入れるソフトウェアで，メモリ使用率やディスク空き容量などOS内部の情報をCloudWatchに送ります。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "AWS Compute Optimizerは，CloudWatchのメトリクスを機械学習で分析し，EC2インスタンスやAuto Scalingグループ，EBS，Lambdaなどの適正サイズを推奨するサービスです。ただし，EC2のメモリ使用率はハイパーバイザーの外からは見えないため，標準メトリクスには含まれません。インスタンス内にCloudWatchエージェントを入れてメモリ使用率を送ると，Compute Optimizerがそれも考慮した精度の高い推奨を出してくれます。分析ロジックを自作する必要がないため，運用負荷も最小です。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "EC2 CloudWatchエージェント",
+        "［メモリ使用率］CloudWatch メトリクス",
+        "Compute Optimizer 機械学習で分析",
+        "推奨：m5.2xlarge→m7g.xlarge など"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "メトリクス",
+        "標準で収集",
+        "必要なもの"
+      ],
+      "rows": [
+        [
+          "CPU使用率",
+          "される",
+          "なし"
+        ],
+        [
+          "ネットワーク・ディスクI/O",
+          "される",
+          "なし"
+        ],
+        [
+          "メモリ使用率",
+          "されない",
+          "CloudWatchエージェント"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（CloudWatchの標準メトリクスのみ…）",
+          "×",
+          "EC2のメモリ使用率はCloudWatchの標準メトリクスには含まれません。CloudWatchエージェントが必要です。"
+        ],
+        [
+          "B（各インスタンスにCloudWatchエー…）",
+          "◯",
+          "エージェントでメモリ使用率を収集し，Compute Optimizerで推奨を得る方法が，精度と運用負荷の両面で最適です。"
+        ],
+        [
+          "C（AWS Trusted Advisorの…）",
+          "×",
+          "Trusted Advisorは主にCPUとネットワークの低使用率を検出するもので，メモリを考慮したタイプ推奨は行いません。一律に小さくするのも危険です。"
+        ],
+        [
+          "D（全インスタンスに独自スクリプトを配布して…）",
+          "×",
+          "自作の収集・分析基盤は構築と保守の負荷が大きく，「運用上のオーバーヘッドを最小限」に反します。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「EC2のメモリ使用率」は標準メトリクスにない，が頻出です。適正サイズの推奨＝Compute Optimizer，と組み合わせて覚えましょう。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "EC2のメモリ使用率はCloudWatchの標準メトリクスには含まれません。CloudWatchエージェントが必要です。"
+    ],
+    [
+      "B",
+      "エージェントでメモリ使用率を収集し，Compute Optimizerで推奨を得る方法が，精度と運用負荷の両面で最適です。"
+    ],
+    [
+      "C",
+      "Trusted Advisorは主にCPUとネットワークの低使用率を検出するもので，メモリを考慮したタイプ推奨は行いません。一律に小さくするのも危険です。"
+    ],
+    [
+      "D",
+      "自作の収集・分析基盤は構築と保守の負荷が大きく，「運用上のオーバーヘッドを最小限」に反します。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0269",
+    "saa-0167"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/compute-optimizer/latest/APIReference/Welcome.html",
+      "https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html"
+    ]
+  }
+}

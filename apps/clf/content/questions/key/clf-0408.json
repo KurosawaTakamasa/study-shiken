@@ -1,0 +1,89 @@
+{
+  "id": "clf-0408",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS は AWS Compliance Programs（コンプライアンスプログラム）のページで，取得している認証や準拠している規格を公開しています。その中の「コンプライアンスプログラムによる対象範囲内の AWS サービス（AWS Services in Scope by Compliance Program）」を見ると，PCI DSS・HIPAA・ISO などの規格ごとに，どのサービスが評価範囲に入っているかを確認できます。 評価範囲に入っていないサービスで規制対象のデータを扱うと，自社の監査で問題になるため，設計前の確認が大切です。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "PCI DSS",
+          "desc": "クレジットカード業界のセキュリティ基準。カード情報を扱う事業者が守るべき要件を定めている。"
+        },
+        {
+          "term": "評価範囲（スコープ）",
+          "desc": "監査や認証のチェック対象に含まれている範囲のこと。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "AWS は **AWS Compliance Programs（コンプライアンスプログラム）**のページで，取得している認証や準拠している規格を公開しています。その中の**「コンプライアンスプログラムによる対象範囲内の AWS サービス（AWS Services in Scope by Compliance Program）」**を見ると，PCI DSS・HIPAA・ISO などの規格ごとに，どのサービスが評価範囲に入っているかを確認できます。"
+    },
+    {
+      "t": "p",
+      "text": "評価範囲に入っていないサービスで規制対象のデータを扱うと，自社の監査で問題になるため，設計前の確認が大切です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Cost Explorer で，…）",
+          "×",
+          "料金と利用状況を分析するツールで，コンプライアンスの対象範囲は分かりません。"
+        ],
+        [
+          "B（AWS Health Dashboard…）",
+          "×",
+          "AWS サービスの障害やメンテナンス情報を確認する場所です。"
+        ],
+        [
+          "C（Amazon CloudWatch で，…）",
+          "×",
+          "リソースの性能値（CPU 使用率など）を監視するサービスです。"
+        ],
+        [
+          "D（AWS のコンプライアンスの「対象範囲内…）",
+          "◯",
+          "規格ごとに対象範囲に含まれる AWS サービスが一覧で公開されています。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "料金と利用状況を分析するツールで，コンプライアンスの対象範囲は分かりません。"
+    ],
+    [
+      "B",
+      "AWS サービスの障害やメンテナンス情報を確認する場所です。"
+    ],
+    [
+      "C",
+      "リソースの性能値（CPU 使用率など）を監視するサービスです。"
+    ],
+    [
+      "D",
+      "規格ごとに対象範囲に含まれる AWS サービスが一覧で公開されています。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0145",
+    "clf-0138"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/compliance-validation.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/introduction-aws-security/compliance.html"
+    ]
+  }
+}

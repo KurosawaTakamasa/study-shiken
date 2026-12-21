@@ -1,0 +1,16 @@
+{
+  "id": "clf-0556",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "コスト管理ツール",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，1年分の Savings Plans を購入しました。せっかく約束した利用額が十分に使われていないと無駄になるため，Savings Plans の利用率が 80% を下回ったときに担当者へ通知したいと考えています。最も適したサービスはどれですか。",
+  "choices": [
+    "AWS Pricing Calculator",
+    "AWS Billing Conductor",
+    "AWS Budgets",
+    "AWS Organizations のサービスコントロールポリシー（SCP）"
+  ],
+  "answerCount": 1
+}

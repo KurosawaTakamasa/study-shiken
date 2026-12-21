@@ -1,0 +1,93 @@
+{
+  "id": "clf-0503",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon DynamoDB Accelerator（DAX）は，DynamoDB 専用のインメモリキャッシュです。よく読まれるデータをメモリに置いておくことで，読み取りの応答をミリ秒からマイクロ秒レベルまで速くできます。 DAX は DynamoDB と同じAPIで使えるため，アプリケーションの接続先を DAX に切り替えるだけで，コードをほとんど変えずに導入できます。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "インメモリ",
+          "desc": "データをディスクではなくメモリ（RAM）上に置いて処理すること。ディスクより圧倒的に速い。"
+        },
+        {
+          "term": "キャッシュ",
+          "desc": "よく使うデータを，取り出しやすい場所に一時的に置いておく仕組み。"
+        },
+        {
+          "term": "マイクロ秒",
+          "desc": "100万分の1秒。ミリ秒（1000分の1秒）のさらに1000分の1。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**Amazon DynamoDB Accelerator（DAX）**は，DynamoDB 専用の**インメモリキャッシュ**です。よく読まれるデータをメモリに置いておくことで，読み取りの応答を**ミリ秒からマイクロ秒**レベルまで速くできます。"
+    },
+    {
+      "t": "p",
+      "text": "DAX は DynamoDB と**同じAPI**で使えるため，アプリケーションの接続先を DAX に切り替えるだけで，コードをほとんど変えずに導入できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon RDS のリードレプリカを…）",
+          "×",
+          "リードレプリカは Amazon RDS の機能で，DynamoDBには使えません。"
+        ],
+        [
+          "B（DynamoDB グローバルテーブルを有…）",
+          "×",
+          "グローバルテーブルは複数リージョンへの複製機能で，1つのリージョン内の読み取りをマイクロ秒にするものではありません。"
+        ],
+        [
+          "C（Amazon DynamoDB Acce…）",
+          "◯",
+          "DynamoDB互換のインメモリキャッシュで，マイクロ秒単位の読み取りを実現します。"
+        ],
+        [
+          "D（Amazon Redshift にデータ…）",
+          "×",
+          "Redshiftは分析用のデータウェアハウスで，1件ずつの高速な読み取りには向きません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "リードレプリカは Amazon RDS の機能で，DynamoDBには使えません。"
+    ],
+    [
+      "B",
+      "グローバルテーブルは複数リージョンへの複製機能で，1つのリージョン内の読み取りをマイクロ秒にするものではありません。"
+    ],
+    [
+      "C",
+      "DynamoDB互換のインメモリキャッシュで，マイクロ秒単位の読み取りを実現します。"
+    ],
+    [
+      "D",
+      "Redshiftは分析用のデータウェアハウスで，1件ずつの高速な読み取りには向きません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0210",
+    "clf-0212"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/security.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+    ]
+  }
+}

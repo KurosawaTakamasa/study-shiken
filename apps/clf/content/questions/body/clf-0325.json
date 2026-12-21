@@ -1,0 +1,17 @@
+{
+  "id": "clf-0325",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "サービスモデル（IaaS・PaaS・SaaS）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のうち，IaaS（Infrastructure as a Service）の例として適切なものはどれですか。（2つ選択）",
+  "choices": [
+    "AWS Elastic Beanstalk",
+    "Amazon EC2",
+    "Amazon EBS",
+    "AWS Lambda",
+    "Webブラウザから利用するオンライン会計ソフト"
+  ],
+  "answerCount": 2
+}

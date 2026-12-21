@@ -1,0 +1,16 @@
+{
+  "id": "saa-0517",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "CloudFront・Global Accelerator（GAとCloudFrontの使い分け）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるニュースサイトは，1つのリージョンにあるApplication Load Balancerの前にAWS Global Acceleratorを配置して，世界中の読者に配信しています。配信しているのはすべてHTTP/HTTPSのコンテンツで，記事ページや画像の多くは数分〜数時間キャッシュしても問題ありません。固定のIPアドレスやTCP/UDPの独自プロトコルへの対応は必要ありません。世界中の読者に対する配信性能を維持しながら，コストを削減する方法はどれですか。",
+  "choices": [
+    "Global Acceleratorのエンドポイントグループを他のリージョンにも追加し，各リージョンにALBとEC2を配置する",
+    "Global Acceleratorをやめて，Amazon Route 53のレイテンシーベースルーティングで現在のALBに直接アクセスさせる",
+    "Global Acceleratorはそのままにし，EC2インスタンスの前にAmazon ElastiCacheを追加する",
+    "Global Acceleratorを，ALBをオリジンとしキャッシュポリシーを設定したAmazon CloudFrontディストリビューションに置き換える"
+  ],
+  "answerCount": 1
+}

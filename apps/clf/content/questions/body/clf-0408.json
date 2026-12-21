@@ -1,0 +1,16 @@
+{
+  "id": "clf-0408",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "コンプライアンス（Artifact）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある決済代行会社は，クレジットカード情報を扱うシステムで使う予定の AWS サービスが，PCI DSS の評価範囲に含まれているかを事前に確かめたいと考えています。最も適切な確認方法はどれですか。",
+  "choices": [
+    "AWS Cost Explorer で，サービスごとの利用料金を確認する",
+    "AWS Health Dashboard で，サービスの障害情報を確認する",
+    "Amazon CloudWatch で，サービスのメトリクスを確認する",
+    "AWS のコンプライアンスの「対象範囲内のサービス」の一覧を見る"
+  ],
+  "answerCount": 1
+}

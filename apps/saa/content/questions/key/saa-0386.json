@@ -1,0 +1,144 @@
+{
+  "id": "saa-0386",
+  "answer": [
+    "C",
+    "E"
+  ],
+  "explanation": "Lambda関数の1回の実行時間の上限（タイムアウトの最大値）は30分（1,800秒）で，メモリなどほかの設定では延ばせません。40分かかる処理には，大きく2つの解決策があります。1つは処理を日付範囲ごとに分割し，Step Functionsで各Lambda関数を順に（または並列に）実行する方法で，各ステップの再試行も設定できます。もう1つは実行時間の上限がないAWS Fargate上のコンテナ（Amazon ECSのタスク）として実行する方法で，EventBridge Schedulerから毎晩起動すればサーバーの管理は要りません。どちらもサーバーを管理しない要件を満たします。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "AWS Fargate",
+          "desc": "サーバーを管理せずにコンテナを実行できる，ECS・EKS用のサーバーレス実行環境です。"
+        },
+        {
+          "term": "Lambdaのタイムアウト",
+          "desc": "関数が実行を続けられる最大時間の設定で，上限は30分（1,800秒）です。以前の上限は15分でした。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Lambda関数の1回の実行時間の上限（タイムアウトの最大値）は30分（1,800秒）で，メモリなどほかの設定では延ばせません。40分かかる処理には，大きく2つの解決策があります。1つは処理を日付範囲ごとに分割し，Step Functionsで各Lambda関数を順に（または並列に）実行する方法で，各ステップの再試行も設定できます。もう1つは実行時間の上限がないAWS Fargate上のコンテナ（Amazon ECSのタスク）として実行する方法で，EventBridge Schedulerから毎晩起動すればサーバーの管理は要りません。どちらもサーバーを管理しない要件を満たします。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "実行方法",
+        "最大実行時間",
+        "サーバー管理",
+        "今回"
+      ],
+      "rows": [
+        [
+          "Lambda単体",
+          "30分",
+          "不要",
+          "40分の処理は不可"
+        ],
+        [
+          "Step Functions＋Lambda（分割）",
+          "各ステップ30分以内／全体は長時間可",
+          "不要",
+          "○"
+        ],
+        [
+          "ECS on Fargate",
+          "制限なし",
+          "不要",
+          "○"
+        ],
+        [
+          "EC2",
+          "制限なし",
+          "必要",
+          "要件外"
+        ]
+      ]
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "Step Functions",
+        "Lambda 1日〜10日分",
+        "Lambda 11日〜20日分",
+        "Lambda 21日〜末日分"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon SQSのキューからLamb…）",
+          "×",
+          "可視性タイムアウトは，受信中のメッセージをほかの受信者から見えなくしておく時間です。Lambda関数の実行時間の上限（30分）は延びません。"
+        ],
+        [
+          "B（Lambda関数のメモリを最大値に設定し…）",
+          "×",
+          "メモリを増やすとCPU性能も上がり処理が速くなる可能性はありますが，30分の上限自体は変わりません。"
+        ],
+        [
+          "C（AWS Step Functionsで日…）",
+          "◯",
+          "処理を30分以内の単位に分割し，Step Functionsで順序や再試行を管理できます。"
+        ],
+        [
+          "D（Lambda関数にプロビジョニングされた…）",
+          "×",
+          "プロビジョニングされた同時実行はコールドスタート対策であり，実行時間の上限とは無関係です。"
+        ],
+        [
+          "E（処理をコンテナ化し，Amazon Eve…）",
+          "◯",
+          "FargateのECSタスクには実行時間の上限がなく，長時間の処理をサーバー管理なしで実行できます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Lambdaの1回の実行は最大30分で，設定では延ばせない。長い処理は「Step Functionsで分割」か「Fargateで実行」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "可視性タイムアウトは，受信中のメッセージをほかの受信者から見えなくしておく時間です。Lambda関数の実行時間の上限（30分）は延びません。"
+    ],
+    [
+      "B",
+      "メモリを増やすとCPU性能も上がり処理が速くなる可能性はありますが，30分の上限自体は変わりません。"
+    ],
+    [
+      "C",
+      "処理を30分以内の単位に分割し，Step Functionsで順序や再試行を管理できます。"
+    ],
+    [
+      "D",
+      "プロビジョニングされた同時実行はコールドスタート対策であり，実行時間の上限とは無関係です。"
+    ],
+    [
+      "E",
+      "FargateのECSタスクには実行時間の上限がなく，長時間の処理をサーバー管理なしで実行できます。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0194"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+      "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html",
+      "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+    ]
+  }
+}

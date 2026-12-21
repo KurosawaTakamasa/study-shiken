@@ -1,0 +1,17 @@
+{
+  "id": "clf-0547",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "専有オプション",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon EC2 の Dedicated Hosts と Dedicated Instances について，正しい説明はどれですか。（2つ選択）",
+  "choices": [
+    "Dedicated Instances では，コア数を見てライセンスを管理できる",
+    "Dedicated Hosts は，スポットインスタンスとしてのみ利用できる",
+    "どちらも，他の AWS 顧客とは物理的なハードウェアを共有しない",
+    "Dedicated Instances は，複数の顧客で物理サーバーを共有する",
+    "Dedicated Hosts は，ホストを指定でき，コア単位のライセンスに向く"
+  ],
+  "answerCount": 2
+}

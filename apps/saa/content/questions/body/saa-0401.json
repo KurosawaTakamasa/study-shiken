@@ -1,0 +1,16 @@
+{
+  "id": "saa-0401",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "EBS・EFS・FSx（FSx for Windows マルチAZ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある会社は，Windowsベースの業務アプリケーションをAWSへ移行しています。アプリケーションはSMBプロトコルのファイル共有を使用し，アクセス権限はActive Directoryのユーザー・グループで管理しています。ファイル共有は1つのアベイラビリティーゾーン（AZ）の障害時にも自動的に継続して利用できる必要があり，ファイルサーバーのOSやパッチの管理は行いたくありません。どの方法が最も適切ですか。",
+  "choices": [
+    "Amazon EFSファイルシステムを作成し，WindowsインスタンスからSMBでマウントする",
+    "Windows Server のEC2インスタンスにEBSボリュームをアタッチしてファイルサーバーを構築し，毎日スナップショットを取得する",
+    "Amazon FSx for Windows File ServerをマルチAZ配置で作成し，Active Directoryに参加させる",
+    "Amazon FSx for Windows File ServerをシングルAZ配置で作成し，毎日自動バックアップを取得する"
+  ],
+  "answerCount": 1
+}

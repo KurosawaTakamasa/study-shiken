@@ -1,0 +1,121 @@
+{
+  "id": "clf-0547",
+  "answer": [
+    "C",
+    "E"
+  ],
+  "explanation": "どちらも「専有」ですが，物理サーバーの中身まで見えて制御できるのが Dedicated Hosts，専用のハードウェアで動くことだけを保証するのが Dedicated Instancesと覚えましょう。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "テナンシー",
+          "desc": "インスタンスが物理サーバーを他の利用者と共有するか（共有テナンシー），専有するか（専有テナンシー）という区分。"
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "－",
+        "Dedicated Hosts",
+        "Dedicated Instances"
+      ],
+      "rows": [
+        [
+          "他の顧客とのハードウェア共有",
+          "しない",
+          "しない"
+        ],
+        [
+          "物理サーバーのソケット・コアの確認",
+          "できる",
+          "できない"
+        ],
+        [
+          "どの物理サーバーに置くかの制御",
+          "できる",
+          "できない"
+        ],
+        [
+          "主な用途",
+          "ソケット／コア単位の BYOL，規制対応",
+          "規制対応（ハードウェアの分離だけが必要な場合）"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "どちらも「専有」ですが，**物理サーバーの中身まで見えて制御できるのが Dedicated Hosts**，**専用のハードウェアで動くことだけを保証するのが Dedicated Instances**と覚えましょう。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Dedicated Instances …）",
+          "×",
+          "ソケットやコアを確認できるのは Dedicated Hosts です。"
+        ],
+        [
+          "B（Dedicated Hosts は，スポ…）",
+          "×",
+          "Dedicated Hosts はオンデマンドで利用でき，予約（リザーブド）や Savings Plans による割引も使えます。"
+        ],
+        [
+          "C（どちらも，他の AWS 顧客とは物理的な…）",
+          "◯",
+          "どちらも，他の顧客とは物理的に分離されたハードウェアで動きます。"
+        ],
+        [
+          "D（Dedicated Instances …）",
+          "×",
+          "Dedicated Instances は，他の顧客とハードウェアを共有しない専用のハードウェアで動きます。"
+        ],
+        [
+          "E（Dedicated Hosts は，ホス…）",
+          "◯",
+          "Dedicated Hosts は物理サーバーを丸ごと専有し，ソケットやコアの情報を使ったライセンス管理ができます。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ソケットやコアを確認できるのは Dedicated Hosts です。"
+    ],
+    [
+      "B",
+      "Dedicated Hosts はオンデマンドで利用でき，予約（リザーブド）や Savings Plans による割引も使えます。"
+    ],
+    [
+      "C",
+      "どちらも，他の顧客とは物理的に分離されたハードウェアで動きます。"
+    ],
+    [
+      "D",
+      "Dedicated Instances は，他の顧客とハードウェアを共有しない専用のハードウェアで動きます。"
+    ],
+    [
+      "E",
+      "Dedicated Hosts は物理サーバーを丸ごと専有し，ソケットやコアの情報を使ったライセンス管理ができます。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0272",
+    "clf-0271"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
+      "https://aws.amazon.com/ec2/dedicated-hosts/"
+    ]
+  }
+}

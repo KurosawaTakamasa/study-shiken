@@ -1,0 +1,16 @@
+{
+  "id": "saa-0346",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "VPC接続（VPN・DX・TGW・PrivateLink）（集中型の出口トラフィック検査）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある会社は，Transit Gateway で接続された 20 の VPC を運用しています。セキュリティチームは，すべての VPC からインターネットへ出ていくトラフィックを 1 か所に集約し，許可したドメイン名以外への HTTPS 通信をブロックするとともに，侵入防止（IPS）シグネチャによる検査も行いたいと考えています。マネージドサービスを使い，運用の手間を最小にしたいです。どの構成が最適ですか。",
+  "choices": [
+    "各 VPC のセキュリティグループのアウトバウンドルールに，許可するドメイン名を登録する",
+    "各 VPC の NAT ゲートウェイに AWS WAF を関連付け，ドメイン名で通信を制限する",
+    "Amazon Route 53 Resolver DNS Firewall を各 VPC に関連付け，許可リスト以外のドメインの名前解決をブロックする",
+    "検査用 VPC に AWS Network Firewall と NAT ゲートウェイを置き，Transit Gateway で全 VPC の外向き通信を経由させる"
+  ],
+  "answerCount": 1
+}

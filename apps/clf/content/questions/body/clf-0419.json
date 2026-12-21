@@ -1,0 +1,17 @@
+{
+  "id": "clf-0419",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "監視（CloudWatch）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Amazon CloudWatch でできることとして正しいものはどれですか。（2つ選択）",
+  "choices": [
+    "AWS の ISO 認証や SOC レポートをダウンロードする",
+    "EC2 の CPU 使用率などのメトリクスを集め，グラフで表示する",
+    "アプリケーションやサービスのログを収集・保存し，検索する",
+    "EC2 インスタンスの OS にあるソフトウェア脆弱性をスキャンする",
+    "データ暗号化用の暗号鍵を作成・ローテーションする"
+  ],
+  "answerCount": 2
+}

@@ -1,0 +1,97 @@
+{
+  "id": "clf-0454",
+  "answer": [
+    "B"
+  ],
+  "explanation": "2つは役割が違い，組み合わせて使うのが基本です。 Shield Advanced では WAF と連携して，アプリケーション層（HTTP）のDDoS攻撃も緩和できます。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "レイヤー（層）",
+          "desc": "通信の仕組みを役割ごとに分けた段階。ネットワーク層（IP），トランスポート層（TCP/UDP），アプリケーション層（HTTPなど）がある。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "2つは役割が違い，**組み合わせて使う**のが基本です。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**AWS Shield**：DDoS攻撃（大量の通信でサービスを止める攻撃）からの保護。Standard は自動・無料で，主にネットワーク層・トランスポート層の攻撃に対応します。",
+        "**AWS WAF**：Webリクエストの中身をルールで検査し，SQLインジェクション，XSS，特定の国やIPアドレスからのアクセス，多すぎるリクエストなどをブロックします。"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Shield Advanced では WAF と連携して，アプリケーション層（HTTP）のDDoS攻撃も緩和できます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/clf/clf-0454.svg",
+      "alt": "図：インターネット，Amazon CloudFront，AWS Shield，AWS WAF（ウェブACL），ALB，Amazon EC2"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Shield はリクエストの中身を検査し…）",
+          "×",
+          "役割が逆です。中身の検査は WAF，大量トラフィックのDDoS対策は Shield です。"
+        ],
+        [
+          "B（Shield はDDoS攻撃から守り，W…）",
+          "◯",
+          "Shield はDDoS対策，WAF はリクエストの中身の検査と，役割が分かれています。"
+        ],
+        [
+          "C（同じ機能なので，片方を有効にするともう片…）",
+          "×",
+          "2つは別の機能を持つサービスで，同時に使えます。"
+        ],
+        [
+          "D（Shield はEC2のOSを守り，WA…）",
+          "×",
+          "OSの保護やディスクの暗号化は，どちらのサービスの役割でもありません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "役割が逆です。中身の検査は WAF，大量トラフィックのDDoS対策は Shield です。"
+    ],
+    [
+      "B",
+      "Shield はDDoS対策，WAF はリクエストの中身の検査と，役割が分かれています。"
+    ],
+    [
+      "C",
+      "2つは別の機能を持つサービスで，同時に使えます。"
+    ],
+    [
+      "D",
+      "OSの保護やディスクの暗号化は，どちらのサービスの役割でもありません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0158",
+    "clf-0125"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html",
+      "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary.html"
+    ]
+  }
+}

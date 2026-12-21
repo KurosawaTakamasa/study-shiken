@@ -1,0 +1,131 @@
+{
+  "id": "saa-0503",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "Graviton（AWSが設計したArmベースのプロセッサー）を使うDBインスタンスクラスは，同じ世代・同じサイズのIntel系クラスよりも低い価格で同等以上の性能が得られることが多く，MySQLが対応していればクラス変更だけで移行できます。さらに，負荷が安定して長期間使うことが確実なので，リザーブドDBインスタンスで大きな割引を得られます。3年・全額前払いは最も割引率が高い購入方法です。クラス変更を先に済ませてから，その構成（マルチAZ）に合わせてRIを購入するのがポイントです。（Aurora Serverless の以前の名前は Aurora Serverless v2 です。）",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "リザーブドDBインスタンス",
+          "desc": "RDSのDBインスタンスを1年または3年使う約束をする代わりに，オンデマンドより大幅に安くなる購入オプションです。"
+        },
+        {
+          "term": "Graviton",
+          "desc": "AWSが独自に設計したArmベースのプロセッサーです。同等のx86インスタンスより価格性能比が高いのが特徴です。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Graviton（AWSが設計したArmベースのプロセッサー）を使うDBインスタンスクラスは，同じ世代・同じサイズのIntel系クラスよりも低い価格で同等以上の性能が得られることが多く，MySQLが対応していればクラス変更だけで移行できます。さらに，負荷が安定して長期間使うことが確実なので，リザーブドDBインスタンスで大きな割引を得られます。3年・全額前払いは最も割引率が高い購入方法です。クラス変更を先に済ませてから，その構成（マルチAZ）に合わせてRIを購入するのがポイントです。（Aurora Serverless の以前の名前は Aurora Serverless v2 です。）"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "db.m5.2xlarge オンデマンド",
+        "［①クラス変更］db.m7g.2xlarge オンデマンド",
+        "［②RI購入］db.m7g.2xlarge 3年・全額前払いRI"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "割引手段",
+        "RDSに使えるか",
+        "備考"
+      ],
+      "rows": [
+        [
+          "リザーブドDBインスタンス",
+          "使える",
+          "1年/3年。3年・全額前払いが最大割引"
+        ],
+        [
+          "Database Savings Plans",
+          "使える",
+          "1年契約。エンジンやリージョン変更に柔軟"
+        ],
+        [
+          "Compute Savings Plans",
+          "使えない",
+          "EC2・Fargate・Lambdaが対象"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（DBインスタンスクラスを同等サイズのGr…）",
+          "◯",
+          "同等サイズのGravitonクラスにすると，可用性を変えずにインスタンス単価を下げられます。"
+        ],
+        [
+          "B（3年間のCompute Savings …）",
+          "×",
+          "Compute Savings PlansはEC2・Fargate・Lambdaが対象で，RDSには適用されません。"
+        ],
+        [
+          "C（シングルAZ配置に変更し，障害時に備えて…）",
+          "×",
+          "シングルAZにすると可用性が下がり，要件に反します。"
+        ],
+        [
+          "D（変更後のインスタンスクラスで，マルチAZ…）",
+          "◯",
+          "常時稼働が3年続くことが確実なため，3年・全額前払いのリザーブドDBインスタンスで最大の割引が得られます。"
+        ],
+        [
+          "E（Aurora Serverlessに移行…）",
+          "×",
+          "Aurora Serverlessは変動する負荷向けです。安定した常時稼働の負荷では，リザーブドインスタンスを使ったプロビジョニング済み構成の方が安くなるのが一般的です。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "常時稼働・長期・安定のDBは「RI（3年・全額前払いが最安）」。さらにGravitonで単価を下げる，という2段構えが定番です。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "同等サイズのGravitonクラスにすると，可用性を変えずにインスタンス単価を下げられます。"
+    ],
+    [
+      "B",
+      "Compute Savings PlansはEC2・Fargate・Lambdaが対象で，RDSには適用されません。"
+    ],
+    [
+      "C",
+      "シングルAZにすると可用性が下がり，要件に反します。"
+    ],
+    [
+      "D",
+      "常時稼働が3年続くことが確実なため，3年・全額前払いのリザーブドDBインスタンスで最大の割引が得られます。"
+    ],
+    [
+      "E",
+      "Aurora Serverlessは変動する負荷向けです。安定した常時稼働の負荷では，リザーブドインスタンスを使ったプロビジョニング済み構成の方が安くなるのが一般的です。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0297"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-rds-dbinstance.html",
+      "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RestoreDBInstanceToPointInTime.html"
+    ]
+  }
+}

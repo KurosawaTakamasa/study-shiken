@@ -1,0 +1,21 @@
+{
+  "id": "clf-0461",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Trusted Advisor",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS Trusted Advisor のセキュリティチェックで，表のような警告が表示されました。この警告への対応として，最も適切なものはどれですか。",
+  "code": {
+    "lang": "text",
+    "text": "カテゴリ ｜ チェック名 ｜ 状態 ｜ 詳細\nセキュリティ ｜ セキュリティグループ - 特定のポートへの無制限アクセス ｜ 要対応（赤） ｜ sg-0a1b2c3d：ポート22（SSH），送信元 0.0.0.0/0",
+    "caption": "表"
+  },
+  "choices": [
+    "Amazon Macie を有効にして，インスタンス内の機密データを検出する",
+    "EC2インスタンスを停止し，より大きなインスタンスタイプに変更する",
+    "Shield Advanced を契約し，ポート22への通信を自動で遮断する",
+    "ルールを直し，ポート22への送信元を社内のIPアドレスなどに絞る"
+  ],
+  "answerCount": 1
+}

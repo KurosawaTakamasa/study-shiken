@@ -1,0 +1,311 @@
+[
+  {
+    "id": "clf-0339",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "最小権限・一元管理・長期の静的な認証情報をなくす＝強力なアイデンティティ基盤。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0340",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "各層に対策を重ねる＝すべてのレイヤーでセキュリティを適用。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0341",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "人が直接データに触れないようにする＝人をデータから遠ざける。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0342",
+    "answer": [
+      "C",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "セキュリティの設計原則。A は信頼性、B はパフォーマンス効率、E はコスト最適化。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0343",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "異常検知と自動置き換え＝障害から自動的に復旧する。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0344",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "小さな複数台に分けて1台の障害の影響を減らす＝水平方向にスケールして可用性を高める。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0345",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "許容できるデータ損失の最大期間＝RPO。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0346",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "サービスクォータを把握・監視し事前に引き上げる（信頼性の柱の基盤）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0347",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "パフォーマンス効率の設計原則に「数分でグローバルに展開」「より頻繁に実験」。B はセキュリティ、C は信頼性、E はコスト最適化。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0348",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "アクセスパターンに合う技術を選ぶ＝メカニカルシンパシー。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0349",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "タグで部門ごとの費用を見える化し割り当てる＝支出を分析して帰属させる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0350",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "DB の保守を AWS に任せて開発に集中＝差別化につながらない重労働への支出をやめる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0351",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "未使用リソースの削除とライトサイジング。A は信頼性向上でコスト増、C・D はむだ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0352",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "持続可能性の設計原則に「使用率を最大化」「効率的な新しいハードウェアとソフトウェアを予測して採用」。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0353",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ビジネス要件を満たす中で炭素強度の低いリージョン B。C は規制を満たさない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0354",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ホストの基本電力があるので、台数を減らして使用率を上げるほうが効率的。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0355",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "共有で使用率が上がり必要なインフラが減る。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0356",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "マイルストーンで改善を比較でき、ツール自体は無料。自動修正・必須の有償レビュー・公式認証はない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0357",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "一般的な設計原則に「本番規模でテスト」「ゲームデーを通じて改善」。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0358",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "障害を前提に、EC2 を複数 AZ に分散し DB もマルチ AZ にする。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0359",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "オペレーションパースペクティブの能力にオブザーバビリティ、インシデントと問題の管理。A はビジネス、C は人、E はガバナンス。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0360",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "CAF のビジネス成果はビジネスリスクの軽減・ESG パフォーマンスの向上・収益の増加・運用効率の向上。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0361",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "パイロットを本番で実施し段階的に価値を示す＝立ち上げ（Launch）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0362",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "変革の機会を洗い出し優先順位を付けて成果に結びつける＝構想（Envision）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0363",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ハードを買わず、書き換えず、運用を変えずにハイパーバイザーのレベルで移す＝再配置（Relocate）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0364",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "ラックの賃料と減価償却費は利用量に関係ない固定費。A・C・D は従量の変動費。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0365",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "購入済みサーバーの費用は戻らない。クラウドは使った分を払う。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0366",
+    "answer": [
+      "C",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "保有ライセンスを使えて二重の支出を避けられる。使えるかは利用者がベンダーとの契約で確かめる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0367",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "使用状況を継続的に監視しサイズを見直す。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0368",
+    "answer": [
+      "D",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "IaC で同じ環境を正確に再現でき、手作業のミスと時間を減らせる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0369",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Kubernetes の知識なし・サーバー管理なし→ECS on Fargate。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0370",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "定型作業を AWS に任せ、価値を届ける仕事に時間を使える。A・D・E は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0371",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "運用の人件費も含めた総所有コスト（TCO）で比べる。",
+    "concerns": []
+  }
+]

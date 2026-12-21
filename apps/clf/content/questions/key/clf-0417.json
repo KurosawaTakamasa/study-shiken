@@ -1,0 +1,120 @@
+{
+  "id": "clf-0417",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "「何を調べたいか」によって，見るべきログの場所が変わります。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "ログの記録場所",
+          "desc": "ログが保存・確認できる場所。AWS ではログの種類ごとに担当するサービスや機能が分かれている。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "「何を調べたいか」によって，見るべきログの場所が変わります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "調べたい内容",
+        "記録・確認する場所"
+      ],
+      "rows": [
+        [
+          "AWS への操作（API 呼び出し）",
+          "AWS CloudTrail"
+        ],
+        [
+          "アプリケーションやOSのログ",
+          "Amazon CloudWatch Logs"
+        ],
+        [
+          "VPC 内の IP 通信",
+          "VPC フローログ"
+        ],
+        [
+          "S3 バケットへのリクエスト",
+          "S3 サーバーアクセスログ"
+        ],
+        [
+          "IAM ユーザーの認証情報の状態",
+          "IAM 認証情報レポート"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（誰がどの API を呼び出したか → A…）",
+          "◯",
+          "API 呼び出しの記録は CloudTrail で確認します。"
+        ],
+        [
+          "B（VPC 内の EC2 への IP 通信の…）",
+          "×",
+          "IP 通信の記録は VPC フローログで取得します。Artifact はコンプライアンスレポートの入手先です。"
+        ],
+        [
+          "C（S3 バケットへのリクエストの記録 → …）",
+          "×",
+          "S3 へのリクエストは S3 サーバーアクセスログ（または CloudTrail のデータイベント）で記録します。Inspector は脆弱性スキャンのサービスです。"
+        ],
+        [
+          "D（EC2 上のアプリが出したログ → Am…）",
+          "◯",
+          "アプリケーションのログは CloudWatch Logs に集めて保存・検索できます。"
+        ],
+        [
+          "E（IAM ユーザーごとの MFA の有効状…）",
+          "×",
+          "MFA の状況は IAM 認証情報レポートで確認します。Shield は DDoS 対策のサービスです。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "API 呼び出しの記録は CloudTrail で確認します。"
+    ],
+    [
+      "B",
+      "IP 通信の記録は VPC フローログで取得します。Artifact はコンプライアンスレポートの入手先です。"
+    ],
+    [
+      "C",
+      "S3 へのリクエストは S3 サーバーアクセスログ（または CloudTrail のデータイベント）で記録します。Inspector は脆弱性スキャンのサービスです。"
+    ],
+    [
+      "D",
+      "アプリケーションのログは CloudWatch Logs に集めて保存・検索できます。"
+    ],
+    [
+      "E",
+      "MFA の状況は IAM 認証情報レポートで確認します。Shield は DDoS 対策のサービスです。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0115",
+    "clf-0108"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html",
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+    ]
+  }
+}

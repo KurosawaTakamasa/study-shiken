@@ -1,0 +1,16 @@
+{
+  "id": "saa-0345",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "VPC接続（VPN・DX・TGW・PrivateLink）（TGWルートテーブルでの分離）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある会社は，AWS Transit Gateway に本番用 VPC 3 つ，開発用 VPC 4 つ，共有サービス用 VPC 1 つ（社内 DNS・認証サーバー）をアタッチしています。セキュリティ要件として，本番 VPC と開発 VPC の間は一切通信できないようにし，本番・開発ともに共有サービス VPC とは通信できるようにする必要があります。最も管理しやすい方法はどれですか。",
+  "choices": [
+    "Transit Gateway のデフォルトのルートテーブル 1 つにすべてのアタッチメントを関連付け，各 VPC のセキュリティグループで本番と開発の間の通信を拒否する",
+    "本番用・開発用・共有用の Transit Gateway ルートテーブルを作り，本番用と開発用には共有サービス VPC のルートだけ，共有用には両方のルートを伝播する",
+    "Transit Gateway をやめ，すべての VPC 間に VPC ピアリングを作成して，本番と開発の間のピアリングだけ削除する",
+    "各 VPC のネットワーク ACL で，本番と開発の CIDR 間の通信を拒否するルールを追加する"
+  ],
+  "answerCount": 1
+}

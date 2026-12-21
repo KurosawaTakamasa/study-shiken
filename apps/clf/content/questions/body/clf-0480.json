@@ -1,0 +1,16 @@
+{
+  "id": "clf-0480",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "エッジとLocal Zones・Wavelength",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS のエッジロケーションについて，正しい説明はどれですか。",
+  "choices": [
+    "各アベイラビリティーゾーンの中に，1つずつ置かれている",
+    "利用者が EC2 を自由に起動できる，リージョンと同じ機能の拠点",
+    "AWS Local Zones の別名で，同じものを指している",
+    "リージョンとは別に世界の多くの都市にあり，リージョンより数が多い"
+  ],
+  "answerCount": 1
+}

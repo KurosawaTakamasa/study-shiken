@@ -1,0 +1,103 @@
+{
+  "id": "clf-0519",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "Amazon API Gateway は，APIの「受付窓口」をまとめて引き受けるサービスです。主な機能は次のとおりです。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "スロットリング",
+          "desc": "一定時間内に受け付ける処理の数に上限を設け，それを超えた分を断ったり遅らせたりすること。"
+        },
+        {
+          "term": "WebSocket",
+          "desc": "サーバーとブラウザなどの間で，接続をつないだまま双方向にリアルタイムでやり取りできる通信方式。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Amazon API Gateway は，APIの「受付窓口」をまとめて引き受けるサービスです。主な機能は次のとおりです。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**APIの作成と公開**：REST API，HTTP API，**WebSocket API**（チャットのような双方向のリアルタイム通信）",
+        "**スロットリング**：リクエストが多すぎるときに制限をかけ，バックエンドを守る",
+        "**認証・認可**：IAM，Amazon Cognito，Lambda オーソライザーなどと連携",
+        "**監視**：Amazon CloudWatch でリクエスト数やエラーを確認"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（リクエスト数を制限（スロットリング）して…）",
+          "◯",
+          "スロットリングで一定以上のリクエストを制限し，バックエンドを過負荷から守れます。"
+        ],
+        [
+          "B（「example.com」のようなドメイ…）",
+          "×",
+          "ドメイン名の登録は Amazon Route 53 の機能です。"
+        ],
+        [
+          "C（オンプレミスのデータセンターとVPCを専…）",
+          "×",
+          "専用線での接続は AWS Direct Connect の機能です。"
+        ],
+        [
+          "D（リアルタイムな双方向通信を行う WebS…）",
+          "◯",
+          "REST API や HTTP API に加えて，双方向通信の WebSocket API も作成できます。"
+        ],
+        [
+          "E（VPC内のEC2インスタンスにOSのパッ…）",
+          "×",
+          "パッチの自動適用は AWS Systems Manager（Patch Manager）の機能です。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "スロットリングで一定以上のリクエストを制限し，バックエンドを過負荷から守れます。"
+    ],
+    [
+      "B",
+      "ドメイン名の登録は Amazon Route 53 の機能です。"
+    ],
+    [
+      "C",
+      "専用線での接続は AWS Direct Connect の機能です。"
+    ],
+    [
+      "D",
+      "REST API や HTTP API に加えて，双方向通信の WebSocket API も作成できます。"
+    ],
+    [
+      "E",
+      "パッチの自動適用は AWS Systems Manager（Patch Manager）の機能です。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0197"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html"
+    ]
+  }
+}

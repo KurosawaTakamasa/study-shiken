@@ -1,0 +1,102 @@
+{
+  "id": "clf-0423",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "AWS Control Tower の代表的な機能は次のとおりです。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "予防的コントロール",
+          "desc": "ルール違反になる操作を，そもそも実行できないようにする仕組み。"
+        },
+        {
+          "term": "検出的コントロール",
+          "desc": "ルール違反が起きていないかを見張り，見つけたら知らせる仕組み。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "AWS Control Tower の代表的な機能は次のとおりです。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**ランディングゾーン**：ベストプラクティスに沿ったマルチアカウント環境を自動でセットアップ",
+        "**Account Factory**：決められた設定（ネットワークやセキュリティの基本設定など）を適用した新しいアカウントを作成",
+        "**コントロール（旧称：ガードレール）**：**予防的**（SCP などで禁止操作をさせない）・**検出的**（AWS Config ルールなどでルール違反を見つける）なルールを適用し，ダッシュボードで準拠状況を確認"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Account Factory で，決め…）",
+          "◯",
+          "Account Factory で，標準化された設定の新しいアカウントを作成できます。"
+        ],
+        [
+          "B（EC2 インスタンスの OS に既知の脆…）",
+          "×",
+          "脆弱性スキャンは Amazon Inspector の役割です。"
+        ],
+        [
+          "C（コントロール（旧ガードレール）を適用し，…）",
+          "◯",
+          "コントロールで予防的・検出的なルールを適用し，準拠状況を確認できます。"
+        ],
+        [
+          "D（AWS の SOC レポートや ISO …）",
+          "×",
+          "AWS の監査レポートは AWS Artifact で入手します。"
+        ],
+        [
+          "E（組織内のすべてのアカウントの利用料金を自…）",
+          "×",
+          "Control Tower には料金を割り引く機能はありません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Account Factory で，標準化された設定の新しいアカウントを作成できます。"
+    ],
+    [
+      "B",
+      "脆弱性スキャンは Amazon Inspector の役割です。"
+    ],
+    [
+      "C",
+      "コントロールで予防的・検出的なルールを適用し，準拠状況を確認できます。"
+    ],
+    [
+      "D",
+      "AWS の監査レポートは AWS Artifact で入手します。"
+    ],
+    [
+      "E",
+      "Control Tower には料金を割り引く機能はありません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0099"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
+      "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html"
+    ]
+  }
+}

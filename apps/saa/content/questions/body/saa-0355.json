@@ -1,0 +1,16 @@
+{
+  "id": "saa-0355",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "Lambda・サーバーレス（Lambdaのクロスアカウント呼び出し）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある会社では，アカウント A に与信チェック用の AWS Lambda 関数があります。アカウント B のアプリケーション（IAM ロール AppRole を使用）から，この関数を同期的に呼び出す必要があります。長期的な認証情報を使わず，AppRole 以外からは呼び出せないようにしたいと考えています。どの方法が最適ですか。",
+  "choices": [
+    "アカウント A に IAM ユーザーを作成して lambda:InvokeFunction を許可し，そのアクセスキーをアカウント B のアプリケーションに渡す",
+    "関数のリソースベースポリシーで AppRole に lambda:InvokeFunction を許可し，AppRole の IAM ポリシーでも同じ操作を許可する",
+    "アカウント B の AppRole の IAM ポリシーで，アカウント A の関数の ARN に対する lambda:InvokeFunction を許可するだけでよい",
+    "関数 URL を認証タイプ NONE で作成し，アカウント B のアプリケーションから HTTPS で呼び出す"
+  ],
+  "answerCount": 1
+}

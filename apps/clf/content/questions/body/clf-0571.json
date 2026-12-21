@@ -1,0 +1,21 @@
+{
+  "id": "clf-0571",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "パートナーとマーケットプレイス",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次の図は，AWS Partner Network（APN）のパートナーが担う主な2つの役割を示しています。（A）と（B）の組み合わせとして正しいものはどれですか。",
+  "code": {
+    "lang": "text",
+    "text": "AWS Partner Network\n（A）お客様の AWS 導入・移行・運用を，\n　　設計・構築・管理のサービスで支援\n（B）AWS 上で動く・AWS と連携する，\n　　ソフトウェアなどの製品を提供",
+    "caption": "図"
+  },
+  "choices": [
+    "（A）ソフトウェアパートナー（ISV） （B）サービスパートナー（SI）",
+    "（A）AWS Professional Services （B）AWS Marketplace",
+    "（A）サービスパートナー（SI） （B）ソフトウェアパートナー（ISV）",
+    "（A）TAM （B）AWS Trust & Safety チーム"
+  ],
+  "answerCount": 1
+}

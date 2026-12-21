@@ -1,0 +1,109 @@
+{
+  "id": "clf-0462",
+  "answer": [
+    "B",
+    "E"
+  ],
+  "explanation": "AWS Trusted Advisor は，AWS の設定をベストプラクティスと比べてチェックします。セキュリティのカテゴリには，次のようなチェックがあり，これらはすべての利用者（Basic サポートを含む）が使えます。 OSの中身の脆弱性やファイルの中のデータ，進行中の攻撃といった「中身」や「出来事」は，それぞれ Inspector，Macie，Shield などの担当です。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "多要素認証（MFA）",
+          "desc": "パスワードに加えて，スマホアプリのワンタイムコードなど別の要素も使って本人確認する仕組み。"
+        },
+        {
+          "term": "ルートユーザー",
+          "desc": "AWSアカウントを作成したときのメールアドレスでログインする，すべての権限を持つユーザー。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "AWS Trusted Advisor は，AWS の**設定**をベストプラクティスと比べてチェックします。セキュリティのカテゴリには，次のようなチェックがあり，これらはすべての利用者（Basic サポートを含む）が使えます。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "ルートユーザーの MFA",
+        "S3 バケットのアクセス許可（公開状態）",
+        "セキュリティグループで特定のポートが無制限に開いていないか",
+        "IAM の利用状況",
+        "EBS・RDS のスナップショットが公開されていないか"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "OSの中身の脆弱性やファイルの中のデータ，進行中の攻撃といった**「中身」や「出来事」**は，それぞれ Inspector，Macie，Shield などの担当です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（EC2インスタンスのOSに，既知の脆弱性…）",
+          "×",
+          "OSパッケージの脆弱性のスキャンは Amazon Inspector の役割です。"
+        ],
+        [
+          "B（ルートユーザーに多要素認証（MFA）が設…）",
+          "◯",
+          "ルートユーザーに MFA が設定されているかは，Trusted Advisor のセキュリティチェックの1つです。"
+        ],
+        [
+          "C（S3 バケット内のファイルに，クレジット…）",
+          "×",
+          "ファイルの中の機密データの検出は Amazon Macie の役割です。"
+        ],
+        [
+          "D（CloudFront ディストリビューシ…）",
+          "×",
+          "DDoS攻撃の検知と緩和は AWS Shield の役割です。"
+        ],
+        [
+          "E（S3 バケットのアクセス許可が，だれでも…）",
+          "◯",
+          "S3 バケットが公開状態になっていないかは，Trusted Advisor のセキュリティチェックの1つです。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "OSパッケージの脆弱性のスキャンは Amazon Inspector の役割です。"
+    ],
+    [
+      "B",
+      "ルートユーザーに MFA が設定されているかは，Trusted Advisor のセキュリティチェックの1つです。"
+    ],
+    [
+      "C",
+      "ファイルの中の機密データの検出は Amazon Macie の役割です。"
+    ],
+    [
+      "D",
+      "DDoS攻撃の検知と緩和は AWS Shield の役割です。"
+    ],
+    [
+      "E",
+      "S3 バケットが公開状態になっていないかは，Trusted Advisor のセキュリティチェックの1つです。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0144",
+    "clf-0305"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor-check-reference.html",
+      "https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html"
+    ]
+  }
+}

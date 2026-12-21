@@ -1,0 +1,16 @@
+{
+  "id": "clf-0563",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "サポートプランの選び方",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Business Support+ を契約しているある企業で，売上に直結する本番システムが完全に停止しました。できるだけ早く AWS のサポートエンジニアに対応してもらうには，どうすればよいですか。",
+  "choices": [
+    "AWS re:Post に「至急」と書いて質問を投稿する",
+    "Support Center でケースを作り，重要度を最も高いレベルにする",
+    "AWS Trusted Advisor のチェックを手動で更新する",
+    "AWS Health Dashboard から障害報告を送信する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0438",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "RDS・Aurora（ストレージIOPSの性能改善）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある物流会社の在庫管理システムは Amazon RDS for Oracle を汎用SSD（gp2）ストレージで運用しています。CloudWatch を確認すると，CPU使用率は40%程度ですが，ReadIOPS と WriteIOPS が頭打ちになり，DiskQueueDepth が高い状態が続いています。ランダムI/Oが多いワークロードで，安定して高いIOPSと低いレイテンシーが必要です。最も適切な対策はどれですか。",
+  "choices": [
+    "DBインスタンスクラスをより多くのvCPUを持つものに変更し，処理能力を上げる",
+    "ストレージをプロビジョンドIOPS SSD（io2）に変更し，IOPSを指定する",
+    "ストレージタイプをマグネティックに変更する",
+    "Amazon RDS のマルチAZ配置を有効にする"
+  ],
+  "answerCount": 1
+}

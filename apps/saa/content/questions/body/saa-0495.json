@@ -1,0 +1,16 @@
+{
+  "id": "saa-0495",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "コスト管理（Cost Anomaly Detection）",
+  "level": "basic",
+  "status": "draft",
+  "question": "あるSaaS企業では，先月，開発者の設定ミスによりNATゲートウェイ経由の大量通信が発生しましたが，月末の請求確認まで誰も気付きませんでした。同社は数十種類のAWSサービスを利用しており，サービスごとの通常の支出パターンから外れた急増をできるだけ早く検知したいと考えています。ただし，サービスごとに固定の金額しきい値を設定・保守する運用は避けたいとしています。最も適切な方法はどれですか。",
+  "choices": [
+    "サービスごとにAWS Budgetsの固定額予算を作成し，予算額の80%に達したらメールで通知する",
+    "毎月1日にCost Explorerの月次レポートを確認し，前月比で増えたサービスを調査する",
+    "AWS CloudTrailでCreateNatGateway APIの呼び出しを検知するAmazon EventBridgeルールを作成し，通知する",
+    "AWS Cost Anomaly DetectionでAWSサービス単位のコストモニターを作成し，アラートサブスクリプションでAmazon SNSまたはメールに通知する"
+  ],
+  "answerCount": 1
+}

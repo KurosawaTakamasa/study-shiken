@@ -1,0 +1,88 @@
+{
+  "id": "clf-0407",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Artifact には「レポート」と「契約（Agreements）」の2つの機能があります。契約の画面では，BAA（Business Associate Addendum）などの AWS との契約内容を確認し，アカウント単位や組織単位でオンライン受諾・管理できます。 なお，BAA を結んだうえで，HIPAA の対象となっているサービス（HIPAA 適格サービス）を使ってシステムを作ることが求められます。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "HIPAA",
+          "desc": "米国の医療保険の相互運用性と説明責任に関する法律。患者の健康情報の保護を求めている。"
+        },
+        {
+          "term": "BAA",
+          "desc": "HIPAA で求められる，医療情報を預かる事業者との間の契約（事業提携契約の補遺）。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**AWS Artifact** には「レポート」と「**契約（Agreements）**」の2つの機能があります。契約の画面では，**BAA（Business Associate Addendum）**などの AWS との契約内容を確認し，アカウント単位や組織単位でオンライン受諾・管理できます。"
+    },
+    {
+      "t": "p",
+      "text": "なお，BAA を結んだうえで，HIPAA の対象となっているサービス（HIPAA 適格サービス）を使ってシステムを作ることが求められます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Artifact の「契約（Ag…）",
+          "◯",
+          "AWS Artifact の契約機能で，BAA などの契約を確認・受諾・管理できます。"
+        ],
+        [
+          "B（AWS Organizations のサ…）",
+          "×",
+          "SCP は組織内のアカウントで使える操作の上限を決めるもので，契約手続きの場ではありません。"
+        ],
+        [
+          "C（AWS Marketplace の製品ページ）",
+          "×",
+          "サードパーティのソフトウェアを購入する場所で，AWS との BAA は扱いません。"
+        ],
+        [
+          "D（AWS Support Center の…）",
+          "×",
+          "技術的な問い合わせの窓口です。BAA はセルフサービスの AWS Artifact で扱います。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "AWS Artifact の契約機能で，BAA などの契約を確認・受諾・管理できます。"
+    ],
+    [
+      "B",
+      "SCP は組織内のアカウントで使える操作の上限を決めるもので，契約手続きの場ではありません。"
+    ],
+    [
+      "C",
+      "サードパーティのソフトウェアを購入する場所で，AWS との BAA は扱いません。"
+    ],
+    [
+      "D",
+      "技術的な問い合わせの窓口です。BAA はセルフサービスの AWS Artifact で扱います。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0136"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/artifact/latest/ug/downloading-documents.html",
+      "https://repost.aws/knowledge-center/access-artifact-soc-reports"
+    ]
+  }
+}

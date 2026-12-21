@@ -1,0 +1,16 @@
+{
+  "id": "saa-0313",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "Organizations・SCP（監査設定の改ざん防止）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある金融系企業は AWS Organizations で数十のメンバーアカウントを運用しています。セキュリティチームは各アカウントに AWS CloudTrail の証跡と AWS Config の設定レコーダーを構成しました。メンバーアカウントの管理者（AdministratorAccess を持つユーザーを含む）がこれらを停止・削除・変更できないようにしつつ，セキュリティチームが使う SecurityAdminRole だけは引き続き管理できるようにする必要があります。最も適切な方法はどれですか。",
+  "choices": [
+    "CloudTrail と Config の停止・削除・変更を Deny し，SecurityAdminRole だけ条件で除外する SCP を OU にアタッチする",
+    "各メンバーアカウントのすべての IAM ユーザーとロールに，同じアクションを Deny するインラインポリシーを追加する",
+    "CloudTrail のログファイルの整合性検証を有効にする",
+    "Amazon EventBridge で StopLogging イベントを検知し，AWS Lambda 関数でログ記録を自動的に再開する"
+  ],
+  "answerCount": 1
+}

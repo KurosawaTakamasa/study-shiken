@@ -1,0 +1,16 @@
+{
+  "id": "clf-0422",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "ガバナンス（Organizations・Control Tower）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS Organizations を使うある組織では，「開発」OU に属するすべてのアカウントで，管理者権限を持つ IAM ユーザーであっても，東京リージョン以外のリージョンではリソースを作れないようにしたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "各アカウントの IAM ユーザーごとに，拒否の設定を手作業で足す",
+    "AWS Artifact で，リージョンを制限する契約を受諾する",
+    "GuardDuty を有効にし，東京以外の操作を検出したらメールで知らせる",
+    "東京以外を拒否する SCP を作成し，「開発」OU にアタッチする"
+  ],
+  "answerCount": 1
+}

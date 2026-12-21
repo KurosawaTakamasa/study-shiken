@@ -1,0 +1,17 @@
+{
+  "id": "clf-0498",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Amazon RDSとAurora",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Amazon RDS で DBインスタンスを作成するときに選択できるデータベースエンジンはどれですか。（2つ選択）",
+  "choices": [
+    "PostgreSQL",
+    "MongoDB",
+    "Microsoft SQL Server",
+    "Apache Cassandra",
+    "Neo4j"
+  ],
+  "answerCount": 2
+}

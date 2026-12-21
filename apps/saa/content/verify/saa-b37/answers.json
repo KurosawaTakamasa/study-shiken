@@ -1,0 +1,381 @@
+[
+  {
+    "id": "saa-0477",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "gp3は容量と別に3,000 IOPS・125 MiB/sが基本で含まれ，gp2より単価が安い。Elastic Volumesで停止せずに変更できる。st1はHDDでIOPS不足，io2は高い，gp2を縮小することはできない（しかも500GiBでは1,500 IOPS）。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0478",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "30日後はほとんど読まないがミリ秒で取り出す必要があるのでGlacier Instant Retrieval，1年後に失効。Deep Archive・Flexible Retrievalは取り出しに時間がかかる，Standardのまま手動削除は高く手間もかかる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0479",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "他アカウントとハードウェアを共有しない・ライセンスはソケット等に依存しない・ホスト配置の管理不要なので，Dedicated Hostsより安いDedicated Instances。共有テナンシーは要件違反，Outpostsは過大。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0480",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "7日以降ほぼアクセスされないのでライフサイクル管理でIAへ移す。AZ障害の影響を許容でき，バックアップもあるのでOne Zoneに移せばさらに安い。プロビジョンドスループット・io2マルチアタッチ・リージョン間レプリケーションはコスト増。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0481",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "1年間だけ同じタイプ・リージョンで24時間稼働なので1年のスタンダードRIが最安。スポットは中断がありDBに不向き，オンデマンドは高い，3年のコンバーティブルは2年分の余計な支払いになる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0482",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "サービスごとの普段と異なる費用の増加を機械学習で検知し，しきい値の手動管理を避けるのはCost Anomaly Detection（サービス単位のモニター＋アラート）。Budgetsの固定額は手動管理，CloudTrail InsightsはAPI呼び出しの異常で費用ではない，Trusted Advisorの月次確認は遅い。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0483",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "3年間同じリージョン・ファミリーで常時稼働するWeb/APIはEC2 Instance Savings Plans，中断しても再実行できる夜間バッチはスポット。Web/APIのスポットは中断で不可，1日4時間のバッチに3年RIはむだ，Dedicated Hostsは高い。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0484",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "使うのは平日9〜19時だけで停止・起動しても問題ないので，EventBridge Schedulerで夜間・週末に自動停止・起動すれば稼働時間が大きく減る。24時間稼働のRI・スポットは停止の削減より効果が小さく，スポットは中断もある。大きいサイズは高くなる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0485",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "一時的な処理で冗長性不要，S3と連携する高スループットの共有FSはFSx for Lustreのスクラッチが最安。永続は冗長性の分高い，EFSはHPC向けの性能・コストで劣る，FSx for WindowsはSMBで用途が違う。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0486",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Deep Archiveはオブジェクトごとに移行リクエストの料金とメタデータ分の追加容量（約40KB）がかかるので，数KBのファイルが数千万件では割高。まとめて大きなオブジェクトにしてからアーカイブする。Standard-IA・Intelligent-Tiering・Flexible Retrievalも小さなオブジェクトの問題は解決しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0487",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "実際のアクセスパターンから何日後にStandard-IAへ移すべきかを示すのはストレージクラス分析（プレフィックス・タグ単位で設定可）。インベントリはアクセス頻度を出さない，アクセスログの自前集計は手間，Transfer Accelerationは無関係。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0488",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "平均CPU 5%で時々だけ上がる負荷はバースト可能（T系）が最安。C系・R系は同程度かより高い，2台にするとコストが倍。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0489",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Linux/UNIX・共有テナンシーのリージョナルRIはインスタンスサイズの柔軟性があり，xlarge 2つ分（8×2＝16単位）が2xlarge 1台（16単位）にそのまま適用される。新規購入・交換・ゾーナル化は不要。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0490",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "2日後までに取り出せればよいので，最も安い一括取り出し（Flexible Retrievalでは5〜12時間で無料）。迅速・標準は高い，プロビジョニングされたキャパシティはさらに費用がかかる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0491",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "休止（ハイバネーション）はメモリの内容をEBSに保存して停止し，起動時にメモリ状態を復元するので，夜間の料金を止めつつ朝すぐ再開できる。24時間RIは稼働のまま，通常停止は30分の初期化が残る，インスタンスストアは停止で消える。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0492",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "SMB・ADのアクセス権はFSx for Windows File Server。高IOPS不要ならHDDストレージが安く，コピーの多いファイルはデータ重複除去で容量を減らせる。EFSはNFSでWindows・ADのACLに向かない，SSD・重複除去なしは高い，LustreはSMB・ADでない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0493",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "30日後はまれな利用で数時間待てるのでGlacier Flexible Retrievalへ移行（90日の最低保存期間も1年以内に収まる），規程どおり365日後にライフサイクルで失効させれば手間もない。バージョニング・Transfer Acceleration・CRRはコスト増。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0494",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "過去の利用実績から1時間あたりのコミットメント額と削減見込みを示すのはCost ExplorerのSavings Plansの推奨事項。Compute Optimizerはサイズの推奨，Budgetsは購入後の使用率の監視，Pricing Calculatorは想定の見積もりで実績に基づかない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0495",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "サービスごとの通常の支出パターンから外れた急増を，固定しきい値なしで早期に検知するのはCost Anomaly Detection（サービス単位のモニター＋アラートサブスクリプション）。固定額Budgetsは避けたい運用，月次レポートは遅い，CreateNatGatewayの検知は作成時だけで通信量の急増を捉えない。",
+    "concerns": [
+      "同じバッチのsaa-0482と，場面（NATゲートウェイの設定ミスで月末に気づく・サービスごとのしきい値を避ける）・正解（Cost Anomaly Detectionのサービス単位モニター）・誤りの選択肢（固定額Budgets）までほぼ同じ。どちらかを別の題材に差し替えるとよい"
+    ]
+  },
+  {
+    "id": "saa-0496",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Compute Optimizerはメモリ使用率を標準では取れないので，CloudWatchエージェントでメモリのメトリクスを送ってからCompute Optimizerで推奨を見る。Aはメモリが標準収集という誤り，Trusted Advisorだけで一律縮小は乱暴，自前分析は手間が大きい。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0497",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "FargateがECRからイメージを取るにはecr.api・ecr.dkrのインターフェイスエンドポイントと，レイヤーが置かれるS3へのゲートウェイエンドポイントが要る。これでNATを通らない。Docker Hubはインターネット経由のまま，NAT削除だけでは取得できない，EIP追加は料金を減らさない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0498",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "パブリックIPv4は1つずつ時間課金されるので，プライベートサブネットに移して外し，SSHはSession Manager，アップデートはNATゲートウェイ経由にすればコスト削減とセキュリティ向上が両立する。使用中のEIPにも料金がかかるのでBは誤り，Cは料金が残る，Dはさらに増える。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0499",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "毎日何度も読む別リージョンのデータは，週1回の更新分だけCRRで東京に複製すればリージョン間転送が1回で済み，東京のゲートウェイエンドポイントでNATの料金も消える。ゲートウェイエンドポイントは同一リージョンのバケットにしか使えない，Transfer Acceleration・CloudFrontはリージョン外への転送料金が残る。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0500",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "送信元・宛先ごとの通信量はVPCフローログで分かる。S3に出力してAthenaで送信元・宛先IPごとにバイト数を集計すれば手間が少ない。NATのメトリクスは送信元を分けない，CloudTrailのデータイベントはS3 API，Configは設定の変更履歴。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0501",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "AZ間の転送料金が問題で，複数AZに分散する必要もないので，1つのAZ（クラスタープレイスメントグループ）にまとめれば転送料金がなくなり性能も上がる。ENAは料金を変えない，大きいタイプでもAZ間通信は残る，NLB経由はさらに料金がかかる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0502",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "予測できない短時間の利用で長いアイドルがあり，再開待ちを許容できるので，Aurora Serverless（v2）で最小0 ACUと自動一時停止を使えばアイドル時の計算料金がなくなる。レプリカ追加・RDS Proxyはコスト増，t4g.mediumの24時間稼働は容量管理が残り急増時に足りない可能性がある。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0503",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Graviton（db.m7gなど）へ変えると同等性能で単価が下がり，そのクラスでマルチAZの3年全額前払いのリザーブドDBインスタンスを買えば割引が最大。Compute Savings PlansはRDSに適用されない，シングルAZは可用性が下がる，安定負荷のServerlessは割高。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0504",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Auroraのクローンはコピーオンライトで速く作れ，変更したページ分だけのストレージ料金で済む。スナップショット復元・mysqldumpは遅く全量の料金がかかる，レプリカは読み取り専用で書き込みテストができず本番にも影響する。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0505",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "延長サポート料金をなくすには標準サポート中のメジャーバージョンへ上げる必要があり，ブルー/グリーンデプロイなら切り替え時のダウンタイムを最小にできる。自動マイナーアップグレード無効・同じ5.7での復元・マルチAZ化では料金はなくならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0506",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "x86専用のネイティブバイナリに依存しないPythonならarm64（Graviton）に切り替えるだけで，GB秒の単価が約20%安く性能も上がることが多い。プロビジョニングされた同時実行・タイムアウト延長はコスト増，EC2移行はコード変更と運用が増える。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0507",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "待ち時間の課金をなくすにはStep FunctionsのWaitで待機し，依頼・状態確認だけLambdaを短く動かす。メモリ増・タイムアウト延長は待ち時間を減らさない，常時稼働EC2は台数・時間分の料金がかかる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0508",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "数秒以内の高頻度の実行で冪等なら，状態遷移ではなく実行回数と時間で課金されるExpressワークフロー（少なくとも1回の実行でもよい）が安い。Map化は状態遷移を減らさない，Amazon MQ・アクティビティ＋EC2は運用が増える。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0509",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "REST API固有の機能を使わず，JWT認証とLambda統合だけなら単価の安いHTTP APIに移行し，JWTオーソライザーでCognitoのトークンを検証できる。APIキャッシュは追加料金，エッジ最適化は料金を下げない，スロットリングはリクエストを拒否するだけ。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0510",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "GB秒＝メモリ×時間。0.5×8＝4，1×4＝4，2×1.5＝3，4×1.2＝4.8で，2,048MBが最も安い。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0511",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "イベントフィルタリングで「order」だけ呼び出せば90%の無駄な呼び出しがなくなり，バッチサイズとバッチウィンドウを大きくすれば呼び出し回数自体も減る。プロビジョニングされた同時実行・タイムアウト延長はコスト増，予約1は処理が滞る。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0512",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Karpenterは要求に合うインスタンスを幅広い候補（スポット・Graviton含む）から選び，統合（consolidation）で空きのあるノードを詰め直すので，ステートレスで中断可のワークロードのコストを大きく下げる。ノード追加は逆効果，EKSのFargateにFargate Spotはない，手動のノードグループ管理は手間が大きい。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0513",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "CPU 10%・メモリ20%で過剰なのでCompute Optimizerの推奨でタスクサイズを下げ，夜間に減る負荷にはサービスAuto Scalingのターゲット追跡でタスク数を増減する。1台への集約は可用性を下げる，タスク倍増はコスト増，ECS Execは無関係。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0514",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "利用が週数時間で時期が予測できず，SQLをそのまま使い容量管理もしたくないなら，使った分だけ課金のRedshift Serverless。3年リザーブドは常時稼働前提，決まった時刻の停止は予測できない利用に合わない，RDSはDWH向けでなくSQLの互換も変わる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0515",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "開始や処理時間のずれを許せる非緊急のジョブは，Glueの実行クラスFlex（余剰のキャパシティで安く実行）にすればコード変更なしで安くなる。DPU増は料金が下がるとは限らない，Lambda書き換え・EMR常時稼働は手間とコストが増える。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0516",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "役割がバッファリング・gzip圧縮・S3保存だけで他のコンシューマーもないので，Data Firehoseに直接送ればData StreamsとEC2が要らなくなりコストも運用も減る。シャード・EC2の追加はコスト増，1レコードずつのS3書き込みはリクエスト料金が増える，MSKは過大。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0517",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "HTTP/HTTPSでキャッシュでき，固定IPや独自プロトコルが不要なら，CloudFrontで配信すればエッジでキャッシュされオリジンの負荷・転送も減りコストも下がる。リージョン追加はコスト増，Route 53直接では遠い読者が遅くなる，ElastiCache追加は距離の遅延を解決しない。",
+    "concerns": []
+  }
+]

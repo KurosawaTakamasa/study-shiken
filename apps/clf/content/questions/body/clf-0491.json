@@ -1,0 +1,16 @@
+{
+  "id": "clf-0491",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "ロードバランサー",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるウェブサービスでは，HTTPSリクエストのURLのパスが「/api/」で始まるものはAPI用のサーバー群へ，「/images/」で始まるものは画像配信用のサーバー群へ振り分けたいと考えています。最も適切なロードバランサーはどれですか。",
+  "choices": [
+    "Network Load Balancer",
+    "Gateway Load Balancer",
+    "Application Load Balancer",
+    "Amazon EC2 Auto Scaling"
+  ],
+  "answerCount": 1
+}

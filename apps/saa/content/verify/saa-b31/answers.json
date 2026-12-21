@@ -1,0 +1,252 @@
+[
+  {
+    "id": "saa-0306",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "アカウントA側のロールの権限ポリシーで操作を一元管理でき，STS の一時認証情報で長期認証情報なし。B はアクセスキー（長期）。C は DynamoDB にリソースポリシーがない前提では A 側で許可できず要件の『A側で一元管理』にも反する。D はネットワークで権限とは無関係。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0307",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "同一アカウント内では，リソースベースポリシーで IAM ユーザーを直接 Principal に指定した Allow だけで許可される。A は同一アカウントの評価論理の誤解。C は IAM ユーザーも指定可能。D の ACL は不要（既定で ACL 無効）。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0308",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "IAM Access Analyzer の外部アクセスアナライザーは信頼ゾーン（組織）外への共有を S3・KMS・IAM ロール・SQS などで継続的に検出結果にする。A は週次の手動確認で対象も限定的。B は保守モードかつ実際のアクセス記録で設定の洗い出しではない。D は S3 のみ。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0309",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ロールを EC2 に渡すには iam:PassRole が必要。Resource を AppS3Role に絞り iam:PassedToService で ec2.amazonaws.com に限定するのが最小権限。A は過剰。B・C は AssumeRole で PassRole とは別物。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0310",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "カスタマー管理ポリシーは複数グループで共有でき，最大5つのバージョンを保持して既定バージョンを戻せる。A・D はインラインで重複管理・履歴なし。C は過剰権限で独自権限を満たさない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0311",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ロールの『アクティブなセッションを無効化』は，その時点より前に発行されたセッションを拒否するインラインポリシーを付け，盗まれた一時認証情報を直ちに無効化する。正規の EC2 は新しい認証情報を取り直せる。B は影響大。C は一時認証情報のキーは非アクティブ化できない。D は既存のセッションに効かない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0312",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "SCP は管理アカウントのユーザー・ロールには適用されない。A は誤り（ロールにも適用）。B の24時間は誤り。C は SCP の Deny が優先する。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0313",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "SCP は AdministratorAccess を持つメンバーアカウントのプリンシパルにも効き，aws:PrincipalArn 条件で SecurityAdminRole を除外できる。B はメンバー管理者が外せる。C は改ざん検知で停止は防げない。D は事後対応で停止・削除自体は防げない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0314",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "クロスアカウントの KMS 利用は，キーポリシーで外部アカウント（またはロール）を許可し，外部アカウント側の IAM ポリシーでもそのキーへの操作を許可する，の両方が必要。B は同じキー ID は作れない。D の AWS マネージドキーはクロスアカウントで使えない。E は無関係。",
+    "concerns": [
+      "正解の2つだけが他の選択肢の約2倍の長さで，見ただけで正解の組が推測できる。誤りの選択肢の長さをそろえたい"
+    ]
+  },
+  {
+    "id": "saa-0315",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "エンベロープ暗号化。GenerateDataKey の平文データキーでローカル暗号化し，暗号化済みデータキーを保存して平文は破棄。B は非効率でコスト高。C はキーマテリアルはエクスポート不可。D は RSA で大きなデータを直接暗号化できない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0316",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "既存の未暗号化ボリュームはスナップショットを暗号化コピー（または暗号化ボリューム作成）して置き換える（D）。今後はリージョン単位の EBS 暗号化のデフォルト有効化（B）。A は既存ボリュームを直接暗号化に変更できない。C はチームに依存し手間が大きい。E は S3 で無関係。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0317",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "キーマテリアルのインポート（Origin=EXTERNAL）で，オンプレミス HSM で生成した鍵を使い，有効期限を設定でき，DeleteImportedKeyMaterial で直ちに使えなくできる。KMS 統合サービスで利用可。A は AWS 生成で削除にも待機期間あり。B は統合サービスで使えない。D は自社管理できない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0318",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "マルチリージョンキー（プライマリとレプリカ）は同じキーマテリアル・キー ID を持ち，各リージョンでローカルに復号できる。A は別キーで復号不可。C はリージョンをまたぐ呼び出し。D はキーマテリアルのエクスポート不可。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0319",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "まず無効化して CloudTrail で使用の試行（DisabledException 等）を監視し，問題なければ最長30日の待機期間で削除をスケジュールするのが安全。A は即時削除できない（待機期間必須）うえ危険。B は確認なし。C のローテーションは古いキーマテリアルを削除しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0320",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "カスタマー管理キーの自動ローテーションは既存データの再暗号化不要で，ローテーション期間を 90〜2560 日で指定できる（既定 365 日）。B は再暗号化と設定変更が必要。C はデータを失う。D はインポートしたキーマテリアル用で，AWS 生成のキーでは不可。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0321",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "A：指定キー以外（ヘッダーなしも含め StringNotEquals で真）の PutObject を Deny。E：aws:SecureTransport=false で全操作を Deny。B・C は暗号化・転送の強制ではない。D のデフォルト暗号化は別の暗号化指定を拒否しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0322",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS マネージドキー（aws/secretsmanager）で暗号化したシークレットは他アカウントから取得できないため，カスタマー管理キーで再暗号化し，キーポリシー・リソースポリシー・IAM ポリシーで許可する。A はマネージドキーのままで不可。B は手作業。C はリソースポリシーとキーの許可が欠ける。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0323",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Secrets Manager のレプリカシークレットはプライマリのローテーション後の値も自動で複製され，大阪リージョン内で取得できる。A・D は手作業や自作。B は東京が停止すると取得できない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0324",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "DynamoDB のゲートウェイエンドポイントは追加料金なしで，ルートテーブル経由で AWS ネットワーク内に閉じる。A のインターフェイスエンドポイントは時間・データ料金がかかる。C・D は要件を満たさない／高い。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0325",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "インターフェイスエンドポイント＋プライベート DNS で既定のエンドポイント名のまま到達できる。A のゲートウェイエンドポイントは S3・DynamoDB のみ。B は閉じた VPC の要件に反し SG はドメイン/範囲指定も不適。D は認証情報の埋め込み。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0326",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "フローログを S3 に出して Athena でアドホックに SQL 検索するのが1年保存で最も安い。B は CloudWatch Logs の取り込み・保存料金が高い。C は過剰で高コスト。D の CloudTrail は API 記録でネットワーク通信の記録ではない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0327",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "NAT ゲートウェイはパブリックサブネットに作成し EIP を割り当て，プライベートサブネットの 0.0.0.0/0 を NAT ゲートウェイへ向ける。A はプライベートサブネットでは外に出られない。C・E はインスタンスを直接インターネットに置く。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0328",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "インバウンドが ACCEPT で応答のアウトバウンドが REJECT になるのは，ステートレスなネットワーク ACL でエフェメラルポートへのアウトバウンドが許可されていない場合。SG はステートフルなので応答は自動で許可され D は誤り。A なら インバウンドが REJECT。B なら記録自体が異なる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0329",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "トラフィックミラーリングは ENI のパケット（ペイロード含む）をエージェントなしで IDS アプライアンスへコピーできる。A のフローログはメタデータのみ。B は API 記録。C は AWS の脅威検出でペイロード分析を外部 IDS に渡すものではない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0330",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Reachability Analyzer はテスト通信を送らずに設定（SG・NACL・ルートテーブル）を分析し，遮断している要素を示す。A・D は時間がかかる／実通信が必要。C は変更履歴で原因の特定にはならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0331",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 のゲートウェイエンドポイントでインターネットを通さず（A），バケットポリシーで aws:SourceVpce が一致しないリクエストを Deny（E）。B はインターネット経由。C の aws:SourceIp は VPC エンドポイント経由のプライベート IP には使えない。D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0332",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "SSE-KMS（カスタマーマネージドキー）は CloudTrail で鍵の使用を監査でき，キーポリシーで職務分離，キーの無効化でアクセス停止ができ，鍵の管理は AWS。B の SSE-S3 は鍵の使用監査・個別権限・無効化ができない。C・D は自社で鍵管理が必要で安全でない。",
+    "concerns": []
+  }
+]

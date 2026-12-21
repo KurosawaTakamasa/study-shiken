@@ -1,0 +1,21 @@
+{
+  "id": "clf-0324",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "サービスモデル（IaaS・PaaS・SaaS）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "表は，3つのサービスモデルX・Y・Zについて，各層を誰が管理するかを示したものです。X・Y・Zの正しい組み合わせはどれですか。",
+  "code": {
+    "lang": "text",
+    "text": "層 ｜ X ｜ Y ｜ Z\nアプリケーション ｜ 利用者 ｜ 提供者 ｜ 利用者\nミドルウェア・実行環境 ｜ 提供者 ｜ 提供者 ｜ 利用者\nOS ｜ 提供者 ｜ 提供者 ｜ 利用者\n仮想化・物理サーバー・ネットワーク ｜ 提供者 ｜ 提供者 ｜ 提供者",
+    "caption": "表"
+  },
+  "choices": [
+    "X＝IaaS／Y＝PaaS／Z＝SaaS",
+    "X＝SaaS／Y＝IaaS／Z＝PaaS",
+    "X＝PaaS／Y＝IaaS／Z＝SaaS",
+    "X＝PaaS／Y＝SaaS／Z＝IaaS"
+  ],
+  "answerCount": 1
+}

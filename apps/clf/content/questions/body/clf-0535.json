@@ -1,0 +1,16 @@
+{
+  "id": "clf-0535",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "ファイルストレージ（EFS・FSx）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，オンプレミスの NetApp ONTAP のストレージに，Linux からは NFS，Windows からは SMB でアクセスしています。AWS へ移行後も，スナップショットや SnapMirror などの ONTAP の機能を使い続けたいです。最も適したサービスはどれですか。",
+  "choices": [
+    "Amazon EFS",
+    "Amazon FSx for NetApp ONTAP",
+    "Amazon FSx for Lustre",
+    "Amazon EBS（プロビジョンド IOPS SSD）"
+  ],
+  "answerCount": 1
+}

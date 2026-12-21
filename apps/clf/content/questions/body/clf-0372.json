@@ -1,0 +1,21 @@
+{
+  "id": "clf-0372",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "責任共有モデルの基本",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次の図は AWS の責任共有モデルを簡単に表したものです。図の（イ）にあてはまる，AWS が責任を持つ範囲を表す言葉はどれですか。",
+  "code": {
+    "lang": "text",
+    "text": "顧客の責任：（ア）\n　顧客データ／アプリケーション／IAM（アクセス権限）\n　ゲストOS・ファイアウォールの設定（EC2の場合）／暗号化の選択\nAWSの責任：（イ）\n　コンピューティング・ストレージ・データベース・ネットワーキングのソフトウェア\n　ハードウェア／グローバルインフラ（リージョン・AZ・エッジロケーション）",
+    "caption": "図"
+  },
+  "choices": [
+    "クラウドにおけるセキュリティ（Security IN the cloud）",
+    "アプリのセキュリティ（Security OF the application）",
+    "クラウドのセキュリティ（Security OF the cloud）",
+    "データのセキュリティ（Security OF the data）"
+  ],
+  "answerCount": 1
+}

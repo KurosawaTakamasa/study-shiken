@@ -1,0 +1,21 @@
+{
+  "id": "clf-0418",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "監視（CloudWatch）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある運用チームには，表の要件Aと要件Bがあります。それぞれに最も適したサービスの組み合わせはどれですか。",
+  "code": {
+    "lang": "text",
+    "text": "要件 ｜ 内容\n要件A ｜ ロードバランサーの応答時間（レイテンシー）を常に監視し，遅くなりすぎたら担当者に通知したい\n要件B ｜ 先週，セキュリティグループのルールを変更したのが誰なのかを調べたい",
+    "caption": "表"
+  },
+  "choices": [
+    "要件A：Amazon CloudWatch 要件B：AWS CloudTrail",
+    "要件A：AWS CloudTrail 要件B：Amazon CloudWatch",
+    "要件A：AWS Config 要件B：Amazon Inspector",
+    "要件A：Amazon Inspector 要件B：AWS Config"
+  ],
+  "answerCount": 1
+}

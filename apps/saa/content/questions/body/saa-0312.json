@@ -1,0 +1,16 @@
+{
+  "id": "saa-0312",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "Organizations・SCP（SCPの適用範囲）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある会社は AWS Organizations の組織のルートに，高価な GPU インスタンスの起動（ec2:RunInstances）を拒否する SCP をアタッチしました。メンバーアカウントでは期待どおり起動が拒否されましたが，管理アカウント（旧マスターアカウント）の管理者は GPU インスタンスを起動できてしまいました。この理由として正しいものはどれですか。",
+  "choices": [
+    "SCP は IAM ユーザーにだけ適用され，IAM ロールで操作した場合は適用されないため",
+    "SCP の変更が組織全体に反映されるまでには最大 24 時間かかるため",
+    "管理者が AdministratorAccess ポリシーを持っている場合，SCP の Deny よりも IAM ポリシーの Allow が優先されるため",
+    "SCP は管理アカウントのユーザーやロールには適用されないため"
+  ],
+  "answerCount": 1
+}

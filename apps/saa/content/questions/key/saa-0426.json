@@ -1,0 +1,117 @@
+{
+  "id": "saa-0426",
+  "answer": [
+    "D"
+  ],
+  "explanation": "ALBにHTTPSリスナーを設定してTLSを終端（復号）させると，重い暗号処理をロードバランサーが肩代わりするため，背後のEC2はアプリケーション処理に専念できます。これを「TLS（SSL）オフロード」と呼びます。証明書はAWS Certificate Manager（ACM）で発行したものをALBに関連付ければ，ACMが自動更新するので，インスタンスごとの更新作業も不要になります。セキュリティ要件でALBからEC2までも暗号化が必要な場合は，ALBからターゲットへHTTPSで再暗号化する構成も選べます。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "TLS終端（オフロード）",
+          "desc": "暗号化された通信をロードバランサーなどで復号し，背後のサーバーには復号済みの通信を渡すことです。サーバーの負荷を減らせます。"
+        },
+        {
+          "term": "AWS Certificate Manager（ACM）",
+          "desc": "SSL/TLS証明書を発行・管理するサービスです。ALBやCloudFrontで使うACMのパブリック証明書は無料で，自動更新されます。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "ALBにHTTPSリスナーを設定してTLSを終端（復号）させると，重い暗号処理をロードバランサーが肩代わりするため，背後のEC2はアプリケーション処理に専念できます。これを「TLS（SSL）オフロード」と呼びます。証明書はAWS Certificate Manager（ACM）で発行したものをALBに関連付ければ，ACMが自動更新するので，インスタンスごとの更新作業も不要になります。セキュリティ要件でALBからEC2までも暗号化が必要な場合は，ALBからターゲットへHTTPSで再暗号化する構成も選べます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "ブラウザ",
+        "［HTTPS（暗号化）］ALB＋ACM証明書（ここで復号）",
+        "［HTTP］EC2（アプリ処理に専念）"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "観点",
+        "各EC2でTLS処理",
+        "ALBでTLS終端"
+      ],
+      "rows": [
+        [
+          "EC2のCPU負荷",
+          "暗号処理の分だけ高い",
+          "低い"
+        ],
+        [
+          "証明書の更新",
+          "台数分の手作業",
+          "ACMが自動更新"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（各インスタンスをより大きなインスタンスタ…）",
+          "×",
+          "インスタンスを大きくしてもTLS処理自体は残り，コストが上がるだけです。証明書をインスタンスごとに管理する負担も変わりません。"
+        ],
+        [
+          "B（Network Load Balance…）",
+          "×",
+          "TCPパススルーではNLBが暗号を解かずにそのまま渡すため，TLS処理の負荷はインスタンスに残ったままです。"
+        ],
+        [
+          "C（Amazon CloudFrontのみを…）",
+          "×",
+          "オリジンまでHTTPSのまま各インスタンスで復号するので，インスタンス側のTLS処理と証明書管理の負担は減りません。"
+        ],
+        [
+          "D（AWS Certificate Mana…）",
+          "◯",
+          "ALBでTLSを終端すればインスタンスのCPU負荷が下がり，ACM証明書の自動更新で運用負荷も減ります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「TLS処理でCPU負荷が高い」「証明書管理を楽に」→ ALB（またはCloudFront）＋ACMでTLS終端，が定番です。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "インスタンスを大きくしてもTLS処理自体は残り，コストが上がるだけです。証明書をインスタンスごとに管理する負担も変わりません。"
+    ],
+    [
+      "B",
+      "TCPパススルーではNLBが暗号を解かずにそのまま渡すため，TLS処理の負荷はインスタンスに残ったままです。"
+    ],
+    [
+      "C",
+      "オリジンまでHTTPSのまま各インスタンスで復号するので，インスタンス側のTLS処理と証明書管理の負担は減りません。"
+    ],
+    [
+      "D",
+      "ALBでTLSを終端すればインスタンスのCPU負荷が下がり，ACM証明書の自動更新で運用負荷も減ります。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0058",
+    "saa-0065"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html"
+    ]
+  }
+}

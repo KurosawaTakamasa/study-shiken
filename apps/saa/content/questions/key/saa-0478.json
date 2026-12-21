@@ -1,0 +1,122 @@
+{
+  "id": "saa-0478",
+  "answer": [
+    "A"
+  ],
+  "explanation": "S3 Glacier Instant Retrieval は，ほとんどアクセスされないデータを安く保存しつつ，取り出しは S3 Standard と同じくミリ秒で行えるストレージクラスです。「ほぼ参照しないが，必要なときは即座に取り出したい」という要件にぴったりです。ライフサイクルルールで「30日後に移行」「365日後に失効」を設定すれば，移行と削除が自動化され，手作業も不要になります。Flexible Retrieval や Deep Archive はさらに安価ですが，取り出しに数分〜数時間以上かかるため即時性の要件を満たしません。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "ライフサイクルルール",
+          "desc": "オブジェクトの作成からの日数などを条件に，別のストレージクラスへの移行（Transition）や削除（Expiration）を自動で行う S3 の設定です。"
+        },
+        {
+          "term": "最低保存期間",
+          "desc": "そのクラスで課金される最短の期間です。期間より前に削除・移行しても，残りの日数分の料金がかかります。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "S3 Glacier Instant Retrieval は，ほとんどアクセスされないデータを安く保存しつつ，取り出しは S3 Standard と同じくミリ秒で行えるストレージクラスです。「ほぼ参照しないが，必要なときは即座に取り出したい」という要件にぴったりです。ライフサイクルルールで「30日後に移行」「365日後に失効」を設定すれば，移行と削除が自動化され，手作業も不要になります。Flexible Retrieval や Deep Archive はさらに安価ですが，取り出しに数分〜数時間以上かかるため即時性の要件を満たしません。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "S3 Standard（0〜30日：頻繁に参照）",
+        "［30日後に移行］S3 Glacier Instant Retrieval（ミリ秒で取り出し可）",
+        "［365日後］失効（自動削除）"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "クラス",
+        "取り出し時間",
+        "最低保存期間"
+      ],
+      "rows": [
+        [
+          "Glacier Instant Retrieval",
+          "ミリ秒",
+          "90日"
+        ],
+        [
+          "Glacier Flexible Retrieval",
+          "数分〜数時間",
+          "90日"
+        ],
+        [
+          "Glacier Deep Archive",
+          "12〜48時間",
+          "180日"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ライフサイクルルールで，作成30日後に …）",
+          "◯",
+          "ミリ秒で取り出せる最も安価なアーカイブ系クラスへ自動移行し，1年後に自動削除できるため最適です。"
+        ],
+        [
+          "B（ライフサイクルルールで，作成30日後に …）",
+          "×",
+          "Deep Archive は取り出しに最大12時間程度（標準取り出し）かかるため，即時取り出しの要件を満たしません。"
+        ],
+        [
+          "C（すべてのログを S3 Standard …）",
+          "×",
+          "ほとんど参照しないデータを高価な Standard に置き続けるうえ，手動削除は運用負荷とミスのリスクがあります。"
+        ],
+        [
+          "D（ライフサイクルルールで，作成30日後に …）",
+          "×",
+          "Flexible Retrieval は取り出しに数分〜数時間かかるため，ミリ秒単位の取り出し要件を満たしません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Glacier 系の3クラスは「取り出し速度」で選び分けます。ミリ秒＝Instant Retrieval，分〜時間＝Flexible Retrieval，半日〜2日＝Deep Archive です。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ミリ秒で取り出せる最も安価なアーカイブ系クラスへ自動移行し，1年後に自動削除できるため最適です。"
+    ],
+    [
+      "B",
+      "Deep Archive は取り出しに最大12時間程度（標準取り出し）かかるため，即時取り出しの要件を満たしません。"
+    ],
+    [
+      "C",
+      "ほとんど参照しないデータを高価な Standard に置き続けるうえ，手動削除は運用負荷とミスのリスクがあります。"
+    ],
+    [
+      "D",
+      "Flexible Retrieval は取り出しに数分〜数時間かかるため，ミリ秒単位の取り出し要件を満たしません。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0255",
+    "saa-0254"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
+    ]
+  }
+}

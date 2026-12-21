@@ -1,0 +1,21 @@
+{
+  "id": "clf-0524",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "S3ストレージクラス",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，過去のプロジェクト資料を Amazon S3 に保管しようとしています。表の要件をすべて満たすストレージクラスとして，最も適切なものはどれですか。",
+  "code": {
+    "lang": "text",
+    "text": "項目 ｜ 要件\nアクセス頻度 ｜ 年に1〜2回程度\n通常の取り出し ｜ 数時間かかってもよい\n緊急時 ｜ 監査対応などで急ぐときは，数分で取り出したい\nコスト ｜ 保存料金をできるだけ抑えたい",
+    "caption": "表"
+  },
+  "choices": [
+    "S3 Glacier Deep Archive",
+    "S3 Standard-IA",
+    "S3 Glacier Flexible Retrieval",
+    "S3 One Zone-IA"
+  ],
+  "answerCount": 1
+}

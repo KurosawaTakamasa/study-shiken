@@ -1,0 +1,21 @@
+{
+  "id": "clf-0426",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "IAMの基本要素",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるIAMユーザーに，次のIAMポリシーだけがアタッチされています。このユーザーができる操作として正しいものはどれですか。",
+  "code": {
+    "lang": "json",
+    "text": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": \"s3:GetObject\",\n    \"Resource\": \"arn:aws:s3:::report-bucket/*\"\n  }]\n}",
+    "caption": "IAM ポリシー"
+  },
+  "choices": [
+    "report-bucket にファイル（オブジェクト）をアップロードする",
+    "report-bucket 内のファイル（オブジェクト）をダウンロードする",
+    "アカウント内のすべてのS3バケットのファイルを読み取る",
+    "report-bucket そのものを削除する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,107 @@
+{
+  "id": "clf-0479",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "エッジロケーションは，利用者の近くで通信を受け付けるための拠点で，リージョンとは別に世界中の多くの都市に置かれています。代表的なサービスは次の2つです。 このほか，DNS サービスの Amazon Route 53 などもエッジロケーションを利用しています。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "エッジロケーション",
+          "desc": "利用者の近くでリクエストを受け付けたり，コンテンツを配信したりするために，世界中の都市に置かれた AWS の拠点。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**エッジロケーション**は，利用者の近くで通信を受け付けるための拠点で，リージョンとは別に世界中の多くの都市に置かれています。代表的なサービスは次の2つです。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**Amazon CloudFront**：エッジにコンテンツをキャッシュして，利用者の近くから配信する",
+        "**AWS Global Accelerator**：エッジで通信を受け付け，AWS のグローバルネットワークで最適なリージョンへ届ける"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "このほか，DNS サービスの Amazon Route 53 などもエッジロケーションを利用しています。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/clf/clf-0479.svg",
+      "alt": "図：AWS リージョン，エッジ，世界中の都市にあるエッジロケーションが，利用者のリクエストを近くで受け付ける"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon CloudFront）",
+          "◯",
+          "エッジロケーションにコンテンツをキャッシュし，利用者の近くから配信します。"
+        ],
+        [
+          "B（AWS Outposts）",
+          "×",
+          "Outposts は，AWS の機器を顧客の施設に設置するサービスで，エッジロケーションを使うサービスではありません。"
+        ],
+        [
+          "C（AWS Direct Connect）",
+          "×",
+          "Direct Connect は，Direct Connect ロケーションと呼ばれる接続拠点を通じて，オンプレミスと AWS を専用の接続で結ぶサービスです。"
+        ],
+        [
+          "D（AWS Global Accelerator）",
+          "◯",
+          "エッジロケーションで通信を受け付け，AWS のグローバルネットワーク経由で最適なリージョンへ届けます。"
+        ],
+        [
+          "E（Amazon EBS）",
+          "×",
+          "EBS は EC2 インスタンス用のストレージで，AZ の中に作られます。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "エッジロケーションにコンテンツをキャッシュし，利用者の近くから配信します。"
+    ],
+    [
+      "B",
+      "Outposts は，AWS の機器を顧客の施設に設置するサービスで，エッジロケーションを使うサービスではありません。"
+    ],
+    [
+      "C",
+      "Direct Connect は，Direct Connect ロケーションと呼ばれる接続拠点を通じて，オンプレミスと AWS を専用の接続で結ぶサービスです。"
+    ],
+    [
+      "D",
+      "エッジロケーションで通信を受け付け，AWS のグローバルネットワーク経由で最適なリージョンへ届けます。"
+    ],
+    [
+      "E",
+      "EBS は EC2 インスタンス用のストレージで，AZ の中に作られます。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0178",
+    "clf-0183"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+    ]
+  }
+}

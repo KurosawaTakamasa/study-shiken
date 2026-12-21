@@ -1,0 +1,101 @@
+{
+  "id": "clf-0564",
+  "answer": [
+    "A",
+    "E"
+  ],
+  "explanation": "Business Support+ と Enterprise Support の違いを押さえましょう。専任 TAM と Trusted Advisor Priority は Enterprise Support 以上で利用できます。 ※2027年1月1日に Developer／Business／Enterprise On-Ramp の各プランが終了し，Business Support+・Enterprise Support・Unified Operations に再編されます（Basic は継続）。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "AWS Trusted Advisor",
+          "desc": "AWS 環境をベストプラクティスに照らして自動で点検し，改善点を教えてくれるサービス。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Business Support+ と Enterprise Support の違いを押さえましょう。**専任 TAM** と **Trusted Advisor Priority** は Enterprise Support 以上で利用できます。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "両方に共通：24時間365日の電話・Web・チャットサポート，Trusted Advisor 全チェック，AWS Health API，AWS Support API",
+        "Enterprise Support で追加：専任 TAM，Trusted Advisor Priority，請求コンシェルジュ，戦略的ビジネスレビューなど"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "※2027年1月1日に Developer／Business／Enterprise On-Ramp の各プランが終了し，Business Support+・Enterprise Support・Unified Operations に再編されます（Basic は継続）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（専任のテクニカルアカウントマネージャー（…）",
+          "◯",
+          "専任 TAM は Enterprise Support 以上のプランに含まれます。"
+        ],
+        [
+          "B（24時間365日の電話・チャットによる技…）",
+          "×",
+          "24時間365日のサポートは Business Support+ にも含まれます。"
+        ],
+        [
+          "C（AWS Trusted Advisor …）",
+          "×",
+          "Trusted Advisor の全チェックは Business Support+ から利用できます。"
+        ],
+        [
+          "D（AWS Health API の利用）",
+          "×",
+          "AWS Health API は Business Support+ から利用できます。"
+        ],
+        [
+          "E（Trusted Advisor Prio…）",
+          "◯",
+          "Trusted Advisor Priority は TAM などのアカウントチームが関わる機能で，Enterprise Support 以上に含まれます。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "専任 TAM は Enterprise Support 以上のプランに含まれます。"
+    ],
+    [
+      "B",
+      "24時間365日のサポートは Business Support+ にも含まれます。"
+    ],
+    [
+      "C",
+      "Trusted Advisor の全チェックは Business Support+ から利用できます。"
+    ],
+    [
+      "D",
+      "AWS Health API は Business Support+ から利用できます。"
+    ],
+    [
+      "E",
+      "Trusted Advisor Priority は TAM などのアカウントチームが関わる機能で，Enterprise Support 以上に含まれます。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0298"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html",
+      "https://aws.amazon.com/premiumsupport/technology/trusted-advisor/"
+    ]
+  }
+}

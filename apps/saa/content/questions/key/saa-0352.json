@@ -1,0 +1,114 @@
+{
+  "id": "saa-0352",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Session Manager では，インスタンス上の SSM Agent が Systems Manager のエンドポイントに HTTPS（443 番）で接続します。インターネットに出られない VPC では，Systems Manager 用のインタフェース VPC エンドポイント（ssm，ssmmessages，ec2messages）を作り，プライベート DNS を有効にすることで，エージェントが VPC 内からエンドポイントに接続できるようになります。エンドポイントのセキュリティグループでインスタンスからの 443 番を許可し，インスタンスプロファイルに AmazonSSMManagedInstanceCore ポリシーを付けてインスタンスがマネージドノードとして登録されるようにします。ログを S3 や CloudWatch Logs に送る場合は，それらのエンドポイントも追加します。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "プライベート DNS",
+          "desc": "有効にすると，ssm.ap-northeast-1.amazonaws.com のような通常のサービス名が VPC 内ではエンドポイントのプライベート IP に解決されます。"
+        },
+        {
+          "term": "マネージドノード",
+          "desc": "Systems Manager の管理下に入ったサーバーのことです。SSM Agent と IAM 権限，通信経路がそろうと登録されます。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Session Manager では，インスタンス上の SSM Agent が Systems Manager のエンドポイントに HTTPS（443 番）で接続します。インターネットに出られない VPC では，Systems Manager 用のインタフェース VPC エンドポイント（ssm，ssmmessages，ec2messages）を作り，プライベート DNS を有効にすることで，エージェントが VPC 内からエンドポイントに接続できるようになります。エンドポイントのセキュリティグループでインスタンスからの 443 番を許可し，インスタンスプロファイルに AmazonSSMManagedInstanceCore ポリシーを付けてインスタンスがマネージドノードとして登録されるようにします。ログを S3 や CloudWatch Logs に送る場合は，それらのエンドポイントも追加します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/saa/saa-0352.svg",
+      "alt": "図：［閉じた VPC（IGW・NAT なし）：［プライベートサブネット：EC2＋SSM Agent（インスタンスプロファイル）］ ［インタフェースエンドポイント（443 許可）：ssm ssmmessages ec2messages］］／エンドポイント →（PrivateLink）→ Systems Manager → 運用者"
+    },
+    {
+      "t": "table",
+      "head": [
+        "必要なもの",
+        "役割"
+      ],
+      "rows": [
+        [
+          "ssm / ssmmessages / ec2messages エンドポイント",
+          "エージェントと Systems Manager の通信"
+        ],
+        [
+          "AmazonSSMManagedInstanceCore",
+          "マネージドノードとして登録する権限"
+        ],
+        [
+          "（任意）s3 / logs エンドポイント",
+          "セッションログの保存"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Systems Manager 用のゲー…）",
+          "×",
+          "ゲートウェイエンドポイントがあるのは S3 と DynamoDB だけで，Systems Manager には使えないため要件を満たしません。"
+        ],
+        [
+          "B（インスタンスに Elastic IP ア…）",
+          "×",
+          "IGW がないため Elastic IP では通信できず，Session Manager はインバウンドの 22 番ポートも使わないため誤りです。"
+        ],
+        [
+          "C（ssm・ssmmessages・ec2m…）",
+          "◯",
+          "ssm・ssmmessages・ec2messages のインタフェースエンドポイント（プライベート DNS を有効にし，443 番ポートで到達できるようにする）と，インスタンスプロファイルの AmazonSSMManagedInstanceCore を用意すれば，閉じた VPC でも Session Manager を使えます。"
+        ],
+        [
+          "D（VPC ピアリングで，インターネットに出…）",
+          "×",
+          "VPC ピアリングは推移的なルーティングができず，ピア先のインターネット接続を経由して外に出ることはできないため要件を満たしません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "閉じた VPC で Session Manager を使うには「インタフェースエンドポイント＋インスタンスプロファイル」。Systems Manager にゲートウェイ型はありません。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ゲートウェイエンドポイントがあるのは S3 と DynamoDB だけで，Systems Manager には使えないため要件を満たしません。"
+    ],
+    [
+      "B",
+      "IGW がないため Elastic IP では通信できず，Session Manager はインバウンドの 22 番ポートも使わないため誤りです。"
+    ],
+    [
+      "C",
+      "ssm・ssmmessages・ec2messages のインタフェースエンドポイント（プライベート DNS を有効にし，443 番ポートで到達できるようにする）と，インスタンスプロファイルの AmazonSSMManagedInstanceCore を用意すれば，閉じた VPC でも Session Manager を使えます。"
+    ],
+    [
+      "D",
+      "VPC ピアリングは推移的なルーティングができず，ピア先のインターネット接続を経由して外に出ることはできないため要件を満たしません。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0038"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html",
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-prerequisites.html"
+    ]
+  }
+}

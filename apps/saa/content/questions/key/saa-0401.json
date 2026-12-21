@@ -1,0 +1,113 @@
+{
+  "id": "saa-0401",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon FSx for Windows File Serverは，SMBプロトコルとActive Directory連携（NTFSのアクセス権限）に対応したフルマネージドのWindowsファイルサーバーです。マルチAZ配置では，2つのAZにアクティブとスタンバイのファイルサーバーが置かれてデータが同期的に複製され，優先側のAZで障害が起きると自動的にスタンバイへフェイルオーバーします。OSやパッチ管理はAWSが行うため，運用負荷も小さくなります。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "SMB",
+          "desc": "Windowsで標準的に使われるファイル共有のプロトコルです。"
+        },
+        {
+          "term": "Active Directory",
+          "desc": "Windows環境でユーザーやコンピューター，アクセス権限を一元管理するMicrosoftのディレクトリサービスです。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Amazon FSx for Windows File Serverは，SMBプロトコルとActive Directory連携（NTFSのアクセス権限）に対応したフルマネージドのWindowsファイルサーバーです。マルチAZ配置では，2つのAZにアクティブとスタンバイのファイルサーバーが置かれてデータが同期的に複製され，優先側のAZで障害が起きると自動的にスタンバイへフェイルオーバーします。OSやパッチ管理はAWSが行うため，運用負荷も小さくなります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/saa/saa-0401.svg",
+      "alt": "図：［AZ-a：FSx（アクティブ）］ →（同期複製）→ ［AZ-c：FSx（スタンバイ）］／Windowsクライアント →（SMB（AD認証））→ FSxのDNS名 →（障害時は自動で）→ スタンバイへフェイルオーバー"
+    },
+    {
+      "t": "table",
+      "head": [
+        "サービス",
+        "プロトコル",
+        "主な用途"
+      ],
+      "rows": [
+        [
+          "FSx for Windows File Server",
+          "SMB",
+          "Windowsのファイル共有・AD連携"
+        ],
+        [
+          "Amazon EFS",
+          "NFS",
+          "Linuxの共有ファイル"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon EFSファイルシステムを作…）",
+          "×",
+          "Amazon EFSはNFSプロトコルのファイルシステムで，WindowsからのSMBアクセスやActive Directoryの権限管理には対応していません。"
+        ],
+        [
+          "B（Windows Server のEC2イ…）",
+          "×",
+          "OSやパッチの管理が必要で，単一のAZに依存するためAZ障害時に自動では継続できません。"
+        ],
+        [
+          "C（Amazon FSx for Windo…）",
+          "◯",
+          "SMBとActive Directoryに対応し，マルチAZ配置で自動フェイルオーバーが可能なマネージドサービスです。"
+        ],
+        [
+          "D（Amazon FSx for Windo…）",
+          "×",
+          "シングルAZ配置ではそのAZの障害時に利用できなくなり，バックアップからの復元には時間と手作業がかかります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「Windows」「SMB」「AD」→ FSx for Windows File Server，AZ障害対策はマルチAZ配置。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Amazon EFSはNFSプロトコルのファイルシステムで，WindowsからのSMBアクセスやActive Directoryの権限管理には対応していません。"
+    ],
+    [
+      "B",
+      "OSやパッチの管理が必要で，単一のAZに依存するためAZ障害時に自動では継続できません。"
+    ],
+    [
+      "C",
+      "SMBとActive Directoryに対応し，マルチAZ配置で自動フェイルオーバーが可能なマネージドサービスです。"
+    ],
+    [
+      "D",
+      "シングルAZ配置ではそのAZの障害時に利用できなくなり，バックアップからの復元には時間と手作業がかかります。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0183"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
+      "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/self-managed-AD.html"
+    ]
+  }
+}

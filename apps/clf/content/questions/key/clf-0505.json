@@ -1,0 +1,85 @@
+{
+  "id": "clf-0505",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon Aurora は MySQL／PostgreSQL 互換のリレーショナルデータベースで，表同士を SQL の JOIN で結合する使い方ができます。AWSのリレーショナルデータベースには，ほかに Amazon RDS（MySQL，PostgreSQL，MariaDB，Oracle，SQL Server，Db2）があります。 DynamoDB（キーバリュー），DocumentDB（ドキュメント），Neptune（グラフ）は，いずれもNoSQLに分類されます。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "JOIN（結合）",
+          "desc": "SQLで，共通の項目（会員IDなど）を手がかりに複数の表をつなげて1つの結果にする操作。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**Amazon Aurora** は MySQL／PostgreSQL 互換の**リレーショナルデータベース**で，表同士を SQL の JOIN で結合する使い方ができます。AWSのリレーショナルデータベースには，ほかに Amazon RDS（MySQL，PostgreSQL，MariaDB，Oracle，SQL Server，Db2）があります。"
+    },
+    {
+      "t": "p",
+      "text": "DynamoDB（キーバリュー），DocumentDB（ドキュメント），Neptune（グラフ）は，いずれも**NoSQL**に分類されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon DynamoDB）",
+          "×",
+          "DynamoDBはNoSQLのキーバリュー型データベースです。"
+        ],
+        [
+          "B（Amazon DocumentDB）",
+          "×",
+          "DocumentDBはNoSQLのドキュメント型データベース（MongoDB互換）です。"
+        ],
+        [
+          "C（Amazon Aurora）",
+          "◯",
+          "AuroraはMySQL／PostgreSQL互換のリレーショナルデータベースです。"
+        ],
+        [
+          "D（Amazon Neptune）",
+          "×",
+          "NeptuneはNoSQLのグラフデータベースです。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "DynamoDBはNoSQLのキーバリュー型データベースです。"
+    ],
+    [
+      "B",
+      "DocumentDBはNoSQLのドキュメント型データベース（MongoDB互換）です。"
+    ],
+    [
+      "C",
+      "AuroraはMySQL／PostgreSQL互換のリレーショナルデータベースです。"
+    ],
+    [
+      "D",
+      "NeptuneはNoSQLのグラフデータベースです。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0206",
+    "clf-0209"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/migrating-databases-to-amazon-aurora/migrating-databases-to-amazon-aurora.html"
+    ]
+  }
+}

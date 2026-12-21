@@ -1,0 +1,17 @@
+{
+  "id": "clf-0414",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "ログと監査（CloudTrail・Config）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS CloudTrail と AWS Config の説明として正しいものはどれですか。（2つ選択）",
+  "choices": [
+    "CloudTrail は，EC2 の CPU 使用率を監視してアラームを出す",
+    "CloudTrail は，誰がいつどの API を呼び出したかを記録する",
+    "AWS Config は，DDoS 攻撃を自動で緩和する",
+    "CloudTrail は，EC2 のソフトウェアの脆弱性をスキャンする",
+    "Config は，リソースの設定の変更履歴を記録し，準拠を評価する"
+  ],
+  "answerCount": 2
+}

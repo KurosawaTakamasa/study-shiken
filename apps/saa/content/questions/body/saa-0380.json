@@ -1,0 +1,16 @@
+{
+  "id": "saa-0380",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "SQS・SNS・EventBridge（EventBridge Scheduler）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある会社では，1台のEC2インスタンス上のcronで，毎日深夜にレポート生成用のLambda関数を呼び出しています。さらに，顧客ごとに異なる日時に1回だけ実行するリマインダー処理も数万件あり，これもこのEC2上で管理しています。このEC2が停止するとすべてのスケジュール処理が止まってしまいます。サーバー管理をなくし，可用性を高めるには，どの方法が最も適切ですか。",
+  "choices": [
+    "EC2インスタンスをAuto Scalingグループ（最小1，最大1）に入れ，停止時に自動で置き換わるようにする",
+    "Amazon SQSの配信遅延を使い，実行したい日時に合わせてメッセージを送信しておく",
+    "EventBridge Scheduler で定期実行と顧客ごとの1回限りのスケジュールを作り，Lambda 関数をターゲットにする",
+    "AWS Step FunctionsのWait状態で，すべての顧客のリマインダー日時まで待機するワークフローを1つ作成する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0470",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "コンテナ（Container Insightsでのボトルネック特定）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業の Amazon ECS on AWS Fargate で稼働する Web サービスで，ときどき応答時間が悪化する問題が発生しています。開発チームは，どのサービスのどのタスク（コンテナ）が CPU やメモリを多く消費しているのか，タスクごとのネットワーク量はどうかを時系列で確認し，ボトルネックを特定したいと考えています。追加のエージェントの構築や管理をできるだけ避けたい場合，最も適切な方法はどれですか。",
+  "choices": [
+    "AWS CloudTrail を有効にし，ECS の API 呼び出し履歴を時系列で分析する。",
+    "CloudWatch Container Insights を有効にし，タスク・コンテナ単位のメトリクスを確認する。",
+    "VPC フローログを有効にし，タスクのネットワークインターフェイスの通信記録を分析する。",
+    "AWS Config を有効にし，ECS のリソース設定の変更履歴を確認する。"
+  ],
+  "answerCount": 1
+}

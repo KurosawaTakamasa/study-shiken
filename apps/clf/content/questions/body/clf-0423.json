@@ -1,0 +1,17 @@
+{
+  "id": "clf-0423",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "ガバナンス（Organizations・Control Tower）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS Control Tower の機能として正しいものはどれですか。（2つ選択）",
+  "choices": [
+    "Account Factory で，決めた設定を適用したアカウントを作成できる",
+    "EC2 インスタンスの OS に既知の脆弱性がないかをスキャンできる",
+    "コントロール（旧ガードレール）を適用し，準拠状況を確認できる",
+    "AWS の SOC レポートや ISO 認証のレポートを提供する",
+    "組織内のすべてのアカウントの利用料金を自動的に割り引く"
+  ],
+  "answerCount": 2
+}

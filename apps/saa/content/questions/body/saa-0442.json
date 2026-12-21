@@ -1,0 +1,16 @@
+{
+  "id": "saa-0442",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "ElastiCache（Memcachedを選ぶ条件）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "あるニュースアグリゲーターは，外部APIから取得したHTMLの断片をキャッシュして応答を高速化したいと考えています。キャッシュするデータは単純なキーと文字列の値だけで，消えても元のAPIから再取得できるため，永続化やレプリケーションは不要です。マルチコアのノードの性能を最大限に活かし，ノードを追加して水平にスケールできるシンプルなキャッシュが求められています。最も適切な選択はどれですか。",
+  "choices": [
+    "Amazon ElastiCache（Redis OSS）でクラスターモードを有効にし，各シャードにレプリカを2台ずつ配置する",
+    "Amazon DynamoDB に TTL を設定してキャッシュとして使用する",
+    "Amazon RDS for MySQL のクエリキャッシュを使用する",
+    "Amazon ElastiCache for Memcached を使用する"
+  ],
+  "answerCount": 1
+}

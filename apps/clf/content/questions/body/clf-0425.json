@@ -1,0 +1,17 @@
+{
+  "id": "clf-0425",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "暗号化と鍵管理",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Web システムで行う次の暗号化のうち，「転送時の暗号化」に当たるものはどれですか。（2つ選択）",
+  "choices": [
+    "EBS ボリュームを AWS KMS の鍵で暗号化する",
+    "ブラウザとロードバランサー（ALB）の間を HTTPS で通信する",
+    "S3 に保存するバックアップファイルを SSE-S3 で暗号化する",
+    "アプリのサーバーから Amazon RDS へ TLS で接続する",
+    "RDS のデータベースのストレージを暗号化する"
+  ],
+  "answerCount": 2
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0533",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "ブロックストレージ（EBS）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，EC2 上で毎日数 TB のログファイルを先頭から順に読んで集計するバッチ処理を実行しています。小さなデータをランダムに読み書きする性能は重要ではなく，大量のデータを連続して読むスループットを，できるだけ低いコストで確保したいです。最も適した EBS ボリュームタイプはどれですか。",
+  "choices": [
+    "プロビジョンド IOPS SSD（io2 Block Express）",
+    "汎用 SSD（gp3）",
+    "コールド HDD（sc1）",
+    "スループット最適化 HDD（st1）"
+  ],
+  "answerCount": 1
+}

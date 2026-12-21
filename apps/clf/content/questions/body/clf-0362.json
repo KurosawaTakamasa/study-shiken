@@ -1,0 +1,16 @@
+{
+  "id": "clf-0362",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "AWS CAF",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業はクラウド活用の検討を始めたばかりです。まず，会社の戦略的な目標に照らして，クラウドで変革できそうな機会を洗い出して優先順位を付け，それぞれを主要な関係者と測定可能なビジネス成果に結びつけようとしています。AWS CAF の変革のフェーズのうち，どれにあたりますか。",
+  "choices": [
+    "調整（Align）",
+    "構想（Envision）",
+    "立ち上げ（Launch）",
+    "拡大（Scale）"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0459",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "分析（OpenSearchによる全文検索）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるオンラインショップは，数百万件の商品情報を Amazon DynamoDB に保存しています。ユーザーが商品名や説明文のキーワードで検索する機能を，現在は DynamoDB の Scan とフィルター式で実装していますが，応答が数秒かかり，部分一致や表記ゆれ（スペルミス）への対応，関連度順の並べ替えもできません。DynamoDB を商品データの主ストアとして使い続けながら，運用の手間を最小にして高速で高機能な検索を実現するにはどうすればよいですか。",
+  "choices": [
+    "商品名をパーティションキーとするグローバルセカンダリインデックス（GSI）を作成し，Query で検索する。",
+    "DynamoDB のデータを Amazon OpenSearch Service に同期し（ゼロETL統合など），検索をそこで処理する。",
+    "DynamoDB Accelerator（DAX）を導入し，Scan の結果をキャッシュする。",
+    "DynamoDB のデータを毎日 Amazon S3 にエクスポートし，Amazon Athena で LIKE 検索を実行する。"
+  ],
+  "answerCount": 1
+}

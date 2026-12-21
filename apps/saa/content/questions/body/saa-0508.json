@@ -1,0 +1,16 @@
+{
+  "id": "saa-0508",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "Lambda・サーバーレス（Step Functions Express）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるIoTプラットフォームでは，センサーから届くデータごとにAWS Step Functionsのワークフローを実行して，検証・変換・保存を行っています。現在はStandardワークフローを使っており，実行回数は1日あたり数千万回，1回の実行は数秒以内に完了します。各処理は冪等に作られており，同じデータが重複して処理されても問題ありません。状態遷移の料金が高額になっていることが課題です。最もコスト効率よく改善する方法はどれですか。",
+  "choices": [
+    "ワークフローのタイプをExpressワークフローに変更する",
+    "Standardワークフローのまま，Map状態を使って処理を並列化する",
+    "ワークフローの代わりにAmazon MQのキューを使って処理を順番に実行する",
+    "Step FunctionsのアクティビティとEC2上のワーカーで処理を実行する"
+  ],
+  "answerCount": 1
+}

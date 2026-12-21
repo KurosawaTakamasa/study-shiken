@@ -1,0 +1,103 @@
+{
+  "id": "clf-0419",
+  "answer": [
+    "B",
+    "C"
+  ],
+  "explanation": "Amazon CloudWatch は，AWS の監視（モニタリング）の中心となるサービスです。主な機能は次のとおりです。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "ダッシュボード",
+          "desc": "複数のグラフや数値を1画面にまとめて表示し，状態をひと目で確認できる画面。"
+        },
+        {
+          "term": "モニタリング",
+          "desc": "システムの状態を継続的に見張り，異常があれば気づけるようにすること。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**Amazon CloudWatch** は，AWS の**監視（モニタリング）**の中心となるサービスです。主な機能は次のとおりです。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**メトリクス**：CPU 使用率などの数値を収集し，**ダッシュボード**でグラフ表示",
+        "**アラーム**：しきい値を超えたら通知や自動アクションを実行",
+        "**CloudWatch Logs**：ログの収集・保存・検索"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS の ISO 認証や SOC レポ…）",
+          "×",
+          "AWS の監査レポートは AWS Artifact で入手します。"
+        ],
+        [
+          "B（EC2 の CPU 使用率などのメトリク…）",
+          "◯",
+          "メトリクスを収集し，ダッシュボードで可視化できます。"
+        ],
+        [
+          "C（アプリケーションやサービスのログを収集・…）",
+          "◯",
+          "CloudWatch Logs でログを収集・保存・検索できます。"
+        ],
+        [
+          "D（EC2 インスタンスの OS にあるソフ…）",
+          "×",
+          "脆弱性スキャンは Amazon Inspector の役割です。"
+        ],
+        [
+          "E（データ暗号化用の暗号鍵を作成・ローテーシ…）",
+          "×",
+          "暗号鍵の作成や管理は AWS KMS の役割です。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "AWS の監査レポートは AWS Artifact で入手します。"
+    ],
+    [
+      "B",
+      "メトリクスを収集し，ダッシュボードで可視化できます。"
+    ],
+    [
+      "C",
+      "CloudWatch Logs でログを収集・保存・検索できます。"
+    ],
+    [
+      "D",
+      "脆弱性スキャンは Amazon Inspector の役割です。"
+    ],
+    [
+      "E",
+      "暗号鍵の作成や管理は AWS KMS の役割です。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0107",
+    "clf-0108"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html",
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html"
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "saa-0358",
+  "answer": [
+    "C"
+  ],
+  "explanation": "CloudTrail の証跡を CloudWatch Logs に送信すると，ログの内容に対して「メトリクスフィルター」を設定できます。userIdentity.type が Root（かつ AWS サービスによるイベントではない）のログに一致するフィルターを作ると，ルートユーザーが使われるたびにメトリクスの値が増えます。このメトリクスに CloudWatch アラームを設定し，アクションとして SNS トピックを指定すれば，数分以内にメールで通知できます。これは CIS AWS Foundations Benchmark でも推奨されている監視方法です（EventBridge のルールで同様の通知を行う方法もあります）。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "メトリクスフィルター",
+          "desc": "CloudWatch Logs のログから特定のパターンに一致する行を数え，メトリクス（数値）に変換する機能です。"
+        },
+        {
+          "term": "ルートユーザー",
+          "desc": "AWS アカウント作成時のメールアドレスでサインインする，すべての権限を持つユーザーです。日常の作業には使わないのが原則です。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "CloudTrail の証跡を CloudWatch Logs に送信すると，ログの内容に対して「メトリクスフィルター」を設定できます。userIdentity.type が Root（かつ AWS サービスによるイベントではない）のログに一致するフィルターを作ると，ルートユーザーが使われるたびにメトリクスの値が増えます。このメトリクスに CloudWatch アラームを設定し，アクションとして SNS トピックを指定すれば，数分以内にメールで通知できます。これは CIS AWS Foundations Benchmark でも推奨されている監視方法です（EventBridge のルールで同様の通知を行う方法もあります）。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "ルートユーザーでサインイン・操作",
+        "CloudTrail",
+        "CloudWatch Logs（メトリクスフィルター：Root）",
+        "CloudWatch アラーム",
+        "SNS",
+        "［メール］セキュリティチーム"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "方法",
+        "検知の速さ",
+        "自動通知"
+      ],
+      "rows": [
+        [
+          "認証情報レポート",
+          "週単位",
+          "×"
+        ],
+        [
+          "Config root-account-mfa-enabled",
+          "-（MFA の有無を評価）",
+          "使用は検知不可"
+        ],
+        [
+          "メトリクスフィルター＋アラーム",
+          "数分以内",
+          "○"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（IAM の認証情報レポートを毎週ダウンロ…）",
+          "×",
+          "週 1 回の確認では「数分以内」の通知にならず，手動作業も必要なため要件を満たしません。"
+        ],
+        [
+          "B（AWS Trusted Advisor …）",
+          "×",
+          "Trusted Advisor はベストプラクティスのチェックで，ルートユーザーの使用をリアルタイムに通知する仕組みではないため要件を満たしません。"
+        ],
+        [
+          "C（CloudTrail のログを Clou…）",
+          "◯",
+          "userIdentity.type が Root のイベントに一致するメトリクスフィルターとアラーム，SNS で，ルートユーザーの使用を自動ですばやく通知できます。"
+        ],
+        [
+          "D（AWS Config マネージドルール …）",
+          "×",
+          "このルールはルートユーザーに MFA が設定されているかを評価するもので，使用されたかどうかは検知できないため要件を満たしません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「特定の API 操作やログを検知して通知」は，CloudTrail → CloudWatch Logs のメトリクスフィルター → アラーム → SNS（または EventBridge）の流れで覚えましょう。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "週 1 回の確認では「数分以内」の通知にならず，手動作業も必要なため要件を満たしません。"
+    ],
+    [
+      "B",
+      "Trusted Advisor はベストプラクティスのチェックで，ルートユーザーの使用をリアルタイムに通知する仕組みではないため要件を満たしません。"
+    ],
+    [
+      "C",
+      "userIdentity.type が Root のイベントに一致するメトリクスフィルターとアラーム，SNS で，ルートユーザーの使用を自動ですばやく通知できます。"
+    ],
+    [
+      "D",
+      "このルールはルートユーザーに MFA が設定されているかを評価するもので，使用されたかどうかは検知できないため要件を満たしません。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0008"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html"
+    ]
+  }
+}

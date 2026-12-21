@@ -1,0 +1,16 @@
+{
+  "id": "clf-0572",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "AWSの支援サービス",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "AWS の導入を検討しているある企業は，AWS の担当者に，自社のシステムを AWS でどう構成すればよいかの技術的な相談をしたいと考えています。AWS 側で，お客様と一緒にクラウドのアーキテクチャ（全体構成）を検討し，技術的な助言をする職種はどれですか。",
+  "choices": [
+    "AWS Trust & Safety チーム",
+    "AWS Marketplace の販売者",
+    "AWS 請求コンシェルジュ",
+    "AWS ソリューションアーキテクト"
+  ],
+  "answerCount": 1
+}

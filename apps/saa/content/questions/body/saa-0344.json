@@ -1,0 +1,16 @@
+{
+  "id": "saa-0344",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "Lambda・サーバーレス（プライベートAPI）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある会社は，人事データを扱う社内 API を Amazon API Gateway と AWS Lambda で構築します。この API は社内の VPC 内のアプリケーションからだけ呼び出せるようにし，インターネットからは一切到達できないようにする必要があります。どの構成が要件を満たしますか。",
+  "choices": [
+    "エッジ最適化 API を作成し，CloudFront の地理的制限で日本からのアクセスだけを許可する",
+    "リージョン API を作成し，AWS WAF の IP セットのルールで社内のパブリック IP アドレスだけを許可する",
+    "リージョン API を作成し，統合先の Lambda 関数を VPC 内のプライベートサブネットに配置する",
+    "プライベート API を作成し，execute-api のインタフェース VPC エンドポイントからのアクセスだけをリソースポリシーで許可する"
+  ],
+  "answerCount": 1
+}

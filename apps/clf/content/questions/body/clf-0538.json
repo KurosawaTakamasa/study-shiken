@@ -1,0 +1,16 @@
+{
+  "id": "clf-0538",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "言語と音声のAI",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWSの言語・音声系のAIサービスと，その入力と出力の組み合わせとして正しいものはどれですか。",
+  "choices": [
+    "Amazon Polly：音声を入力し，文字起こししたテキストを出力する",
+    "Amazon Translate：音声を入力し，別の言語の音声を出力する",
+    "Amazon Transcribe：音声を入力し，テキストを出力する",
+    "Amazon Comprehend：テキストを入力し，読み上げた音声を出力する"
+  ],
+  "answerCount": 1
+}

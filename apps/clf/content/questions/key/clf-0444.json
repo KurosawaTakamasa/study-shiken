@@ -1,0 +1,101 @@
+{
+  "id": "clf-0444",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "IAM Identity Center は，従業員（ワークフォース）のアクセス管理のためのサービスです。 一般の顧客向けのログイン機能は Amazon Cognito，シークレットの管理は AWS Secrets Manager の役割です。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "IDソース",
+          "desc": "IAM Identity Center が，ユーザーやグループの情報をどこから取ってくるかという設定。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**IAM Identity Center** は，従業員（ワークフォース）のアクセス管理のためのサービスです。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "AWS Organizations の複数アカウントへのアクセスを一元管理し，シングルサインオンを提供する",
+        "ユーザーの管理元（IDソース）として，Identity Center 自体のディレクトリ，Active Directory，外部IDプロバイダー（Microsoft Entra ID，Okta など）を選べる"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "一般の顧客向けのログイン機能は Amazon Cognito，シークレットの管理は AWS Secrets Manager の役割です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（複数のAWSアカウントへの従業員のアクセ…）",
+          "◯",
+          "複数アカウントへのアクセスを一元管理するのが中心的な機能です。"
+        ],
+        [
+          "B（自社アプリを使う一般のユーザー向けに，会…）",
+          "×",
+          "アプリの一般ユーザーの会員登録・ログインには Amazon Cognito を使います。"
+        ],
+        [
+          "C（外部のIDプロバイダーや Active …）",
+          "◯",
+          "既存の社内ディレクトリや外部IdPと接続し，そのIDでAWSにサインインできます。"
+        ],
+        [
+          "D（データベースのパスワードを自動的にローテ…）",
+          "×",
+          "パスワードの自動ローテーションは AWS Secrets Manager の機能です。"
+        ],
+        [
+          "E（VPC間の通信を暗号化する）",
+          "×",
+          "通信の暗号化はネットワークや暗号化のサービスの役割で，Identity Center の機能ではありません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "複数アカウントへのアクセスを一元管理するのが中心的な機能です。"
+    ],
+    [
+      "B",
+      "アプリの一般ユーザーの会員登録・ログインには Amazon Cognito を使います。"
+    ],
+    [
+      "C",
+      "既存の社内ディレクトリや外部IdPと接続し，そのIDでAWSにサインインできます。"
+    ],
+    [
+      "D",
+      "パスワードの自動ローテーションは AWS Secrets Manager の機能です。"
+    ],
+    [
+      "E",
+      "通信の暗号化はネットワークや暗号化のサービスの役割で，Identity Center の機能ではありません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0100",
+    "clf-0160"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html"
+    ]
+  }
+}

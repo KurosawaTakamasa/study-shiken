@@ -1,0 +1,105 @@
+{
+  "id": "clf-0529",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "Amazon EFS（Elastic File System）は，Linux 向けのフルマネージドなファイルストレージです。 Windows のファイル共有（SMB）が必要なら Amazon FSx for Windows File Server，起動ディスクには Amazon EBS を使います。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "NFS",
+          "desc": "Network File System の略。主に Linux/UNIX で，ネットワーク越しにファイルを共有するためのプロトコル。"
+        },
+        {
+          "term": "フルマネージド",
+          "desc": "サーバーの管理やパッチ適用などを AWS が代わりに行ってくれるサービスの形態。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**Amazon EFS（Elastic File System）**は，Linux 向けのフルマネージドな**ファイルストレージ**です。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**NFS** プロトコルでマウントし，**複数の EC2 インスタンス（複数AZにまたがってもよい）から同時に**読み書きできます。コンテナ（Amazon ECS など）や AWS Lambda からも使えます。",
+        "ファイルを追加・削除すると**容量が自動で伸び縮み**するため，容量の見積もりや拡張作業が不要で，使った分だけ支払います。"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Windows のファイル共有（SMB）が必要なら Amazon FSx for Windows File Server，起動ディスクには Amazon EBS を使います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（NFS を使い，複数の EC2 インスタ…）",
+          "◯",
+          "EFS は NFS でマウントし，複数のインスタンスから同時にアクセスできる共有ファイルストレージです。"
+        ],
+        [
+          "B（Windows の SMB と AD 連…）",
+          "×",
+          "これは Amazon FSx for Windows File Server の特徴です。EFS は Linux（NFS）向けです。"
+        ],
+        [
+          "C（保存するファイルの量に応じて容量が自動的…）",
+          "◯",
+          "EFS は保存量に応じて容量が自動的に拡張・縮小します。"
+        ],
+        [
+          "D（EC2 インスタンスの起動ディスク（ルー…）",
+          "×",
+          "起動ディスクに使うのはブロックストレージの Amazon EBS です。"
+        ],
+        [
+          "E（1つのインスタンスにしかマウントできず，…）",
+          "×",
+          "EFS は多数のインスタンスで共有するためのサービスです。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "EFS は NFS でマウントし，複数のインスタンスから同時にアクセスできる共有ファイルストレージです。"
+    ],
+    [
+      "B",
+      "これは Amazon FSx for Windows File Server の特徴です。EFS は Linux（NFS）向けです。"
+    ],
+    [
+      "C",
+      "EFS は保存量に応じて容量が自動的に拡張・縮小します。"
+    ],
+    [
+      "D",
+      "起動ディスクに使うのはブロックストレージの Amazon EBS です。"
+    ],
+    [
+      "E",
+      "EFS は多数のインスタンスで共有するためのサービスです。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0232"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html"
+    ]
+  }
+}

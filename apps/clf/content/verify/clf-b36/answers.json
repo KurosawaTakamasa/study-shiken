@@ -1,0 +1,369 @@
+[
+  {
+    "id": "clf-0464",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "プログラムによるアクセスはCLIとSDK。コンソールはGUI、CloudFront・Outpostsはアクセス手段ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0465",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "IaCは同じ構成の再現とテンプレートのバージョン管理・レビューができる。料金は無料にならず、接続やリージョン切り替えは別の設計。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0466",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "オンプレミスのDBとAWSのWebをVPNで連携するBがハイブリッド。AとDはクラウド、Cはオンプレミス。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0467",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "自社所有のデータセンター内だけで仮想化・自動化を使う形はオンプレミス（プライベートクラウド）。クラウドの部分がないのでハイブリッドでもない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0468",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Site-to-Site VPNはインターネット回線上にIPsecトンネルを作り、専用線不要で短期間に用意できる。Bは Direct Connect、Dは Client VPN、Eは Outposts 的な説明。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0469",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Direct Connectのバックアップを低コスト・短期間で用意するならSite-to-Site VPN。2本目のDirect Connectは高く時間がかかる。CloudFront・Outpostsは接続の冗長化ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0470",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "リージョン内の、独立した電源・ネットワークを持つ1つ以上のデータセンターの単位はAZ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0471",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AZを物理的に離すのは障害（火災・停電など）が他のAZに及ばないようにするため。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0472",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "AZ間は高帯域・低レイテンシーの冗長な専用ネットワークで結ばれているため、同期レプリケーションが可能。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0473",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "複数AZのEC2をロードバランサーの背後に置き、RDSはマルチAZにする。同じAZ内の対策ではAZ障害を防げない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0474",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "データ所在の規制と、利用者の近くでの低レイテンシーが複数リージョンの理由。AZ障害には複数AZで足りる、料金は必ず安くならない、IAMはグローバル。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0475",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "リージョン選択の要素はコンプライアンス・レイテンシー・サービスの提供状況・料金。B〜Dは関係ない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0476",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "データ所在の制約がないので、サービスが提供されているリージョンを選ぶ。AZの追加申請・エッジでの実行・サポートによる即時提供はできない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0477",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "レイテンシー・コンプライアンス・提供状況が差にならないので、残る要素の料金を重視する。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0478",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "条件1でRを除外、条件2でPを除外、残るQとSのうち安いQ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0479",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "CloudFrontとGlobal Acceleratorはエッジロケーションを使う。Outpostsはオンプレミス、Direct Connectはロケーション（エッジとは別）、EBSはAZ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0480",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "エッジロケーションはリージョンとは別に世界の多くの都市にあり、リージョンより数が多い。AZ内ではなく、EC2を自由に起動できず、Local Zonesとは別物。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0481",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ローカルストレージの大規模データへの高IOPS・シーケンシャルアクセス（NoSQL・DWH）はストレージ最適化（I・D系）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0482",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "汎用は中程度のWebサーバー、開発・テスト、小〜中規模のDBなどバランス型。インメモリDBはメモリ最適化、GPUは高速コンピューティング、HPCはコンピューティング最適化/HPC系。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0483",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "AMIはOS・アプリなど起動に必要な構成をまとめたテンプレート。Aはインスタンスタイプ、Bはセキュリティグループ、Dはキーペア。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0484",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "カスタムAMIを作って20台起動し、大阪にはAMIをコピーする。ECRはコンテナイメージ用、Batchは設定の複製の手段ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0485",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "イメージの保存はECR、AWS独自のオーケストレーションはECS。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0486",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "コンテナはアプリと依存をまとめて移植しやすく、カーネル共有で軽量・高速に起動する。ゲストOSを含まない、1台で複数動かせる、無料にはならない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0487",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Lambdaの1回の実行時間の上限は15分（900秒）なので2時間の処理は向かない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0488",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "サーバーレスはサーバー管理をAWSが行い、使った分だけ課金。インスタンス管理・手作業の拡張・常時課金は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0489",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Auto Scalingは最小キャパシティより減らさないので2台。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0490",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Auto Scalingは需要に合わせた台数の増減でコストを抑え、異常なインスタンスを置き換える。振り分けはELB、OSのアップグレードや垂直スケールはしない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0491",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "URLのパスによる振り分け（パスベースルーティング）はALB。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0492",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "UDP・超低遅延・毎秒数百万リクエスト・AZごとの固定IP（Elastic IP）はNLB。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0493",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "GWLBはレイヤー3で動き、通信を透過的にファイアウォールなどの仮想アプライアンスへ渡してまとめて拡張する。Aは ALB、Bは CloudFront、Dは Auto Scaling。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0494",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "EC2に自分で置く理由はOSの自由な設定と、RDSが対応しないDBやバージョンを使う必要があること。A・C・DはRDSを選ぶ理由。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0495",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "書き込みも増えて1台の能力が足りないので、DBインスタンスクラスを大きくする（垂直スケール）。リードレプリカは書き込みを受けない、マルチAZのスタンバイは処理しない、Dは種類が変わる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0496",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Auroraのストレージは3つのAZに6つのコピーを持ち、自動で拡張する。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0497",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "自動バックアップが有効なら保持期間内の特定時点に戻すポイントインタイムリカバリ。フェイルオーバー・レプリカの昇格では削除も反映済み。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0498",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "RDSのエンジンはMySQL・PostgreSQL・MariaDB・Oracle・SQL Server・Db2。MongoDB・Cassandra・Neo4jはない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0499",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "リードレプリカは非同期でコピーされ、別リージョンにも作れる。書き込み不可、自動フェイルオーバーはマルチAZの機能、時間差はありうる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0500",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "複数リージョンへの低レイテンシーの読み取りとリージョン障害時の素早い復旧はAurora Global Database。マルチAZは1リージョン内。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0501",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "DynamoDBの項目は主キーで識別され、項目ごとに属性が違ってよい（スキーマレス）。Bはリレーショナル、CはJOIN前提でない、Dはグラフ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0502",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "DynamoDBはオンデマンドモードとグローバルテーブルを持つ。サーバーレスでOS管理なし、DWHではない、全ての列を事前定義しない。",
+    "concerns": []
+  }
+]

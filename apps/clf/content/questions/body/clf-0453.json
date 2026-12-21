@@ -1,0 +1,16 @@
+{
+  "id": "clf-0453",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Webアプリの保護（WAF・Shield）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある会社のWebサイト（Amazon CloudFront で配信）のログイン画面に大量のリクエストが送られ，パスワードを総当たりされています。攻撃元のIPアドレスは次々に変わります。一定時間内のリクエスト数がしきい値を超えたIPアドレスを自動でブロックする方法として，最も適切なものはどれですか。",
+  "choices": [
+    "AWS WAF でレートベースルールを設定する",
+    "セキュリティグループに，攻撃元IPアドレスを拒否するルールを追加する",
+    "Amazon Inspector で定期的にスキャンを実行する",
+    "AWS Trusted Advisor のセキュリティチェックを確認する"
+  ],
+  "answerCount": 1
+}

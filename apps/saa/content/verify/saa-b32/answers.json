@@ -1,0 +1,241 @@
+[
+  {
+    "id": "saa-0333",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 アクセスポイントでアプリごとのポリシーに分け，ネットワークオリジンを VPC に限定できる。データの複製不要。A は複製。B のマルチリージョンアクセスポイントは目的が違い権限の分割にならない。D は危険。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0334",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ALB の HTTPS リスナーの authenticate-cognito アクションで，アプリのコードを変えずに Cognito ユーザープールの認証を前段で行える。A の WAF は利用者の認証をしない。B はクライアント証明書で Cognito ではない。D は SG で利用者認証はできない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0335",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "GetObject はデータイベントで，証跡で S3 データイベント（読み取り）の記録を有効にする必要がある。A のイベント履歴は管理イベントのみ。C は設定変更。D はネットワークのメタデータで誰・どのファイルかは分からない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0336",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "アプリが使う権限はタスクロールに付ける。A のタスク実行ロールは ECR の取得やログ送信など ECS エージェント用。C はアクセスキー（長期）を使い続ける。D は公開しすぎ。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0337",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ログファイルの整合性検証で改ざん・削除を証明し，S3 オブジェクトロック（コンプライアンスモード）でルートを含め保管期間中の削除を防ぐ。A は改ざん証明がない。B は管理者が IAM を変えられる。C は暗号化で改ざん防止にはならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0338",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "dynamodb:LeadingKeys 条件にポリシー変数 ${cognito-identity.amazonaws.com:sub} を使い，パーティションキーが自分の ID の項目だけに限定する。A はスケールしない。B は事後対応。D はキーポリシーで項目単位の制御はできない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0339",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "独自トークンの外部検証とヘッダー（テナント ID）に応じたポリシー返却には，リクエストベースの Lambda オーソライザーが必要。B は Cognito 発行のトークンしか検証できない。C は SigV4 で独自トークンを使えない。D は IP 制限で利用者の認可にならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0340",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "組織の証跡は既存・新規の全アカウントのログを自動で集約できる（B）。ルート OU の SCP で organizations:LeaveOrganization を拒否すれば離脱を防げる（E）。A は個別で手間。C はメンバーの管理者が外せる。D は API ログではない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0341",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "RDS for MySQL ではパラメータグループの require_secure_transport を ON にすると，TLS を使わない接続を DB 側で拒否できる。A は保管時の暗号化。B はポートを変えても暗号化されない。C は NLB と RDS の間が平文のまま。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0342",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "カスタマー管理キーならキーポリシーで制御・無効化・CloudTrail での監査ができる。B の AWS 所有キーは見えず監査も制御もできない。C の AWS マネージドキーはキーポリシーを変更・無効化できない。D は DynamoDB の保管時暗号化は無効にできない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0343",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "REST API の IAM 認可（SigV4）でクロスアカウントを許可するには，API のリソースポリシーと呼び出し側ロールの IAM ポリシーの両方で execute-api:Invoke を許可する。A の API キーは認可の仕組みではなく共有秘密。B はパスワード。D は IP 頼みで不確実。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0344",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "プライベート API はインタフェース VPC エンドポイント（execute-api）経由でのみ到達でき，リソースポリシーで特定のエンドポイントに限定できる。A・B はインターネットから到達可能。C は API 自体は公開のまま。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0345",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "TGW ルートテーブルを用途別に分け，関連付けと伝播で本番・開発の相互経路をなくし，共有サービスとは双方向に通す（分離型のルーティング）。A・D は各 VPC の個別設定で管理しにくい。C はピアリングの数が多く管理しにくい。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0346",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "検査用 VPC に Network Firewall（ドメインの許可リスト・Suricata 互換の IPS ルール）と NAT ゲートウェイを置き，TGW で全 VPC の外向き通信を集約する。A の SG はドメインを扱えない。B の WAF は NAT ゲートウェイに関連付けられない。C は DNS のブロックだけで IPS がない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0347",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ACM は期限が近い証明書について EventBridge にイベント（ACM Certificate Approaching Expiration）を送るので，ルールで SNS に送ればメール通知できる。A：インポートした証明書は自動更新されない。B：インポート証明書は RenewCertificate の対象外。D は自作で手間。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0348",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "データベースアクティビティストリームは DB の操作を KMS で暗号化して Kinesis Data Streams にほぼリアルタイムで送り，DBA が止めたり読んだりできない職務分離を実現する。A は性能分析。C は API 呼び出しで SQL は記録しない。D は DBA が pgAudit の設定を変えられ職務分離にならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0349",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "削除保護でテーブルの誤削除を防ぎ（A），PITR で過去35日以内の任意の時点に復元（E）。B は変更の流れでバックアップではない。C は誤更新も複製される。D は自動削除。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0350",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "EKS Pod Identity でサービスアカウントごとに別の IAM ロールを関連付け，Pod 単位で最小権限にする。A は Pod の IP で分ける条件キーはない。B は長期認証情報。C は手間が大きく同一ノードに置けない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0351",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 のインタフェース VPC エンドポイントは Direct Connect（プライベート VIF）経由でオンプレミスから使え，エンドポイント固有の DNS 名でアクセスする。B のゲートウェイエンドポイントはオンプレミスから使えない。C はインターネットを通る。D はパブリックな経路。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0352",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "閉じた VPC で Session Manager を使うには ssm・ssmmessages・ec2messages のインタフェースエンドポイントと，インスタンスプロファイル（AmazonSSMManagedInstanceCore など）が必要。A のゲートウェイ型は SSM にない。B は SSH 不要・閉域に反する。D は推移的ルーティング不可。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0353",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "SCP はメンバーアカウントのルートユーザーにも効き，aws:PrincipalArn で SecurityAdminRole を除外できる。B はアカウントごとの設定でルートユーザーに効かない。C は管理アカウントには SCP が効かず，メンバーにも影響しない。D は検知だけで防げない。",
+    "concerns": [
+      "saa-0313（b31）とほぼ同じ形（OU の SCP で Deny し SecurityAdminRole を条件で除外）。同じロール名・同じ考え方の問題が並ぶので，どちらかの場面か問い方を変えたい"
+    ]
+  },
+  {
+    "id": "saa-0354",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "WAF のマネージドルール（SQL データベース）を API のステージに関連付けて SQL インジェクションを防ぎ（C），使用量プランで API キーごとにスロットリングとクォータ（E）。A：API Gateway に SG は付けられない。B は全取引先を一律に制限してしまう。D は過剰なリクエストの対策にならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0355",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "クロスアカウントの Lambda 呼び出しは，関数のリソースベースポリシーで AppRole を許可し，AppRole の IAM ポリシーでも許可する。A は長期認証情報。C はリソースポリシーがないと拒否。D は誰でも呼べる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0356",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "RCP（リソースコントロールポリシー）は組織内のリソースに対する最大の権限を決め，バケットポリシーの内容にかかわらず組織外のプリンシパルのアクセスを拒否できる。B の SCP は組織内のプリンシパルにしか効かない。C・D は検知だけ。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0357",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "CloudFront の地理的制限（許可リスト）で日本以外に 403 を返せる。A は DNS で迂回でき，エラーも返らない。C は CloudFront 経由では利用者の IP にならない。D は国で制限する機能ではない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0358",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "CloudTrail のログを CloudWatch Logs に送り，ルートユーザーの利用のメトリクスフィルターとアラームから SNS でメールする（CIS の定番の構成）。A・B は数分以内の通知にならない。D は MFA の設定の評価で利用の検知ではない。",
+    "concerns": []
+  }
+]

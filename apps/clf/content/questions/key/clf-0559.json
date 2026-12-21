@@ -1,0 +1,95 @@
+{
+  "id": "clf-0559",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Basic はすべての AWS アカウントに最初から付いている無料のサポートプランです。技術的な質問のケース（問い合わせ）は作れませんが，アカウントと請求に関する質問には1対1で回答してもらえます。 ※2027年1月1日に Developer／Business／Enterprise On-Ramp の各プランが終了し，Business Support+・Enterprise Support・Unified Operations に再編されます（Basic は継続）。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "サポートプラン",
+          "desc": "AWS に問い合わせできる範囲や速さを決める契約の種類。無料の Basic から上位の有料プランまである。"
+        },
+        {
+          "term": "請求（Billing）",
+          "desc": "AWS の利用料金の計算や支払いのこと。請求書の内容や支払い方法についての質問も含む。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**Basic** はすべての AWS アカウントに最初から付いている**無料**のサポートプランです。技術的な質問のケース（問い合わせ）は作れませんが，**アカウントと請求に関する質問には1対1で回答**してもらえます。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Basic に含まれるもの：アカウントと請求のサポート，AWS re:Post，ドキュメント・ホワイトペーパー，AWS Health Dashboard，Trusted Advisor のコアチェック",
+        "技術サポートケースが必要になったら，有料プランを検討します。"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "※2027年1月1日に Developer／Business／Enterprise On-Ramp の各プランが終了し，Business Support+・Enterprise Support・Unified Operations に再編されます（Basic は継続）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Business Support+）",
+          "×",
+          "24時間365日の技術サポートなどが付く有料プランです。「費用をかけたくない」という要件に合いません。"
+        ],
+        [
+          "B（Enterprise Support）",
+          "×",
+          "専任の TAM が付く大企業向けの有料プランです。学習用には過剰です。"
+        ],
+        [
+          "C（Basic）",
+          "◯",
+          "無料で，アカウントと請求の質問に1対1で答えてもらえます。技術ケースが不要なら十分です。"
+        ],
+        [
+          "D（Unified Operations）",
+          "×",
+          "ミッションクリティカルなシステム向けの最上位プランで，学習用には過剰です。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "24時間365日の技術サポートなどが付く有料プランです。「費用をかけたくない」という要件に合いません。"
+    ],
+    [
+      "B",
+      "専任の TAM が付く大企業向けの有料プランです。学習用には過剰です。"
+    ],
+    [
+      "C",
+      "無料で，アカウントと請求の質問に1対1で答えてもらえます。技術ケースが不要なら十分です。"
+    ],
+    [
+      "D",
+      "ミッションクリティカルなシステム向けの最上位プランで，学習用には過剰です。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0296"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+      "https://aws.amazon.com/premiumsupport/plans/"
+    ]
+  }
+}

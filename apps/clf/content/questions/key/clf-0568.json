@@ -1,0 +1,89 @@
+{
+  "id": "clf-0568",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS Health Dashboard では，AWS サービス全体の稼働状況（サービスの状態）と，自分のアカウントのリソースに影響するイベント（障害，予定メンテナンス，インスタンスの停止予定など）を確認できます。すべてのお客様が追加料金なしで利用できます。 ※以前は Personal Health Dashboard と呼ばれていました。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "予定メンテナンス",
+          "desc": "AWS が前もって計画している保守作業。インスタンスの再起動や停止が必要になることがある。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**AWS Health Dashboard** では，AWS サービス全体の稼働状況（サービスの状態）と，**自分のアカウントのリソースに影響するイベント**（障害，予定メンテナンス，インスタンスの停止予定など）を確認できます。すべてのお客様が追加料金なしで利用できます。"
+    },
+    {
+      "t": "p",
+      "text": "※以前は Personal Health Dashboard と呼ばれていました。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/clf/clf-0568.svg",
+      "alt": "図：確認したい情報の例，【障害】アジアパシフィック（東京）リージョン，一部の API でエラー率が上昇しています，【予定メンテナンス】自社の EC2 インスタンス 1台，基盤ハードウェアの保守のため，2週間後に停止予定"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Trusted Advisor）",
+          "×",
+          "Trusted Advisor は自社の設定をベストプラクティスに照らして点検するもので，AWS 側の障害情報は表示しません。"
+        ],
+        [
+          "B（AWS re:Post）",
+          "×",
+          "re:Post はコミュニティの Q&A で，自社アカウントのイベント情報は分かりません。"
+        ],
+        [
+          "C（AWS Marketplace）",
+          "×",
+          "Marketplace はサードパーティのソフトウェアを探して購入するカタログです。"
+        ],
+        [
+          "D（AWS Health Dashboard）",
+          "◯",
+          "AWS 側の障害や，自分のアカウントに影響する予定メンテナンスを確認できる画面です。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Trusted Advisor は自社の設定をベストプラクティスに照らして点検するもので，AWS 側の障害情報は表示しません。"
+    ],
+    [
+      "B",
+      "re:Post はコミュニティの Q&A で，自社アカウントのイベント情報は分かりません。"
+    ],
+    [
+      "C",
+      "Marketplace はサードパーティのソフトウェアを探して購入するカタログです。"
+    ],
+    [
+      "D",
+      "AWS 側の障害や，自分のアカウントに影響する予定メンテナンスを確認できる画面です。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0300"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html",
+      "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0565",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "Trusted Advisor",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，イベントに備えて Amazon EC2 インスタンスを大量に起動する予定です。アカウントのリソース数が，サービスの上限（クォータ）に近づいていないかを追加費用なしで確認したいと考えています。Basic サポートプランでも利用できる方法はどれですか。",
+  "choices": [
+    "AWS Health API で，アカウントの上限値を取得する",
+    "AWS re:Post に，自社アカウントの上限値を質問する",
+    "Trusted Advisor のサービスクォータのチェックを確認する",
+    "AWS Trust & Safety チームに上限の確認を依頼する"
+  ],
+  "answerCount": 1
+}

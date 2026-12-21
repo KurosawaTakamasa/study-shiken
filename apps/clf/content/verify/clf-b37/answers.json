@@ -1,0 +1,366 @@
+[
+  {
+    "id": "clf-0503",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "DynamoDBの読み取りをマイクロ秒にし、コードをほとんど変えずに使えるのはDAX。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0504",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "セッション情報をサブミリ秒で共有するインメモリのキャッシュはElastiCache。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0505",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Auroraはリレーショナル（MySQL/PostgreSQL互換）。DynamoDBはキー値、DocumentDBはドキュメント、Neptuneはグラフ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0506",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "過去5年分を地域別・月別に集計するのがOLAP。ほかは1件ずつのOLTP。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0507",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "送信先とターゲットの組はルートテーブル。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0508",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "サブネットの境界はネットワークACL、インスタンス（ENI）の周りはセキュリティグループ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0509",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "IGWはVPCに1つアタッチし双方向の通信を通す。NATゲートウェイはプライベートサブネットから外への通信だけ。Bはサブネットごとではない、Cは外からの接続を通さない、EはDirect Connect。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0510",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "S3用のゲートウェイ型VPCエンドポイントならインターネットに出ずS3に送れ、NATの処理量・料金も減る。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0511",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "他アカウントのサービスだけにプライベートに接続しVPC全体はつながないのがPrivateLink。ピアリングはVPC全体、NATはインターネット経由。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0512",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ピアリングは推移的でない（AとCはBを経由できない）。別アカウント・別リージョンとも作れる。CIDRの重複は不可、IGWは経由しない、本数は1本に限らない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0513",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Route 53はドメインの登録とDNSの名前解決。Aは CloudFront、Cは WAF、Eは Direct Connect。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0514",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "遅延が最も小さいリージョンへ案内するのはレイテンシーベースのルーティング。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0515",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "10%と90%のように比率で振り分けるのは加重ルーティング。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0516",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "利用者の国・大陸で必ず決まった宛先へ案内するのは位置情報ルーティング（レイテンシーでは国が決まらない）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0517",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Global Acceleratorはキャッシュせず、TCP・UDPを最適なエンドポイントへ届ける。キャッシュはCloudFrontの役割、CloudFrontはUDPゲームの高速化ではない、専用線でもない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0518",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Site-to-Site VPNのオンプレミス側はカスタマーゲートウェイ、VPC側は仮想プライベートゲートウェイ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0519",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "API Gatewayはスロットリングでバックエンドを守り、WebSocket APIを作れる。Bは Route 53、Cは Direct Connect、Eは Systems Manager。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0520",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ブロック＝EBS、ファイル＝EFS、オブジェクト＝S3。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0521",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "耐久性はデータが失われない確率。Aは可用性。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0522",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "S3はバケットにオブジェクトとして保存しHTTPS APIで読み書き、容量は事実上無制限で使った分の課金。起動ディスク・事前確保・NFSマウントは誤り。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0523",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "アクセスは少ないがすぐ表示が必要、作り直せるデータなのでOne Zone-IAが最安。Standard-IAより安く、Deep Archiveはすぐ取り出せない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0524",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "年1〜2回・通常は数時間でよいが緊急時は数分（迅速取り出し1〜5分）が要るのでGlacier Flexible Retrieval。Deep Archiveは迅速取り出しがなく最短でも数時間。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0525",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "誤った上書き・削除から以前の版に戻すのはS3バージョニング。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0526",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "新しいオブジェクトを別リージョンのバケットへ自動で複製するのはクロスリージョンレプリケーション。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0527",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "EBSは停止・再起動してもデータを保持し、特定のAZに作って同じAZのインスタンスに付ける。別AZからの同時マウント不可、停止で消えるのはインスタンスストア、リージョン間の自動複製はない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0528",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "EBSはAZをまたいで付け替えられないので、スナップショットからAZ cに新しいボリュームを作る。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0529",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "EFSはNFSで複数インスタンス・複数AZから同時にマウントでき、容量は自動で増減する。BはFSx for Windows、起動ディスクにはならない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0530",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "今のバックアップソフトのまま物理テープを置き換えるのはTape Gateway（仮想テープライブラリ）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0531",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "NFS・SMBで書いたファイルをS3のオブジェクトとして保存し、S3から直接読めるのはS3 File Gateway。Volume GatewayはiSCSIのブロック。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0532",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS Backupは複数サービスのバックアップを一元管理し、バックアッププランでスケジュール・保持期間を自動化する。AはElastic Disaster Recovery、CはS3ライフサイクル、EはTape Gateway。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0533",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "毎日大量のデータを順に読むスループット重視・低コストならスループット最適化HDD（st1）。sc1はさらに安いがアクセスの少ないデータ向け、SSDは小さなランダムI/O向けで高い。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0534",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "頻繁なアクセスで取り出し料金がないのはS3 Standard。IA・Glacier系は取り出し料金がかかる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0535",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ONTAPのスナップショット・SnapMirrorとNFS/SMBの両方を使い続けるならFSx for NetApp ONTAP。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0536",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Rekognition・Translateは事前学習済みでAPIを呼ぶだけで使えるAIサービス。EMR・Glueは分析/ETL、SageMaker AIは自分でモデルを作る基盤。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0537",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "Rekognitionは顔の比較と不適切なコンテンツの検出ができる。Aは Transcribe、Bは Textract、Dは Comprehend。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0538",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Transcribeは音声→テキスト。Pollyはテキスト→音声、Translateはテキスト→テキスト、Comprehendはテキストの分析。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0539",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "受信サーバー不要でストリームを数分以内にS3へ配信し、Parquetに形式変換できるのはAmazon Data Firehose。Athenaはクエリ、Quick Sightは可視化、Data Exchangeは外部データの取得。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0540",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "①映像の物体・シーンの検出はRekognition（Videoも可）、②音声から字幕用テキストはTranscribe。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0541",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "SNSで3つのSQSキューにファンアウトすれば、各システムが止まっても注文はキューに残り、自分のペースで処理できる。",
+    "concerns": []
+  }
+]

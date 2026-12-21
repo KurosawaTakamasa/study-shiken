@@ -1,0 +1,16 @@
+{
+  "id": "saa-0502",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "RDS・Aurora（Aurora Serverlessの活用）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業の社内レポートアプリケーションは，Amazon Aurora MySQLのプロビジョニング済みDBインスタンス（db.r6g.2xlarge）を使っています。利用は1日に数回，予測できないタイミングで短時間集中し，夜間と週末はほぼアイドル状態で，平均CPU使用率は5%程度です。容量の管理を自分たちで行わずにコストを最小化したいと考えています。長時間アイドルの後の最初のアクセスで，多少の再開待ちが発生することは許容されます。最も適切な方法はどれですか。",
+  "choices": [
+    "Aurora Serverlessに移行し，最小容量を0 ACUに設定して自動一時停止を有効にする",
+    "Auroraレプリカを追加し，レポートの読み取りクエリをレプリカに分散させる",
+    "DBインスタンスクラスをバースト可能なdb.t4g.mediumに変更し，24時間稼働させる",
+    "Amazon RDS Proxyを導入して接続をプールし，DBインスタンスの負荷を下げる"
+  ],
+  "answerCount": 1
+}

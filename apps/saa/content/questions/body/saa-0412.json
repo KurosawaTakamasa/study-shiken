@@ -1,0 +1,16 @@
+{
+  "id": "saa-0412",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "VPC接続（VPN・DX・TGW・PrivateLink）（PrivateLinkの複数AZ構成）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある SaaS 事業者は，自社の VPC で提供する API を AWS PrivateLink のエンドポイントサービスとして顧客に公開しています。現在，サービス側の Network Load Balancer（NLB）は1つの AZ のサブネットだけに配置されており，顧客側のインターフェース VPC エンドポイントも1つのサブネットだけに作成されています。先日の AZ 障害でサービスが利用できなくなったため，AZ 障害時にも顧客がプライベートに API を使い続けられるようにしたいと考えています。最も適切な対策はどれですか。",
+  "choices": [
+    "NLB を Application Load Balancer に置き換え，エンドポイントサービスを作り直す",
+    "NLB を複数 AZ のサブネットに配置して各 AZ にターゲットを置き，顧客側のエンドポイントも複数 AZ に作ってもらう",
+    "顧客との接続を VPC ピアリングに切り替え，顧客の VPC から API の EC2 に直接アクセスさせる",
+    "インターフェース VPC エンドポイントを同じサブネットにもう1つ作成し，顧客側で2つのエンドポイントを使い分けてもらう"
+  ],
+  "answerCount": 1
+}

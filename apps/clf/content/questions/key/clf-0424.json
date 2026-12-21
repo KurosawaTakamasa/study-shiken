@@ -1,0 +1,113 @@
+{
+  "id": "clf-0424",
+  "answer": [
+    "A"
+  ],
+  "explanation": "PCI DSS（Payment Card Industry Data Security Standard）は，クレジットカードの会員データを保存・処理・伝送する事業者が守るべき，カード業界のセキュリティ基準です。 AWS は PCI DSS のサービスプロバイダーとして評価を受けており，その準拠証明書（AOC）は AWS Artifact で入手できます。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "会員データ",
+          "desc": "クレジットカード番号や有効期限，カード所有者の名前など，カードに関する情報。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**PCI DSS（Payment Card Industry Data Security Standard）**は，クレジットカードの会員データを**保存・処理・伝送**する事業者が守るべき，カード業界のセキュリティ基準です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名称",
+        "分野・地域"
+      ],
+      "rows": [
+        [
+          "PCI DSS",
+          "クレジットカード業界"
+        ],
+        [
+          "HIPAA",
+          "米国の医療情報"
+        ],
+        [
+          "GDPR",
+          "EU の個人データ保護"
+        ],
+        [
+          "ISO/IEC 27001",
+          "情報セキュリティ管理の国際規格（業界を問わない）"
+        ],
+        [
+          "SOC 1/2/3",
+          "内部統制に関する外部監査の報告書"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "AWS は PCI DSS のサービスプロバイダーとして評価を受けており，その準拠証明書（AOC）は AWS Artifact で入手できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（PCI DSS）",
+          "◯",
+          "クレジットカード会員データを扱う事業者向けのカード業界の基準です。"
+        ],
+        [
+          "B（HIPAA）",
+          "×",
+          "HIPAA は米国の医療情報の保護に関する法律です。"
+        ],
+        [
+          "C（GDPR）",
+          "×",
+          "GDPR は EU の個人データ保護に関する規則です。"
+        ],
+        [
+          "D（ISO/IEC 27001）",
+          "×",
+          "ISO/IEC 27001 は業界を問わない情報セキュリティ管理の国際規格で，カード業界専用の基準ではありません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "クレジットカード会員データを扱う事業者向けのカード業界の基準です。"
+    ],
+    [
+      "B",
+      "HIPAA は米国の医療情報の保護に関する法律です。"
+    ],
+    [
+      "C",
+      "GDPR は EU の個人データ保護に関する規則です。"
+    ],
+    [
+      "D",
+      "ISO/IEC 27001 は業界を問わない情報セキュリティ管理の国際規格で，カード業界専用の基準ではありません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0138"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/whitepapers/latest/introduction-aws-security/compliance.html",
+      "https://aws.amazon.com/blogs/security/welcome-to-the-aws-security-blog/"
+    ]
+  }
+}

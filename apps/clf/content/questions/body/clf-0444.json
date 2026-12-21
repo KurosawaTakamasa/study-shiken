@@ -1,0 +1,17 @@
+{
+  "id": "clf-0444",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "フェデレーションとIdentity Center",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS IAM Identity Center の説明として正しいものはどれですか。（2つ選択）",
+  "choices": [
+    "複数のAWSアカウントへの従業員のアクセスを，一か所でまとめて管理できる",
+    "自社アプリを使う一般のユーザー向けに，会員登録画面を提供するのが主な用途である",
+    "外部のIDプロバイダーや Active Directory と接続できる",
+    "データベースのパスワードを自動的にローテーションする",
+    "VPC間の通信を暗号化する"
+  ],
+  "answerCount": 2
+}

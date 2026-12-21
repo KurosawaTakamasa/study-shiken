@@ -1,0 +1,89 @@
+{
+  "id": "clf-0491",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Application Load Balancer（ALB）は，OSI参照モデルのレイヤー7（アプリケーション層）で動作し，HTTP/HTTPSリクエストの中身を見て振り分け先を決められます。URLのパス（/api/ など）やホスト名に基づくパスベース／ホストベースのルーティングができるのが特徴です。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "OSI参照モデル",
+          "desc": "通信の仕組みを7つの層（レイヤー）に分けて整理したモデル。レイヤー7はアプリケーション層（HTTPなど），レイヤー4はトランスポート層（TCP/UDP）。"
+        },
+        {
+          "term": "ルーティング",
+          "desc": "通信やリクエストを，どこへ届けるか決めて送ること。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**Application Load Balancer（ALB）**は，OSI参照モデルの**レイヤー7（アプリケーション層）**で動作し，HTTP/HTTPSリクエストの中身を見て振り分け先を決められます。URLのパス（/api/ など）やホスト名に基づく**パスベース／ホストベースのルーティング**ができるのが特徴です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/clf/clf-0491.svg",
+      "alt": "図：利用者，（HTTPS），？，API用サーバー群，画像配信用サーバー群，/api/*，/images/*"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Network Load Balancer）",
+          "×",
+          "NLBはレイヤー4（TCP/UDPなど）で動作し，URLのパスを見て振り分けることはできません。"
+        ],
+        [
+          "B（Gateway Load Balancer）",
+          "×",
+          "GWLBはファイアウォールなどの仮想アプライアンスにトラフィックを通すためのものです。"
+        ],
+        [
+          "C（Application Load Bal…）",
+          "◯",
+          "HTTP/HTTPSの内容（URLのパスなど）に基づいて振り分けられるレイヤー7のロードバランサーです。"
+        ],
+        [
+          "D（Amazon EC2 Auto Scal…）",
+          "×",
+          "EC2 Auto Scaling はインスタンスの台数を増減するサービスで，ロードバランサーではありません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "NLBはレイヤー4（TCP/UDPなど）で動作し，URLのパスを見て振り分けることはできません。"
+    ],
+    [
+      "B",
+      "GWLBはファイアウォールなどの仮想アプライアンスにトラフィックを通すためのものです。"
+    ],
+    [
+      "C",
+      "HTTP/HTTPSの内容（URLのパスなど）に基づいて振り分けられるレイヤー7のロードバランサーです。"
+    ],
+    [
+      "D",
+      "EC2 Auto Scaling はインスタンスの台数を増減するサービスで，ロードバランサーではありません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0205"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+    ]
+  }
+}

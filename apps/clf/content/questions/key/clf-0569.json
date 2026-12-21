@@ -1,0 +1,94 @@
+{
+  "id": "clf-0569",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS Health のイベントは，すべてのお客様が追加料金なしで Amazon EventBridge から受け取れます。EventBridge のルールでイベントを受け取り，Amazon SNS でメール通知したり，AWS Lambda で自動処理を起動したりできます。 プログラムからイベントを一覧・照会する AWS Health API は Business Support+ 以上が必要ですが，EventBridge 連携はプランに関係なく使えます。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "Amazon EventBridge",
+          "desc": "AWS のサービスなどで起きた「出来事（イベント）」を受け取り，条件に合えば別のサービスを動かす仕組み。"
+        },
+        {
+          "term": "Amazon SNS",
+          "desc": "メールなどで通知を一斉に送るサービス。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "AWS Health のイベントは，**すべてのお客様が追加料金なしで Amazon EventBridge から受け取れます**。EventBridge のルールでイベントを受け取り，Amazon SNS でメール通知したり，AWS Lambda で自動処理を起動したりできます。"
+    },
+    {
+      "t": "p",
+      "text": "プログラムからイベントを一覧・照会する AWS Health API は Business Support+ 以上が必要ですが，EventBridge 連携はプランに関係なく使えます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/clf/clf-0569.svg",
+      "alt": "図：AWS Health，？，担当者へメール通知，対応用の処理を自動起動"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Trusted Advisor …）",
+          "×",
+          "Trusted Advisor は設定の点検ツールで，AWS Health のイベントを自動で通知する仕組みではありません。"
+        ],
+        [
+          "B（EventBridge で Health…）",
+          "◯",
+          "EventBridge で受け取ったイベントを SNS や Lambda に渡せば，通知と自動処理ができます。"
+        ],
+        [
+          "C（AWS re:Post の質問を定期的に…）",
+          "×",
+          "re:Post はコミュニティの Q&A で，自社アカウントのイベントは届きません。"
+        ],
+        [
+          "D（Business Support+ を契…）",
+          "×",
+          "Business Support+ には TAM は付きません。また，人手の転送では自動化になりません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Trusted Advisor は設定の点検ツールで，AWS Health のイベントを自動で通知する仕組みではありません。"
+    ],
+    [
+      "B",
+      "EventBridge で受け取ったイベントを SNS や Lambda に渡せば，通知と自動処理ができます。"
+    ],
+    [
+      "C",
+      "re:Post はコミュニティの Q&A で，自社アカウントのイベントは届きません。"
+    ],
+    [
+      "D",
+      "Business Support+ には TAM は付きません。また，人手の転送では自動化になりません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0300",
+    "clf-0238"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
+      "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html"
+    ]
+  }
+}

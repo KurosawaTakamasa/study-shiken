@@ -1,0 +1,128 @@
+{
+  "id": "saa-0517",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Global Acceleratorは，固定のエニーキャストIPアドレスを提供し，TCP/UDPの通信をAWSのネットワーク経由で最適なエンドポイントへ届けるサービスです。キャッシュ機能はなく，時間ごとの固定料金とデータ転送の追加料金がかかります。一方，CloudFrontはHTTP/HTTPSのコンテンツをエッジロケーションでキャッシュして配信します。キャッシュできるコンテンツが多いWebサイトでは，CloudFrontに置き換えるとエッジから応答できるため，オリジンの負荷が減り，読者への応答も速くなります。固定IPや独自プロトコルが不要なら，CloudFrontの方がこの用途に適しています。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "AWS Global Accelerator",
+          "desc": "2つの固定IPアドレスを入口に，利用者の通信をAWSのグローバルネットワーク経由で最適なリージョンのエンドポイントへ届けるサービスです。"
+        },
+        {
+          "term": "エニーキャスト",
+          "desc": "同じIPアドレスを世界中の複数の拠点から提供し，利用者を最も近い拠点に接続させる方式です。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Global Acceleratorは，固定のエニーキャストIPアドレスを提供し，TCP/UDPの通信をAWSのネットワーク経由で最適なエンドポイントへ届けるサービスです。キャッシュ機能はなく，時間ごとの固定料金とデータ転送の追加料金がかかります。一方，CloudFrontはHTTP/HTTPSのコンテンツをエッジロケーションでキャッシュして配信します。キャッシュできるコンテンツが多いWebサイトでは，CloudFrontに置き換えるとエッジから応答できるため，オリジンの負荷が減り，読者への応答も速くなります。固定IPや独自プロトコルが不要なら，CloudFrontの方がこの用途に適しています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "観点",
+        "Global Accelerator",
+        "CloudFront"
+      ],
+      "rows": [
+        [
+          "対象プロトコル",
+          "TCP / UDP",
+          "HTTP / HTTPS（WebSocket含む）"
+        ],
+        [
+          "キャッシュ",
+          "なし",
+          "エッジでキャッシュ"
+        ],
+        [
+          "固定IP（エニーキャスト）",
+          "あり",
+          "なし（DNS名）"
+        ],
+        [
+          "向いている用途",
+          "ゲーム・IoT・固定IPが必要な通信",
+          "Webサイト・画像・動画配信"
+        ]
+      ]
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "世界中の読者",
+        "CloudFront エッジのキャッシュで応答",
+        "［ミス時のみ］ALB",
+        "EC2"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Global Acceleratorのエ…）",
+          "×",
+          "リージョンとインスタンスを増やすと，インフラのコストが大幅に増えます。"
+        ],
+        [
+          "B（Global Acceleratorをや…）",
+          "×",
+          "Route 53の設定だけでは，遠方の読者は遠いリージョンへ直接アクセスすることになり，配信性能が下がります。"
+        ],
+        [
+          "C（Global Acceleratorはそ…）",
+          "×",
+          "Global Acceleratorの料金は残り，ElastiCacheの料金も追加されます。読者に近い場所でのキャッシュにもなりません。"
+        ],
+        [
+          "D（Global Acceleratorを，…）",
+          "◯",
+          "エッジでのキャッシュにより，性能を保ちながらGlobal Acceleratorの料金とオリジンの負荷を削減できます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「HTTPでキャッシュできるコンテンツ」→CloudFront，「固定IP・TCP/UDP・キャッシュ不可」→Global Accelerator，と用途で使い分けます。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "リージョンとインスタンスを増やすと，インフラのコストが大幅に増えます。"
+    ],
+    [
+      "B",
+      "Route 53の設定だけでは，遠方の読者は遠いリージョンへ直接アクセスすることになり，配信性能が下がります。"
+    ],
+    [
+      "C",
+      "Global Acceleratorの料金は残り，ElastiCacheの料金も追加されます。読者に近い場所でのキャッシュにもなりません。"
+    ],
+    [
+      "D",
+      "エッジでのキャッシュにより，性能を保ちながらGlobal Acceleratorの料金とオリジンの負荷を削減できます。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0158",
+    "saa-0213"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/global-accelerator/latest/dg/about-accelerators.eip-accelerator.html",
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html"
+    ]
+  }
+}

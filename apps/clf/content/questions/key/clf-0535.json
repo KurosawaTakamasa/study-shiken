@@ -1,0 +1,92 @@
+{
+  "id": "clf-0535",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon FSx は，よく使われているファイルシステムを AWS 上でフルマネージドに提供するサービス群です。用途に合わせて次のような種類があります。 この問題は「NetApp ONTAP を使っている」「NFS と SMB の両方」「SnapMirror などの ONTAP の機能を使い続けたい」ので，FSx for NetApp ONTAP が最適です。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "プロトコル",
+          "desc": "コンピュータ同士が通信するときの約束事（手順や形式）。NFS や SMB はファイル共有用のプロトコル。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**Amazon FSx** は，よく使われているファイルシステムを AWS 上でフルマネージドに提供するサービス群です。用途に合わせて次のような種類があります。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**FSx for Windows File Server**：Windows（SMB，Active Directory）向け",
+        "**FSx for Lustre**：HPC・機械学習向けの高性能並列ファイルシステム",
+        "**FSx for NetApp ONTAP**：NetApp 社のストレージ OS「ONTAP」の機能をそのまま使える。NFS・SMB・iSCSI など複数のプロトコルに対応",
+        "**FSx for OpenZFS**：オープンソースの ZFS ファイルシステム向け"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "この問題は「NetApp ONTAP を使っている」「NFS と SMB の両方」「SnapMirror などの ONTAP の機能を使い続けたい」ので，**FSx for NetApp ONTAP** が最適です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon EFS）",
+          "×",
+          "EFS は Linux 向け（NFS）のファイルストレージで，Windows の SMB にも ONTAP の機能にも対応していません。"
+        ],
+        [
+          "B（Amazon FSx for NetAp…）",
+          "◯",
+          "ONTAP の機能をそのまま使え，NFS と SMB の両方から同じデータにアクセスできます。"
+        ],
+        [
+          "C（Amazon FSx for Lustre）",
+          "×",
+          "HPC や機械学習向けの高性能ファイルシステムで，SMB での共有や ONTAP の機能は提供しません。"
+        ],
+        [
+          "D（Amazon EBS（プロビジョンド I…）",
+          "×",
+          "1つの AZ 内の EC2 にアタッチするブロックストレージで，NFS や SMB のファイル共有や ONTAP の機能は提供しません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "EFS は Linux 向け（NFS）のファイルストレージで，Windows の SMB にも ONTAP の機能にも対応していません。"
+    ],
+    [
+      "B",
+      "ONTAP の機能をそのまま使え，NFS と SMB の両方から同じデータにアクセスできます。"
+    ],
+    [
+      "C",
+      "HPC や機械学習向けの高性能ファイルシステムで，SMB での共有や ONTAP の機能は提供しません。"
+    ],
+    [
+      "D",
+      "1つの AZ 内の EC2 にアタッチするブロックストレージで，NFS や SMB のファイル共有や ONTAP の機能は提供しません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0233"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+    ]
+  }
+}

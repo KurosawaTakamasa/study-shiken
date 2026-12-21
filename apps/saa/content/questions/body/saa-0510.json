@@ -1,0 +1,16 @@
+{
+  "id": "saa-0510",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "Lambda・サーバーレス（Lambdaメモリ設定の最適化）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，画像のサムネイルを生成するCPU負荷の高いAWS Lambda関数（x86_64）を運用しています。AWS Lambda Power Tuningでメモリ設定ごとの平均実行時間を測定したところ，結果は次のとおりでした。512MB：8秒，1,024MB：4秒，2,048MB：1.5秒，4,096MB：1.2秒。呼び出し回数はどの設定でも同じです。1回あたりの実行料金（GB秒）が最も安くなるメモリ設定はどれですか。",
+  "choices": [
+    "512MB（現在の設定のまま）",
+    "1,024MB",
+    "2,048MB",
+    "4,096MB"
+  ],
+  "answerCount": 1
+}

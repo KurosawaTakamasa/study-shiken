@@ -1,0 +1,16 @@
+{
+  "id": "clf-0463",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Trusted Advisor",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS Trusted Advisor で「Amazon EBS のパブリックスナップショット」のチェックに警告が出ました。これはどのような状態を示していますか。",
+  "choices": [
+    "EBS ボリュームが暗号化されていない状態",
+    "EBS スナップショットが1つも作成されておらず，バックアップがない状態",
+    "ほかのアカウントのだれでも，スナップショットから復元できる状態",
+    "EBS ボリュームの空き容量が少なくなっている状態"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,89 @@
+{
+  "id": "clf-0565",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Trusted Advisor のサービスクォータ（サービス制限）カテゴリのチェックでは，リソースの使用量が上限に近づいていないかを確認できます。このカテゴリのチェックは Basic プランでもすべて利用できます。 Basic で使える Trusted Advisor のチェックは，サービスクォータの全チェックと，セキュリティ・耐障害性の一部のチェック（コアチェック）です。 ※2027年1月1日に Developer／Business／Enterprise On-Ramp の各プランが終了し，Business Support+・Enterprise Support・Unified Operations に再編されます（Basic は継続）。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "サービスクォータ（サービス制限）",
+          "desc": "アカウントごとに決められた，作成できるリソース数などの上限。多くは申請で引き上げられる。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Trusted Advisor の**サービスクォータ（サービス制限）**カテゴリのチェックでは，リソースの使用量が上限に近づいていないかを確認できます。このカテゴリのチェックは **Basic プランでもすべて利用**できます。"
+    },
+    {
+      "t": "p",
+      "text": "Basic で使える Trusted Advisor のチェックは，サービスクォータの全チェックと，セキュリティ・耐障害性の一部のチェック（コアチェック）です。"
+    },
+    {
+      "t": "p",
+      "text": "※2027年1月1日に Developer／Business／Enterprise On-Ramp の各プランが終了し，Business Support+・Enterprise Support・Unified Operations に再編されます（Basic は継続）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Health API で，アカウ…）",
+          "×",
+          "AWS Health API は AWS 側のイベント情報を取得する API で，Business Support+ 以上が必要です。"
+        ],
+        [
+          "B（AWS re:Post に，自社アカウン…）",
+          "×",
+          "re:Post はコミュニティの Q&A で，自社アカウント固有の使用状況は分かりません。"
+        ],
+        [
+          "C（Trusted Advisor のサービ…）",
+          "◯",
+          "サービスクォータのチェックは Basic でもすべて使え，上限に近いリソースを教えてくれます。"
+        ],
+        [
+          "D（AWS Trust & Safety チ…）",
+          "×",
+          "Trust & Safety は不正利用の報告窓口で，クォータの確認先ではありません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "AWS Health API は AWS 側のイベント情報を取得する API で，Business Support+ 以上が必要です。"
+    ],
+    [
+      "B",
+      "re:Post はコミュニティの Q&A で，自社アカウント固有の使用状況は分かりません。"
+    ],
+    [
+      "C",
+      "サービスクォータのチェックは Basic でもすべて使え，上限に近いリソースを教えてくれます。"
+    ],
+    [
+      "D",
+      "Trust & Safety は不正利用の報告窓口で，クォータの確認先ではありません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0282",
+    "clf-0296"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html",
+      "https://aws.amazon.com/blogs/mt/a-detailed-overview-of-trusted-advisor-organizational-dashboard/"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "clf-0566",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "Trusted Advisor",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Basic サポートプランのある企業が AWS Trusted Advisor を開いたところ，一部のチェックしか利用できませんでした。コスト最適化やパフォーマンスを含むすべてのチェックを利用したいと考えています。表も参考にして，最も低いコストで実現する方法を選んでください。",
+  "code": {
+    "lang": "text",
+    "text": "プラン ｜ 料金の目安 ｜ 主な対象\nBasic ｜ 無料 ｜ 学習・試用\nBusiness Support+ ｜ 月29ドル〜 ｜ 本番のワークロードを持つ企業\nEnterprise Support ｜ 月5,000ドル〜 ｜ ビジネスクリティカルなワークロードを持つ企業\nUnified Operations ｜ 最上位 ｜ ミッションクリティカルなワークロードを持つ企業",
+    "caption": "表"
+  },
+  "choices": [
+    "Enterprise Support に契約する",
+    "Trusted Advisor の画面で「更新（Refresh）」ボタンを押す",
+    "Business Support+ に契約する",
+    "AWS Health Dashboard でチェックを有効化する"
+  ],
+  "answerCount": 1
+}

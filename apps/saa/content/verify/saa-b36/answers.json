@@ -1,0 +1,249 @@
+[
+  {
+    "id": "saa-0450",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "多数のエッジからのキャッシュミスをまとめる中間キャッシュ層がOrigin Shield。オリジンに近いリージョンを指定する。台数増はリクエスト数を減らさない，価格クラスは配信範囲の制限，オリジンフェイルオーバーは可用性。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0451",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ファイル名にハッシュを入れれば新しい名前は必ずキャッシュミスになり即反映，古いファイルも長いTTLのままで混在が起きない。TTL 0はヒット率が落ちる，/*の無効化も反映の待ちと混在は残る，CloudFront廃止は遅くなる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0452",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "CloudFrontの自動圧縮（キャッシュポリシーでGzip・Brotliを有効，ビヘイビアで自動圧縮）でビルド工程を変えずに転送量を減らせる。Standard-IAは転送量を減らさない，Transfer Accelerationは無関係，ZIP変換はブラウザが扱えず手間も大きい。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0453",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "距離を基本にバイアスで範囲を広げ狭めできるのはジオプロキシミティルーティング。州ごとの割り当ては運用の手間，加重は距離を考えない，TTL短縮は振り分け範囲を変えない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0454",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "常時待機の料金を避けつつJavaのコールドスタートを短くするのはSnapStart（発行済みバージョン・エイリアスで呼ぶ）。毎回同じ初期化を初期化フェーズに移せばスナップショットに含まれ，呼び出しごとの処理も減る。プロビジョニングされた同時実行は常時料金，タイムアウト延長・$LATESTは効果なし（$LATESTではSnapStartが使えない）。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0455",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "地域名3種のキーでは1シャードに偏るので，車両IDなど種類の多いキーで分散させる。今後の予測しにくい増加にはオンデマンドモードでシャード数を自動調整し手間を最小にする。保持期間・拡張ファンアウトは読み取り側，リトライは根本解決にならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0456",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "月末だけの同時アクセス急増でキューが詰まるなら，WLMの同時実行スケーリングで一時的なクラスターを自動追加する。常時ノード2倍は要件に反する，Redshiftにリードレプリカはない，RDS移行はDWHに不向き。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0457",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "COPYは複数ファイルをスライスで並列ロードするので，スライス数の倍数でほぼ同じ大きさに分割し1つのCOPYでまとめて読む。同じテーブルへの複数COPYの同時実行は直列化されて遅くなる。INSERTの繰り返しは遅い，Firehoseは大きなバッチファイルのロード向きでない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0458",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Spark・Hive・HBaseのコードや設定をそのまま使うならEMR。データをS3（EMRFS）に置き，マネージドスケーリングで変動に合わせてノード数を自動調整する。Lambda・Glue Pythonシェルは書き換えが要り，EC2 1台は拡張できない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0459",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "全文検索・あいまい検索・関連度順はOpenSearch Serviceの役割。DynamoDBとのゼロETL統合で同期の手間も少ない。GSIは完全一致・前方一致のみ，DAXはScanの遅さを解決しない，Athena LIKEは遅く鮮度も1日遅れで関連度もない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0460",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "前日までのデータで十分なので，SPICEに取り込み毎日スケジュール更新すればダッシュボードはSPICEから速く表示され，RDSへの直接クエリもなくなる。インスタンス拡大はコスト増で根本解決でない，マルチAZのスタンバイは読めない，CSVメールは要件外。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0461",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "不定期・急増する分析で，ノードの見積もりを避けたいならRedshift Serverless（自動で容量を確保し使った分の課金）。ピーク固定のプロビジョンドは見積もりが要りむだ，EMR常時起動は運用が重い，AuroraはOLTP向け。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0462",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "データをコピーせず最新データを別のコンピューティングから読むのはRedshiftのデータ共有。BI用はServerlessのワークグループをコンシューマーにする。スナップショット復元・UNLOADはコピーで鮮度が落ちる，WLMの調整は同じリソースのまま。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0463",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "FIFOの順序はメッセージグループ単位なので，顧客IDをグループIDにすれば顧客ごとの順序を保ったまま並列化でき，高スループットモードで上限も上がる。標準キューは順序・重複排除を失う，グループID 1つのままでは並列化しない，重複排除の設定は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0464",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "空の応答を減らすのはロングポーリング（WaitTimeSeconds=20），スループットとAPI回数の削減は最大10件のまとめ受信とDeleteMessageBatch。配信遅延・FIFO化・保持期間延長は効率を上げない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0465",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "パートナーイベントソースを含むイベントをイベントバスで受け，イベントパターンのルールで各ターゲットへ振り分ければコード不要でスケールする。SQS・SNSに送ってもルーター関数は残る，Kinesisは全コンシューマーが全件を読み無駄。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0466",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "SQSイベントソースマッピングの最大同時実行数は，そのキューの処理だけを上限で抑え，スロットリングによる受信の失敗（DLQ行き）を起こさない。予約済み同時実行で抑えるとスロットリングでメッセージがキューに戻りDLQに移りうる。バッチサイズ1・可視性タイムアウトは同時実行を制限しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0467",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Pendingの Pod の要件に合うインスタンスタイプをノードグループなしで直接起動するのがKarpenter（EKSのノード自動スケーリング）。HPAはPod数でノードは増やさない，FargateはGPUとDaemonSetに対応しない，最小数の引き上げはコスト増で手間も残る。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0468",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ECSでGPUを使うには，GPU搭載EC2のキャパシティでタスク定義にGPU数を指定する。Fargate・Lambda・App RunnerはGPUに対応しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0469",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ECS Service Connectは名前空間内でサービス名で直接通信でき，負荷分散・リトライ・メトリクス収集をサイドカーで行い，コード変更も少ない。パブリックIP直書き・公開API Gatewayはインターネット経由のまま，VPC分割は複雑にするだけ。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0470",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Container Insightsはタスク・コンテナ単位のCPU・メモリ・ネットワークを時系列で見られ，Fargateでは追加のエージェント不要。CloudTrailはAPI履歴，フローログは通信記録で使用率は見えない，Configは設定の履歴。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0471",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "同一リージョンでCIDRが重ならない2つのVPCだけならVPCピアリングが最もシンプルで，AWS内のプライベート通信で低遅延・高スループット。VPNは帯域が限られ構築も複雑，DX経由のオンプレ折り返しは遠回り，インターネット向けALBは今の問題が残る。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0472",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "VPC内のプライベート通信ではMTU 9001のジャンボフレームが使えるので，OSのMTUを9001にしてパケット数を減らす。IGW経由・VPNは1500以下になる，SGの開放は性能に関係ない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0473",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "不適切画像の自動検出はRekognitionのコンテンツモデレーションで，MLの専門知識が要らない。Comprehendはテキスト，Textractは文字の抽出，SageMaker AIで一から学習するのは専門家がいない要件に合わない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0474",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "入力が数百MB・処理が数分・すぐの応答不要・アイドル時間ありは非同期推論（S3経由の入力，SNSで完了通知，0台まで縮小可）。リアルタイムは常時料金，サーバーレス推論はペイロード4MB・60秒の制限で不可，1日1回のバッチ変換は10分以内に間に合わない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0475",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "数百万件のS3オブジェクトの大規模並列処理と失敗分の再試行は，Step Functionsの分散モードのMap（S3一覧を直接読み，子ワークフローを大量並列）。インラインMapは並列数と履歴の上限で不向き，Lambdaのループは15分の上限，EC2 1台はサーバー管理が要る。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0476",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "呼び出しごとのクライアント作成と設定取得を初期化処理に移して実行環境の再利用で使い回す。CPUがボトルネックなのでメモリを増やせば比例してCPUも増える。タイムアウト延長・VPC接続・予約済み同時実行1は性能を上げない。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,122 @@
+{
+  "id": "saa-0346",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS Network Firewall は VPC 用のマネージドなファイアウォールで，ドメイン名（HTTPS の SNI など）による許可リスト・拒否リストや，Suricata 互換の IPS ルールによる検査ができます。検査用（インスペクション）VPC に Network Firewall と NAT ゲートウェイを置き，Transit Gateway のルートテーブルで各 VPC の 0.0.0.0/0 を検査用 VPC に向ければ，全 VPC の出口トラフィックを 1 か所で検査できます。VPC ごとに設定するより管理が楽になります。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "AWS Network Firewall",
+          "desc": "VPC の通信を検査・制御するマネージドなファイアウォールです。ステートフルなルールや IPS ルールを使えます。"
+        },
+        {
+          "term": "IPS（侵入防止システム）",
+          "desc": "既知の攻撃パターン（シグネチャ）に一致する通信を検知してブロックする仕組みです。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "AWS Network Firewall は VPC 用のマネージドなファイアウォールで，ドメイン名（HTTPS の SNI など）による許可リスト・拒否リストや，Suricata 互換の IPS ルールによる検査ができます。検査用（インスペクション）VPC に Network Firewall と NAT ゲートウェイを置き，Transit Gateway のルートテーブルで各 VPC の 0.0.0.0/0 を検査用 VPC に向ければ，全 VPC の出口トラフィックを 1 か所で検査できます。VPC ごとに設定するより管理が楽になります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/saa/saa-0346.svg",
+      "alt": "図：VPC 1〜20 →（0.0.0.0/0）→ Transit Gateway → 検査用 VPC：Network Firewall → NAT ゲートウェイ → インターネット"
+    },
+    {
+      "t": "table",
+      "head": [
+        "機能",
+        "SG",
+        "DNS Firewall",
+        "Network Firewall"
+      ],
+      "rows": [
+        [
+          "ドメインで制限",
+          "×",
+          "○（名前解決のみ）",
+          "○"
+        ],
+        [
+          "IPS シグネチャ検査",
+          "×",
+          "×",
+          "○"
+        ],
+        [
+          "集中配置",
+          "×",
+          "VPC ごとに関連付け",
+          "○（TGW と組み合わせ）"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（各 VPC のセキュリティグループのアウ…）",
+          "×",
+          "セキュリティグループは IP アドレス・ポート・プレフィックスリストなどで制御するもので，ドメイン名は指定できないため要件を満たしません。"
+        ],
+        [
+          "B（各 VPC の NAT ゲートウェイに …）",
+          "×",
+          "AWS WAF は CloudFront・ALB・API Gateway などに関連付けるもので，NAT ゲートウェイには関連付けられないため要件を満たしません。"
+        ],
+        [
+          "C（Amazon Route 53 Reso…）",
+          "×",
+          "DNS Firewall は名前解決のブロックには有効ですが，IP アドレスを直接指定した通信は止められず，IPS による検査もできないため要件を満たしません。"
+        ],
+        [
+          "D（検査用 VPC に AWS Networ…）",
+          "◯",
+          "Network Firewall を集中配置すれば，ドメインフィルタリングと IPS 検査を全 VPC に一括で適用できます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「VPC の通信をドメイン名や IPS で検査」は Network Firewall。「多数の VPC をまとめて」なら Transit Gateway＋検査用 VPC の集中型構成です。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "セキュリティグループは IP アドレス・ポート・プレフィックスリストなどで制御するもので，ドメイン名は指定できないため要件を満たしません。"
+    ],
+    [
+      "B",
+      "AWS WAF は CloudFront・ALB・API Gateway などに関連付けるもので，NAT ゲートウェイには関連付けられないため要件を満たしません。"
+    ],
+    [
+      "C",
+      "DNS Firewall は名前解決のブロックには有効ですが，IP アドレスを直接指定した通信は止められず，IPS による検査もできないため要件を満たしません。"
+    ],
+    [
+      "D",
+      "Network Firewall を集中配置すれば，ドメインフィルタリングと IPS 検査を全 VPC に一括で適用できます。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0044"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/network-firewall/latest/developerguide/vpc-config-route-tables.html",
+      "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-transit-gateways.html"
+    ]
+  }
+}

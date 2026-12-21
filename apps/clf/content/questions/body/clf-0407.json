@@ -1,0 +1,16 @@
+{
+  "id": "clf-0407",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "コンプライアンス（Artifact）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "米国の医療機関向けに，患者の健康情報を扱うシステムを AWS 上で構築することになりました。米国の法律 HIPAA に対応するため，AWS との間で事業提携契約（BAA）を確認・締結する必要があります。この手続きをオンラインで行える場所はどれですか。",
+  "choices": [
+    "AWS Artifact の「契約（Agreements）」",
+    "AWS Organizations のサービスコントロールポリシー",
+    "AWS Marketplace の製品ページ",
+    "AWS Support Center のテクニカルサポートケース"
+  ],
+  "answerCount": 1
+}

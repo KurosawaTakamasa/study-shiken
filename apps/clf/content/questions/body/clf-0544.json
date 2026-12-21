@@ -1,0 +1,16 @@
+{
+  "id": "clf-0544",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "リザーブドとSavings Plans",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，東京リージョンで汎用の M 系インスタンスファミリーだけを3年間使い続けます。サイズや OS は変わる可能性がありますが，他のリージョンや他のコンピューティングサービスは使いません。本番環境なので途中で止まることは許されません。最も高い割引率が期待できる購入方法はどれですか。",
+  "choices": [
+    "Compute Savings Plans",
+    "EC2 Instance Savings Plans",
+    "スポットインスタンス",
+    "オンデマンドキャパシティ予約"
+  ],
+  "answerCount": 1
+}

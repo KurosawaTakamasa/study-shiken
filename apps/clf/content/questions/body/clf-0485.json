@@ -1,0 +1,16 @@
+{
+  "id": "clf-0485",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "コンテナ",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWSでコンテナアプリケーションを動かすときの，（A）コンテナイメージを保存するサービスと，（B）AWS独自のフルマネージドなコンテナオーケストレーションサービスの組み合わせとして正しいものはどれですか。",
+  "choices": [
+    "（A）Amazon ECS （B）Amazon ECR",
+    "（A）Amazon ECR （B）Amazon ECS",
+    "（A）AWS Fargate （B）Amazon ECR",
+    "（A）Amazon EC2 Auto Scaling （B）Amazon ECS"
+  ],
+  "answerCount": 1
+}

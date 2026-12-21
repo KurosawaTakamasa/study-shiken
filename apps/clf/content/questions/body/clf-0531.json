@@ -1,0 +1,16 @@
+{
+  "id": "clf-0531",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "ハイブリッドストレージ",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，オンプレミスから NFS や SMB でファイルを書き込み，Amazon S3 にオブジェクトとして保存したいと考えています。保存したデータは，分析サービスから S3 のデータとして直接読む予定です。最も適した AWS Storage Gateway のタイプはどれですか。",
+  "choices": [
+    "Amazon S3 File Gateway",
+    "Tape Gateway",
+    "Volume Gateway（キャッシュ型ボリューム）",
+    "Volume Gateway（保管型ボリューム）"
+  ],
+  "answerCount": 1
+}

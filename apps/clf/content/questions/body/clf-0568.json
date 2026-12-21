@@ -1,0 +1,16 @@
+{
+  "id": "clf-0568",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "AWS Health",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "あるエンジニアは，自社が使っているリージョンで AWS 側の障害が起きていないか，また自社の EC2 インスタンスに予定されたメンテナンスがないかを確認したいと考えています。最も適したものはどれですか。",
+  "choices": [
+    "AWS Trusted Advisor",
+    "AWS re:Post",
+    "AWS Marketplace",
+    "AWS Health Dashboard"
+  ],
+  "answerCount": 1
+}

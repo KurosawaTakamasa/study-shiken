@@ -1,0 +1,17 @@
+{
+  "id": "clf-0540",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "画像と文書のAI",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある動画配信会社は，保存済みの大量の動画を検索しやすくするため，①映像に映っている物体やシーンを自動で検出してタグを付け，②話している内容から字幕用のテキストを作成したいと考えています。①と②に使うAWSサービスはどれですか。（2つ選択）",
+  "choices": [
+    "Amazon Polly",
+    "Amazon Rekognition",
+    "Amazon Textract",
+    "Amazon Transcribe",
+    "Amazon Comprehend"
+  ],
+  "answerCount": 2
+}

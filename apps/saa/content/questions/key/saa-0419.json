@@ -1,0 +1,93 @@
+{
+  "id": "saa-0419",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Direct Connect ゲートウェイは，特定のリージョンに属さないグローバルなリソースで，1つの Direct Connect 接続から複数のリージョンの仮想プライベートゲートウェイや Transit Gateway へ接続できるようにします。トランジット仮想インターフェイスを Direct Connect ゲートウェイに接続し，東京と大阪の Transit Gateway を関連付ければ，既存の回線のままオンプレミスから両リージョンの VPC にプライベートに到達できます。物理回線を増やす必要がなく，構成もシンプルです。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "Direct Connect ゲートウェイ",
+          "desc": "Direct Connect の仮想インターフェイスを，複数のリージョンの VPC（VGW または Transit Gateway 経由）につなぐためのグローバルなリソースです。"
+        },
+        {
+          "term": "トランジット仮想インターフェイス",
+          "desc": "Direct Connect 上に作る論理的な接続のうち，Direct Connect ゲートウェイ経由で Transit Gateway につなぐためのものです。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Direct Connect ゲートウェイは，特定のリージョンに属さないグローバルなリソースで，1つの Direct Connect 接続から複数のリージョンの仮想プライベートゲートウェイや Transit Gateway へ接続できるようにします。トランジット仮想インターフェイスを Direct Connect ゲートウェイに接続し，東京と大阪の Transit Gateway を関連付ければ，既存の回線のままオンプレミスから両リージョンの VPC にプライベートに到達できます。物理回線を増やす必要がなく，構成もシンプルです。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/saa/saa-0419.svg",
+      "alt": "図：オンプレミス DC →（DX（冗長化済み））→ トランジット VIF → Direct Connect ゲートウェイ（グローバル）／［東京リージョン：Transit Gateway 本番 VPC 群］ ［大阪リージョン（DR）：Transit Gateway DR VPC 群］"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Direct Connect ゲートウェ…）",
+          "◯",
+          "Direct Connect ゲートウェイで，既存回線から複数リージョンの Transit Gateway へ接続できます。"
+        ],
+        [
+          "B（大阪リージョンの近くの Direct C…）",
+          "×",
+          "新たな物理回線を増やすことになり，要件に反します。"
+        ],
+        [
+          "C（東京の各 VPC と大阪の各 VPC を…）",
+          "×",
+          "VPC ピアリングは推移的なルーティングができないため，オンプレミスから東京の VPC を経由して大阪の VPC に到達することはできません。東京の障害時にも使えません。"
+        ],
+        [
+          "D（大阪リージョンの VPC にインターネッ…）",
+          "×",
+          "インターネット経由になり，プライベート接続の要件を満たしません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「1つの DX から複数リージョンの VPC へ」と出たら Direct Connect ゲートウェイ。TGW につなぐならトランジット VIF を使います。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Direct Connect ゲートウェイで，既存回線から複数リージョンの Transit Gateway へ接続できます。"
+    ],
+    [
+      "B",
+      "新たな物理回線を増やすことになり，要件に反します。"
+    ],
+    [
+      "C",
+      "VPC ピアリングは推移的なルーティングができないため，オンプレミスから東京の VPC を経由して大阪の VPC に到達することはできません。東京の障害時にも使えません。"
+    ],
+    [
+      "D",
+      "インターネット経由になり，プライベート接続の要件を満たしません。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0211"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-transit-gateways.html",
+      "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html"
+    ]
+  }
+}

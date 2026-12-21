@@ -1,0 +1,122 @@
+{
+  "id": "saa-0492",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon FSx for Windows File Server は，SMB プロトコルと Active Directory 連携に対応した，フルマネージドの Windows ファイルサーバーです。ストレージには SSD と HDD を選べ，ホームフォルダや部門共有のように高い IOPS を必要としない一般的なファイル共有では，GB 単価の安い HDD を選ぶことでコストを抑えられます。さらにデータ重複除去を有効にすると，同じ内容のデータを1つにまとめて保存するため，コピーが多いファイル共有では使用容量を大きく削減できます。EFS や FSx for Lustre は Linux 向けで，Windows の SMB と AD のアクセス権管理には適しません。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "SMB",
+          "desc": "Windows でファイル共有に使われる通信プロトコルです。"
+        },
+        {
+          "term": "データ重複除去",
+          "desc": "同じ内容のデータ部分を1つだけ保存し，重複分を参照に置き換えることで，使用するストレージ容量を減らす機能です。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Amazon FSx for Windows File Server は，SMB プロトコルと Active Directory 連携に対応した，フルマネージドの Windows ファイルサーバーです。ストレージには SSD と HDD を選べ，ホームフォルダや部門共有のように高い IOPS を必要としない一般的なファイル共有では，GB 単価の安い HDD を選ぶことでコストを抑えられます。さらにデータ重複除去を有効にすると，同じ内容のデータを1つにまとめて保存するため，コピーが多いファイル共有では使用容量を大きく削減できます。EFS や FSx for Lustre は Linux 向けで，Windows の SMB と AD のアクセス権管理には適しません。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/saa/saa-0492.svg",
+      "alt": "図：Windows クライアント（AD ユーザー） →（SMB）→ FSx for Windows File Server（HDD＋データ重複除去） →（認証⇔）→ Active Directory"
+    },
+    {
+      "t": "table",
+      "head": [
+        "観点",
+        "FSx for Windows",
+        "Amazon EFS",
+        "FSx for Lustre"
+      ],
+      "rows": [
+        [
+          "プロトコル",
+          "SMB",
+          "NFS",
+          "Lustre"
+        ],
+        [
+          "AD 連携・NTFS 権限",
+          "対応",
+          "非対応",
+          "非対応"
+        ],
+        [
+          "コスト削減手段",
+          "HDD 選択・重複除去",
+          "IA クラス",
+          "スクラッチ"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon EFS を作成し，Wind…）",
+          "×",
+          "EFS は Linux 向けの NFS ファイルシステムで，SMB や Windows の AD ベースのアクセス権管理には対応していません。"
+        ],
+        [
+          "B（Amazon FSx for Windo…）",
+          "◯",
+          "SMB と AD に対応し，安価な HDD と重複除去で容量とコストの両方を削減できます。"
+        ],
+        [
+          "C（Amazon FSx for Windo…）",
+          "×",
+          "要件は満たしますが，高い IOPS が不要な用途に高価な SSD を使い，重複除去もしないため割高です。"
+        ],
+        [
+          "D（Amazon FSx for Lustr…）",
+          "×",
+          "HPC 向けの Linux 用並列ファイルシステムで，Windows のファイル共有には適していません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Windows のファイル共有（SMB・AD）は FSx for Windows File Server です。コスト削減のキーワードは「HDD ストレージ」と「データ重複除去」です。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "EFS は Linux 向けの NFS ファイルシステムで，SMB や Windows の AD ベースのアクセス権管理には対応していません。"
+    ],
+    [
+      "B",
+      "SMB と AD に対応し，安価な HDD と重複除去で容量とコストの両方を削減できます。"
+    ],
+    [
+      "C",
+      "要件は満たしますが，高い IOPS が不要な用途に高価な SSD を使い，重複除去もしないため割高です。"
+    ],
+    [
+      "D",
+      "HPC 向けの Linux 用並列ファイルシステムで，Windows のファイル共有には適していません。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0183"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
+      "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/self-managed-AD.html"
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "clf-0414",
+  "answer": [
+    "B",
+    "E"
+  ],
+  "explanation": "2つのサービスは記録する対象が違います。 例えば「セキュリティグループのルールが変わった」場合，誰が変えたかは CloudTrail，変更前後の設定内容とルールに準拠しているかは Config で確認する，という使い分けになります。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "セキュリティグループ",
+          "desc": "EC2 インスタンスなどに対する通信を許可・拒否する仮想的なファイアウォール。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "2つのサービスは記録する対象が違います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "サービス",
+        "記録するもの",
+        "答えられる問い"
+      ],
+      "rows": [
+        [
+          "AWS CloudTrail",
+          "API 呼び出し（操作）",
+          "誰が・いつ・何をしたか"
+        ],
+        [
+          "AWS Config",
+          "リソースの設定とその変化",
+          "設定はいつどう変わったか，ルールを守っているか"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "例えば「セキュリティグループのルールが変わった」場合，**誰が変えたか**は CloudTrail，**変更前後の設定内容**と**ルールに準拠しているか**は Config で確認する，という使い分けになります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（CloudTrail は，EC2 の C…）",
+          "×",
+          "CPU 使用率の監視とアラームは Amazon CloudWatch の役割です。"
+        ],
+        [
+          "B（CloudTrail は，誰がいつどの …）",
+          "◯",
+          "CloudTrail は API 呼び出しを，操作した人や日時とともに記録します。"
+        ],
+        [
+          "C（AWS Config は，DDoS 攻撃…）",
+          "×",
+          "DDoS 攻撃の緩和は AWS Shield の役割です。"
+        ],
+        [
+          "D（CloudTrail は，EC2 のソフ…）",
+          "×",
+          "ソフトウェア脆弱性のスキャンは Amazon Inspector の役割です。"
+        ],
+        [
+          "E（Config は，リソースの設定の変更履…）",
+          "◯",
+          "Config はリソースの設定履歴を記録し，Config ルールで準拠状況を評価します。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "CPU 使用率の監視とアラームは Amazon CloudWatch の役割です。"
+    ],
+    [
+      "B",
+      "CloudTrail は API 呼び出しを，操作した人や日時とともに記録します。"
+    ],
+    [
+      "C",
+      "DDoS 攻撃の緩和は AWS Shield の役割です。"
+    ],
+    [
+      "D",
+      "ソフトウェア脆弱性のスキャンは Amazon Inspector の役割です。"
+    ],
+    [
+      "E",
+      "Config はリソースの設定履歴を記録し，Config ルールで準拠状況を評価します。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0115",
+    "clf-0109"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+      "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+    ]
+  }
+}

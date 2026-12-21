@@ -1,0 +1,16 @@
+{
+  "id": "clf-0443",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "フェデレーションとIdentity Center",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS IAM Identity Center で，ユーザーやグループが各AWSアカウントで使える権限を定義するための，IAMポリシーなどをまとめたテンプレートを何と呼びますか。",
+  "choices": [
+    "IAMグループ",
+    "権限セット（Permission set）",
+    "サービスコントロールポリシー（SCP）",
+    "IAMのパスワードポリシー"
+  ],
+  "answerCount": 1
+}

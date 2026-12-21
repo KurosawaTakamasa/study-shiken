@@ -1,0 +1,17 @@
+{
+  "id": "clf-0417",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "ログと監査（CloudTrail・Config）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "調べたい内容と，その記録を確認する場所の組み合わせとして正しいものはどれですか。（2つ選択）",
+  "choices": [
+    "誰がどの API を呼び出したか → AWS CloudTrail",
+    "VPC 内の EC2 への IP 通信の記録 → AWS Artifact",
+    "S3 バケットへのリクエストの記録 → Amazon Inspector",
+    "EC2 上のアプリが出したログ → Amazon CloudWatch Logs",
+    "IAM ユーザーごとの MFA の有効状況 → AWS Shield"
+  ],
+  "answerCount": 2
+}

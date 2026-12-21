@@ -1,0 +1,16 @@
+{
+  "id": "saa-0452",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "CloudFront・Global Accelerator（自動圧縮で転送量削減）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業のシングルページアプリケーションは，S3をオリジンとして CloudFront で配信されています。JavaScriptのバンドルファイルやJSONファイルのサイズが大きく，モバイル回線のユーザーで初回表示に時間がかかっています。S3上のファイルは圧縮せずに保存されており，ビルド工程は変更したくありません。ビューワーへの転送データ量を減らして表示を速くする，最も運用負荷の低い方法はどれですか。",
+  "choices": [
+    "キャッシュポリシーで Gzip と Brotli を有効にし，ビヘイビアで「オブジェクトを自動的に圧縮」を有効にする",
+    "S3 のストレージクラスを S3 Standard-IA に変更し，ファイルの保存のコストを下げる",
+    "S3 Transfer Acceleration を有効にする",
+    "Lambda@Edge のオリジンレスポンスで，すべてのファイルをZIP形式に変換する"
+  ],
+  "answerCount": 1
+}

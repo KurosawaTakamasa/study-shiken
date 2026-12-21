@@ -1,0 +1,84 @@
+{
+  "id": "clf-0459",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS Knowledge Center は，AWS サポートによく寄せられる質問とその答え（解決手順）を，AWS がまとめて公開している記事集です。「〜するにはどうすればよいですか」「〜のエラーを解決するには」といった形の記事が多く，トラブルシューティングに役立ちます。 現在は AWS re:Post のサイトの中で公開されています。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "トラブルシューティング",
+          "desc": "うまく動かない原因を調べて，解決すること。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**AWS Knowledge Center** は，**AWS サポートによく寄せられる質問とその答え（解決手順）**を，AWS がまとめて公開している記事集です。「〜するにはどうすればよいですか」「〜のエラーを解決するには」といった形の記事が多く，トラブルシューティングに役立ちます。"
+    },
+    {
+      "t": "p",
+      "text": "現在は AWS re:Post のサイトの中で公開されています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Security Blog）",
+          "×",
+          "Security Blog は，セキュリティに関する新機能の解説やベストプラクティスなどのブログ記事です。"
+        ],
+        [
+          "B（AWS Knowledge Center）",
+          "◯",
+          "よくある質問と解決手順を AWS がまとめた記事集です。"
+        ],
+        [
+          "C（AWS Marketplace）",
+          "×",
+          "Marketplace はサードパーティ製品を購入するカタログです。"
+        ],
+        [
+          "D（AWS Security Center）",
+          "×",
+          "Security Center は，AWS のセキュリティやコンプライアンスの情報，セキュリティ速報などをまとめたサイトです。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Security Blog は，セキュリティに関する新機能の解説やベストプラクティスなどのブログ記事です。"
+    ],
+    [
+      "B",
+      "よくある質問と解決手順を AWS がまとめた記事集です。"
+    ],
+    [
+      "C",
+      "Marketplace はサードパーティ製品を購入するカタログです。"
+    ],
+    [
+      "D",
+      "Security Center は，AWS のセキュリティやコンプライアンスの情報，セキュリティ速報などをまとめたサイトです。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0302"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://repost.aws/knowledge-center/get-aws-help",
+      "https://repost.aws/knowledge-center/report-aws-abuse"
+    ]
+  }
+}

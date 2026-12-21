@@ -1,0 +1,95 @@
+{
+  "id": "clf-0563",
+  "answer": [
+    "B"
+  ],
+  "explanation": "サポートケースには重要度（Severity）があり，選んだ重要度とサポートプランによって最初の応答までの目標時間が決まります。システムが完全に止まって業務に大きな影響があるなら，最も高い重要度を選んでケースを作成します。 ※2027年1月1日に Developer／Business／Enterprise On-Ramp の各プランが終了し，Business Support+・Enterprise Support・Unified Operations に再編されます（Basic は継続）。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "重要度（Severity）",
+          "desc": "サポートケースの緊急度。高いほど AWS の応答目標時間が短くなる。"
+        },
+        {
+          "term": "システム停止",
+          "desc": "システムが動かず，利用者がサービスを使えない状態。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "サポートケースには**重要度（Severity）**があり，選んだ重要度とサポートプランによって**最初の応答までの目標時間**が決まります。システムが完全に止まって業務に大きな影響があるなら，最も高い重要度を選んでケースを作成します。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "重要度の例：一般的なガイダンス → システム障害 → 本番システム障害 → 本番システム停止 → ビジネスクリティカルなシステム停止（上に行くほど緊急）",
+        "ふだんの質問に最高の重要度を付けるのは避けます。"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "※2027年1月1日に Developer／Business／Enterprise On-Ramp の各プランが終了し，Business Support+・Enterprise Support・Unified Operations に再編されます（Basic は継続）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS re:Post に「至急」と書い…）",
+          "×",
+          "re:Post はコミュニティの Q&A で，応答時間の保証はありません。"
+        ],
+        [
+          "B（Support Center でケースを…）",
+          "◯",
+          "最も高い重要度でケースを作成すると，プランで決められた最も短い目標時間で応答されます。"
+        ],
+        [
+          "C（AWS Trusted Advisor …）",
+          "×",
+          "Trusted Advisor はベストプラクティスに沿っているかの点検ツールで，障害対応を依頼する窓口ではありません。"
+        ],
+        [
+          "D（AWS Health Dashboard…）",
+          "×",
+          "AWS Health Dashboard は AWS からのイベント情報を確認する画面で，利用者が障害報告を送る場所ではありません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "re:Post はコミュニティの Q&A で，応答時間の保証はありません。"
+    ],
+    [
+      "B",
+      "最も高い重要度でケースを作成すると，プランで決められた最も短い目標時間で応答されます。"
+    ],
+    [
+      "C",
+      "Trusted Advisor はベストプラクティスに沿っているかの点検ツールで，障害対応を依頼する窓口ではありません。"
+    ],
+    [
+      "D",
+      "AWS Health Dashboard は AWS からのイベント情報を確認する画面で，利用者が障害報告を送る場所ではありません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0297"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-srt-support.html",
+      "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+    ]
+  }
+}

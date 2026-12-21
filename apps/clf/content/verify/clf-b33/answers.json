@@ -1,0 +1,287 @@
+[
+  {
+    "id": "clf-0372",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS の責任＝クラウドのセキュリティ（Security OF the cloud）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0373",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "顧客の責任の範囲は使うサービスの種類で変わる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0374",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "データとアクセス権限は常に顧客、グローバルインフラは AWS。B・C・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0375",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "だれに何を許すかを決める＝IAM の設定（顧客）。A〜C は AWS。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0376",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "セキュリティグループのルール設定は顧客の責任なので、AWS と書いたのが誤り。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0377",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "物理などを AWS に任せ、自社はデータやアプリの保護に集中できる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0378",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "独立した AZ を用意するのは AWS、それを使って分散配置するのは顧客。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0379",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ストレージ機器の廃棄（データの消去・破壊）は AWS の責任。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0380",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 を支えるハードウェアとそのソフトウェアは AWS が管理。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0381",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "グローバルインフラはリージョン・AZ・エッジロケーション。B・D・E は顧客が作る・設定するもの。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0382",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "AZ 間の物理ネットワークの保守は AWS。B〜D は顧客の設定。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0383",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "データの分類は顧客の責任。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0384",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "規程に合う暗号化方式・キー（KMS のカスタマー管理キーなど）を選ぶのは顧客。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0385",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "IAM の設定と通信の保護は顧客。B・D・E は AWS。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0386",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "不要な IAM ユーザーやアクセスキーの無効化・削除は顧客。アクセスキーは自動では失効しない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0387",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "顧客が作ったアプリのコードの脆弱性は顧客が直す。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0388",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "アクセスキーの管理は顧客の責任。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0389",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "誤削除への備え（バージョニング・バックアップ）は顧客の責任。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0390",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS はインフラ、顧客はゲスト OS とアプリにパッチ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0391",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "構成管理で顧客はゲスト OS・DB・アプリの構成を担う。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0392",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "意識向上とトレーニング：AWS は自社の従業員、顧客は自社の従業員を教育。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0393",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "物理的・環境的コントロールは継承されるコントロール。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0394",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "サービスおよび通信の保護（ゾーンセキュリティ）は顧客固有のコントロールの例。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0395",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "共有コントロールの例はパッチ管理・構成管理・意識向上とトレーニング。A は継承、C は顧客固有。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0396",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "秘密鍵の保管・管理は顧客。AWS はコピーを持たない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0397",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "セキュリティグループのルールは顧客が直す。SSH の送信元を社内の範囲に限定。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0398",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "入れたソフトの更新と EBS の暗号化の判断は顧客。A・C・D は AWS。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0399",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "EC2 ではアプリ・ゲスト OS・セキュリティグループの設定が顧客。ハイパーバイザー以下は AWS。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0400",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ゲスト OS とその上のソフト（マルウェア対策）は顧客。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0401",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "EC2 に自分で入れた MySQL のパッチとバックアップは顧客。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0402",
+    "answer": [
+      "C",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "RDS の OS のパッチ適用と自動フェイルオーバーは AWS。A・B・E は顧客。",
+    "concerns": []
+  }
+]

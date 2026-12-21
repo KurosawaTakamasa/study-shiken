@@ -1,0 +1,118 @@
+{
+  "id": "saa-0309",
+  "answer": [
+    "D"
+  ],
+  "explanation": "EC2 や Lambda などの AWS サービスに IAM ロールを「渡す」操作には，iam:PassRole の権限が必要です。これは，開発者が自分より強い権限のロールをサービスに渡して，間接的に権限を得ること（権限昇格）を防ぐための仕組みです。最小権限にするには，渡してよいロールの ARN を Resource で限定し，条件キー iam:PassedToService で渡し先サービスを EC2 に絞ります。ロールを渡すことと，ロールを自分で引き受けること（AssumeRole）は別物である点に注意しましょう。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "iam:PassRole",
+          "desc": "IAMロールをAWSサービスに関連付ける（渡す）ための権限です。API名ではなく権限名として存在します。"
+        },
+        {
+          "term": "iam:PassedToService",
+          "desc": "PassRole の渡し先サービスを限定するための条件キーです。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "EC2 や Lambda などの AWS サービスに IAM ロールを「渡す」操作には，iam:PassRole の権限が必要です。これは，開発者が自分より強い権限のロールをサービスに渡して，間接的に権限を得ること（権限昇格）を防ぐための仕組みです。最小権限にするには，渡してよいロールの ARN を Resource で限定し，条件キー iam:PassedToService で渡し先サービスを EC2 に絞ります。ロールを渡すことと，ロールを自分で引き受けること（AssumeRole）は別物である点に注意しましょう。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/saa/saa-0309.svg",
+      "alt": "図：開発者（iam:PassRole 許可） →（RunInstances＋AppS3Role）→ EC2 →（ロールを引き受け）→ S3"
+    },
+    {
+      "t": "table",
+      "head": [
+        "権限",
+        "意味",
+        "どこに設定"
+      ],
+      "rows": [
+        [
+          "iam:PassRole",
+          "サービスにロールを渡す",
+          "渡す人のポリシー"
+        ],
+        [
+          "sts:AssumeRole",
+          "自分がロールを引き受ける",
+          "引き受ける人のポリシー"
+        ],
+        [
+          "信頼ポリシー",
+          "誰が引き受けられるか（EC2なら ec2.amazonaws.com）",
+          "ロール自体"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（開発者の IAM ロールに AWS 管理…）",
+          "×",
+          "問題は解決しますが，必要以上の権限を与えるため最小権限の原則に反します。"
+        ],
+        [
+          "B（AppS3Role の信頼ポリシーに，開…）",
+          "×",
+          "信頼ポリシーは「誰がロールを引き受けられるか」の設定です。EC2 に渡すときに必要なのは渡す人の iam:PassRole 権限です。"
+        ],
+        [
+          "C（開発者の IAM ロールに，AppS3R…）",
+          "×",
+          "AssumeRole は開発者自身がロールを引き受ける操作で，サービスにロールを渡す権限（PassRole）とは別です。"
+        ],
+        [
+          "D（開発者のロールに，AppS3Role の…）",
+          "◯",
+          "渡せるロールと渡し先サービスを限定した PassRole 権限で，最小権限のまま起動できます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「ロールを付けてEC2/Lambdaを作るとエラー」＝iam:PassRole不足。PassRole（渡す）とAssumeRole（引き受ける）の違いが狙われます。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "問題は解決しますが，必要以上の権限を与えるため最小権限の原則に反します。"
+    ],
+    [
+      "B",
+      "信頼ポリシーは「誰がロールを引き受けられるか」の設定です。EC2 に渡すときに必要なのは渡す人の iam:PassRole 権限です。"
+    ],
+    [
+      "C",
+      "AssumeRole は開発者自身がロールを引き受ける操作で，サービスにロールを渡す権限（PassRole）とは別です。"
+    ],
+    [
+      "D",
+      "渡せるロールと渡し先サービスを限定した PassRole 権限で，最小権限のまま起動できます。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0012"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+    ]
+  }
+}

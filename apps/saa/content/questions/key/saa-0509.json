@@ -1,0 +1,131 @@
+{
+  "id": "saa-0509",
+  "answer": [
+    "B"
+  ],
+  "explanation": "API Gatewayには，機能が豊富なREST APIと，機能を絞って低価格・低レイテンシーにしたHTTP APIがあります。HTTP APIはREST APIより大幅に安いリクエスト単価で利用でき，Lambda統合や，CognitoなどのJWTを検証するJWTオーソライザーにも標準で対応しています。今回のようにREST API固有の機能を使っていない場合は，HTTP APIへ移行するのが最も効果的なコスト削減策です。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "HTTP API",
+          "desc": "API Gatewayの低価格・シンプルなAPIタイプです。Lambdaやバックエンドへのプロキシ，JWT認証など基本機能に絞られています。"
+        },
+        {
+          "term": "JWT",
+          "desc": "JSON Web Tokenの略で，ログインしたユーザーの情報を署名付きで表したトークンです。Cognitoがログイン時に発行します。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "API Gatewayには，機能が豊富なREST APIと，機能を絞って低価格・低レイテンシーにしたHTTP APIがあります。HTTP APIはREST APIより大幅に安いリクエスト単価で利用でき，Lambda統合や，CognitoなどのJWTを検証するJWTオーソライザーにも標準で対応しています。今回のようにREST API固有の機能を使っていない場合は，HTTP APIへ移行するのが最も効果的なコスト削減策です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "機能・特徴",
+        "REST API",
+        "HTTP API"
+      ],
+      "rows": [
+        [
+          "リクエスト単価",
+          "高い",
+          "安い"
+        ],
+        [
+          "Lambda統合",
+          "あり",
+          "あり"
+        ],
+        [
+          "JWT（Cognito）認証",
+          "Cognitoオーソライザー",
+          "JWTオーソライザー"
+        ],
+        [
+          "使用量プラン・APIキー",
+          "あり",
+          "なし"
+        ],
+        [
+          "APIキャッシュ・リクエスト検証",
+          "あり",
+          "なし"
+        ]
+      ]
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "モバイルアプリ",
+        "［JWT付き］HTTP API JWTオーソライザー",
+        "Lambda"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（REST APIのステージでAPIキャッ…）",
+          "×",
+          "APIキャッシュはキャッシュサイズに応じた時間料金がかかります。ユーザーごとに異なる応答が多いモバイルバックエンドでは効果も限定的です。"
+        ],
+        [
+          "B（API GatewayのHTTP API…）",
+          "◯",
+          "必要な機能（JWT認証・Lambda統合）を満たしつつ，リクエスト単価の安いHTTP APIに移行できます。"
+        ],
+        [
+          "C（REST APIのエンドポイントタイプを…）",
+          "×",
+          "エッジ最適化はCloudFront経由で遠方のクライアントからの接続を改善するもので，料金削減にはなりません。"
+        ],
+        [
+          "D（REST APIのスロットリング制限を引…）",
+          "×",
+          "スロットリングを強めるとユーザーのリクエストがエラーになり，サービス品質が下がります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "REST API固有の機能（使用量プラン，APIキー，キャッシュ，WAF連携など）が不要なら，HTTP APIの方が安い，と覚えましょう。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "APIキャッシュはキャッシュサイズに応じた時間料金がかかります。ユーザーごとに異なる応答が多いモバイルバックエンドでは効果も限定的です。"
+    ],
+    [
+      "B",
+      "必要な機能（JWT認証・Lambda統合）を満たしつつ，リクエスト単価の安いHTTP APIに移行できます。"
+    ],
+    [
+      "C",
+      "エッジ最適化はCloudFront経由で遠方のクライアントからの接続を改善するもので，料金削減にはなりません。"
+    ],
+    [
+      "D",
+      "スロットリングを強めるとユーザーのリクエストがエラーになり，サービス品質が下がります。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0106"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-integrate-with-cognito.html",
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html"
+    ]
+  }
+}

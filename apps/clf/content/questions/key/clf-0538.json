@@ -1,0 +1,115 @@
+{
+  "id": "clf-0538",
+  "answer": [
+    "C"
+  ],
+  "explanation": "言語・音声系のサービスは，何を入れて何が出てくるかで覚えると混乱しません。 Transcribe（書き写す）と Polly（話す）は向きが逆なので，特に注意しましょう。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "文字起こし",
+          "desc": "話している音声を聞き取って，文字（テキスト）に書き起こすこと。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "言語・音声系のサービスは，**何を入れて何が出てくるか**で覚えると混乱しません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "サービス",
+        "入力",
+        "出力"
+      ],
+      "rows": [
+        [
+          "Amazon Transcribe",
+          "音声",
+          "テキスト（文字起こし）"
+        ],
+        [
+          "Amazon Polly",
+          "テキスト",
+          "音声（読み上げ）"
+        ],
+        [
+          "Amazon Translate",
+          "テキスト",
+          "別の言語のテキスト"
+        ],
+        [
+          "Amazon Comprehend",
+          "テキスト",
+          "感情・エンティティ・キーフレーズなどの分析結果"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Transcribe（書き写す）と Polly（話す）は向きが逆なので，特に注意しましょう。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Polly：音声を入力し，…）",
+          "×",
+          "Polly はテキストを音声にするサービスです。向きが逆です。"
+        ],
+        [
+          "B（Amazon Translate：音声を…）",
+          "×",
+          "Translate はテキストを別の言語のテキストに翻訳するサービスです。音声は直接扱いません。"
+        ],
+        [
+          "C（Amazon Transcribe：音声…）",
+          "◯",
+          "Transcribe は音声をテキストに変換（文字起こし）するサービスです。"
+        ],
+        [
+          "D（Amazon Comprehend：テキ…）",
+          "×",
+          "Comprehend はテキストを分析するサービスで，音声は出力しません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Polly はテキストを音声にするサービスです。向きが逆です。"
+    ],
+    [
+      "B",
+      "Translate はテキストを別の言語のテキストに翻訳するサービスです。音声は直接扱いません。"
+    ],
+    [
+      "C",
+      "Transcribe は音声をテキストに変換（文字起こし）するサービスです。"
+    ],
+    [
+      "D",
+      "Comprehend はテキストを分析するサービスで，音声は出力しません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0262",
+    "clf-0261"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
+      "https://docs.aws.amazon.com/transcribe/latest/dg/call-analytics.html"
+    ]
+  }
+}

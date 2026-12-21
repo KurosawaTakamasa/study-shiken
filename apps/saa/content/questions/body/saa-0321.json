@@ -1,0 +1,17 @@
+{
+  "id": "saa-0321",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "KMS・暗号化（S3の暗号化と転送時の強制）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある医療系企業の S3 バケットには患者データが保存されます。セキュリティ要件は次の 2 つです。(1) 指定した KMS カスタマー管理キーによる SSE-KMS 以外でのアップロード（PutObject）を拒否する。(2) 暗号化されていない通信（HTTP）によるリクエストをすべて拒否する。これらの要件を満たす最も適切なバケットポリシーの設定はどれですか。（2つ選択）",
+  "choices": [
+    "s3:PutObject を，s3:x-amz-server-side-encryption-aws-kms-key-id が指定キーの ARN と異なる場合に Deny する",
+    "バケットで S3 オブジェクトロックをコンプライアンスモードで有効にする",
+    "バケットで S3 バージョニングを有効にする",
+    "バケットのデフォルト暗号化を指定した KMS キーの SSE-KMS に設定し，それ以外の設定は行わない",
+    "s3:* を Deny し，条件 aws:SecureTransport が false の場合に適用する"
+  ],
+  "answerCount": 2
+}

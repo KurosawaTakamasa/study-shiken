@@ -1,0 +1,84 @@
+{
+  "id": "clf-0440",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS STS（Security Token Service）は，一時的な認証情報（一時的なアクセスキーID，シークレットアクセスキー，セッショントークン）を発行するサービスです。 IAMロールの引き受け（AssumeRole）や，SAML・OpenID Connect によるフェデレーションの裏側で使われています。発行された認証情報は一定時間で期限切れになるため，長期的なアクセスキーより安全です。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "セッショントークン",
+          "desc": "一時的な認証情報に含まれる文字列。一時的なキーと一緒に送ることで，期限内の正しい認証情報であることを示す。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**AWS STS（Security Token Service）**は，**一時的な認証情報**（一時的なアクセスキーID，シークレットアクセスキー，セッショントークン）を発行するサービスです。"
+    },
+    {
+      "t": "p",
+      "text": "IAMロールの引き受け（AssumeRole）や，SAML・OpenID Connect によるフェデレーションの裏側で使われています。発行された認証情報は一定時間で期限切れになるため，長期的なアクセスキーより安全です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Key Management S…）",
+          "×",
+          "KMSはデータ暗号化に使う鍵を作成・管理するサービスです。"
+        ],
+        [
+          "B（AWS Secrets Manager）",
+          "×",
+          "Secrets Manager は，DBのパスワードなどのシークレットを保管・ローテーションするサービスです。"
+        ],
+        [
+          "C（AWS Certificate Mana…）",
+          "×",
+          "ACMは，HTTPS通信で使うSSL/TLS証明書を発行・管理するサービスです。"
+        ],
+        [
+          "D（AWS Security Token S…）",
+          "◯",
+          "STSは，ロールの引き受けやフェデレーションで一時的な認証情報を発行します。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "KMSはデータ暗号化に使う鍵を作成・管理するサービスです。"
+    ],
+    [
+      "B",
+      "Secrets Manager は，DBのパスワードなどのシークレットを保管・ローテーションするサービスです。"
+    ],
+    [
+      "C",
+      "ACMは，HTTPS通信で使うSSL/TLS証明書を発行・管理するサービスです。"
+    ],
+    [
+      "D",
+      "STSは，ロールの引き受けやフェデレーションで一時的な認証情報を発行します。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0087"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/securityhub/latest/userguide/what-are-securityhub-services.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "clf-0479",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "エッジとLocal Zones・Wavelength",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "世界中の都市に置かれたエッジロケーションを利用して動くサービスはどれですか。（2つ選択）",
+  "choices": [
+    "Amazon CloudFront",
+    "AWS Outposts",
+    "AWS Direct Connect",
+    "AWS Global Accelerator",
+    "Amazon EBS"
+  ],
+  "answerCount": 2
+}

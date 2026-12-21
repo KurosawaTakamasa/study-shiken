@@ -1,0 +1,17 @@
+{
+  "id": "saa-0340",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "Organizations・SCP（組織の証跡と離脱防止）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある会社は AWS Organizations で多数のアカウントを管理しています。セキュリティチームは次の要件を満たしたいと考えています。(1) 既存および今後追加されるすべてのアカウントの API 操作ログを，ログアーカイブ用アカウントの S3 バケットに自動で集約する。(2) メンバーアカウントが組織から離脱して，組織のガードレールやログ収集の対象外になることを防ぐ。運用の手間が最も少ない組み合わせはどれですか。（2つ選択）",
+  "choices": [
+    "各メンバーアカウントで個別に CloudTrail の証跡を作成し，ログアーカイブ用バケットに出力する",
+    "管理アカウントで CloudTrail の組織の証跡を作成し，ログアーカイブ用アカウントの S3 バケットに配信する",
+    "各メンバーアカウントの IAM ユーザーとロールに organizations:LeaveOrganization を拒否する IAM ポリシーをアタッチする",
+    "CloudWatch のクロスアカウントダッシュボードを作成し，各アカウントのメトリクスを監視する",
+    "ルート OU に organizations:LeaveOrganization を拒否する SCP をアタッチする"
+  ],
+  "answerCount": 2
+}

@@ -1,0 +1,94 @@
+{
+  "id": "clf-0498",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "Amazon RDS で選べる主なエンジンは，Amazon Aurora（MySQL互換／PostgreSQL互換），MySQL，MariaDB，PostgreSQL，Oracle，Microsoft SQL Server，IBM Db2 です。いずれもSQLで操作するリレーショナルデータベースです。 MongoDB，Cassandra，Neo4j はリレーショナルではない（NoSQL）データベースなので，RDSでは選べません。AWSでは，それぞれの用途に合わせた別のサービスが用意されています。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "NoSQL",
+          "desc": "表とSQLを使うリレーショナル型以外のデータベースの総称。キーバリュー型，ドキュメント型，グラフ型などがある。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Amazon RDS で選べる主なエンジンは，**Amazon Aurora（MySQL互換／PostgreSQL互換），MySQL，MariaDB，PostgreSQL，Oracle，Microsoft SQL Server，IBM Db2** です。いずれもSQLで操作する**リレーショナルデータベース**です。"
+    },
+    {
+      "t": "p",
+      "text": "MongoDB，Cassandra，Neo4j はリレーショナルではない（NoSQL）データベースなので，RDSでは選べません。AWSでは，それぞれの用途に合わせた別のサービスが用意されています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（PostgreSQL）",
+          "◯",
+          "RDS for PostgreSQL として利用できます。"
+        ],
+        [
+          "B（MongoDB）",
+          "×",
+          "MongoDBはドキュメントデータベースです。AWSではMongoDB互換の Amazon DocumentDB があります。"
+        ],
+        [
+          "C（Microsoft SQL Server）",
+          "◯",
+          "RDS for SQL Server として利用できます。"
+        ],
+        [
+          "D（Apache Cassandra）",
+          "×",
+          "Cassandraはワイドカラム型のNoSQLです。AWSではCassandra互換の Amazon Keyspaces があります。"
+        ],
+        [
+          "E（Neo4j）",
+          "×",
+          "Neo4jはグラフデータベースです。AWSのグラフデータベースは Amazon Neptune です。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "RDS for PostgreSQL として利用できます。"
+    ],
+    [
+      "B",
+      "MongoDBはドキュメントデータベースです。AWSではMongoDB互換の Amazon DocumentDB があります。"
+    ],
+    [
+      "C",
+      "RDS for SQL Server として利用できます。"
+    ],
+    [
+      "D",
+      "Cassandraはワイドカラム型のNoSQLです。AWSではCassandra互換の Amazon Keyspaces があります。"
+    ],
+    [
+      "E",
+      "Neo4jはグラフデータベースです。AWSのグラフデータベースは Amazon Neptune です。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0206"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html",
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+    ]
+  }
+}

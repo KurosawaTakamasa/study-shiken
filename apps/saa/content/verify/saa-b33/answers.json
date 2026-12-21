@@ -1,0 +1,302 @@
+[
+  {
+    "id": "saa-0359",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Route 53 のフェイルオーバールーティングでヘルスチェック付きの ALB をプライマリ，S3 のウェブサイトエンドポイントをセカンダリにする。A のレイテンシーは障害時の切り替えが目的ではない（ヘルスチェックなしでは切り替わらない）。B はリージョン障害時に ALB が動かない。C はランダムに両方返す。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0360",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "マルチ AZ DB インスタンスは同期レプリケーションで確定済みのトランザクションを失わず，同じエンドポイントのまま自動でフェイルオーバーする。B は非同期・手動・エンドポイントが変わる。C はデータ損失と時間。D は非同期で別リージョン。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0361",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "スプレッドプレイスメントグループは各インスタンスを別のラック（別のハードウェア）に置く（AZ あたり7台まで）。A は同じ場所に集める。B は同じパーティションだとラックを共有しうる。C は専有ハードウェアでラックの分散は保証しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0362",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "EBS のみの対応インスタンスタイプなら，StatusCheckFailed_System のアラームの recover アクションで，インスタンス ID・プライベート IP・EIP を保ったまま別のハードウェアで復旧する。A のインスタンスストアは復旧で失われ，復旧の対象外。C の ASG は新しいインスタンス（ID が変わる）。D は自動復旧ではない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0363",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "混合インスタンスポリシーで複数のインスタンスタイプと AZ に分散し，一部をオンデマンドにして price-capacity-optimized で配分すると，スポットの中断・不足に強くなる。A は容量不足を解決しない。C はコスト削減を捨てる。D は分散を減らし悪化。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0364",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Route 53 のヘルスチェッカーはインターネットから届かない内部の ALB を直接監視できないので，CloudWatch アラームの状態を監視するヘルスチェックを使う。B はプライベート IP を監視できない。C は内部向けで到達できず構成変更にもなる。D はヘルスチェックなしでは切り替わらない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0365",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "算出ヘルスチェック（calculated）で Web と API の子ヘルスチェックをまとめ，両方正常のときだけ正常にしてプライマリに関連付ける。B は API の状態を見ない。C は速さの問題ではない。D は1つのレコードに関連付けられるヘルスチェックは1つ。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0366",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "バックトラックは新しいクラスターを作らず同じクラスターをその場で過去の時点に巻き戻す（ウィンドウ24時間以内）。A・D は新しいクラスターでエンドポイントが変わる。C のレプリカもストレージを共有しており削除後のデータは残っていない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0367",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "NLB はクロスゾーン負荷分散が既定で無効なので，有効にすると全 AZ の登録ターゲットに均等に分散される。B は偏りを強める。C の NLB ノードの IP を Route 53 で直接扱うのは不適切で根本解決にならない。D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0368",
+    "answer": [
+      "C",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "処理中のインスタンスにスケールイン保護を付けて完了後に外す（C），終了時のライフサイクルフックで処理完了まで終了を待たせる（D）。どちらもスケールインを維持できる。A はスケールインをやめる。B は終了を防がない。E は処理中の終了を防がない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0369",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ALB のリスナールールの転送アクションで加重ターゲットグループを使えば，比率の調整も即時の切り戻しも ALB 内で完結し DNS キャッシュの影響を受けない。A は DNS の TTL の影響を受ける。B・C は段階的な比率の制御にならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0370",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "予測スケーリングは過去の日次・週次の負荷パターンを学習し，負荷が上がる前にキャパシティを起動する。A・B は反応型のまま。D は根本解決にならずコスト増。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0371",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "別の AZ に Aurora レプリカを置けば障害時にレプリカがライターに昇格して自動フェイルオーバーし（B），クラスター（ライター）エンドポイントは常に今のライターを指すので接続設定を変えずに済む（D）。A は復元用。C はリージョン障害向けで手動の切り替えを伴う。E：Aurora のストレージは自動で3 AZ に複製され，設定はない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0372",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "マルチ AZ で同期レプリケーションと自動フェイルオーバー（C），リードレプリカにレポートのクエリを向けて本番の負荷を分ける（E）。A・B・D は要件を満たさない（D は接続のプールで負荷の分離ではない）。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0373",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "DynamoDB の削除保護は管理者権限があっても，保護を外すまでテーブルを削除できなくする。テーブル単位なのでテスト用は自由に削除できる。A は復元で削除の防止ではない。B は業務も止まる。C はレプリカを作るだけで，テーブルの削除自体は防げない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0374",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "グローバルテーブルでほかのリージョンでもすぐ読み書きでき（A），PITR で最大35日の任意の時点に戻せる（E）。B はキャッシュ。C は1日1回で任意の時点にならない。D はインデックス。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0375",
+    "answer": [
+      "D"
+    ],
+    "confidence": "medium",
+    "reasoning": "SaaS のパートナーイベントソースを EventBridge のパートナーイベントバスに関連付け，ルールで Lambda と SQS をターゲットにすれば，ポーリングもサーバーもいらない。A・C はポーリングのまま。B は自作の手間。",
+    "concerns": [
+      "問題文は『Lambda 関数でチケット内容を分類し，緊急度が高いものだけを SQS へ』だが，正解の D は『ルールで Lambda と，緊急度で絞り込んだ SQS をターゲット』で，Lambda の分類結果ではなくイベントの項目で絞り込む形になっていて食い違う。問題文を『イベントに含まれる緊急度で絞り込んで SQS へ，Lambda では分類』のように合わせたい"
+    ]
+  },
+  {
+    "id": "saa-0376",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "EventBridge のアーカイブを作っておけば，期間を指定してリプレイ（再生）できる。A は失敗時の再試行で，誤って成功した処理には効かない。B は配信に失敗したイベントだけ。D は CloudTrail はカスタムイベントの中身を記録しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0377",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "処理完了後に削除し，可視性タイムアウトを処理時間より長くすれば異常終了時にメッセージが戻る（A）。DLQ と maxReceiveCount で処理できないメッセージを隔離（D）。B・C・E は関係ないか悪化。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0378",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "イベントソースマッピングで ReportBatchItemFailures を有効にし，batchItemFailures で失敗したメッセージ ID だけを返すと，それだけが再試行される。A は効率が落ちる。C は重複排除の時間が5分で，再処理の問題は解決しない。D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0379",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "SNS FIFO トピックに銘柄をメッセージグループ ID として発行し，各システムの SQS FIFO キューで購読すると，順序と重複排除を保ったまま独立したファンアウトができる。A は順序も重複も保証しない。B は1つのキューを3者で取り合う。C は順序を保証しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0380",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "EventBridge Scheduler は cron 式の定期実行と1回限りのスケジュールを大量に作れ，Lambda を直接ターゲットにでき，サーバー管理がない。A は EC2 が残る。B の配信遅延は最大15分。D は1つのワークフローで数万件を待つのは不適切。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0381",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "インスタンスあたりのバックログをカスタムメトリクスにしてターゲット追跡でスケール（B，AWS の推奨の方法），処理中はスケールイン保護（E）。A はスケールしない。C は処理を遅くする。D は二重処理を招く。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0382",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Step Functions の Retry で再試行，Catch で取り消し（補償）の処理へ遷移する Saga パターンで，制御をコードから分けられる。B は複雑。C は保守性を解決しない。D は順序と補償を扱えない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0383",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "予約同時実行数を設定するとその関数用に同時実行が確保され，他の関数に使われない。A は無関係。B は悪化。C は API 側の制限で Lambda のスロットリングは解消しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0384",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "エラー時にバッチを分割（BisectBatchOnFunctionError）と最大再試行回数を設定し，失敗時の送信先（SQS）に送れば，不正なレコードを除いて後続の処理が進む。A・B・D はブロックを解消しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0385",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Distributed Map は S3 の大量のオブジェクトを読み込み，子ワークフローを最大1万並列で動かし，許容する失敗の割合（ToleratedFailurePercentage）を設定できる。A は時間とスケール。B の Express は5分の上限。C のインラインは並列数と履歴の上限で数百万件に向かない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0386",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "Step Functions で15分以内のステップに分ける（C），または時間制限のない Fargate のタスクを EventBridge Scheduler で毎晩起動する（E）。どちらもサーバー管理がない。A・B：Lambda の上限は15分で変えられない。D は無関係。",
+    "concerns": [
+      "正解の2つだけが他の選択肢の約2倍の長さで，見ただけで正解の組が推測できる。誤りの選択肢の長さをそろえたい"
+    ]
+  },
+  {
+    "id": "saa-0387",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "API Gateway から SQS に直接入れてバッファし，SQS のイベントソースの最大同時実行数で基幹システムへの流量を抑える。B・D は流量を増やし悪化。C は同じリクエストに限られ，書き込みには使えない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0388",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "サービスに複数 AZ のサブネットを指定すればタスクが AZ に分散し，ALB も同じ AZ で有効にする。A・D は同じ AZ のまま。B は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0389",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "デプロイサーキットブレーカー＋ロールバックで，失敗したデプロイを自動で検知して最後に成功したデプロイへ戻す。A・B は検知も戻しもしない。C は追加のサービスと自作が必要。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0390",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "キャパシティプロバイダー戦略で FARGATE の base を2にすると最初の2タスクは通常の Fargate，それを超える分は weight の比で配分されるので FARGATE_SPOT のウェイトを大きくする。B は全部中断されうる。C は逆。D はサーバー管理が増える。",
+    "concerns": []
+  }
+]

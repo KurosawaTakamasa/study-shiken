@@ -1,0 +1,101 @@
+{
+  "id": "clf-0409",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "AWS Artifact の主な機能は次の2つです。 Artifact のレポートが示すのは「AWS 側」の準拠状況です。顧客が自分で作ったアプリケーションの準拠を AWS が保証してくれるわけではない点に注意しましょう。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "第三者監査",
+          "desc": "サービス提供者とも利用者とも関係のない，独立した外部の監査法人などが行う監査。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "AWS Artifact の主な機能は次の2つです。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**Artifact レポート**：AWS の ISO 認証，SOC レポート，PCI DSS 準拠証明書など，第三者監査人が作成したレポートのダウンロード",
+        "**Artifact 契約**：BAA などの AWS との契約の確認・受諾・管理"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Artifact のレポートが示すのは「**AWS 側**」の準拠状況です。顧客が自分で作ったアプリケーションの準拠を AWS が保証してくれるわけではない点に注意しましょう。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（自社の EC2 インスタンスで見つかった…）",
+          "×",
+          "これは Amazon Inspector の役割です。"
+        ],
+        [
+          "B（ISO 認証や SOC レポートなど，A…）",
+          "◯",
+          "AWS の第三者監査レポートは Artifact レポートで入手できます。"
+        ],
+        [
+          "C（自社アカウントで実行された API 呼び…）",
+          "×",
+          "API 呼び出しの履歴は AWS CloudTrail で記録・確認します。"
+        ],
+        [
+          "D（BAA などの，AWS との契約の確認と受諾）",
+          "◯",
+          "BAA などの契約は Artifact 契約で確認・受諾できます。"
+        ],
+        [
+          "E（自社のアプリが PCI DSS に準拠し…）",
+          "×",
+          "Artifact が提供するのは AWS 自身の監査レポートです。顧客のアプリケーションの準拠は，顧客自身が監査を受けて示す必要があります。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "これは Amazon Inspector の役割です。"
+    ],
+    [
+      "B",
+      "AWS の第三者監査レポートは Artifact レポートで入手できます。"
+    ],
+    [
+      "C",
+      "API 呼び出しの履歴は AWS CloudTrail で記録・確認します。"
+    ],
+    [
+      "D",
+      "BAA などの契約は Artifact 契約で確認・受諾できます。"
+    ],
+    [
+      "E",
+      "Artifact が提供するのは AWS 自身の監査レポートです。顧客のアプリケーションの準拠は，顧客自身が監査を受けて示す必要があります。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0136"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://repost.aws/knowledge-center/access-artifact-soc-reports",
+      "https://docs.aws.amazon.com/artifact/latest/ug/downloading-documents.html"
+    ]
+  }
+}

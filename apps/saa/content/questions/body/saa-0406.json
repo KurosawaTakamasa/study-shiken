@@ -1,0 +1,16 @@
+{
+  "id": "saa-0406",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "VPC接続（VPN・DX・TGW・PrivateLink）（Direct Connect最大回復性）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある金融機関は，オンプレミスのデータセンターと AWS 上の基幹システムを AWS Direct Connect で接続する予定です。この接続は業務の継続に不可欠であり，Direct Connect ロケーション（接続拠点）全体の障害や，ロケーション内の1台のデバイス障害が同時に起きても通信を継続できる，最も高い回復性が求められています。どの構成が要件を満たしますか。",
+  "choices": [
+    "1つの Direct Connect ロケーションで，同じデバイスに終端する2本の専用接続を LAG（リンクアグリゲーショングループ）にまとめる",
+    "1つの Direct Connect ロケーションで，別々のデバイスに終端する2本の専用接続を用意する",
+    "2つの異なる Direct Connect ロケーションそれぞれで，別々のデバイスに終端する2本ずつ（合計4本）の専用接続を用意する",
+    "1本の Direct Connect 接続を用意し，バックアップとしてもう1本の Direct Connect 接続を同じロケーションのホスト型接続で追加する"
+  ],
+  "answerCount": 1
+}

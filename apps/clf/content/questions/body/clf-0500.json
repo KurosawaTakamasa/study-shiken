@@ -1,0 +1,16 @@
+{
+  "id": "clf-0500",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "可用性と読み取り性能",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるグローバル企業は，Amazon Aurora（PostgreSQL互換）でアプリケーションを運用しています。ヨーロッパとアジアのユーザーにも低レイテンシーで読み取りを提供し，リージョン全体の障害時には別のリージョンで素早く業務を再開できるようにしたいと考えています。最も適切な機能はどれですか。",
+  "choices": [
+    "Amazon RDS のマルチAZ配置",
+    "Amazon Aurora Global Database",
+    "Amazon ElastiCache のクラスター",
+    "Amazon Redshift のスナップショット"
+  ],
+  "answerCount": 1
+}

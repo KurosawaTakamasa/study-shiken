@@ -1,0 +1,308 @@
+[
+  {
+    "id": "clf-0306",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "6つの利点のうち「規模の経済」「数分で世界中に展開」。B・C は固定費・先行投資の考え方、E は責任共有モデルに反する。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0307",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ア＝規模の経済、イ＝設備投資を変動費に、ウ＝キャパシティの推測が不要。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0308",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "オンデマンド・従量課金で本業に集中できるのが価値提案。A の保証、C の全面代行、D の専用物理サーバー長期確保は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0309",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "作りを変えずリソース追加で負荷増に対応＝スケーラビリティ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0310",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "同じ性能の台数を増やす＝水平スケーリング（スケールアウト）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0311",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "需要に応じた自動の増減が弾力性。A は高可用性、C はグローバル展開、D は耐久性。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0312",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "台数を減らす＝スケールイン。スケールダウンはサイズを小さくすること。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0313",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "設置場所・電源・冷却は AWS が持つ。B〜D は顧客側に残る。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0314",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "停止時間を抑えいつでも使える状態＝高可用性。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0315",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "複数 AZ への分散と単一障害点の排除。A・B は単一障害点、D は復旧が遅い。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0316",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "複数 AZ への自動の冗長化で、自分で設計せずに高い耐久性・可用性。B は別リージョンへの複製はしない、C は削除の復元にはバージョニングなどが要る。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0317",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "異常なインスタンスの自動置き換えで可用性を保つ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0318",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "取り出せない時間は許容、失われないこと＝耐久性。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0319",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "AZ が独立しているので複数 AZ に置けば1つの AZ の障害で止まらない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0320",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "俊敏性＝素早く低コストでリソースを用意し実験を速く。A は弾力性、B は耐障害性、D は規模の経済。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0321",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ハードを買わずにすぐ使える・多くのサービスを組み合わせて試作できる。A・C・E は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0322",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "小さく始めて広げられる・撤退時に設備が残らない。B は法令対応は顧客、C はリージョンで料金が違う、D は遅延ゼロにはならない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0323",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ブラウザで使うだけでサーバー管理も開発もしない＝SaaS。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0324",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "X はアプリだけ利用者＝PaaS、Y はすべて提供者＝SaaS、Z は OS 以上が利用者＝IaaS。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0325",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "EC2（仮想サーバー）と EBS（ブロックストレージ）はインフラを提供する IaaS。Elastic Beanstalk は PaaS、Lambda はサーバーレス、E は SaaS。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0326",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "PaaS では OS のパッチ適用が提供者側に移る。コード・データ・企画は利用者に残る。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0327",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "OS のバージョン・設定を自由に変えたい→IaaS（EC2）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0328",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "IaaS→PaaS→SaaS の順に利用者の管理範囲と自由度が小さくなる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0329",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "使った量に応じて料金が変わる＝従量課金。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0330",
+    "answer": [
+      "D",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "事業者の IT リソースをネット経由で使う・セルフサービスですぐ用意できる。A はコロケーション、B・C は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0331",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "6つの柱は運用上の優秀性・セキュリティ・信頼性・パフォーマンス効率・コスト最適化・持続可能性。俊敏性は含まれない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0332",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "操作の記録と不審な操作の検知（トレーサビリティ）はセキュリティの柱。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0333",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "意図した機能を正しく一貫して実行し障害から復旧＝信頼性。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0334",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "エッジからの配信とキャッシュで表示を速くする＝パフォーマンス効率。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0335",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "B・D は正しい組み合わせ。A は信頼性、C はコスト最適化、E はパフォーマンス効率の内容。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0336",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "マルチ AZ をやめると障害時の継続性が下がる＝信頼性。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0337",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "2021年12月に持続可能性の柱が追加された。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0338",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "運用上の優秀性の設計原則に「障害を予測する」「運用手順を頻繁に改善する」。B はセキュリティ、C はパフォーマンス効率、D はコスト最適化。",
+    "concerns": []
+  }
+]

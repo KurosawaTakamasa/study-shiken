@@ -1,0 +1,16 @@
+{
+  "id": "clf-0558",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "一括請求とタグ",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある専門学校は，AWS Organizations で学科ごとに AWS アカウントを分け，一括請求を有効にしています。管理アカウントの担当者は，学科ごと（アカウントごと）に，どのくらいのコストがかかっているかを比較したいと考えています。最も手軽な方法はどれですか。",
+  "choices": [
+    "各学科で Pricing Calculator を使い，料金を見積もる",
+    "Billing Conductor がないと，アカウントごとのコストは見られない",
+    "管理アカウントの Cost Explorer で，アカウントごとにグループ化する",
+    "毎月，AWS サポートにアカウント別のレポートの作成を依頼する"
+  ],
+  "answerCount": 1
+}

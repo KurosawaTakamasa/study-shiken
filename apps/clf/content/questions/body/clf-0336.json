@@ -1,0 +1,16 @@
+{
+  "id": "clf-0336",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "6つの柱の概要",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業の開発チームは，毎月の費用を下げるために，本番環境のデータベース（Amazon RDS）をマルチAZ構成からシングルAZ構成に変更しようとしています。この変更によって，最も悪い影響を受ける可能性が高い Well-Architected フレームワークの柱はどれですか。",
+  "choices": [
+    "コスト最適化",
+    "パフォーマンス効率",
+    "信頼性",
+    "持続可能性"
+  ],
+  "answerCount": 1
+}

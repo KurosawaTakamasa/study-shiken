@@ -1,0 +1,129 @@
+{
+  "id": "saa-0459",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon OpenSearch Service は，全文検索エンジン OpenSearch をマネージドで提供するサービスです。文章を単語に分解した「転置インデックス」を作るため，キーワードによる部分一致検索，あいまい検索（表記ゆれへの対応），関連度スコアによる並べ替え，絞り込み（ファセット）などを高速に実行できます。DynamoDB はキーによる高速な読み書きは得意ですが，全文検索は苦手です。そこで，データの正（主ストア）は DynamoDB に置いたまま，変更を OpenSearch Service に同期して検索だけを OpenSearch に任せる構成が定番です。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "全文検索",
+          "desc": "文章の中に含まれる単語で検索する方法です。検索エンジンのような使い方を指します。"
+        },
+        {
+          "term": "転置インデックス",
+          "desc": "「単語→その単語を含む文書の一覧」という形の索引です。本の巻末の索引と同じ考え方で，検索を高速にします。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Amazon OpenSearch Service は，全文検索エンジン OpenSearch をマネージドで提供するサービスです。文章を単語に分解した「転置インデックス」を作るため，キーワードによる部分一致検索，あいまい検索（表記ゆれへの対応），関連度スコアによる並べ替え，絞り込み（ファセット）などを高速に実行できます。DynamoDB はキーによる高速な読み書きは得意ですが，全文検索は苦手です。そこで，データの正（主ストア）は DynamoDB に置いたまま，変更を OpenSearch Service に同期して検索だけを OpenSearch に任せる構成が定番です。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "ユーザー",
+        "［検索］API",
+        "OpenSearch Service （全文検索）"
+      ]
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "商品の登録・更新",
+        "DynamoDB（主ストア）",
+        "［変更を同期］OpenSearch Service"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "機能",
+        "DynamoDB",
+        "OpenSearch Service"
+      ],
+      "rows": [
+        [
+          "キーで1件取得",
+          "得意",
+          "可能"
+        ],
+        [
+          "文章中のキーワード検索",
+          "Scanで遅い",
+          "得意"
+        ],
+        [
+          "表記ゆれ・関連度順",
+          "不可",
+          "可能"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（商品名をパーティションキーとするグローバ…）",
+          "×",
+          "GSI でもキーの完全一致や前方一致しかできず，説明文中のキーワード検索，表記ゆれ対応，関連度順の並べ替えは実現できません。"
+        ],
+        [
+          "B（DynamoDB のデータを Amazo…）",
+          "◯",
+          "DynamoDB を主ストアとして維持しつつ，全文検索に特化した OpenSearch Service で高速・高機能な検索を実現できます。"
+        ],
+        [
+          "C（DynamoDB Accelerator…）",
+          "×",
+          "DAX は同じキーの読み取りを高速化するキャッシュで，Scan の非効率さや全文検索機能の不足は解決しません。"
+        ],
+        [
+          "D（DynamoDB のデータを毎日 Ama…）",
+          "×",
+          "1日1回のエクスポートでは最新の商品が検索できず，Athena はユーザー向けの対話的な検索としては応答が遅すぎます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「全文検索」「あいまい検索」「関連度順」「ログ検索と可視化」は OpenSearch Service。主DBと組み合わせて検索専用に使う構成がよく出ます。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "GSI でもキーの完全一致や前方一致しかできず，説明文中のキーワード検索，表記ゆれ対応，関連度順の並べ替えは実現できません。"
+    ],
+    [
+      "B",
+      "DynamoDB を主ストアとして維持しつつ，全文検索に特化した OpenSearch Service で高速・高機能な検索を実現できます。"
+    ],
+    [
+      "C",
+      "DAX は同じキーの読み取りを高速化するキャッシュで，Scan の非効率さや全文検索機能の不足は解決しません。"
+    ],
+    [
+      "D",
+      "1日1回のエクスポートでは最新の商品が検索できず，Athena はユーザー向けの対話的な検索としては応答が遅すぎます。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0224"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/dashboards.html",
+      "https://docs.aws.amazon.com/help-panel/firehose/latest/console/kdf-delivery-stream-opensearch-destination-settings.html"
+    ]
+  }
+}

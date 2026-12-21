@@ -1,0 +1,16 @@
+{
+  "id": "clf-0454",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Webアプリの保護（WAF・Shield）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "あるWebアプリケーションでは，Amazon CloudFront の前段で，AWS Shield と AWS WAF の両方を利用しています。2つのサービスの役割分担として，最も適切な説明はどれですか。",
+  "choices": [
+    "Shield はリクエストの中身を検査し，WAF はDDoS攻撃を吸収する",
+    "Shield はDDoS攻撃から守り，WAF はリクエストの中身を検査する",
+    "同じ機能なので，片方を有効にするともう片方は無効になる",
+    "Shield はEC2のOSを守り，WAF はEC2のディスクを暗号化する"
+  ],
+  "answerCount": 1
+}

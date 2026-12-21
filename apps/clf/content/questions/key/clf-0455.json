@@ -1,0 +1,108 @@
+{
+  "id": "clf-0455",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "AWS WAF はHTTP/HTTPSのリクエストを検査するサービスなので，Webのリクエストを受け付ける入口に関連付けます。代表的なものは次のとおりです。 Network Load Balancer は TCP/UDP（レイヤー4）を扱うロードバランサーなので，WAF は関連付けられません。S3 のコンテンツを守りたい場合は，前に CloudFront を置き，その CloudFront に WAF を関連付けます。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "ロードバランサー",
+          "desc": "届いた通信を複数のサーバーに振り分けて，負荷を分散する装置やサービス。"
+        },
+        {
+          "term": "Application Load Balancer（ALB）",
+          "desc": "HTTP/HTTPSの内容（URLなど）を見て振り分けるロードバランサー。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "AWS WAF はHTTP/HTTPSのリクエストを検査するサービスなので，**Webのリクエストを受け付ける入口**に関連付けます。代表的なものは次のとおりです。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Amazon CloudFront ディストリビューション",
+        "Application Load Balancer（ALB）",
+        "Amazon API Gateway の REST API",
+        "AWS AppSync の GraphQL API，Amazon Cognito のユーザープール など"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Network Load Balancer は TCP/UDP（レイヤー4）を扱うロードバランサーなので，WAF は関連付けられません。S3 のコンテンツを守りたい場合は，前に CloudFront を置き，その CloudFront に WAF を関連付けます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon CloudFront ディ…）",
+          "◯",
+          "CloudFront にウェブACLを関連付けると，エッジロケーションでリクエストを検査できます。"
+        ],
+        [
+          "B（Network Load Balancer）",
+          "×",
+          "NLB はHTTPの中身を扱わないレイヤー4のロードバランサーで，WAF は関連付けられません。"
+        ],
+        [
+          "C（Application Load Bal…）",
+          "◯",
+          "ALB はHTTP/HTTPSを扱うロードバランサーで，WAF を関連付けられます。"
+        ],
+        [
+          "D（Amazon EBS ボリューム）",
+          "×",
+          "EBS はEC2のディスク（ブロックストレージ）で，Webリクエストの入口ではありません。"
+        ],
+        [
+          "E（Amazon S3 バケット）",
+          "×",
+          "S3 バケットに直接 WAF は関連付けられません。CloudFront を前に置いて保護します。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "CloudFront にウェブACLを関連付けると，エッジロケーションでリクエストを検査できます。"
+    ],
+    [
+      "B",
+      "NLB はHTTPの中身を扱わないレイヤー4のロードバランサーで，WAF は関連付けられません。"
+    ],
+    [
+      "C",
+      "ALB はHTTP/HTTPSを扱うロードバランサーで，WAF を関連付けられます。"
+    ],
+    [
+      "D",
+      "EBS はEC2のディスク（ブロックストレージ）で，Webリクエストの入口ではありません。"
+    ],
+    [
+      "E",
+      "S3 バケットに直接 WAF は関連付けられません。CloudFront を前に置いて保護します。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0123",
+    "clf-0125"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+    ]
+  }
+}

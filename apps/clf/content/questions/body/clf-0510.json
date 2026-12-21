@@ -1,0 +1,16 @@
+{
+  "id": "clf-0510",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "VPC同士・サービスとの接続",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業では，プライベートサブネットのEC2インスタンスが毎日大量のログを Amazon S3 に保存しています。今はNATゲートウェイ経由で送っていますが，インターネット側へ出さずにS3へ送り，NATゲートウェイで処理するデータ量も減らしたいと考えています。最も適したものはどれですか。",
+  "choices": [
+    "インターネットゲートウェイ",
+    "AWS Direct Connect",
+    "S3用のゲートウェイ型VPCエンドポイント",
+    "AWS Global Accelerator"
+  ],
+  "answerCount": 1
+}

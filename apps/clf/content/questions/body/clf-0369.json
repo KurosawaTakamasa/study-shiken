@@ -1,0 +1,16 @@
+{
+  "id": "clf-0369",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "マネージドサービスと自動化",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるスタートアップ企業は，Web アプリケーションをコンテナで動かしたいと考えています。Kubernetes の知識はチームになく，コンテナを動かすためのサーバー（EC2 インスタンス）のパッチ適用や台数の管理もしたくありません。運用負荷が最も小さい組み合わせはどれですか。",
+  "choices": [
+    "Amazon EC2 インスタンスに Docker を入れて自分で運用する",
+    "自社で管理する EC2 をワーカーノードにして Amazon EKS を使う",
+    "オンプレミスのサーバーで Docker を動かし続ける",
+    "Amazon ECS を AWS Fargate で実行する"
+  ],
+  "answerCount": 1
+}

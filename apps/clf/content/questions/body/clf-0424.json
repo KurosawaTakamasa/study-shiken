@@ -1,0 +1,16 @@
+{
+  "id": "clf-0424",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "コンプライアンス（Artifact）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "あるECサイト運営会社は，顧客のクレジットカード番号を保存・処理するシステムを AWS 上に構築します。この会社が準拠を求められる，クレジットカード業界のセキュリティ基準はどれですか。",
+  "choices": [
+    "PCI DSS",
+    "HIPAA",
+    "GDPR",
+    "ISO/IEC 27001"
+  ],
+  "answerCount": 1
+}

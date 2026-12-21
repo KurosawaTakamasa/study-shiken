@@ -1,0 +1,16 @@
+{
+  "id": "saa-0485",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "EBS・EFS・FSx（FSx for Lustreスクラッチ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある製薬会社は，数日間かかる分子シミュレーションを数百台の EC2 インスタンスで並列実行しています。入力データは Amazon S3 に保存されており，処理中は高スループット・低レイテンシーの共有ファイルシステムが必要です。結果は S3 に書き戻し，ジョブ完了後にファイルシステムは削除します。ファイルシステム上のデータは S3 から再取得できるため，ファイルシステム自体の冗長性は不要です。最もコスト効率の良いストレージ構成はどれですか。",
+  "choices": [
+    "Amazon FSx for Lustre の永続（Persistent）デプロイタイプを作成し，S3 バケットと連携する",
+    "Amazon EFS をエラスティックスループットモードで作成し，S3 からデータをコピーする",
+    "Amazon FSx for Lustre のスクラッチ（Scratch）デプロイタイプを作成し，S3 バケットと連携する",
+    "Amazon FSx for Windows File Server を作成し，各インスタンスから SMB でマウントする"
+  ],
+  "answerCount": 1
+}

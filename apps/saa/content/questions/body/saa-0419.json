@@ -1,0 +1,16 @@
+{
+  "id": "saa-0419",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "VPC接続（VPN・DX・TGW・PrivateLink）（DXゲートウェイでマルチリージョン接続）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある会社は，東京リージョンを本番，大阪リージョンを DR サイトとして，それぞれのリージョンで AWS Transit Gateway を使い複数の VPC を接続しています。オンプレミスのデータセンターからは，冗長化された AWS Direct Connect 接続を利用しています。DR 時にも，オンプレミスから大阪リージョンの VPC に Direct Connect 経由でプライベートに接続できるようにしたいと考えています。新しい物理回線は増やさず，構成もできるだけシンプルにしたいとしています。どの方法が最も適切ですか。",
+  "choices": [
+    "Direct Connect ゲートウェイに既存接続のトランジット VIF をつなぎ，東京と大阪の Transit Gateway を関連付ける",
+    "大阪リージョンの近くの Direct Connect ロケーションと新たに専用接続を契約する",
+    "東京の各 VPC と大阪の各 VPC を VPC ピアリングで接続し，オンプレミスからは東京経由で大阪にアクセスする",
+    "大阪リージョンの VPC にインターネットゲートウェイをアタッチし，DR 時はインターネット経由でアクセスする"
+  ],
+  "answerCount": 1
+}

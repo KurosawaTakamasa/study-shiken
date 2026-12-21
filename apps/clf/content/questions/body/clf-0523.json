@@ -1,0 +1,16 @@
+{
+  "id": "clf-0523",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "S3ストレージクラス",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある写真共有サービスは，元画像を S3 Standard に保存し，そこから作ったサムネイルを別に保存しています。サムネイルはアクセス頻度が低いものの，アクセスされたらすぐ表示する必要があり，失われても元画像から作り直せます。サムネイルの保存コストを最も下げられるストレージクラスはどれですか。",
+  "choices": [
+    "S3 One Zone-IA",
+    "S3 Standard",
+    "S3 Glacier Deep Archive",
+    "S3 Standard-IA"
+  ],
+  "answerCount": 1
+}

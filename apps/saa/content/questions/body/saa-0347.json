@@ -1,0 +1,16 @@
+{
+  "id": "saa-0347",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "Secrets Manager・ACM（インポート証明書の期限監視）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある会社は，外部の認証局から購入した SSL/TLS 証明書を AWS Certificate Manager（ACM）にインポートし，Application Load Balancer で使用しています。以前，証明書の期限切れでサイトが停止した経験があるため，有効期限が近づいたらセキュリティチームにメールで自動通知されるようにしたいと考えています。運用の手間が最も少ない方法はどれですか。",
+  "choices": [
+    "ACM がインポートした証明書も自動更新するため，特に設定は不要である",
+    "AWS CloudTrail で RenewCertificate API の呼び出しを監視し，失敗したら通知する",
+    "ACM の期限接近イベントを Amazon EventBridge のルールで捕捉し，Amazon SNS トピックでメール通知する",
+    "毎日 Lambda 関数を起動して ALB に HTTPS でアクセスし，証明書の有効期限を自作のコードで確認する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,17 @@
+{
+  "id": "clf-0464",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "AWSへのアクセス方法",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS のサービスを，コマンドやプログラムから操作する（プログラムによるアクセス）ための手段はどれですか。（2つ選択）",
+  "choices": [
+    "AWS マネジメントコンソール",
+    "AWS CLI",
+    "Amazon CloudFront",
+    "AWS Outposts",
+    "AWS SDK"
+  ],
+  "answerCount": 2
+}

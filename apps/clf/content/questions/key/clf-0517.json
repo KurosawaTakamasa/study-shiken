@@ -1,0 +1,102 @@
+{
+  "id": "clf-0517",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "どちらも世界中のエッジロケーションを使いますが，得意なことが違います。 「同じデータを何度も配るならキャッシュのCloudFront」「毎回違うやり取りを速く確実に届けるならGlobal Accelerator」と考えると区別しやすくなります。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "エンドポイント（Global Accelerator）",
+          "desc": "通信を最終的に届ける先。ロードバランサーやEC2インスタンスなどを指定する。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "どちらも世界中のエッジロケーションを使いますが，得意なことが違います。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**CloudFront**：Webコンテンツ（HTTP/HTTPS）を**キャッシュ**して近くから返すCDN。画像・動画・Webサイトの配信向き。",
+        "**Global Accelerator**：キャッシュはせず，通信の**経路**をAWSのネットワークで最適化。TCP/UDPに対応し，固定のIPアドレスやリージョン間のすばやい切り替えが特長。"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "「同じデータを何度も配るならキャッシュのCloudFront」「毎回違うやり取りを速く確実に届けるならGlobal Accelerator」と考えると区別しやすくなります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Global Accelerator は…）",
+          "◯",
+          "キャッシュを持つのは CloudFront で，Global Accelerator はキャッシュしません。"
+        ],
+        [
+          "B（Global Accelerator の…）",
+          "×",
+          "キャッシュによる配信は CloudFront の特長です。Global Accelerator はキャッシュしません。"
+        ],
+        [
+          "C（CloudFront の主な用途は，ゲー…）",
+          "×",
+          "UDPのゲーム通信の高速化は Global Accelerator が得意とする用途です。"
+        ],
+        [
+          "D（Global Accelerator は…）",
+          "◯",
+          "Global Accelerator はTCP/UDPの通信を，AWSのグローバルネットワークで最適なエンドポイントへ運びます。"
+        ],
+        [
+          "E（どちらも，オンプレミスとVPCを専用線で…）",
+          "×",
+          "オンプレミスとの専用線接続は AWS Direct Connect です。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "キャッシュを持つのは CloudFront で，Global Accelerator はキャッシュしません。"
+    ],
+    [
+      "B",
+      "キャッシュによる配信は CloudFront の特長です。Global Accelerator はキャッシュしません。"
+    ],
+    [
+      "C",
+      "UDPのゲーム通信の高速化は Global Accelerator が得意とする用途です。"
+    ],
+    [
+      "D",
+      "Global Accelerator はTCP/UDPの通信を，AWSのグローバルネットワークで最適なエンドポイントへ運びます。"
+    ],
+    [
+      "E",
+      "オンプレミスとの専用線接続は AWS Direct Connect です。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0183",
+    "clf-0184"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+    ]
+  }
+}

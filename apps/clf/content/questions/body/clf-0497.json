@@ -1,0 +1,16 @@
+{
+  "id": "clf-0497",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Amazon RDSとAurora",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある開発者が，Amazon RDS for MySQL の本番データベースで，誤って重要なテーブルを削除してしまいました。削除したのは本日10時15分で，10時10分の状態に戻したいと考えています。この DBインスタンスでは自動バックアップが有効です。どの機能を使えばよいですか。",
+  "choices": [
+    "マルチAZ配置のスタンバイへのフェイルオーバー",
+    "リードレプリカの昇格",
+    "Amazon CloudFront のキャッシュからの復元",
+    "ポイントインタイムリカバリ（特定時点への復元）"
+  ],
+  "answerCount": 1
+}

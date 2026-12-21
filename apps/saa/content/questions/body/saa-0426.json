@@ -1,0 +1,16 @@
+{
+  "id": "saa-0426",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "ELB（ALBでのTLS終端）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある旅行予約サイトでは，各EC2インスタンス上のWebサーバーが証明書を持ち，HTTPS通信の暗号化・復号を行っています。アクセス増加に伴い，CPU使用率の多くがTLSハンドシェイク処理に使われていることが判明しました。また，インスタンスごとに証明書を更新する作業も負担になっています。アプリケーションサーバーのCPU負荷を下げ，証明書管理の運用負荷も減らすための最も適切な方法はどれですか。",
+  "choices": [
+    "各インスタンスをより大きなインスタンスタイプに変更し，証明書の更新スクリプトをcronで実行する",
+    "Network Load BalancerでTCPパススルーを設定し，引き続き各インスタンスでTLSを処理する",
+    "Amazon CloudFrontのみを前段に置き，オリジンへの通信もHTTPSのまま各インスタンスで復号する",
+    "AWS Certificate Manager（ACM）の証明書でALBにHTTPSリスナーを設定し，ALBでTLSを終端する"
+  ],
+  "answerCount": 1
+}

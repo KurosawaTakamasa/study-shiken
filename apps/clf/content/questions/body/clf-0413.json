@@ -1,0 +1,16 @@
+{
+  "id": "clf-0413",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "暗号化と鍵管理",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "あるセキュリティ担当者は，AWS KMS で管理している暗号鍵が「いつ」「誰によって」「どの操作（暗号化・復号など）に」使われたかを後から確認できるようにしたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "AWS Artifact から KMS の監査レポートをダウンロードする",
+    "CloudTrail に記録される KMS の API 呼び出しを確認する",
+    "Amazon Inspector で KMS の鍵をスキャンする",
+    "AWS Shield の攻撃レポートを確認する"
+  ],
+  "answerCount": 1
+}

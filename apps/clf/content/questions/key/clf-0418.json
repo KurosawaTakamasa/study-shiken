@@ -1,0 +1,89 @@
+{
+  "id": "clf-0418",
+  "answer": [
+    "A"
+  ],
+  "explanation": "要件Aは性能の監視としきい値を超えたときの通知なので，Amazon CloudWatch（メトリクスとアラーム）が適しています。 要件Bは「誰が」操作したかを調べたいので，API 呼び出しを記録する AWS CloudTrail が適しています。 名前が似ているので，「Watch＝見張る（性能監視）」「Trail＝足跡（操作の記録）」とイメージすると覚えやすくなります。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "レイテンシー",
+          "desc": "リクエストを送ってから応答が返ってくるまでの待ち時間。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "要件Aは**性能の監視**と**しきい値を超えたときの通知**なので，**Amazon CloudWatch**（メトリクスとアラーム）が適しています。"
+    },
+    {
+      "t": "p",
+      "text": "要件Bは**「誰が」操作したか**を調べたいので，API 呼び出しを記録する **AWS CloudTrail** が適しています。"
+    },
+    {
+      "t": "p",
+      "text": "名前が似ているので，「Watch＝見張る（性能監視）」「Trail＝足跡（操作の記録）」とイメージすると覚えやすくなります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（要件A：Amazon CloudWatc…）",
+          "◯",
+          "性能の監視と通知は CloudWatch，操作した人の特定は CloudTrail です。"
+        ],
+        [
+          "B（要件A：AWS CloudTrail 要…）",
+          "×",
+          "2つのサービスの役割が逆になっています。"
+        ],
+        [
+          "C（要件A：AWS Config 要件B：A…）",
+          "×",
+          "Config は設定の記録と準拠評価，Inspector は脆弱性スキャンのサービスで，どちらの要件にも最適ではありません。"
+        ],
+        [
+          "D（要件A：Amazon Inspector…）",
+          "×",
+          "Inspector は性能監視を行わず，Config は「誰が操作したか」までは記録しません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "性能の監視と通知は CloudWatch，操作した人の特定は CloudTrail です。"
+    ],
+    [
+      "B",
+      "2つのサービスの役割が逆になっています。"
+    ],
+    [
+      "C",
+      "Config は設定の記録と準拠評価，Inspector は脆弱性スキャンのサービスで，どちらの要件にも最適ではありません。"
+    ],
+    [
+      "D",
+      "Inspector は性能監視を行わず，Config は「誰が操作したか」までは記録しません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0162",
+    "clf-0107"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+    ]
+  }
+}

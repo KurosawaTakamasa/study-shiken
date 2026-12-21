@@ -1,0 +1,17 @@
+{
+  "id": "saa-0464",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "SQS・SNS・EventBridge（SQSロングポーリングとバッチ受信）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業の EC2 上のワーカーアプリケーションは，Amazon SQS 標準キューに対して WaitTimeSeconds=0，MaxNumberOfMessages=1 の設定で ReceiveMessage を繰り返し呼び出しています。メッセージが少ない時間帯には空の応答が大量に返って API 呼び出しが無駄になり，メッセージが多い時間帯には1件ずつしか取得しないためスループットが伸びません。ワーカーの効率とスループットを向上させ，API 呼び出しのコストも抑えるために行うべきことはどれですか。（2つ選択）",
+  "choices": [
+    "ReceiveMessage の WaitTimeSeconds を 20 秒に設定し，ロングポーリングを使用する。",
+    "キューの配信遅延（DelaySeconds）を 15 秒に設定する。",
+    "MaxNumberOfMessages を 10 にしてまとめて受信し，処理後は DeleteMessageBatch でまとめて削除する。",
+    "キューを FIFO キューに変更する。",
+    "キューのメッセージ保持期間を 14 日に延長する。"
+  ],
+  "answerCount": 2
+}

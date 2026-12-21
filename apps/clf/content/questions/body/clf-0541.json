@@ -1,0 +1,17 @@
+{
+  "id": "clf-0541",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "アプリケーション統合",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるECサイトは，注文のたびに「在庫」「配送」「ポイント」の3つのシステムへ同じ注文情報を同時に届けたいと考えています。どれかのシステムが一時的に止まっても注文情報を失わず，復旧後にそのシステムのペースで処理を再開させたいです。組み合わせるサービスとして適切なものはどれですか。（2つ選択）",
+  "choices": [
+    "Amazon WorkSpaces",
+    "Amazon SNS",
+    "AWS CodePipeline",
+    "Amazon SQS",
+    "Amazon Connect"
+  ],
+  "answerCount": 2
+}

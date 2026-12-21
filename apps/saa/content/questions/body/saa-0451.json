@@ -1,0 +1,16 @@
+{
+  "id": "saa-0451",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "CloudFront・Global Accelerator（バージョン付きファイル名）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるSaaS企業は，Webアプリのフロントエンド（JavaScript・CSS）を CloudFront 経由で配信しており，キャッシュのTTLを1日に設定しています。1日に何度もデプロイするため，デプロイのたびにキャッシュの無効化（Invalidation）を実行していますが，反映を待つ間に古いJavaScriptと新しいHTMLが混在して画面が崩れることがあります。キャッシュヒット率を高く保ったまま，デプロイ直後から確実に新しいファイルを配信するための最も適切な方法はどれですか。",
+  "choices": [
+    "キャッシュのTTLを0秒に変更し，毎回オリジンから最新のファイルを取得する",
+    "デプロイのたびに，無効化の対象をすべてのパス（/*）に広げて実行する",
+    "ファイル名にハッシュ値を含め（例：app.3f9c2a.js），HTMLから新しい名前で参照する",
+    "CloudFront を使うのをやめ，S3 から直接ファイルを配信するように変更する"
+  ],
+  "answerCount": 1
+}

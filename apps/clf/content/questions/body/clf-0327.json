@@ -1,0 +1,16 @@
+{
+  "id": "clf-0327",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "サービスモデル（IaaS・PaaS・SaaS）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業の業務システムは，特定のバージョンのOSを使い，独自のソフトウェアをOSに直接インストールする必要があります。また，OSの設定を細かく変更できることが必須です。このシステムをAWSで動かす場合，最も適したサービスモデルはどれですか。",
+  "choices": [
+    "IaaS（例：Amazon EC2）",
+    "PaaS（例：AWS Elastic Beanstalk）",
+    "SaaS（完成したアプリケーションを利用する）",
+    "どのモデルでもOSを自由に変更できるため，違いはない"
+  ],
+  "answerCount": 1
+}

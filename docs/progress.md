@@ -1616,3 +1616,11 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - 直した34問を別の担当が正解を見ずに解き直し、34問とも key と合い、指摘もなかった（apps/gk/content/verify/duet-recheck/）。34問を reviewed にした。
 - reviewed の題（topic）の「）」を直した：gk-0431〜0433・0483〜0486。
 - 全1238問・模擬試験2回・練習118回。apps/gk の単体テスト 58件、API の cert のテスト 60件が通った。
+
+## 2026-12-21 DI（SAA・CLF）：Duet の問題の取り込み
+
+- 変換：SAA は 500問のうち 212問を saa-0306〜0517（バッチ saa-b31〜b37）、CLF は 500問のうち 267問を clf-0306〜0572（clf-b31〜b38）として足した。ほかは今ある問題との重なり・範囲外で外した。記録は apps/<試験>/content/verify/duet-import/（report.md・decisions.json・id-map.json・fixes.md）。変換のスクリプトは packages/cert-content/scripts/import-duet-aws.py。
+- 検証の前の直し：正解だけ長い・長い選択肢・長い問題文・SAA の「最優先の制約」がない問題を直し、警告を SAA 192件→6件、CLF 291件→3件にした。改名（Amazon Quick Sight・Aurora Serverless・SageMaker AI）もそろえた。
+- 検証：別の担当が正解を見ずに全問を解き、答えはすべて key と合った。指摘のあった問題のうち、ほかとほぼ同じ SAA の4問（saa-0353・0407・0410・0495）は外し、9問（saa-0314・0375・0386・0397・0402・0424・0436、clf-0406・0571）は直して解き直し、合った。
+- Lambda の関数のタイムアウトの上限は今の公式で通常30分（条件つきで90分）。「15分」と書いていた saa-0385・0458・0475・0506・0507・0515、clf-0487 を直した（答えは変わらない）。
+- SAA は 513問・練習50回、CLF は 572問・練習55回になった（模擬試験はどちらも上限の3回のまま）。apps/saa 59件・apps/clf 57件・API の cert 60件のテストが通った。

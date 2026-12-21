@@ -1,0 +1,93 @@
+{
+  "id": "saa-0512",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Karpenterは，Kubernetesで起動待ちのポッドの要求に合わせて，最適なインスタンスタイプとサイズのノードを自動的に起動するオープンソースのノード自動スケーラーです。NodePoolでスポットインスタンスやGraviton（arm64）を含む多様なインスタンスタイプを許可すると，安価な容量を選んでくれます。さらに統合（consolidation）機能が，空きの多いノードを見つけてポッドを寄せ集め，不要なノードを削除したり，より安いノードに置き換えたりします。固定サイズのノードで余っていた容量を減らせ，手作業も不要です。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "Karpenter",
+          "desc": "Kubernetes向けのノード自動スケーラーです。ポッドの要求に合わせて最適なEC2インスタンスを素早く起動・削除します。"
+        },
+        {
+          "term": "統合（consolidation）",
+          "desc": "Karpenterの機能で，使用率の低いノードのポッドを他のノードへ移し，不要になったノードを削除したり安いノードに置き換えたりします。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Karpenterは，Kubernetesで起動待ちのポッドの要求に合わせて，最適なインスタンスタイプとサイズのノードを自動的に起動するオープンソースのノード自動スケーラーです。NodePoolでスポットインスタンスやGraviton（arm64）を含む多様なインスタンスタイプを許可すると，安価な容量を選んでくれます。さらに統合（consolidation）機能が，空きの多いノードを見つけてポッドを寄せ集め，不要なノードを削除したり，より安いノードに置き換えたりします。固定サイズのノードで余っていた容量を減らせ，手作業も不要です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/saa/saa-0512.svg",
+      "alt": "図：起動待ちのポッド （CPU・メモリ要求） → Karpenter NodePool：Spot/On-Demand，x86/arm64 → 要求に合った最安のノードを起動／［統合前：ノードA 30% ノードB 25% ノードC 35%］ →（consolidation）→ ［統合後：ノードA 90% B・Cは削除］"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（マネージド型ノードグループのノード数を増…）",
+          "×",
+          "ノードを増やすと使用率がさらに下がり，コストが増えます。"
+        ],
+        [
+          "B（すべてのポッドをEKS on AWS F…）",
+          "×",
+          "Fargate SpotはAmazon ECS専用で，EKS on Fargateでは利用できません。"
+        ],
+        [
+          "C（Karpenterを導入し，スポット・オ…）",
+          "◯",
+          "ポッドの要求に合ったノードを自動選択し，スポットやGravitonの活用と統合で余剰容量を減らせます。"
+        ],
+        [
+          "D（インスタンスタイプごとに複数のノードグル…）",
+          "×",
+          "手作業での見直しは運用負荷が大きく，需要の変化にすぐ追従できません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "EKSのノードコスト最適化は「Karpenter＋スポット＋Graviton＋統合」。Fargate SpotはEKSでは使えない点もセットで押さえましょう。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ノードを増やすと使用率がさらに下がり，コストが増えます。"
+    ],
+    [
+      "B",
+      "Fargate SpotはAmazon ECS専用で，EKS on Fargateでは利用できません。"
+    ],
+    [
+      "C",
+      "ポッドの要求に合ったノードを自動選択し，スポットやGravitonの活用と統合で余剰容量を減らせます。"
+    ],
+    [
+      "D",
+      "手作業での見直しは運用負荷が大きく，需要の変化にすぐ追従できません。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0124"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/eks/latest/userguide/horizontal-pod-autoscaler.html",
+      "https://docs.aws.amazon.com/eks/latest/userguide/vertical-pod-autoscaler.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0341",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "RDS・Aurora（RDSへのSSL/TLS接続の強制）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある会社は Amazon RDS for MySQL を利用しています。セキュリティ監査で，アプリケーションと DB の間の通信が暗号化されていない接続が見つかりました。今後は SSL/TLS を使わない接続をデータベース側で一律に拒否する必要があります。アプリケーション側の接続設定を見直すことは可能です。どの方法が要件を満たしますか。",
+  "choices": [
+    "DB インスタンスのストレージ暗号化を有効にする",
+    "DB インスタンスのセキュリティグループで，3306 番ポートの代わりに 443 番ポートを許可する",
+    "アプリケーションサーバーと RDS の間に Network Load Balancer を置き，TLS リスナーで暗号化を終端する",
+    "カスタム DB パラメータグループで require_secure_transport を ON にし，アプリは RDS の CA 証明書で TLS 接続する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,101 @@
+{
+  "id": "clf-0570",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "AWS ドキュメントと AWS ホワイトペーパーは，AWS の Web サイトで誰でも無料で読めるセルフサービスの情報源です。 TAM や Professional Services などは，契約したお客様が受ける有償の支援です。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "セルフサービス",
+          "desc": "人に頼らず，自分で調べたり操作したりして解決する方式。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**AWS ドキュメント**と **AWS ホワイトペーパー**は，AWS の Web サイトで誰でも無料で読めるセルフサービスの情報源です。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "AWS ドキュメント：サービスごとの使い方・設定・API の説明",
+        "AWS ホワイトペーパー：設計の考え方やベストプラクティスの解説（例：AWS Well-Architected フレームワーク）"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "TAM や Professional Services などは，契約したお客様が受ける有償の支援です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS ドキュメント（各サービスのユーザ…）",
+          "◯",
+          "各サービスの使い方や仕様を説明した公式文書で，無料で読めます。"
+        ],
+        [
+          "B（テクニカルアカウントマネージャー（TAM…）",
+          "×",
+          "TAM は Enterprise Support 以上を契約したお客様に付く担当者で，無料の情報源ではありません。"
+        ],
+        [
+          "C（AWS ホワイトペーパー）",
+          "◯",
+          "設計のベストプラクティスなどを解説した公式文書で，無料で読めます。"
+        ],
+        [
+          "D（AWS Professional Ser…）",
+          "×",
+          "AWS Professional Services は有償で専門家が支援するサービスです。"
+        ],
+        [
+          "E（Enterprise Support の…）",
+          "×",
+          "Enterprise Support を契約したお客様向けのサービスで，誰でも無料で受けられるものではありません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "各サービスの使い方や仕様を説明した公式文書で，無料で読めます。"
+    ],
+    [
+      "B",
+      "TAM は Enterprise Support 以上を契約したお客様に付く担当者で，無料の情報源ではありません。"
+    ],
+    [
+      "C",
+      "設計のベストプラクティスなどを解説した公式文書で，無料で読めます。"
+    ],
+    [
+      "D",
+      "AWS Professional Services は有償で専門家が支援するサービスです。"
+    ],
+    [
+      "E",
+      "Enterprise Support を契約したお客様向けのサービスで，誰でも無料で受けられるものではありません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0303"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://aws.amazon.com/professional-services/",
+      "https://aws.amazon.com/blogs/architecture/introducing-aws-solutions-expert-architectures-on-demand/"
+    ]
+  }
+}

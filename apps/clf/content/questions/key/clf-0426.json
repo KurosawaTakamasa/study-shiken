@@ -1,0 +1,96 @@
+{
+  "id": "clf-0426",
+  "answer": [
+    "B"
+  ],
+  "explanation": "IAMポリシーは主に次の要素で書かれます。 つまり「report-bucket の中のオブジェクトを読み取ってよい」という意味です。書かれていない操作は，IAMの基本ルールにより暗黙的に拒否されます。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "ARN",
+          "desc": "Amazon Resource Name の略。AWS上のリソースを一意に指し示す名前（住所のようなもの）。"
+        },
+        {
+          "term": "暗黙的な拒否",
+          "desc": "ポリシーで許可されていない操作は，何も書かなくても自動的に拒否されるというIAMの基本ルール。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "IAMポリシーは主に次の要素で書かれます。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**Effect**：許可（Allow）か拒否（Deny）か",
+        "**Action**：どの操作か（ここでは s3:GetObject ＝オブジェクトの取得）",
+        "**Resource**：どのリソースに対してか（ここでは report-bucket の中のすべてのオブジェクト）"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "つまり「report-bucket の中のオブジェクトを読み取ってよい」という意味です。書かれていない操作は，IAMの基本ルールにより**暗黙的に拒否**されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（report-bucket にファイル（…）",
+          "×",
+          "アップロードには s3:PutObject の許可が必要で，このポリシーには含まれていません。"
+        ],
+        [
+          "B（report-bucket 内のファイル…）",
+          "◯",
+          "s3:GetObject は，指定したバケット内のオブジェクトを取得（ダウンロード）する操作です。"
+        ],
+        [
+          "C（アカウント内のすべてのS3バケットのファ…）",
+          "×",
+          "Resource で report-bucket だけに限定されているため，ほかのバケットは対象外です。"
+        ],
+        [
+          "D（report-bucket そのものを削…）",
+          "×",
+          "バケットの削除には s3:DeleteBucket が必要で，許可されていません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "アップロードには s3:PutObject の許可が必要で，このポリシーには含まれていません。"
+    ],
+    [
+      "B",
+      "s3:GetObject は，指定したバケット内のオブジェクトを取得（ダウンロード）する操作です。"
+    ],
+    [
+      "C",
+      "Resource で report-bucket だけに限定されているため，ほかのバケットは対象外です。"
+    ],
+    [
+      "D",
+      "バケットの削除には s3:DeleteBucket が必要で，許可されていません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0088"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+    ]
+  }
+}

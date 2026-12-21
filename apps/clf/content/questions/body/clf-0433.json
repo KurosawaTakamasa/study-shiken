@@ -1,0 +1,17 @@
+{
+  "id": "clf-0433",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "ルートユーザー",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のうち，ルートユーザーの認証情報が必要な作業はどれですか。（2つ選択）",
+  "choices": [
+    "IAMロールを作成する",
+    "IAMユーザーやロールから請求情報への IAM アクセスを有効化する",
+    "Amazon EC2 インスタンスを起動する",
+    "AWS CloudTrail の証跡を作成する",
+    "Amazon S3 バケットで MFA 削除（MFA Delete）を有効にする"
+  ],
+  "answerCount": 2
+}

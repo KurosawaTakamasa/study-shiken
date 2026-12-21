@@ -1,0 +1,120 @@
+{
+  "id": "saa-0468",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon ECS で GPU を使うコンテナを動かすには，EC2 起動タイプ（または EC2 のキャパシティプロバイダー）で GPU 搭載インスタンス（G 系や P 系など）を使い，タスク定義の resourceRequirements で必要な GPU の数を指定します。ECS は GPU を持つコンテナインスタンスにタスクを配置し，GPU をタスクに割り当てます。AWS Fargate，AWS Lambda，AWS App Runner はいずれも GPU を提供していないため，GPU が必須の推論には使えません。キャパシティプロバイダーとサービスの Auto Scaling を組み合わせれば，負荷に応じてタスクとインスタンスを増減できます。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "GPU",
+          "desc": "画像処理や機械学習のような大量の並列計算を高速に行うための演算装置です。"
+        },
+        {
+          "term": "キャパシティプロバイダー",
+          "desc": "ECS のタスクをどのインフラ（EC2 の Auto Scaling グループや Fargate）で動かすかを管理する仕組みです。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Amazon ECS で GPU を使うコンテナを動かすには，EC2 起動タイプ（または EC2 のキャパシティプロバイダー）で GPU 搭載インスタンス（G 系や P 系など）を使い，タスク定義の resourceRequirements で必要な GPU の数を指定します。ECS は GPU を持つコンテナインスタンスにタスクを配置し，GPU をタスクに割り当てます。AWS Fargate，AWS Lambda，AWS App Runner はいずれも GPU を提供していないため，GPU が必須の推論には使えません。キャパシティプロバイダーとサービスの Auto Scaling を組み合わせれば，負荷に応じてタスクとインスタンスを増減できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "実行環境",
+        "GPU",
+        "サーバー管理"
+      ],
+      "rows": [
+        [
+          "ECS on EC2（GPU インスタンス）",
+          "使える",
+          "インスタンスの管理が必要"
+        ],
+        [
+          "ECS on Fargate",
+          "使えない",
+          "不要"
+        ],
+        [
+          "Lambda",
+          "使えない",
+          "不要"
+        ],
+        [
+          "App Runner",
+          "使えない",
+          "不要"
+        ]
+      ]
+    },
+    {
+      "t": "figure",
+      "src": "/figures/saa/saa-0468.svg",
+      "alt": "図：［ECS クラスター（EC2 キャパシティプロバイダー）：［GPU インスタンス1：推論タスク（GPU×1）］ ［GPU インスタンス2：推論タスク（GPU×1）］］"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ECS の起動タイプに AWS Farg…）",
+          "×",
+          "Fargate は GPU をサポートしていません。vCPU やメモリを最大にしても GPU は使えず，応答時間の要件を満たせません。"
+        ],
+        [
+          "B（コンテナイメージを AWS Lambda…）",
+          "×",
+          "Lambda には GPU がありません。メモリを増やすと CPU 能力は上がりますが，GPU による推論はできません。"
+        ],
+        [
+          "C（AWS App Runner でコンテナ…）",
+          "×",
+          "App Runner は手軽にコンテナを公開できるサービスですが，GPU は提供されていません。"
+        ],
+        [
+          "D（GPU 搭載の EC2 インスタンスで …）",
+          "◯",
+          "GPU 搭載の EC2 インスタンス上で ECS タスクに GPU を割り当てられるため，GPU が必要な推論を実行でき，スケーリングも可能です。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「コンテナで GPU」なら ECS/EKS の EC2（GPU インスタンス）を選びます。Fargate・Lambda では GPU を使えません。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Fargate は GPU をサポートしていません。vCPU やメモリを最大にしても GPU は使えず，応答時間の要件を満たせません。"
+    ],
+    [
+      "B",
+      "Lambda には GPU がありません。メモリを増やすと CPU 能力は上がりますが，GPU による推論はできません。"
+    ],
+    [
+      "C",
+      "App Runner は手軽にコンテナを公開できるサービスですが，GPU は提供されていません。"
+    ],
+    [
+      "D",
+      "GPU 搭載の EC2 インスタンス上で ECS タスクに GPU を割り当てられるため，GPU が必要な推論を実行でき，スケーリングも可能です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/autoscaling/ec2/userguide/allocation-strategies.html",
+      "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-placement-strategies.html"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "clf-0517",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "コンテンツ配信",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon CloudFront と AWS Global Accelerator の違いについての説明として，正しいものはどれですか。（2つ選択）",
+  "choices": [
+    "Global Accelerator は，コンテンツをキャッシュしない",
+    "Global Accelerator の主な目的は，静的なコンテンツのキャッシュ",
+    "CloudFront の主な用途は，ゲームの UDP 通信を速くすること",
+    "Global Accelerator は，TCP・UDP を最適な宛先へ届ける",
+    "どちらも，オンプレミスとVPCを専用線でつなぐサービスである"
+  ],
+  "answerCount": 2
+}

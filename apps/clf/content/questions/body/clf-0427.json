@@ -1,0 +1,17 @@
+{
+  "id": "clf-0427",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "IAMの基本要素",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS Identity and Access Management（IAM）の特徴として正しいものはどれですか。（2つ選択）",
+  "choices": [
+    "IAMはグローバルなサービスで，ユーザーやロールをリージョンごとに作る必要はない",
+    "IAMグループの中に別のIAMグループを入れ子にできる",
+    "IAMユーザーは，作成したリージョンでしかサインインできない",
+    "IAMの利用そのものに追加料金はかからない",
+    "IAMロールには固定のパスワードを設定してサインインする"
+  ],
+  "answerCount": 2
+}

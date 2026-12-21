@@ -1,0 +1,16 @@
+{
+  "id": "saa-0509",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "Lambda・サーバーレス（REST APIからHTTP APIへ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるモバイルアプリのバックエンドは，Amazon API GatewayのREST APIとAWS Lambdaのプロキシ統合で構築されています。認証はAmazon Cognitoユーザープールが発行するJWTで行っています。使用量プラン，APIキー，APIキャッシュ，リクエスト検証といったREST API固有の機能は使っていません。リクエスト数が非常に多く，API Gatewayの料金を削減したいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "REST APIのステージでAPIキャッシュを有効化し，Lambdaの呼び出し回数を減らす",
+    "API GatewayのHTTP APIに移行し，JWTオーソライザーとLambda統合を設定する",
+    "REST APIのエンドポイントタイプをリージョンからエッジ最適化に変更する",
+    "REST APIのスロットリング制限を引き下げて，処理するリクエスト数を減らす"
+  ],
+  "answerCount": 1
+}

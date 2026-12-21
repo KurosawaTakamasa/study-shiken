@@ -1,0 +1,16 @@
+{
+  "id": "clf-0539",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "ストリーミング",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるECサイトは，利用者のクリック履歴を Amazon S3 に保存して分析したいと考えています。受信用のプログラムやサーバーを自分で用意せずに，届いたデータを数分以内に自動で S3 へ配信し，途中で Parquet 形式に変換したいです。最も適したAWSサービスはどれですか。",
+  "choices": [
+    "Amazon Athena",
+    "AWS Quick Sight",
+    "AWS Data Exchange",
+    "Amazon Data Firehose"
+  ],
+  "answerCount": 1
+}

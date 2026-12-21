@@ -1,0 +1,16 @@
+{
+  "id": "saa-0308",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "IAM（IAM Access Analyzer外部アクセス）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある企業は AWS Organizations で多数のアカウントを運用しています。セキュリティチームは，S3 バケット，KMS キー，IAM ロール，SQS キューなどのリソースのうち，組織の外部のアカウントや匿名ユーザーにアクセスを許可しているものを継続的に洗い出し，新たに外部共有が発生したら検出結果として確認したいと考えています。最も適切なサービスはどれですか。",
+  "choices": [
+    "AWS Trusted Advisor のセキュリティチェックを毎週確認する",
+    "AWS CloudTrail Lake で，他アカウントからの API 呼び出しを定期的にクエリする",
+    "組織を信頼ゾーンとする IAM Access Analyzer の外部アクセスアナライザーを作成する",
+    "Amazon Macie を有効にして，S3 バケットのアクセス設定を評価する"
+  ],
+  "answerCount": 1
+}

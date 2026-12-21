@@ -1,0 +1,102 @@
+{
+  "id": "clf-0456",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "GuardDuty と Inspector は名前が似た印象ですが，見ているものが違います。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "API呼び出し",
+          "desc": "プログラムやコマンドからAWSのサービスに「この操作をして」と依頼すること。"
+        },
+        {
+          "term": "認証情報",
+          "desc": "本人であることを示すための情報。パスワードやアクセスキーなど。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "GuardDuty と Inspector は名前が似た印象ですが，見ているものが違います。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**Amazon GuardDuty**：ログから**「今起きている怪しい動き（脅威）」**を見つける。例：盗まれた認証情報による不審なAPI呼び出し，不審な通信。",
+        "**Amazon Inspector**：リソースの**「弱点（脆弱性）」**を見つける。例：古いソフトウェアの既知の脆弱性，意図しないネットワークへの公開。"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（EC2 のOSパッケージの脆弱性をスキャ…）",
+          "×",
+          "OSパッケージの脆弱性スキャンは Amazon Inspector の役割です。"
+        ],
+        [
+          "B（盗まれた認証情報による不審なAPI呼び出…）",
+          "◯",
+          "CloudTrail のログなどから，認証情報の不正利用が疑われるAPI呼び出しを検出します。"
+        ],
+        [
+          "C（Webアプリへの SQLインジェクション…）",
+          "×",
+          "SQLインジェクションのブロックは AWS WAF の役割です。"
+        ],
+        [
+          "D（EC2 のポートがネットから届く状態か調…）",
+          "◯",
+          "Inspector は，ネットワーク到達性（インターネットから届くかどうか）もチェックします。"
+        ],
+        [
+          "E（S3 内のクレジットカード番号を見つける…）",
+          "×",
+          "S3 内の機密データの発見は Amazon Macie の役割です。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "OSパッケージの脆弱性スキャンは Amazon Inspector の役割です。"
+    ],
+    [
+      "B",
+      "CloudTrail のログなどから，認証情報の不正利用が疑われるAPI呼び出しを検出します。"
+    ],
+    [
+      "C",
+      "SQLインジェクションのブロックは AWS WAF の役割です。"
+    ],
+    [
+      "D",
+      "Inspector は，ネットワーク到達性（インターネットから届くかどうか）もチェックします。"
+    ],
+    [
+      "E",
+      "S3 内の機密データの発見は Amazon Macie の役割です。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0156",
+    "clf-0117"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+      "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "clf-0561",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "Basic プランでも，アカウントと請求のサポートや AWS Health Dashboard は無料で使えます。 ※2027年1月1日に Developer／Business／Enterprise On-Ramp の各プランが終了し，Business Support+・Enterprise Support・Unified Operations に再編されます（Basic は継続）。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "AWS Health Dashboard",
+          "desc": "AWS 側の障害や，自分のアカウントのリソースに影響するメンテナンスなどのイベントを確認できる画面。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Basic プランでも，**アカウントと請求のサポート**や **AWS Health Dashboard** は無料で使えます。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Basic：アカウントと請求のサポート，re:Post，ドキュメント，Health Dashboard，Trusted Advisor のコアチェック",
+        "Business Support+ 以上：24時間365日の技術サポート，Trusted Advisor 全チェック，AWS Health API，AWS Support API など",
+        "Enterprise Support 以上：専任 TAM など"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "※2027年1月1日に Developer／Business／Enterprise On-Ramp の各プランが終了し，Business Support+・Enterprise Support・Unified Operations に再編されます（Basic は継続）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（専任のテクニカルアカウントマネージャー（…）",
+          "×",
+          "専任 TAM は Enterprise Support 以上のプランに含まれます。"
+        ],
+        [
+          "B（アカウントと請求に関する質問への1対1の回答）",
+          "◯",
+          "請求やアカウントの質問は，Basic でも1対1で回答してもらえます。"
+        ],
+        [
+          "C（24時間365日の電話による技術サポート）",
+          "×",
+          "24時間365日の技術サポートは Business Support+ 以上のプランに含まれます。"
+        ],
+        [
+          "D（AWS Health Dashboard…）",
+          "◯",
+          "AWS Health Dashboard はすべてのお客様が無料で利用できます。"
+        ],
+        [
+          "E（AWS Health API による，イ…）",
+          "×",
+          "AWS Health API を使うには Business Support+ 以上のプランが必要です。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "専任 TAM は Enterprise Support 以上のプランに含まれます。"
+    ],
+    [
+      "B",
+      "請求やアカウントの質問は，Basic でも1対1で回答してもらえます。"
+    ],
+    [
+      "C",
+      "24時間365日の技術サポートは Business Support+ 以上のプランに含まれます。"
+    ],
+    [
+      "D",
+      "AWS Health Dashboard はすべてのお客様が無料で利用できます。"
+    ],
+    [
+      "E",
+      "AWS Health API を使うには Business Support+ 以上のプランが必要です。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0296"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html",
+      "https://docs.aws.amazon.com/health/latest/ug/aws-health-concepts-and-terms.html"
+    ]
+  }
+}

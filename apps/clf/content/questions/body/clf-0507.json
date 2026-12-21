@@ -1,0 +1,21 @@
+{
+  "id": "clf-0507",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "VPCの基本構成",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "表は，あるVPCのサブネットに関連付けられている設定の中身です。「宛先がどの範囲なら，どこへ送るか」が並んでいます。この設定は何と呼ばれますか。",
+  "code": {
+    "lang": "text",
+    "text": "送信先（Destination） ｜ ターゲット（Target）\n10.0.0.0/16 ｜ local\n0.0.0.0/0 ｜ igw-0abc1234",
+    "caption": "表"
+  },
+  "choices": [
+    "セキュリティグループ",
+    "ネットワークACL",
+    "Route 53 のホストゾーン",
+    "ルートテーブル"
+  ],
+  "answerCount": 1
+}

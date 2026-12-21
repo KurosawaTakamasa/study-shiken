@@ -1,0 +1,92 @@
+{
+  "id": "clf-0324",
+  "answer": [
+    "D"
+  ],
+  "explanation": "利用者が管理する範囲に注目すると見分けられます。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "ミドルウェア",
+          "desc": "OSとアプリケーションの間で動くソフトウェア。Webサーバーソフトやプログラムの実行環境など。"
+        },
+        {
+          "term": "OS",
+          "desc": "Windows や Linux など，コンピューター全体を動かす基本ソフトウェア。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "利用者が管理する範囲に注目すると見分けられます。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**IaaS（Z）**：OSから上（OS・ミドルウェア・アプリケーション）を利用者が管理。例：Amazon EC2",
+        "**PaaS（X）**：利用者はアプリケーションだけを管理し，OSや実行環境は提供者が管理。例：AWS Elastic Beanstalk",
+        "**SaaS（Y）**：アプリケーションまで提供者が管理し，利用者は使うだけ"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（X＝IaaS／Y＝PaaS／Z＝SaaS）",
+          "×",
+          "XはOSを提供者が管理しているのでIaaSではありません。また，ZはOSから上を利用者が管理しているので，SaaSではなくIaaSです。"
+        ],
+        [
+          "B（X＝SaaS／Y＝IaaS／Z＝PaaS）",
+          "×",
+          "Yはすべて提供者が管理しているのでIaaSではありません。"
+        ],
+        [
+          "C（X＝PaaS／Y＝IaaS／Z＝SaaS）",
+          "×",
+          "Yはすべての層を提供者が管理しているので，IaaSではなくSaaSです。"
+        ],
+        [
+          "D（X＝PaaS／Y＝SaaS／Z＝IaaS）",
+          "◯",
+          "アプリだけ利用者が管理するXがPaaS，すべて提供者が管理するYがSaaS，OSから上を利用者が管理するZがIaaSです。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "XはOSを提供者が管理しているのでIaaSではありません。また，ZはOSから上を利用者が管理しているので，SaaSではなくIaaSです。"
+    ],
+    [
+      "B",
+      "Yはすべて提供者が管理しているのでIaaSではありません。"
+    ],
+    [
+      "C",
+      "Yはすべての層を提供者が管理しているので，IaaSではなくSaaSです。"
+    ],
+    [
+      "D",
+      "アプリだけ利用者が管理するXがPaaS，すべて提供者が管理するYがSaaS，OSから上を利用者が管理するZがIaaSです。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0027"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://aws.amazon.com/what-is/cloud-infrastructure/",
+      "https://aws.amazon.com/getting-started/cloud-essentials/"
+    ]
+  }
+}

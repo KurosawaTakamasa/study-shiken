@@ -1,0 +1,16 @@
+{
+  "id": "clf-0363",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "移行戦略（7つのR）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，オンプレミスの VMware vSphere 上で数百台の仮想マシンを運用しています。新しいハードウェアを購入したり，アプリケーションを書き換えたり，既存の運用方法を変えたりせずに，仮想マシンをハイパーバイザーのレベルでまとめてクラウドへ移したいと考えています。この移行戦略はどれですか。",
+  "choices": [
+    "再配置（Relocate）",
+    "リファクタリング（Refactor）",
+    "再購入（Repurchase）",
+    "廃止（Retire）"
+  ],
+  "answerCount": 1
+}

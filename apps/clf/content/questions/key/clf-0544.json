@@ -1,0 +1,114 @@
+{
+  "id": "clf-0544",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Savings Plans の代表的な2種類を比べてみましょう。 リージョンとファミリーが決まっていて，サイズや OS だけが変わる可能性があるなら，EC2 Instance Savings Plans が条件を満たしつつ，より高い割引を受けられます。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "リージョン",
+          "desc": "AWS のデータセンター群がある地理的な地域。東京リージョン，大阪リージョンなど。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Savings Plans の代表的な2種類を比べてみましょう。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "－",
+        "Compute Savings Plans",
+        "EC2 Instance Savings Plans"
+      ],
+      "rows": [
+        [
+          "対象",
+          "EC2・Fargate・Lambda",
+          "EC2 のみ"
+        ],
+        [
+          "リージョンやファミリー",
+          "問わない",
+          "**特定リージョンの特定ファミリーに固定**"
+        ],
+        [
+          "サイズ・OS の変更",
+          "対応",
+          "対応（同じファミリー内）"
+        ],
+        [
+          "割引率",
+          "やや小さい",
+          "**より大きい**"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "リージョンとファミリーが決まっていて，サイズや OS だけが変わる可能性があるなら，**EC2 Instance Savings Plans** が条件を満たしつつ，より高い割引を受けられます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Compute Savings Plans）",
+          "×",
+          "条件は満たしますが，柔軟性が高い分，EC2 Instance Savings Plans より割引率が小さくなります。"
+        ],
+        [
+          "B（EC2 Instance Savings…）",
+          "◯",
+          "リージョンとファミリーを固定する代わりに，より大きな割引を受けられます。同じファミリー内ならサイズや OS が変わっても適用されます。"
+        ],
+        [
+          "C（スポットインスタンス）",
+          "×",
+          "割引は大きいですが，中断される可能性があり，本番環境で止まってはいけないという条件に合いません。"
+        ],
+        [
+          "D（オンデマンドキャパシティ予約）",
+          "×",
+          "容量を確保する仕組みで，それ自体には割引がありません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "条件は満たしますが，柔軟性が高い分，EC2 Instance Savings Plans より割引率が小さくなります。"
+    ],
+    [
+      "B",
+      "リージョンとファミリーを固定する代わりに，より大きな割引を受けられます。同じファミリー内ならサイズや OS が変わっても適用されます。"
+    ],
+    [
+      "C",
+      "割引は大きいですが，中断される可能性があり，本番環境で止まってはいけないという条件に合いません。"
+    ],
+    [
+      "D",
+      "容量を確保する仕組みで，それ自体には割引がありません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0005"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0505",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "用途別データベース",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある学生チームは，会員テーブルと注文テーブルを SQL の JOIN で結合して「会員ごとの注文一覧」を表示するアプリを作ります。次のAWSのデータベースサービスのうち，表（テーブル）と SQL を使うリレーショナルデータベースに分類されるものはどれですか。",
+  "choices": [
+    "Amazon DynamoDB",
+    "Amazon DocumentDB",
+    "Amazon Aurora",
+    "Amazon Neptune"
+  ],
+  "answerCount": 1
+}

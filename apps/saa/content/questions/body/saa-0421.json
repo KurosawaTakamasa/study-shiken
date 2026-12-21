@@ -1,0 +1,16 @@
+{
+  "id": "saa-0421",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "CloudFront・Global Accelerator（トラフィックダイヤル）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある会社は，AWS Global Accelerator を使って us-east-1 と eu-central-1 の Application Load Balancer にトラフィックを分散しています。来週，eu-central-1 のアプリケーションのメンテナンスを行うため，事前に eu-central-1 へのトラフィックを段階的に減らし，最終的に0にしてから作業したいと考えています。利用者がアクセスする IP アドレスや DNS 設定は変更したくありません。どの方法が最も適切ですか。",
+  "choices": [
+    "Route 53 のレコードの TTL を短くしたうえで，eu-central-1 のレコードを削除する",
+    "eu-central-1 の ALB のセキュリティグループで，すべてのインバウンド通信を拒否する",
+    "Global Accelerator の eu-central-1 エンドポイントグループのトラフィックダイヤルを段階的に0%まで下げる",
+    "eu-central-1 の Auto Scaling グループの希望容量を0にして，ヘルスチェックを失敗させる"
+  ],
+  "answerCount": 1
+}

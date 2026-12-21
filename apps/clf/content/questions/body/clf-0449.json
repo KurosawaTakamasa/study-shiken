@@ -1,0 +1,17 @@
+{
+  "id": "clf-0449",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "組織全体の権限管理",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "AWS Organizations のサービスコントロールポリシー（SCP）について，正しい説明はどれですか。（2つ選択）",
+  "choices": [
+    "SCPは，IAMユーザーに直接アタッチして使う",
+    "SCPだけで，IAMユーザーに新しい権限を付与できる",
+    "SCPは，メンバーアカウントのルートユーザーにも制限がかかる",
+    "SCPは，組織の管理アカウントのユーザーやロールには影響しない",
+    "SCPを使うには，Enterprise Support の契約が必要である"
+  ],
+  "answerCount": 2
+}

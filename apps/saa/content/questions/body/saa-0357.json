@@ -1,0 +1,16 @@
+{
+  "id": "saa-0357",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "CloudFront・Global Accelerator（地理的制限）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある動画配信会社は，配信ライセンスの契約上，一部の作品を日本国内の視聴者にだけ配信しなければなりません。作品は Amazon S3 に保存され，Amazon CloudFront で配信されています。日本以外の国からのリクエストには，エラーを返す必要があります。最も簡単に実現できる方法はどれですか。",
+  "choices": [
+    "Amazon Route 53 の位置情報ルーティングで，日本からの DNS クエリにだけ CloudFront のドメイン名を返す",
+    "CloudFront ディストリビューションの地理的制限（許可リスト）で日本だけを許可する",
+    "S3 バケットポリシーで，日本の IP アドレス範囲からのアクセスだけを許可する",
+    "AWS Global Accelerator を CloudFront の前に配置し，日本のエンドポイントだけを有効にする"
+  ],
+  "answerCount": 1
+}

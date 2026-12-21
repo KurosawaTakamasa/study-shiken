@@ -1,0 +1,21 @@
+{
+  "id": "clf-0560",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "サポートプランの選び方",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるスタートアップ企業は，本番の Web サービスを AWS で運用しています。夜間や休日の障害でも，AWS のサポートエンジニアに24時間365日，電話やチャットで技術的な問い合わせをしたいです。コストはできるだけ抑えたいです。表も参考に，最も適したサポートプランを選んでください。",
+  "code": {
+    "lang": "text",
+    "text": "項目 ｜ Basic ｜ Business Support+ ｜ Enterprise Support\n料金の目安 ｜ 無料 ｜ 月29ドル〜（利用額に応じて増加） ｜ 月5,000ドル〜（利用額に応じて増加）\n技術サポートケース ｜ なし ｜ あり ｜ あり\n専任のテクニカルアカウントマネージャー（TAM） ｜ なし ｜ なし ｜ あり",
+    "caption": "表"
+  },
+  "choices": [
+    "Business Support+",
+    "Basic",
+    "Enterprise Support",
+    "Basic のまま，AWS re:Post への質問投稿で対応する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,118 @@
+{
+  "id": "saa-0344",
+  "answer": [
+    "D"
+  ],
+  "explanation": "API Gateway の REST API には「プライベート API」というエンドポイントタイプがあり，インターネットからはアクセスできず，VPC 内のインタフェース VPC エンドポイント（execute-api）経由でのみ呼び出せます。プライベート API にはリソースポリシーが必須で，aws:SourceVpce や aws:SourceVpc の条件で，呼び出しを許可するエンドポイントや VPC を指定します。これにより，許可した VPC の中からだけ API を呼び出せる構成になります。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "インタフェース VPC エンドポイント",
+          "desc": "VPC 内に ENI（ネットワークインターフェース）を作り，そこから AWS サービスへプライベートに接続する仕組みです。"
+        },
+        {
+          "term": "aws:SourceVpce",
+          "desc": "リクエストがどの VPC エンドポイントを通ってきたかを表す条件キーです。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "API Gateway の REST API には「プライベート API」というエンドポイントタイプがあり，インターネットからはアクセスできず，VPC 内のインタフェース VPC エンドポイント（execute-api）経由でのみ呼び出せます。プライベート API にはリソースポリシーが必須で，aws:SourceVpce や aws:SourceVpc の条件で，呼び出しを許可するエンドポイントや VPC を指定します。これにより，許可した VPC の中からだけ API を呼び出せる構成になります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/saa/saa-0344.svg",
+      "alt": "図：［社内 VPC：［プライベートサブネット：社内アプリ］ インタフェースエンドポイント（execute-api）］／インタフェースエンドポイント →（PrivateLink）→ API Gateway プライベート API（リソースポリシー：aws:SourceVpce） → Lambda"
+    },
+    {
+      "t": "table",
+      "head": [
+        "エンドポイントタイプ",
+        "インターネットから",
+        "主な用途"
+      ],
+      "rows": [
+        [
+          "エッジ最適化",
+          "到達可能",
+          "世界中のクライアント"
+        ],
+        [
+          "リージョン",
+          "到達可能",
+          "同じリージョンのクライアント"
+        ],
+        [
+          "プライベート",
+          "到達不可",
+          "VPC 内からのみ"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（エッジ最適化 API を作成し，Clou…）",
+          "×",
+          "エッジ最適化 API はインターネットに公開されるため，要件を満たしません。"
+        ],
+        [
+          "B（リージョン API を作成し，AWS W…）",
+          "×",
+          "リージョン API はインターネットから到達可能なままで，IP 制限は「一切到達できない」要件を満たしません。"
+        ],
+        [
+          "C（リージョン API を作成し，統合先の …）",
+          "×",
+          "Lambda を VPC に置いても，API Gateway のエンドポイント自体はインターネットに公開されたままなので要件を満たしません。"
+        ],
+        [
+          "D（プライベート API を作成し，exec…）",
+          "◯",
+          "プライベート API＋インタフェースエンドポイント＋リソースポリシーで，VPC 内からだけ呼び出せます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「API を VPC 内からだけ」はプライベート API。Lambda を VPC に入れても API の公開範囲は変わらない点がひっかけです。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "エッジ最適化 API はインターネットに公開されるため，要件を満たしません。"
+    ],
+    [
+      "B",
+      "リージョン API はインターネットから到達可能なままで，IP 制限は「一切到達できない」要件を満たしません。"
+    ],
+    [
+      "C",
+      "Lambda を VPC に置いても，API Gateway のエンドポイント自体はインターネットに公開されたままなので要件を満たしません。"
+    ],
+    [
+      "D",
+      "プライベート API＋インタフェースエンドポイント＋リソースポリシーで，VPC 内からだけ呼び出せます。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0045"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+      "https://docs.aws.amazon.com/reference-architecture-diagrams/latest/centralizing-vpc-endpoints-tgw/centralizing-vpc-endpoint-access.html"
+    ]
+  }
+}

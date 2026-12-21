@@ -1,0 +1,16 @@
+{
+  "id": "saa-0411",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "VPC接続（VPN・DX・TGW・PrivateLink）（TGWアタッチメントのAZ冗長）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある会社は，AWS Transit Gateway を使って複数の VPC とオンプレミスを接続しています。ある VPC では，アプリケーションの EC2 インスタンスが AZ-a，AZ-c，AZ-d の3つのアベイラビリティーゾーンに分散配置されていますが，Transit Gateway の VPC アタッチメントは AZ-a のサブネットだけを指定して作成されていました。AZ-c と AZ-d のインスタンスからオンプレミスに通信できない問題が発生しており，AZ 障害時にも通信を継続したいと考えています。最小限の変更で解決するには，どうすればよいですか。",
+  "choices": [
+    "Transit Gateway をもう1つ作成し，AZ-c と AZ-d 用に別のアタッチメントを作成する",
+    "AZ-c と AZ-d のサブネットのルートテーブルから，AZ-a のサブネットの EC2 インスタンスを経由するルートを追加する",
+    "VPC アタッチメントを変更し，AZ-a・AZ-c・AZ-d のそれぞれで1つずつサブネットを指定する",
+    "VPC にインターネットゲートウェイを追加して，AZ-c と AZ-d からはインターネット経由で通信させる"
+  ],
+  "answerCount": 1
+}

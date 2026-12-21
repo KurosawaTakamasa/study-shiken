@@ -1,0 +1,16 @@
+{
+  "id": "saa-0486",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "S3（小さなオブジェクトの集約）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，IoT センサーから送られてくる数 KB の JSON ファイルを1件ずつ Amazon S3 に保存しており，オブジェクト数は毎日数千万件に達します。データは作成後ほとんど読まれませんが，10年間保管する必要があります。そこで作成30日後に S3 Glacier Deep Archive へ移行するライフサイクルルールを設定しましたが，期待したほどコストが下がらず，移行リクエストの料金も高額になっています。最も効果的な改善策はどれですか。",
+  "choices": [
+    "移行先を S3 Standard-IA に変更する",
+    "小さなファイルを一定時間ごとに大きなオブジェクトにまとめてから保存し，それをアーカイブする",
+    "保存先のストレージクラスを S3 Intelligent-Tiering に変更する",
+    "移行先を S3 Glacier Flexible Retrieval に変更する"
+  ],
+  "answerCount": 1
+}

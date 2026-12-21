@@ -1,0 +1,16 @@
+{
+  "id": "clf-0534",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "S3ストレージクラス",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "あるニュースサイトは，記事に使う画像を Amazon S3 に保存しています。公開直後の画像には1日に何万回もアクセスがあり，常にすぐ表示できる必要があります。データを取り出すたびにかかる追加料金（取り出し料金）がなく，頻繁なアクセスに向いたストレージクラスはどれですか。",
+  "choices": [
+    "S3 Standard",
+    "S3 Standard-IA",
+    "S3 Glacier Instant Retrieval",
+    "S3 Glacier Flexible Retrieval"
+  ],
+  "answerCount": 1
+}

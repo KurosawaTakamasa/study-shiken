@@ -1,0 +1,16 @@
+{
+  "id": "clf-0526",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "S3のデータ管理",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，東京リージョンの S3 バケットに保存する重要なデータについて，大規模な災害に備えて大阪リージョンにもコピーを持ちたいと考えています。新しく保存されたオブジェクトが別リージョンのバケットへ自動で複製されるようにするには，どの機能を使えばよいですか。",
+  "choices": [
+    "S3 Intelligent-Tiering",
+    "S3 One Zone-IA",
+    "S3 クロスリージョンレプリケーション（CRR）",
+    "Amazon EBS スナップショット"
+  ],
+  "answerCount": 1
+}

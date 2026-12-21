@@ -1,0 +1,16 @@
+{
+  "id": "clf-0562",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "サポートプランの選び方",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Basic サポートプランを使っているある企業で，今月の請求書に，どのサービスの何の料金なのかよく分からない項目がありました。経理担当者は，この料金について AWS の担当者に直接確認したいと考えています。最も適切な対応はどれですか。",
+  "choices": [
+    "AWS Trust & Safety チームに不正利用として報告する",
+    "AWS re:Post に質問を投稿し，コミュニティの回答を待つ",
+    "Business Support+ を契約してから，技術サポートケースを作る",
+    "Support Center で，アカウントと請求のサポートケースを作成する"
+  ],
+  "answerCount": 1
+}

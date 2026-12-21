@@ -1,0 +1,16 @@
+{
+  "id": "clf-0337",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "6つの柱の概要",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS Well-Architected フレームワークの柱のうち，2021年に追加された6つ目の柱はどれですか。",
+  "choices": [
+    "可用性",
+    "持続可能性",
+    "拡張性",
+    "可観測性"
+  ],
+  "answerCount": 1
+}

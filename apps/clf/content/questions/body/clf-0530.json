@@ -1,0 +1,16 @@
+{
+  "id": "clf-0530",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "ハイブリッドストレージ",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，オンプレミスでバックアップソフトウェアを使い，物理テープ装置にバックアップを取っています。テープの購入・保管・輸送の手間をなくしたいものの，今のバックアップソフトウェアと手順はそのまま使い続けたいと考えています。AWS Storage Gateway のどのタイプを使うべきですか。",
+  "choices": [
+    "Amazon S3 File Gateway",
+    "Volume Gateway（キャッシュ型ボリューム）",
+    "Volume Gateway（保管型ボリューム）",
+    "Tape Gateway"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0427",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "EBS・EFS・FSx（io2 Block Expressの選択）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある証券会社は，EC2上で大規模なOracle Databaseを運用しています。このデータベースは，常に非常に高いIOPSを必要とし，サブミリ秒の安定したレイテンシーが求められます。また，ストレージの耐久性についても，一般的なEBSボリュームより高い水準が求められています。最も適切なEBSボリュームタイプはどれですか。",
+  "choices": [
+    "汎用SSD（gp3）ボリュームを複数作成し，OSでRAID 1（ミラーリング）を構成する",
+    "スループット最適化HDD（st1）ボリューム",
+    "プロビジョンドIOPS SSD（io2 Block Express）ボリューム",
+    "コールドHDD（sc1）ボリューム"
+  ],
+  "answerCount": 1
+}

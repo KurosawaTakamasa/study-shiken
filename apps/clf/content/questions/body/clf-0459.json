@@ -1,0 +1,16 @@
+{
+  "id": "clf-0459",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "情報源とサードパーティ製品",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある学生は，AWS を操作中に「S3 バケットへのアクセスが拒否される（Access Denied）」というエラーに困っています。AWS サポートによく寄せられる質問と，その解決手順を AWS がまとめた記事を探して読みたいと考えています。最も適した情報源はどれですか。",
+  "choices": [
+    "AWS Security Blog",
+    "AWS Knowledge Center",
+    "AWS Marketplace",
+    "AWS Security Center"
+  ],
+  "answerCount": 1
+}

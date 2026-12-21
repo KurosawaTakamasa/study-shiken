@@ -1,0 +1,84 @@
+{
+  "id": "clf-0413",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS KMS の鍵に対する操作（鍵の作成，暗号化，復号など）は，すべて API 呼び出しとして行われます。これらは AWS CloudTrail に記録されるため，「誰が・いつ・どの鍵を・何に使ったか」を後から確認できます。 このように，鍵管理と操作ログを組み合わせることで，暗号化していることだけでなく鍵が正しく使われていることまで監査で示せるようになります。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "API",
+          "desc": "プログラムから AWS などのサービスを操作するための窓口。コンソールでの操作も，裏側では API 呼び出しとして実行される。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "AWS KMS の鍵に対する操作（鍵の作成，暗号化，復号など）は，すべて **API 呼び出し**として行われます。これらは **AWS CloudTrail** に記録されるため，「誰が・いつ・どの鍵を・何に使ったか」を後から確認できます。"
+    },
+    {
+      "t": "p",
+      "text": "このように，鍵管理と操作ログを組み合わせることで，**暗号化していること**だけでなく**鍵が正しく使われていること**まで監査で示せるようになります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Artifact から KMS …）",
+          "×",
+          "Artifact で入手できるのは AWS 自身の監査レポートで，自社の鍵の使用履歴は含まれません。"
+        ],
+        [
+          "B（CloudTrail に記録される KM…）",
+          "◯",
+          "KMS への API 呼び出しは CloudTrail に記録され，鍵の利用履歴を確認できます。"
+        ],
+        [
+          "C（Amazon Inspector で K…）",
+          "×",
+          "Inspector はソフトウェアの脆弱性をスキャンするサービスです。"
+        ],
+        [
+          "D（AWS Shield の攻撃レポートを確…）",
+          "×",
+          "Shield は DDoS 攻撃から守るサービスで，鍵の使用履歴とは関係ありません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Artifact で入手できるのは AWS 自身の監査レポートで，自社の鍵の使用履歴は含まれません。"
+    ],
+    [
+      "B",
+      "KMS への API 呼び出しは CloudTrail に記録され，鍵の利用履歴を確認できます。"
+    ],
+    [
+      "C",
+      "Inspector はソフトウェアの脆弱性をスキャンするサービスです。"
+    ],
+    [
+      "D",
+      "Shield は DDoS 攻撃から守るサービスで，鍵の使用履歴とは関係ありません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0106"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+    ]
+  }
+}

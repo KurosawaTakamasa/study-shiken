@@ -1,0 +1,88 @@
+{
+  "id": "clf-0446",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Systems Manager Parameter Store は，アプリの設定値を /myapp/prod/db-host のような階層的な名前で保存・管理できる機能です。SecureString という種類を使うと，AWS KMS で暗号化して保存することもできます。 標準パラメータは追加料金なしで使えるため，ローテーションが不要な設定値の管理に向いています。一方，自動ローテーションが必要なシークレットには AWS Secrets Manager を使います。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "SecureString",
+          "desc": "Parameter Store で，値を AWS KMS の鍵で暗号化して保存するパラメータの種類。"
+        },
+        {
+          "term": "AWS KMS",
+          "desc": "データの暗号化に使う鍵を作成・管理するサービス。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**AWS Systems Manager Parameter Store** は，アプリの設定値を /myapp/prod/db-host のような階層的な名前で保存・管理できる機能です。**SecureString** という種類を使うと，AWS KMS で暗号化して保存することもできます。"
+    },
+    {
+      "t": "p",
+      "text": "標準パラメータは追加料金なしで使えるため，ローテーションが不要な設定値の管理に向いています。一方，自動ローテーションが必要なシークレットには AWS Secrets Manager を使います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Systems Manager …）",
+          "◯",
+          "設定値を階層的に管理でき，暗号化も可能で，標準パラメータは追加料金がかかりません。"
+        ],
+        [
+          "B（AWS Secrets Manager）",
+          "×",
+          "Secrets Manager でも保存はできますが，シークレットごとに料金がかかり，主な強みである自動ローテーションも今回は不要です。"
+        ],
+        [
+          "C（AWS Key Management S…）",
+          "×",
+          "KMS は暗号鍵を作って管理するサービスで，設定値を階層的な名前で保存する場所ではありません。"
+        ],
+        [
+          "D（AWS IAM Identity Cen…）",
+          "×",
+          "IAM Identity Center は従業員のAWSアカウントへのアクセスを管理するサービスです。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "設定値を階層的に管理でき，暗号化も可能で，標準パラメータは追加料金がかかりません。"
+    ],
+    [
+      "B",
+      "Secrets Manager でも保存はできますが，シークレットごとに料金がかかり，主な強みである自動ローテーションも今回は不要です。"
+    ],
+    [
+      "C",
+      "KMS は暗号鍵を作って管理するサービスで，設定値を階層的な名前で保存する場所ではありません。"
+    ],
+    [
+      "D",
+      "IAM Identity Center は従業員のAWSアカウントへのアクセスを管理するサービスです。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0132"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-a-parameter.html"
+    ]
+  }
+}

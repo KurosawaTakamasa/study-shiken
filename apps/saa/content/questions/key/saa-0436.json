@@ -1,0 +1,129 @@
+{
+  "id": "saa-0436",
+  "answer": [
+    "C",
+    "E"
+  ],
+  "explanation": "500TBを500Mbpsの回線で送ると，回線を100%使えたとしても約93日かかり（500TB×8÷500Mbps≒8,000,000秒），しかも日中は業務で使われているため，2か月の期限には到底間に合いません。そこで，帯域幅が大きく安定したAWS Direct Connectの専用接続を手配します。10Gbpsの専用接続なら単純計算で5日程度となり，余裕をもって完了できます。転送には，DataSyncエージェントを使ってDirect Connect経由でS3へ転送するのが効率的です。DataSyncは並列転送・整合性検証・差分同期・スケジュール実行を備えているので，移行後の毎日の継続的な同期にもそのまま使えます。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "AWS Direct Connect",
+          "desc": "オンプレミスとAWSを，インターネットを経由しない専用線で接続するサービスです。帯域幅が安定し，大容量の転送に向いています。"
+        },
+        {
+          "term": "転送時間の計算",
+          "desc": "データ量（ビット）÷回線速度（bps）で求めます。バイトをビットに直すには8を掛けます。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "500TBを500Mbpsの回線で送ると，回線を100%使えたとしても約93日かかり（500TB×8÷500Mbps≒8,000,000秒），しかも日中は業務で使われているため，2か月の期限には到底間に合いません。そこで，帯域幅が大きく安定したAWS Direct Connectの専用接続を手配します。10Gbpsの専用接続なら単純計算で5日程度となり，余裕をもって完了できます。転送には，DataSyncエージェントを使ってDirect Connect経由でS3へ転送するのが効率的です。DataSyncは並列転送・整合性検証・差分同期・スケジュール実行を備えているので，移行後の毎日の継続的な同期にもそのまま使えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "回線",
+        "500TBの転送時間（帯域100%使用時の単純計算）",
+        "2か月の期限"
+      ],
+      "rows": [
+        [
+          "インターネット 500Mbps",
+          "約93日（実際は日中の混雑でさらに長い）",
+          "間に合わない"
+        ],
+        [
+          "Direct Connect 10Gbps",
+          "約5日",
+          "間に合う"
+        ]
+      ]
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "オンプレミスのファイルサーバー",
+        "DataSyncエージェント",
+        "［Direct Connect（専用線）］AWS DataSync",
+        "Amazon S3"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（オンプレミスにAmazon S3 Fil…）",
+          "×",
+          "S3 File Gatewayを使っても転送は既存の500Mbpsのインターネット回線を通るため，期限内に移行できず，帯域も安定しません。"
+        ],
+        [
+          "B（既存のインターネット回線上にAWS Si…）",
+          "×",
+          "VPNは既存のインターネット回線の帯域（500Mbps，しかも日中は混雑）に縛られるため，期限内に移行できず，帯域も安定しません。"
+        ],
+        [
+          "C（AWS Direct Connectの1…）",
+          "◯",
+          "10GbpsのDirect Connectで大きく安定した帯域を確保でき，移行後の継続的な同期にも使えます。"
+        ],
+        [
+          "D（S3 Transfer Accelera…）",
+          "×",
+          "Transfer Accelerationは長距離区間を速くしますが，ボトルネックである自社の500Mbps回線の帯域は増えません。"
+        ],
+        [
+          "E（オンプレミスにAWS DataSyncエ…）",
+          "◯",
+          "DataSyncでDirect Connect経由の高速な転送と，移行後の差分同期を自動化できます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "移行問題ではまず「データ量÷帯域」で転送日数を計算します。ネットワークで間に合わず継続的な同期も必要なら，Direct Connect＋DataSyncの組み合わせが有力です。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "S3 File Gatewayを使っても転送は既存の500Mbpsのインターネット回線を通るため，期限内に移行できず，帯域も安定しません。"
+    ],
+    [
+      "B",
+      "VPNは既存のインターネット回線の帯域（500Mbps，しかも日中は混雑）に縛られるため，期限内に移行できず，帯域も安定しません。"
+    ],
+    [
+      "C",
+      "10GbpsのDirect Connectで大きく安定した帯域を確保でき，移行後の継続的な同期にも使えます。"
+    ],
+    [
+      "D",
+      "Transfer Accelerationは長距離区間を速くしますが，ボトルネックである自社の500Mbps回線の帯域は増えません。"
+    ],
+    [
+      "E",
+      "DataSyncでDirect Connect経由の高速な転送と，移行後の差分同期を自動化できます。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0240",
+    "saa-0207"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/directconnect/latest/UserGuide/dedicated_connection.html",
+      "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+      "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+    ]
+  }
+}

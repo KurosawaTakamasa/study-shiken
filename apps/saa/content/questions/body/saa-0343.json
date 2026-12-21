@@ -1,0 +1,16 @@
+{
+  "id": "saa-0343",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "Lambda・サーバーレス（API GatewayのIAM認可）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある会社の経理システムは，アカウント A の Amazon API Gateway（REST API）で社内向け API を提供しています。アカウント B の Amazon EC2 上で動くバッチ処理だけがこの API を呼び出せるようにしたいと考えています。バッチ処理には IAM ロールがアタッチされています。パスワードや API キーなどの共有秘密情報を使わずに実現したい場合，最も適切な方法はどれですか。",
+  "choices": [
+    "API Gateway で API キーを必須にし，アカウント B のバッチ処理に API キーを配布する",
+    "Amazon Cognito ユーザープールにバッチ処理用のユーザーを作成し，ユーザープールオーソライザーを設定する",
+    "IAM 認可を有効にし，API のリソースポリシーとロールの IAM ポリシーの両方でアカウント B のロールに execute-api:Invoke を許可する",
+    "API Gateway のリソースポリシーで，アカウント B の EC2 インスタンスのパブリック IP アドレスだけを許可する"
+  ],
+  "answerCount": 1
+}

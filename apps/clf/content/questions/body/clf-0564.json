@@ -1,0 +1,17 @@
+{
+  "id": "clf-0564",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "TAMと上位プラン",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Enterprise Support には含まれ，Business Support+ には含まれないものはどれですか。（2つ選択）",
+  "choices": [
+    "専任のテクニカルアカウントマネージャー（TAM）",
+    "24時間365日の電話・チャットによる技術サポート",
+    "AWS Trusted Advisor のすべてのチェック",
+    "AWS Health API の利用",
+    "Trusted Advisor Priority（優先度付きの推奨事項）"
+  ],
+  "answerCount": 2
+}

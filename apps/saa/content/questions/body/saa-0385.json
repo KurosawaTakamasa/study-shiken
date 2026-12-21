@@ -1,0 +1,16 @@
+{
+  "id": "saa-0385",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "Lambda・サーバーレス（Distributed Mapで大量並列）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある会社では，毎晩Amazon S3バケットに数百万個のCSVファイルが格納され，それぞれをAWS Lambda関数で変換した後，全件の結果を集計する処理をAWS Step Functionsのワークフローで実行したいと考えています。ごく一部のファイルが破損していても，失敗が全体の1%未満であればワークフロー全体は成功として集計処理に進めたいです。運用上のオーバーヘッドが最も少ない設計はどれですか。",
+  "choices": [
+    "1つのLambda関数でバケット内の全ファイルを順に読み込んで変換し，最後に集計する",
+    "Step FunctionsのExpressワークフローで，全ファイルの変換と集計を1回の実行で行う",
+    "Step FunctionsのMap状態をインラインモードで使い，全ファイルの一覧を入力として渡して並列に変換する",
+    "分散モードのMap状態（Distributed Map）でS3のファイルを並列処理し，許容する失敗の割合を設定する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0450",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "組織全体の権限管理",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は最小権限の原則を進めるため，組織内のアカウントで，長い間使われていないIAMロール，使われていないアクセスキーやパスワード，付与されているが使われていない権限を一覧で把握したいと考えています。この目的に最も適した機能はどれですか。",
+  "choices": [
+    "Amazon Cognito のユーザープール",
+    "AWS Secrets Manager の自動ローテーション",
+    "IAMのアカウントパスワードポリシー",
+    "IAM Access Analyzer の未使用のアクセスの分析"
+  ],
+  "answerCount": 1
+}

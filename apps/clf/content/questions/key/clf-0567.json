@@ -1,0 +1,88 @@
+{
+  "id": "clf-0567",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Health API を使うには，Business Support+，Enterprise Support，Unified Operations のいずれかのプランが必要です（旧プランでは Business 以上）。 なお，AWS Health のイベントを Amazon EventBridge で受け取る方法は，プランに関係なくすべてのお客様が追加料金なしで使えます。 ※2027年1月1日に Developer／Business／Enterprise On-Ramp の各プランが終了し，Business Support+・Enterprise Support・Unified Operations に再編されます（Basic は継続）。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "API",
+          "desc": "プログラムから別のサービスの機能やデータを呼び出すための窓口（決まった呼び出し方）。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**AWS Health API** を使うには，**Business Support+，Enterprise Support，Unified Operations** のいずれかのプランが必要です（旧プランでは Business 以上）。"
+    },
+    {
+      "t": "p",
+      "text": "なお，AWS Health のイベントを **Amazon EventBridge** で受け取る方法は，プランに関係なくすべてのお客様が追加料金なしで使えます。"
+    },
+    {
+      "t": "p",
+      "text": "※2027年1月1日に Developer／Business／Enterprise On-Ramp の各プランが終了し，Business Support+・Enterprise Support・Unified Operations に再編されます（Basic は継続）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Business Support+ 以上…）",
+          "◯",
+          "AWS Health API は Business Support+ 以上のプランで利用できます。"
+        ],
+        [
+          "B（AWS Trusted Advisor …）",
+          "×",
+          "Trusted Advisor のチェックは AWS Health API の利用条件とは関係ありません。"
+        ],
+        [
+          "C（AWS re:Post で API の利…）",
+          "×",
+          "re:Post はコミュニティの Q&A で，API の利用申請をする場所ではありません。"
+        ],
+        [
+          "D（AWS Trust & Safety チ…）",
+          "×",
+          "Trust & Safety は不正利用の報告窓口で，API の利用とは関係ありません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "AWS Health API は Business Support+ 以上のプランで利用できます。"
+    ],
+    [
+      "B",
+      "Trusted Advisor のチェックは AWS Health API の利用条件とは関係ありません。"
+    ],
+    [
+      "C",
+      "re:Post はコミュニティの Q&A で，API の利用申請をする場所ではありません。"
+    ],
+    [
+      "D",
+      "Trust & Safety は不正利用の報告窓口で，API の利用とは関係ありません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0300"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html",
+      "https://docs.aws.amazon.com/health/latest/ug/aws-health-concepts-and-terms.html"
+    ]
+  }
+}

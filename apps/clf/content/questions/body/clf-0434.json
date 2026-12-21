@@ -1,0 +1,21 @@
+{
+  "id": "clf-0434",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "ルートユーザー",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "あるセキュリティ担当者がIAMの認証情報レポートを確認したところ，表のような結果になりました。ルートユーザー（<root_account>）について，最も優先して行うべき対応はどれですか。",
+  "code": {
+    "lang": "text",
+    "text": "user ｜ mfa_active ｜ access_key_1_active ｜ access_key_1_last_used\n<root_account> ｜ true ｜ true ｜ 2026-11-30\ndev-tanaka ｜ true ｜ true ｜ 2026-12-18\nops-suzuki ｜ true ｜ false ｜ N/A",
+    "caption": "表"
+  },
+  "choices": [
+    "ルートユーザーのアクセスキーを新しいものに交換し，使い続ける",
+    "ルートのアクセスキーを削除し，権限を絞ったIAMロールなどで操作する",
+    "ルートユーザーのアクセスキーにポリシーを付けて，操作を制限する",
+    "ルートユーザーのMFAが有効なので，特に対応は必要ない"
+  ],
+  "answerCount": 1
+}

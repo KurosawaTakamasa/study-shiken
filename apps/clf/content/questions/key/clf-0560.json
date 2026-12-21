@@ -1,0 +1,92 @@
+{
+  "id": "clf-0560",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Business Support+ は，Cloud Support Engineer に24時間365日，電話・Web・チャットで技術的な問い合わせができるプランのうち，最も低コストなものです（旧プランでいう Business に相当）。 Enterprise Support でも24時間365日のサポートは受けられますが，専任 TAM などが加わるぶん料金が高く，「コストを抑えたい」という要件には合いません。 ※2027年1月1日に Developer／Business／Enterprise On-Ramp の各プランが終了し，Business Support+・Enterprise Support・Unified Operations に再編されます（Basic は継続）。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "本番環境",
+          "desc": "実際のお客様が使っている稼働中のシステム。止まると売上や信用に直接影響する。"
+        },
+        {
+          "term": "Cloud Support Engineer",
+          "desc": "AWS サポートで技術的な問い合わせに対応するエンジニア。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**Business Support+** は，Cloud Support Engineer に**24時間365日，電話・Web・チャットで技術的な問い合わせ**ができるプランのうち，最も低コストなものです（旧プランでいう Business に相当）。"
+    },
+    {
+      "t": "p",
+      "text": "Enterprise Support でも24時間365日のサポートは受けられますが，専任 TAM などが加わるぶん料金が高く，「コストを抑えたい」という要件には合いません。"
+    },
+    {
+      "t": "p",
+      "text": "※2027年1月1日に Developer／Business／Enterprise On-Ramp の各プランが終了し，Business Support+・Enterprise Support・Unified Operations に再編されます（Basic は継続）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Business Support+）",
+          "◯",
+          "24時間365日の電話・チャットによる技術サポートが付く，最も低コストなプランです。"
+        ],
+        [
+          "B（Basic）",
+          "×",
+          "Basic では技術サポートケースを作成できません。"
+        ],
+        [
+          "C（Enterprise Support）",
+          "×",
+          "24時間365日のサポートは受けられますが，TAM などが付くぶん高く，コストを抑える要件に合いません。"
+        ],
+        [
+          "D（Basic のまま，AWS re:Pos…）",
+          "×",
+          "re:Post はコミュニティの Q&A で，回答者や回答時間の保証はなく，AWS のエンジニアに直接つながるサポートではありません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "24時間365日の電話・チャットによる技術サポートが付く，最も低コストなプランです。"
+    ],
+    [
+      "B",
+      "Basic では技術サポートケースを作成できません。"
+    ],
+    [
+      "C",
+      "24時間365日のサポートは受けられますが，TAM などが付くぶん高く，コストを抑える要件に合いません。"
+    ],
+    [
+      "D",
+      "re:Post はコミュニティの Q&A で，回答者や回答時間の保証はなく，AWS のエンジニアに直接つながるサポートではありません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0297"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-srt-support.html",
+      "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+    ]
+  }
+}

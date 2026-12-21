@@ -1,0 +1,118 @@
+{
+  "id": "saa-0452",
+  "answer": [
+    "A"
+  ],
+  "explanation": "CloudFront には，テキスト系のファイル（JavaScript，CSS，HTML，JSONなど）をエッジで自動的に Gzip や Brotli で圧縮して配信する機能があります。ビューワーが Accept-Encoding ヘッダーで圧縮に対応していることを伝えると，CloudFront は圧縮したファイルを返します。テキストファイルは圧縮によってサイズが大きく減ることが多く，転送時間が短くなるため，モバイル回線でも表示が速くなります。オリジンのファイルやビルド工程を変更する必要がなく，設定だけで実現できるため運用負荷も低い方法です。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "Gzip / Brotli",
+          "desc": "Webで広く使われるデータ圧縮方式です。Brotliは一般にGzipより高い圧縮率が期待できます。"
+        },
+        {
+          "term": "Accept-Encoding",
+          "desc": "ブラウザが「どの圧縮形式を受け取れるか」をサーバーに伝えるHTTPリクエストヘッダーです。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "CloudFront には，テキスト系のファイル（JavaScript，CSS，HTML，JSONなど）をエッジで自動的に Gzip や Brotli で圧縮して配信する機能があります。ビューワーが Accept-Encoding ヘッダーで圧縮に対応していることを伝えると，CloudFront は圧縮したファイルを返します。テキストファイルは圧縮によってサイズが大きく減ることが多く，転送時間が短くなるため，モバイル回線でも表示が速くなります。オリジンのファイルやビルド工程を変更する必要がなく，設定だけで実現できるため運用負荷も低い方法です。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "ブラウザ（Accept-Encoding: br, gzip）",
+        "CloudFrontエッジ（自動圧縮）",
+        "［非圧縮で取得］S3（元ファイルのまま）"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "観点",
+        "圧縮なし",
+        "CloudFrontで自動圧縮"
+      ],
+      "rows": [
+        [
+          "転送データ量",
+          "元のサイズ",
+          "テキスト系は大きく減少"
+        ],
+        [
+          "オリジン・ビルドの変更",
+          "-",
+          "不要"
+        ],
+        [
+          "対応する圧縮形式",
+          "-",
+          "Gzip / Brotli"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（キャッシュポリシーで Gzip と Br…）",
+          "◯",
+          "設定だけでエッジが自動的に圧縮して配信するため，転送量が減り，ビルド工程の変更も不要です。"
+        ],
+        [
+          "B（S3 のストレージクラスを S3 Sta…）",
+          "×",
+          "ストレージクラスは保存料金と取り出し料金の体系を変えるもので，転送データ量や表示速度は改善しません。"
+        ],
+        [
+          "C（S3 Transfer Accelera…）",
+          "×",
+          "Transfer Acceleration はS3への長距離転送の経路を改善する機能で，CloudFront経由の配信ファイルのサイズは減りません。"
+        ],
+        [
+          "D（Lambda@Edge のオリジンレスポ…）",
+          "×",
+          "ZIPに変換するとブラウザがそのまま読み込めなくなります。また独自の処理を作り込むことになり運用負荷も高くなります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「テキストファイルが大きくて遅い」「設定だけで」→CloudFrontの自動圧縮。キャッシュポリシーでGzip/Brotliを有効にするのがポイントです。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "設定だけでエッジが自動的に圧縮して配信するため，転送量が減り，ビルド工程の変更も不要です。"
+    ],
+    [
+      "B",
+      "ストレージクラスは保存料金と取り出し料金の体系を変えるもので，転送データ量や表示速度は改善しません。"
+    ],
+    [
+      "C",
+      "Transfer Acceleration はS3への長距離転送の経路を改善する機能で，CloudFront経由の配信ファイルのサイズは減りません。"
+    ],
+    [
+      "D",
+      "ZIPに変換するとブラウザがそのまま読み込めなくなります。また独自の処理を作り込むことになり運用負荷も高くなります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/secure-content-delivery-amazon-cloudfront/s3-origin-with-cloudfront.html"
+    ]
+  }
+}

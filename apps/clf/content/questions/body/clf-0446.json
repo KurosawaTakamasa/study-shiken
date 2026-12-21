@@ -1,0 +1,16 @@
+{
+  "id": "clf-0446",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "シークレット管理",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある開発チームは，アプリの設定値（接続先のURL，機能のオン・オフの設定など）と，暗号化して保存したい少数の値を，階層的な名前で一元管理したいと考えています。値を自動でローテーションする必要はなく，追加料金をできるだけかけずに実現したいです。最も適切なサービスはどれですか。",
+  "choices": [
+    "AWS Systems Manager Parameter Store",
+    "AWS Secrets Manager",
+    "AWS Key Management Service（AWS KMS）",
+    "AWS IAM Identity Center"
+  ],
+  "answerCount": 1
+}

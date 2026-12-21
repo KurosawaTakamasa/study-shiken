@@ -1,0 +1,16 @@
+{
+  "id": "saa-0322",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "Secrets Manager・ACM（シークレットのクロスアカウント共有）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "アカウントA の AWS Secrets Manager に，外部 API の認証情報を格納したシークレットがあります。このシークレットは既定の AWS マネージドキー（aws/secretsmanager）で暗号化されています。アカウントB の AWS Lambda 関数がこのシークレットの値を直接取得できるようにする必要があります。必要な設定の組み合わせとして正しいものはどれですか。",
+  "choices": [
+    "暗号化キーは aws/secretsmanager のまま，シークレットのリソースポリシーでアカウントB の実行ロールに GetSecretValue を許可する",
+    "アカウントB の Secrets Manager に同じ値のシークレットを手動で作成し，値の変更時は両方を手作業で更新する",
+    "アカウントB の Lambda 実行ロールの IAM ポリシーで，アカウントA のシークレット ARN への GetSecretValue を許可するだけにする",
+    "シークレットをカスタマー管理キーで暗号化し直し，キーポリシーとシークレットのリソースポリシー，実行ロールの IAM ポリシーでアカウントB に復号と取得を許可する"
+  ],
+  "answerCount": 1
+}

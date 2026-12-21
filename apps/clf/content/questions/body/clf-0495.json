@@ -1,0 +1,16 @@
+{
+  "id": "clf-0495",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Amazon RDSとAurora",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業の Amazon RDS for PostgreSQL では，読み取りだけでなく書き込みの処理も増え，DBインスタンスのCPUとメモリが常に不足しています。データベースの種類を変えずに，この1台のDBインスタンスの処理能力を高めるには，どうするのが最も適切ですか。",
+  "choices": [
+    "DBインスタンスクラスを，より大きなサイズに変更する",
+    "リードレプリカを追加して，すべての処理をリードレプリカに送る",
+    "マルチAZ配置を有効にして，スタンバイにも処理を分散させる",
+    "データを Amazon DynamoDB に移し替える"
+  ],
+  "answerCount": 1
+}

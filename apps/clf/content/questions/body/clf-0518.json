@@ -1,0 +1,16 @@
+{
+  "id": "clf-0518",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "オンプレミスとの接続",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "AWS Site-to-Site VPN で本社ネットワークとVPCを接続します。オンプレミス側の接続点A と，VPCにアタッチするAWS側の接続点B の組み合わせとして，正しいものはどれですか。",
+  "choices": [
+    "A：カスタマーゲートウェイ B：仮想プライベートゲートウェイ",
+    "A：仮想プライベートゲートウェイ B：カスタマーゲートウェイ",
+    "A：インターネットゲートウェイ B：NATゲートウェイ",
+    "A：NATゲートウェイ B：ゲートウェイ型VPCエンドポイント"
+  ],
+  "answerCount": 1
+}

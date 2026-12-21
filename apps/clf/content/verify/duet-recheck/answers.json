@@ -1,0 +1,5 @@
+[
+  {"id":"clf-0406","answer":["B"],"confidence":"high","reasoning":"Elastic Beanstalk のプラットフォーム保守の責任共有では、AWS は OS・ランタイムなどを含むプラットフォームの新しい版を作って公開する。A・C はアプリのコードや顧客が組み込んだ部品で顧客の責任。D のサポート終了（廃止）したプラットフォームブランチから新しい版への移行も顧客の責任。","concerns":[]},
+  {"id":"clf-0487","answer":["D"],"confidence":"high","reasoning":"Lambda の1回の実行時間の上限は30分（公式の quotas ページで1,800秒と確認）なので、約2時間の処理はそのままでは実行できない。A は Python・Java とも対応している。B の月の回数制限はない。C は呼び出しがないときは課金されない（リクエストと実行時間の従量課金）。","concerns":[]},
+  {"id":"clf-0571","answer":["C"],"confidence":"high","reasoning":"（A）導入・移行・運用をサービスで支援するのはサービスパートナー（コンサルティング・SI）、（B）AWS 上で動く・連携するソフトウェア製品を提供するのはソフトウェアパートナー（ISV）。A は逆。B の AWS Professional Services・Marketplace は APN のパートナーの役割ではない。D の TAM・Trust & Safety も無関係。","concerns":[]}
+]

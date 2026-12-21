@@ -1,0 +1,16 @@
+{
+  "id": "clf-0361",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "AWS CAF",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "AWS CAF では，クラウドによる変革を4つのフェーズで進めます。ある企業は，課題の洗い出しを終え，まず小規模な試験的な取り組み（パイロット）を本番環境で実施し，段階的にビジネス価値を示しながら，そこで得た学びをもとに進め方を調整しようとしています。この企業が取り組んでいるのはどのフェーズですか。",
+  "choices": [
+    "構想（Envision）",
+    "調整（Align）",
+    "拡大（Scale）",
+    "立ち上げ（Launch）"
+  ],
+  "answerCount": 1
+}

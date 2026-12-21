@@ -1,0 +1,16 @@
+{
+  "id": "saa-0352",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "EC2（閉域でのSession Manager）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある会社は，インターネットゲートウェイも NAT ゲートウェイもない，完全に閉じた VPC のプライベートサブネットで EC2 インスタンスを運用しています。運用者が AWS Systems Manager Session Manager でこれらのインスタンスに接続できるようにしたいと考えています。インスタンスには最新の SSM Agent がインストールされています。どの設定が必要ですか。",
+  "choices": [
+    "Systems Manager 用のゲートウェイ VPC エンドポイントを作成し，プライベートサブネットのルートテーブルに関連付ける",
+    "インスタンスに Elastic IP アドレスを割り当て，セキュリティグループで Systems Manager の IP アドレス範囲から 22 番ポートを許可する",
+    "ssm・ssmmessages・ec2messages のインタフェース VPC エンドポイントを作り，インスタンスプロファイルに必要な権限を付ける",
+    "VPC ピアリングで，インターネットに出られる別の VPC と接続し，ルートテーブルにピア経由の経路を追加する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,17 @@
+{
+  "id": "clf-0519",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "API Gateway",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Amazon API Gateway でできることとして，正しいものはどれですか。（2つ選択）",
+  "choices": [
+    "リクエスト数を制限（スロットリング）して，バックエンドを守る",
+    "「example.com」のようなドメイン名を新しく登録する",
+    "オンプレミスのデータセンターとVPCを専用線で接続する",
+    "リアルタイムな双方向通信を行う WebSocket API を作成する",
+    "VPC内のEC2インスタンスにOSのパッチを自動で適用する"
+  ],
+  "answerCount": 2
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0328",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "サービスモデル（IaaS・PaaS・SaaS）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "IaaS・PaaS・SaaSについて，利用者が管理する範囲から見たサービスモデルの説明として，最も適切なものはどれですか。",
+  "choices": [
+    "SaaSは，3つのモデルの中で利用者が管理する範囲が最も大きい",
+    "PaaSでは，利用者が物理サーバーを購入してデータセンターに設置する",
+    "IaaS，PaaS，SaaSの順に管理範囲が小さくなり，自由度も小さくなる",
+    "IaaSでは，クラウド事業者が利用者のアプリケーションのコードを作成・管理する"
+  ],
+  "answerCount": 1
+}

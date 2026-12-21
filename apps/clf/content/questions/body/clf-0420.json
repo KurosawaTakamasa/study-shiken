@@ -1,0 +1,16 @@
+{
+  "id": "clf-0420",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "脅威検出と脆弱性診断",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある企業の Web サイトが，大量の通信を送りつけてサービスを止めようとする DDoS 攻撃を受けることを心配しています。AWS が提供する DDoS 攻撃への保護サービスについて，正しい説明はどれですか。",
+  "choices": [
+    "DDoS 対策は Inspector が担い，EC2 を毎日スキャンして防ぐ",
+    "Shield Standard は無料で自動適用され，有料の上位版もある",
+    "AWS Shield を使うには，専用のハードウェアの購入と設置が要る",
+    "AWS Shield は，暗号鍵を管理することで DDoS 攻撃を防ぐ"
+  ],
+  "answerCount": 1
+}

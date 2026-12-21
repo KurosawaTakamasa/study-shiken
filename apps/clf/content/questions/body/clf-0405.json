@@ -1,0 +1,21 @@
+{
+  "id": "clf-0405",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "サービスごとの違い（マネージド・サーバーレス）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "表は，Amazon EC2，Amazon RDS，AWS Lambda で，それぞれの対象をだれが管理するかをまとめたものです。表から読み取れる説明として，最も適切なものはどれですか。",
+  "code": {
+    "lang": "text",
+    "text": "管理する対象 ｜ Amazon EC2 ｜ Amazon RDS ｜ AWS Lambda\n物理機器・仮想化レイヤー ｜ AWS ｜ AWS ｜ AWS\nOS ｜ 顧客 ｜ AWS ｜ AWS\nDB エンジン／ランタイム ｜ 顧客（自分で導入した場合） ｜ AWS ｜ AWS（マネージドランタイム）\n自分のコード・DB の設計 ｜ 顧客 ｜ 顧客 ｜ 顧客\nデータとアクセス権限 ｜ 顧客 ｜ 顧客 ｜ 顧客",
+    "caption": "表"
+  },
+  "choices": [
+    "Lambda のようなサーバーレスなら，顧客の責任はなくなる",
+    "Amazon RDS では，データベースの OS の管理は顧客の責任である",
+    "抽象化が進むほど顧客の範囲は減るが，データと権限は常に顧客に残る",
+    "EC2 は IaaS なので，物理機器や仮想化レイヤーも顧客が管理する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0400",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "EBS・EFS・FSx（EBSとAZの関係）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある会社のEC2インスタンスはアベイラビリティーゾーン（AZ）ap-northeast-1aで稼働しており，データはアタッチされたEBSボリュームに保存されています。EBSボリュームのスナップショットは1時間ごとに取得しています。ap-northeast-1aで障害が発生し，インスタンスが利用できなくなりました。ap-northeast-1cで最も早くサービスを再開するには，どうすればよいですか。",
+  "choices": [
+    "既存のEBSボリュームをデタッチし，ap-northeast-1cで起動した新しいインスタンスにアタッチする",
+    "EBSボリュームのアベイラビリティーゾーン属性をap-northeast-1cに変更する",
+    "スナップショットをap-northeast-1cにコピーしてから，インスタンスに直接アタッチする",
+    "最新のスナップショットからap-northeast-1cにEBSボリュームを作り，新しいインスタンスにアタッチする"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0325",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "VPC・ネットワーク（インターフェイスエンドポイント）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある金融系企業は，インターネットゲートウェイもNATゲートウェイも存在しない完全に閉じたVPCでアプリケーションを稼働させています。アプリケーションはAWS Secrets Managerからデータベースの認証情報を取得する必要があります。アプリケーションのコードを変えずに，AWS SDKが使用するデフォルトのSecrets Managerのエンドポイント名のまま接続できるようにしたいと考えています。どの解決策が要件を満たしますか。",
+  "choices": [
+    "Secrets Manager用のゲートウェイVPCエンドポイントを作成し，ルートテーブルに関連付ける",
+    "VPCにNATゲートウェイを追加し，Secrets ManagerのパブリックIP範囲宛ての通信のみをセキュリティグループで許可する",
+    "Secrets Manager用のインターフェイスVPCエンドポイントを作成してプライベートDNSを有効にし，セキュリティグループで443を許可する",
+    "認証情報をEC2インスタンスのユーザーデータに埋め込み，Secrets Managerへの接続を不要にする"
+  ],
+  "answerCount": 1
+}

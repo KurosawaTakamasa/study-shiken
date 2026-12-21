@@ -1,0 +1,16 @@
+{
+  "id": "saa-0516",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "分析（Data FirehoseでS3配信）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるWebサービスでは，クリックストリームデータをAmazon Kinesis Data Streamsに送信しています。このデータを読み取るのは，EC2インスタンス上で動く自作のコンシューマーアプリケーション（KCL使用）だけで，その役割はレコードを5分ごとにまとめてgzip圧縮し，Amazon S3に保存することだけです。リアルタイムに読み取る他のコンシューマーはありません。コストと運用負荷を両方とも削減する方法はどれですか。",
+  "choices": [
+    "Kinesis Data Streamsのシャード数を増やし，EC2のコンシューマーを複数台に増やして処理を分散する",
+    "送信先をAmazon Data Firehoseに変更し，バッファリングと圧縮でS3に配信させて，Data StreamsとEC2を廃止する",
+    "Kinesis Data Streamsのレコードごとに呼び出されるLambda関数を作り，1レコードずつS3に書き込む",
+    "Amazon MSKクラスターを構築し，Kafka Connectを使ってS3に書き込む"
+  ],
+  "answerCount": 1
+}

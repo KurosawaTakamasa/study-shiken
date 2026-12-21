@@ -1,0 +1,17 @@
+{
+  "id": "clf-0570",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "公式の情報源",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある学生は，AWS のサービスの仕様や，設計のベストプラクティスを自分で調べて学びたいと考えています。AWS が公開していて，誰でも無料で読める情報源はどれですか。（2つ選択）",
+  "choices": [
+    "AWS ドキュメント（各サービスのユーザーガイドなど）",
+    "テクニカルアカウントマネージャー（TAM）による個別レビュー",
+    "AWS ホワイトペーパー",
+    "AWS Professional Services によるコンサルティング",
+    "Enterprise Support の戦略的ビジネスレビュー"
+  ],
+  "answerCount": 2
+}

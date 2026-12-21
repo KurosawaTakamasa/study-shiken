@@ -1,0 +1,16 @@
+{
+  "id": "clf-0470",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "リージョンとAZ",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS のグローバルインフラストラクチャで，1つのリージョンの中にあり，独立した電源・ネットワーク・接続設備を持つ1つ以上のデータセンターで構成される単位を何と呼びますか。",
+  "choices": [
+    "エッジロケーション",
+    "アベイラビリティーゾーン（AZ）",
+    "AWS Local Zones",
+    "AWS Outposts"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,120 @@
+{
+  "id": "clf-0421",
+  "answer": [
+    "C",
+    "E"
+  ],
+  "explanation": "検出系・防御系のサービスは役割の違いで区別しましょう。 GuardDuty は「今まさに起きている怪しい動き」，Inspector は「攻撃されるかもしれない弱点」を見つける，と考えると区別しやすくなります。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "マルウェア",
+          "desc": "コンピュータウイルスなど，悪意を持って作られたソフトウェアの総称。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "検出系・防御系のサービスは役割の違いで区別しましょう。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "サービス",
+        "ひとことで言うと"
+      ],
+      "rows": [
+        [
+          "Amazon GuardDuty",
+          "ログを分析して**脅威（不審な活動）を検出**"
+        ],
+        [
+          "Amazon Inspector",
+          "ソフトウェアの**脆弱性をスキャン**"
+        ],
+        [
+          "AWS Security Hub",
+          "検出結果を**集約**し，ベストプラクティスへの準拠をチェック"
+        ],
+        [
+          "AWS Shield",
+          "**DDoS 攻撃から防御**"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "GuardDuty は「今まさに起きている怪しい動き」，Inspector は「攻撃されるかもしれない弱点」を見つける，と考えると区別しやすくなります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（GuardDuty は，DDoS 攻撃の…）",
+          "×",
+          "DDoS 攻撃の緩和は AWS Shield の役割です。"
+        ],
+        [
+          "B（Shield は，EC2 インスタンスの…）",
+          "×",
+          "脆弱性スキャンは Amazon Inspector の役割です。Shield は DDoS 対策のサービスです。"
+        ],
+        [
+          "C（GuardDuty は，ログを継続的に分…）",
+          "◯",
+          "GuardDuty はログを分析して脅威を検出します。"
+        ],
+        [
+          "D（Inspector は，複数のセキュリテ…）",
+          "×",
+          "検出結果の集約は AWS Security Hub の役割です。"
+        ],
+        [
+          "E（Inspector は，EC2 やコンテ…）",
+          "◯",
+          "Inspector は EC2，コンテナイメージ，Lambda 関数の既知の脆弱性をスキャンします。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "DDoS 攻撃の緩和は AWS Shield の役割です。"
+    ],
+    [
+      "B",
+      "脆弱性スキャンは Amazon Inspector の役割です。Shield は DDoS 対策のサービスです。"
+    ],
+    [
+      "C",
+      "GuardDuty はログを分析して脅威を検出します。"
+    ],
+    [
+      "D",
+      "検出結果の集約は AWS Security Hub の役割です。"
+    ],
+    [
+      "E",
+      "Inspector は EC2，コンテナイメージ，Lambda 関数の既知の脆弱性をスキャンします。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0156",
+    "clf-0117"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+      "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+    ]
+  }
+}

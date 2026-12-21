@@ -1,0 +1,17 @@
+{
+  "id": "clf-0338",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "運用上の優秀性",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のうち，AWS Well-Architected フレームワークの「運用上の優秀性」の柱の設計原則にあたるものはどれですか。（2つ選択）",
+  "choices": [
+    "障害を予測する",
+    "人をデータから遠ざける",
+    "数分でグローバルに展開する",
+    "消費モデルを導入する",
+    "運用手順を頻繁に改善する"
+  ],
+  "answerCount": 2
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0416",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "DR・バックアップ（AWS Backup Audit Manager）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある保険会社は AWS Backup で多数のリソースをバックアップしています。監査部門から「すべての対象リソースが日次以上の頻度でバックアップされ，35日以上保持され，別リージョンにコピーされていることを継続的に確認し，その証跡となるレポートを定期的に提出すること」を求められました。最も運用負荷の少ない方法はどれですか。",
+  "choices": [
+    "毎月，運用担当者が AWS Backup コンソールで各バックアッププランを確認し，スクリーンショットを報告書に貼り付ける",
+    "AWS Backup Audit Manager で頻度・保持期間・クロスリージョンコピーのコントロールを含むフレームワークとレポートを作る",
+    "AWS CloudTrail のログを Amazon Athena で毎月検索し，バックアップジョブの実行履歴を集計する",
+    "Amazon CloudWatch ダッシュボードにバックアップジョブの成功数を表示する"
+  ],
+  "answerCount": 1
+}

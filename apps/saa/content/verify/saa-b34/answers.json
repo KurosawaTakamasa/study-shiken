@@ -1,0 +1,305 @@
+[
+  {
+    "id": "saa-0391",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "タスク定義のコンテナのヘルスチェック（HEALTHCHECK コマンド）が UNHEALTHY になると，ECS サービスはタスクを停止して置き換える。ロードバランサーは不要。A は不要な追加。B・D は検知・置き換えをしない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0392",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ECR のクロスリージョンレプリケーションで大阪にもイメージを置き（A），大阪に ECS サービスと ALB を用意して Route 53 のフェイルオーバーで切り替える（C）。B：サービスは1つのリージョンのサブネットしか使えない。D は東京の停止に無関係。E は AZ 障害向け。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0393",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Auto Scaling グループのキャパシティプロバイダーでマネージドスケーリングを有効にすると，配置できないタスクに合わせて ECS がインスタンス数を調整する。A は CPU に基づく独立したスケールのまま。B は性能を落とす。C は容量の不足を解決しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0394",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "CRR は両方のバケットでバージョニングが必要で，新しいオブジェクトを自動で別リージョンへ複製する。A は同じリージョン。C・D は自作で手間。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0395",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "バージョニングで上書き・削除前の版を残し（B），NoncurrentVersionExpiration で非現行になって30日後に古い版を削除する（D）。A のコンプライアンスモードは管理者も削除できない。C はコストの最適化で復元とは無関係。E は管理者の削除もできなくなる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0396",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 Batch Replication で既存のオブジェクト（以前に失敗したものも）をレプリケーション設定どおりに複製できる。A は再作成しても既存のものは複製されない。B は無関係。D は手間が大きくコストもかかる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0397",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "別アカウントのバケットへレプリケーションし（A），複製先でオブジェクトロックのコンプライアンスモード90日（E）にすれば，本番アカウントの管理者権限を奪われても削除・改ざんできない。B は管理者が版を削除できる。C・D は防御にならない。",
+    "concerns": [
+      "正解の2つだけが他の選択肢の約2倍の長さで，見ただけで正解の組が推測できる。誤りの選択肢の長さをそろえたい"
+    ]
+  },
+  {
+    "id": "saa-0398",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 マルチリージョンアクセスポイントの単一のエンドポイントで，フェイルオーバーの設定（アクティブ／パッシブ）で読み取り・書き込みのルーティングを数分以内に切り替えられる。A の CloudFront のオリジングループは読み取りのみ。B は切り替えの機能ではない。C のウェブサイトエンドポイントは書き込みができない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0399",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Data Lifecycle Manager でタグを対象に，毎日の作成・7日の保持・別リージョンへのコピーを1つのポリシーで自動化できる。A はバックアップではない。C は自作で手間。D はバックアップでも DR でもない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0400",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "EBS ボリュームは AZ に閉じるので，スナップショット（リージョン単位）から ap-northeast-1c にボリュームを作ってアタッチする。A は別の AZ にアタッチできない。B は属性を変えられない。C のスナップショットはアタッチできず AZ へのコピーもない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0401",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "FSx for Windows File Server のマルチ AZ は SMB・AD に対応し，AZ 障害時に自動でフェイルオーバーし，OS の管理が不要。A の EFS は NFS で SMB に対応しない。B は OS の管理が残る。D は AZ 障害で止まる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0402",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "EFS レプリケーションは別リージョンにレプリカを自動で保ち（多くの場合 RPO 15分以内），障害時にレプリケーションを削除するとレプリカが書き込み可能になる。B は1日の損失。C は1時間。D は自作で手間。",
+    "concerns": [
+      "問題文の『失われるデータは数分程度の更新分』に対し，EFS レプリケーションの公式の RPO の目安は『多くのファイルシステムで15分』（https://docs.aws.amazon.com/efs/latest/ug/efs-replication.html）。『15分程度』などと合わせたい"
+    ]
+  },
+  {
+    "id": "saa-0403",
+    "answer": [
+      "C",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS Backup の日次バックアップで過去の時点に戻し（C），EFS レプリケーションで別リージョンのレプリカを保つ（D）。A は耐久性を下げる。B は別リージョンにならない。E はコストの最適化。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0404",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ごみ箱（Recycle Bin）の保持ルールで，削除されたスナップショットを一定期間戻せる。DLM などの削除は通常どおり行える（削除後にごみ箱に入る）。A は正当な削除もできない。B は無関係。D は誤削除を防がない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0405",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "最新のバックアップは12:00 で障害が17:00 なので失われたデータは5時間（RPO），停止は17:00〜20:00 の3時間（RTO）。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0406",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "最大の回復性（Maximum Resiliency）は，2つのロケーションでそれぞれ別のデバイスに2本ずつの接続。A は同じデバイス。B はロケーションの障害に弱い。D は同じロケーション。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0407",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "フェイルオーバールーティングでヘルスチェック付きの ALB をプライマリ，S3 の静的ウェブサイトをセカンダリ。B は正常時にも10%がメンテナンスページへ。C は手動。D は両方をランダムに返す。",
+    "concerns": [
+      "saa-0359（b33）とほぼ同じ問題（Route 53 のフェイルオーバーで ALB → S3 のメンテナンスページ。誤りの選択肢もシンプルルーティングで両方の値など同じ形）。どちらかを別の場面にしたい"
+    ]
+  },
+  {
+    "id": "saa-0408",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS Backup のバックアッププランで，毎日のルール・35日の保持・別リージョンのボールトへのコピーを決め，タグで EC2・EBS・RDS・DynamoDB・EFS をまとめて割り当てられる。A は自作。B の DLM は EBS・EBS-backed AMI のみ。C は個別管理で一元化にならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0409",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "オンプレミスに2台目のカスタマーゲートウェイと別の VPN 接続（C），BGP の動的ルーティングで経路を自動で切り替える（E）。A：VPC に付けられる VGW は1つ。B は冗長性を減らす。D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0410",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "プライベートな API は Route 53 のヘルスチェッカーから届かないので，CloudWatch アラームの状態を監視するヘルスチェックをフェイルオーバーレコードに関連付ける。A はプライベート IP を監視できない。B は公開してしまう。D は異常な方も返す。",
+    "concerns": [
+      "saa-0364（b33）とほぼ同じ問題（プライベートホストゾーンのフェイルオーバーに CloudWatch アラーム連動のヘルスチェック，誤りの選択肢もプライベート IP の監視など同じ形）。どちらかを別の場面にしたい"
+    ]
+  },
+  {
+    "id": "saa-0411",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "TGW の VPC アタッチメントで各 AZ に1つずつサブネットを指定すると，その AZ のリソースからの通信を TGW に送れ，AZ 障害にも耐えられる。A は不要。B はインスタンスを経由する単一障害点。D はプライベートでなくなる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0412",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "NLB を複数 AZ に配置して各 AZ にターゲットを置き，顧客側のエンドポイントも複数 AZ に作る。A：エンドポイントサービスは NLB（または GWLB）が必要。C は PrivateLink の利点を捨て CIDR の重複などの問題。D は同じ AZ。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0413",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "DMS の全ロード＋CDC で差分を同期し続け，切り替え時の停止を数分にする（B），レプリケーションインスタンスをマルチ AZ にして AZ 障害でも続ける（E）。A は長時間の停止。C の DataSync は RDS のストレージに書き込めない。D：同種の移行なら SCT は不要。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0414",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "CloudFront のカスタムエラーレスポンスで 503 のときに S3 のお詫びページを返し，エラーキャッシュの最小 TTL を設定すればその間オリジンに問い合わせない。B は ALB が落ちていると返せない。C は負荷を増やす。D：WAF はオリジンの応答で動かない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0415",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "RDS の自動バックアップのクロスリージョンレプリケーションで，別リージョンでも保持期間内の任意の時点に復元でき，インスタンスを常時動かさない。A は常時稼働でコスト，論理破損も複製される。B は日次で任意の時点にならない。C は同じリージョン。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0416",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS Backup Audit Manager のフレームワーク（バックアップの頻度・保持期間・クロスリージョンコピーなどのコントロール）で継続的に評価し，レポートを自動で作れる。A は手作業。C・D はコンプライアンスの評価やレポートにならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0417",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS Backup の復元テストでプランを作ると，定期的に自動で復元し，所要時間を記録して，検証後に復元したリソースを削除する。A は手作業。B は削除防止。D は対象の確認で復元の検証ではない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0418",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 RTC は15分以内の複製を SLA で保証し（A），RDS のクロスリージョンリードレプリカは継続的に非同期で複製して RPO を数分程度にする（D）。B・C・E は RTO の短縮で RPO を変えない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0419",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Direct Connect ゲートウェイにトランジット VIF をつなぎ，東京と大阪の TGW を関連付ければ，同じ物理接続で複数のリージョンへ行ける。B は回線を増やす。C はピアリングの推移的ルーティングができない。D はプライベートでない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0420",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ボリュームゲートウェイの保管型（stored）はデータ全体をオンプレミスに置き，ポイントインタイムのスナップショットを AWS（EBS スナップショット）に保存して，EC2 で EBS ボリュームにして使える。B のキャッシュ型はデータ全体が AWS 側。C は NFS で iSCSI ではない。D はデータをオンプレミスに置かない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0421",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Global Accelerator のトラフィックダイヤルでエンドポイントグループへのトラフィックの割合を段階的に0%まで下げられ，静的 IP はそのまま。A は DNS の変更。B・D はエラーを起こし段階的でもない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0422",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "暗号化スナップショットのクロスリージョンコピーでは，コピー先リージョンの KMS キーを指定する（KMS キーはリージョンごと）。A は別のリージョンのキーを使えない。C は暗号化の要件に反し，前提も誤り。D：S3 へのエクスポートは Parquet で，そこから DB インスタンスを復元できない。",
+    "concerns": []
+  }
+]

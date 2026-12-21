@@ -1,0 +1,90 @@
+{
+  "id": "clf-0558",
+  "answer": [
+    "C"
+  ],
+  "explanation": "一括請求を使っている組織では，管理アカウントの AWS Cost Explorer で，組織内のメンバーアカウント（連結アカウント）ごとにコストをグループ化したり，絞り込んだりできます。 アカウントを学科ごとに分けておけば，特別な設定をしなくても，アカウント単位で「どの学科にどれだけかかっているか」を比較できます。さらに細かく分けたい場合は，コスト配分タグを組み合わせます。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "連結アカウント",
+          "desc": "一括請求で管理アカウントに料金がまとめられているメンバーアカウントのこと。Cost Explorer では「連結アカウント」として表示されることがある。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "一括請求を使っている組織では，**管理アカウントの AWS Cost Explorer** で，組織内の**メンバーアカウント（連結アカウント）ごと**にコストをグループ化したり，絞り込んだりできます。"
+    },
+    {
+      "t": "p",
+      "text": "アカウントを学科ごとに分けておけば，特別な設定をしなくても，アカウント単位で「どの学科にどれだけかかっているか」を比較できます。さらに細かく分けたい場合は，コスト配分タグを組み合わせます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/clf/clf-0558.svg",
+      "alt": "図：AWS Organizations（一括請求が有効），管理アカウント，情報処理科，ゲーム制作科，デザイン科"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（各学科で Pricing Calcula…）",
+          "×",
+          "Pricing Calculator は使い始める前の見積もりツールで，実際にかかったコストは分かりません。"
+        ],
+        [
+          "B（Billing Conductor がな…）",
+          "×",
+          "Billing Conductor は独自の料金ルールで再計算したい場合に使うものです。アカウントごとのコストは Cost Explorer で確認できます。"
+        ],
+        [
+          "C（管理アカウントの Cost Explor…）",
+          "◯",
+          "管理アカウントの Cost Explorer で，メンバーアカウントごとにコストを分けて確認できます。"
+        ],
+        [
+          "D（毎月，AWS サポートにアカウント別のレ…）",
+          "×",
+          "自分で Cost Explorer を使って確認できるため，サポートに依頼する必要はありません。"
+        ]
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Pricing Calculator は使い始める前の見積もりツールで，実際にかかったコストは分かりません。"
+    ],
+    [
+      "B",
+      "Billing Conductor は独自の料金ルールで再計算したい場合に使うものです。アカウントごとのコストは Cost Explorer で確認できます。"
+    ],
+    [
+      "C",
+      "管理アカウントの Cost Explorer で，メンバーアカウントごとにコストを分けて確認できます。"
+    ],
+    [
+      "D",
+      "自分で Cost Explorer を使って確認できるため，サポートに依頼する必要はありません。"
+    ]
+  ],
+  "overlapWith": [
+    "clf-0287",
+    "clf-0295"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
+      "https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-fms.html"
+    ]
+  }
+}

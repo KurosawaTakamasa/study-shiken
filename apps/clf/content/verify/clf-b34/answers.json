@@ -1,0 +1,295 @@
+[
+  {
+    "id": "clf-0403",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "DynamoDB の基盤の OS・DB ソフトのパッチと複数 AZ への複製は AWS。A・D・E は顧客の設定。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0404",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Fargate ではホスト OS・ランタイム・インスタンスは AWS。コンテナイメージの中のライブラリは顧客。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0405",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "抽象化が進むほど顧客の範囲は減るが、データと権限は常に顧客。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0406",
+    "answer": [
+      "B"
+    ],
+    "confidence": "medium",
+    "reasoning": "A・C は顧客のコードや部品、D の廃止版からの移行は顧客の責任（公式の文書）。残る B が想定の答え。ただし公式では AWS は更新版を「リリース」し、適用は顧客の側（マネージド更新を有効にすれば自動で適用される機能を提供）。",
+    "concerns": [
+      "選択肢 B の「（更新版を）公開し適用すること」の「適用」まで AWS の責任とするのは、公式の文書（https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-shared-responsibility.html）と食い違う。AWS の責任は更新版のリリースで、適用は顧客の側（マネージド更新を有効にすれば自動で適用される）。「更新版を作成して公開すること」などに直すのがよい"
+    ]
+  },
+  {
+    "id": "clf-0407",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "BAA は AWS Artifact の Agreements で確認・受諾する。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0408",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "コンプライアンスプログラムごとの対象範囲内のサービスの一覧で確かめる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0409",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Artifact は第三者監査レポートと契約（BAA など）。A は Inspector、C は CloudTrail、E は AWS は保証しない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0410",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "保存されたデータの暗号化＝保管時の暗号化。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0411",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "漏れても読まれにくい・規制の要件を満たす助け。B〜D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0412",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "2023年1月から新しいオブジェクトに SSE-S3 が既定で適用される。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0413",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "KMS の API 呼び出しは CloudTrail に記録される。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0414",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "CloudTrail は API の記録、Config は設定の変更履歴と準拠の評価。A は CloudWatch、C は Shield、D は Inspector。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0415",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "リクエストごとの詳細な記録は S3 のサーバーアクセスログ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0416",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "全 IAM ユーザーのパスワード・アクセスキー・MFA の状況の CSV＝認証情報レポート。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0417",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "API の記録は CloudTrail、アプリのログは CloudWatch Logs。B は VPC フローログ、C は S3 のアクセスログ・CloudTrail、E は IAM の認証情報レポート。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0418",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "レイテンシーの監視と通知は CloudWatch、だれが変更したかは CloudTrail。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0419",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "CloudWatch はメトリクスの収集とグラフ、ログの収集・保存・検索。A は Artifact、D は Inspector、E は KMS。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0420",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Shield Standard は追加料金なしで自動適用、上位に有料の Shield Advanced。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0421",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "GuardDuty はログを分析して脅威を検出、Inspector は EC2・コンテナイメージの脆弱性をスキャン。A は Shield、B は Inspector、D は Security Hub。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0422",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "OU 内の管理者も含めて制限するには SCP を OU にアタッチ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0423",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Control Tower の Account Factory とコントロール（旧ガードレール）。B は Inspector、D は Artifact、E は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0424",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "クレジットカード業界の基準は PCI DSS。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0425",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "HTTPS と TLS 接続が転送時の暗号化。A・C・E は保管時。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0426",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "report-bucket の s3:GetObject のみ許可＝オブジェクトのダウンロードだけ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0427",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "IAM はグローバルで、追加料金なし。グループの入れ子は不可、ロールにパスワードはない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0428",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "引き受けて一時的な認証情報で使う＝IAM ロール。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0429",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "1つのロールだけに結びつき、ロールの削除で一緒に消える＝インラインポリシー。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0430",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "必要な操作・リソースだけ許可、使われていない権限を定期的に削除。A・C・D は反する。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0431",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "リソースに付け Principal で相手を指定＝リソースベースのポリシー。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0432",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "唯一の管理者が自分の権限を外した場合はルートユーザーで権限を戻す（ルートユーザーが必要な作業の1つ）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0433",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "請求情報への IAM アクセスの有効化と S3 の MFA 削除の有効化はルートユーザーが必要。A・C・D は IAM で権限があればできる。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "id": "clf-0492",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "ロードバランサー",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "あるゲーム会社は，表の要件を持つオンライン対戦ゲームのサーバー群の前にロードバランサーを置こうとしています。最も適したロードバランサーはどれですか。",
+  "code": {
+    "lang": "text",
+    "text": "項目 ｜ オンライン対戦ゲームの要件\nプロトコル ｜ UDP（ゲームの通信）\n遅延 ｜ 極めて低くしたい\n処理量 ｜ 毎秒数百万リクエストに対応したい\nIPアドレス ｜ アベイラビリティーゾーンごとに固定のIPアドレスを使いたい",
+    "caption": "表"
+  },
+  "choices": [
+    "Application Load Balancer",
+    "Network Load Balancer",
+    "Gateway Load Balancer",
+    "Classic Load Balancer"
+  ],
+  "answerCount": 1
+}

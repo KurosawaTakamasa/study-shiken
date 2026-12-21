@@ -1,0 +1,16 @@
+{
+  "id": "saa-0375",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "SQS・SNS・EventBridge（EventBridgeパートナーイベント）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある会社は，SaaS型のカスタマーサポートツール（Amazon EventBridgeのパートナーとして提供されている）を利用しています。このツールがチケットの作成時に送るイベントには，緊急度の項目が含まれます。すべてのチケットをAWS Lambda関数で分類し，あわせて緊急度が「高」のチケットだけをAmazon SQSの別のキューに送りたいと考えています。現在はEC2上のスクリプトが5分ごとにSaaSのAPIをポーリングしていますが，このEC2が単一障害点になっています。運用負荷を最小限にしつつ，可用性の高い構成にするには，どうすればよいですか。",
+  "choices": [
+    "EC2インスタンスをAuto Scalingグループ（最小2台）に変更し，2台で同時にAPIをポーリングする",
+    "Amazon API Gateway で SaaS の Webhook を受けて Lambda 関数を呼び出し，認証と再試行をすべて関数内で実装する",
+    "AWS Step Functionsで5分ごとにSaaSのAPIをポーリングするワークフローを作成する",
+    "パートナーイベントソースをパートナーイベントバスに関連付け，全件をLambda関数へ送るルールと，緊急度が高いものだけをSQSキューへ送るルールを作る"
+  ],
+  "answerCount": 1
+}

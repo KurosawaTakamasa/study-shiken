@@ -1,0 +1,93 @@
+{
+  "id": "saa-0411",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Transit Gateway の VPC アタッチメントは，指定したサブネットに Transit Gateway 用のネットワークインターフェースを作成します。AWS のドキュメントでは，アタッチメントにサブネットを指定していない AZ のリソースは Transit Gateway に到達できないとされています。そのため，ワークロードがある各 AZ で1つずつサブネットを指定する必要があります。各 AZ にインターフェースがあれば，ある AZ が障害になっても他の AZ のインスタンスは自分の AZ のインターフェース経由で通信を続けられます。",
+  "expl": [
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "AWS Transit Gateway",
+          "desc": "多数の VPC やオンプレミスを1か所のハブにつないで相互接続できる，リージョン単位のルーターのようなサービスです。"
+        },
+        {
+          "term": "VPC アタッチメント",
+          "desc": "VPC を Transit Gateway に接続する設定です。AZ ごとにサブネットを1つ指定し，そこに接続用のインターフェースが作られます。"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Transit Gateway の VPC アタッチメントは，指定したサブネットに Transit Gateway 用のネットワークインターフェースを作成します。AWS のドキュメントでは，アタッチメントにサブネットを指定していない AZ のリソースは Transit Gateway に到達できないとされています。そのため，ワークロードがある各 AZ で1つずつサブネットを指定する必要があります。各 AZ にインターフェースがあれば，ある AZ が障害になっても他の AZ のインスタンスは自分の AZ のインターフェース経由で通信を続けられます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/saa/saa-0411.svg",
+      "alt": "図：［VPC：［AZ-a：EC2 TGW 用 ENI］ ［AZ-c：EC2 TGW 用 ENI（追加）］ ［AZ-d：EC2 TGW 用 ENI（追加）］］／各 AZ の TGW 用 ENI → Transit Gateway →（VPN/DX）→ オンプレミス"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Transit Gateway をもう1…）",
+          "×",
+          "Transit Gateway を増やしても，同じ VPC で使える AZ の問題は解決せず，構成が複雑になるだけです。"
+        ],
+        [
+          "B（AZ-c と AZ-d のサブネットのル…）",
+          "×",
+          "EC2 インスタンスを経由させると，そのインスタンスと AZ-a が単一障害点になり，AZ 障害時に通信が止まります。"
+        ],
+        [
+          "C（VPC アタッチメントを変更し，AZ-a…）",
+          "◯",
+          "各 AZ にアタッチメント用のサブネットを指定することで，全 AZ から Transit Gateway に到達でき，AZ 障害にも強くなります。"
+        ],
+        [
+          "D（VPC にインターネットゲートウェイを追…）",
+          "×",
+          "インターネット経由ではオンプレミスのプライベートネットワークに到達できず，セキュリティ上も問題があります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "TGW の VPC アタッチメントは「ワークロードのある全 AZ にサブネットを1つずつ」。小さな専用サブネットを各 AZ に作るのがベストプラクティスです。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Transit Gateway を増やしても，同じ VPC で使える AZ の問題は解決せず，構成が複雑になるだけです。"
+    ],
+    [
+      "B",
+      "EC2 インスタンスを経由させると，そのインスタンスと AZ-a が単一障害点になり，AZ 障害時に通信が止まります。"
+    ],
+    [
+      "C",
+      "各 AZ にアタッチメント用のサブネットを指定することで，全 AZ から Transit Gateway に到達でき，AZ 障害にも強くなります。"
+    ],
+    [
+      "D",
+      "インターネット経由ではオンプレミスのプライベートネットワークに到達できず，セキュリティ上も問題があります。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0211"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/vpc/latest/tgw/working-with-transit-gateways.html",
+      "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html"
+    ]
+  }
+}

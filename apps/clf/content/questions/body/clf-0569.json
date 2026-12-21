@@ -1,0 +1,16 @@
+{
+  "id": "clf-0569",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "AWS Health",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，AWS Health が通知する予定メンテナンスのイベントを受け取ったら，自動で担当者にメールを送り，対応用の処理も起動したいと考えています。サポートプランは Basic です。この仕組みとして，最も適切な方法はどれですか。",
+  "choices": [
+    "AWS Trusted Advisor の推奨事項を毎日手作業で確認する",
+    "EventBridge で Health のイベントを SNS・Lambda へ",
+    "AWS re:Post の質問を定期的に確認する",
+    "Business Support+ を契約し，TAM にイベントを転送してもらう"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0492",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "EBS・EFS・FSx（FSx for Windowsのコスト）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，オンプレミスの Windows ファイルサーバーで，社員のホームフォルダと部門共有フォルダ（合計約 50 TB）を提供しています。ファイルは SMB プロトコルでアクセスされ，Active Directory のユーザー・グループでアクセス権を管理しています。中身は主に Office 文書や PDF で，同じファイルのコピーが多数存在します。高い IOPS は不要です。このファイルサーバーを AWS に移行する際，最もコスト効率の良い構成はどれですか。",
+  "choices": [
+    "Amazon EFS を作成し，Windows クライアントから NFS でマウントする",
+    "Amazon FSx for Windows File Server を HDD ストレージで作成し，データ重複除去を有効にする",
+    "Amazon FSx for Windows File Server を SSD ストレージで作成し，データ重複除去は無効のままにする",
+    "Amazon FSx for Lustre を作成し，Active Directory と連携する"
+  ],
+  "answerCount": 1
+}

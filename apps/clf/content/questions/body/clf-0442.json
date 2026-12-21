@@ -1,0 +1,21 @@
+{
+  "id": "clf-0442",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "ロールと一時的な認証情報",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "表は，あるIAMロールに設定された2つのポリシーの要約です。ポリシー①の役割として正しいものはどれですか。",
+  "code": {
+    "lang": "text",
+    "text": "IAMロール「AuditRole」 ｜ ポリシーの内容（要約）\nポリシー① ｜ Principal：アカウント 111122223333 Action：sts:AssumeRole を許可\nポリシー② ｜ Action：ec2:Describe*，s3:GetObject を許可 Resource：*",
+    "caption": "表"
+  },
+  "choices": [
+    "ロールを引き受けた後に，どの操作ができるかを定める権限ポリシー",
+    "アカウント全体の権限の上限を定めるサービスコントロールポリシー",
+    "このロールを誰が引き受けられるかを定める信頼ポリシー",
+    "IAMユーザーのパスワードの複雑さを定めるパスワードポリシー"
+  ],
+  "answerCount": 1
+}

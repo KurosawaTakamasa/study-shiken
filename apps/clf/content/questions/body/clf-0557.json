@@ -1,0 +1,16 @@
+{
+  "id": "clf-0557",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "コスト管理ツール",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，これまでずっとオンデマンドインスタンスだけで EC2 を利用してきました。過去の実際の使用状況をもとに，どの種類のリザーブドインスタンスをいくつ購入すれば，どれだけ節約できるかの推奨（レコメンデーション）を確認したいと考えています。最も適したツールはどれですか。",
+  "choices": [
+    "AWS Pricing Calculator",
+    "AWS Billing Conductor",
+    "AWS Cost Anomaly Detection",
+    "AWS Cost Explorer"
+  ],
+  "answerCount": 1
+}

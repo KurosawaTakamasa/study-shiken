@@ -1,0 +1,16 @@
+{
+  "id": "clf-0559",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "サポートプランの選び方",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある専門学校の学生は，学習用に AWS アカウントを作りました。技術的なことはドキュメントやコミュニティで自分で調べ，サポートに費用はかけたくありません。ただし，請求やアカウントのことで困ったときは AWS に1対1で問い合わせたいです。要件を満たすサポートプランはどれですか。",
+  "choices": [
+    "Business Support+",
+    "Enterprise Support",
+    "Basic",
+    "Unified Operations"
+  ],
+  "answerCount": 1
+}

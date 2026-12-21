@@ -1,0 +1,17 @@
+{
+  "id": "clf-0462",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Trusted Advisor",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS Trusted Advisor のセキュリティチェックで確認できる内容はどれですか。（2つ選択）",
+  "choices": [
+    "EC2インスタンスのOSに，既知の脆弱性を持つパッケージが入っていないか",
+    "ルートユーザーに多要素認証（MFA）が設定されているか",
+    "S3 バケット内のファイルに，クレジットカード番号が含まれていないか",
+    "CloudFront ディストリビューションが，現在DDoS攻撃を受けていないか",
+    "S3 バケットのアクセス許可が，だれでも読める公開状態でないか"
+  ],
+  "answerCount": 2
+}

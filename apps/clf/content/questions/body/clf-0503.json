@@ -1,0 +1,16 @@
+{
+  "id": "clf-0503",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "NoSQL（DynamoDB）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるオンライン広告企業は，Amazon DynamoDB に保存したデータを大量に読み取っています。現在の1桁ミリ秒の応答をさらに速くし，マイクロ秒単位で読み取りたいと考えています。DynamoDB 用のアプリケーションコードをほとんど変更せずに実現できる方法はどれですか。",
+  "choices": [
+    "Amazon RDS のリードレプリカを追加する",
+    "DynamoDB グローバルテーブルを有効にする",
+    "Amazon DynamoDB Accelerator（DAX）を導入する",
+    "Amazon Redshift にデータをコピーして読み取る"
+  ],
+  "answerCount": 1
+}

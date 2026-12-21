@@ -1,0 +1,282 @@
+[
+  {
+    "id": "clf-0434",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ルートのアクセスキーは作らない・削除するのがベストプラクティス。A は使い続ける点が誤り。C ルートの権限はIAMポリシーで絞れない。D MFAがあってもキーはMFAなしで使える。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0435",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "パスワードが漏れてもMFAの2つ目の要素がなければサインインできない。A〜Cはサインインの防止にならない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0436",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "IAMのMFAは仮想MFA（認証アプリ）・FIDOセキュリティキー/パスキー・ハードウェアTOTPトークン。秘密の質問・アクセスキー・ユーザー名は2つ目の要素ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0437",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "IAMユーザーはアクセスキーを2つ持てるので、新キー作成→アプリ更新→旧キー無効化で影響確認→削除が公式の手順。A・Bは停止が起き、Dは更新前に旧キーが消える。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0438",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "aws configure に登録するのはアクセスキーIDとシークレットアクセスキー。パスワードはコンソール用、キーペアはSSH用、アカウントIDは認証情報ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0439",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "漏れたキーはすぐ無効化・削除し、CloudTrail等で不正操作を確認する。A 公開済みの時点で漏えい。B パスワードはキーと無関係。D アクセスキーによるAPIはMFAで止まらない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0440",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AssumeRole やフェデレーションで一時的な認証情報を出すのはSTS。KMSは鍵、Secrets Managerは秘密情報、ACMは証明書。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0441",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "一時的な認証情報は有効期限で自動失効し、長期キーの保管・交換の手間を減らす。A無期限・Cコンソール限定・Eルート必須は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0442",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Principal と sts:AssumeRole を持つ①は信頼ポリシー（誰が引き受けられるか）。②が権限ポリシー。SCP・パスワードポリシーではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0443",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Identity Center でアカウントごとの権限を定義するテンプレートは権限セット。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0444",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Identity Center は複数アカウントへの従業員のアクセスを一元管理し、外部IdP・Active Directoryと接続できる。Bは Cognito、Dは Secrets Manager、Eは無関係。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0445",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "GitHubをOIDCのIdPとしてIAMに登録しロールを引き受ければ、長期キーを外に置かない。A長期キーのまま、Bルートキーは論外、C権限セットにパスワードはない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0446",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "階層的な名前・SecureStringで暗号化・標準パラメータは追加料金なし・ローテーション不要ならParameter Store。Secrets Managerはシークレットごとに課金でローテーション向け。KMSは鍵管理、Identity Centerは無関係。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0447",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "Secrets Manager または Parameter Store（SecureString）に保存し実行時に取得する。B・C・Dはパスワードが平文で残る・公開される。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0448",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "メンバーアカウントの管理者でも外せないリージョン制限は、SCP（aws:RequestedRegion で Deny）。Access Analyzer は止めない、パスワードポリシーは無関係、インラインポリシーはアカウント管理者が外せる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0449",
+    "answer": [
+      "C",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "SCPはメンバーアカウントのルートユーザーにも効き、管理アカウントには効かない。Aアタッチ先はルート・OU・アカウント、B権限は付与しない、Eサポート契約は不要。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0450",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "IAM Access Analyzer の未使用のアクセスの分析で、未使用のロール・アクセスキー・パスワード・権限を一覧できる。ほかは目的が違う。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0451",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "NACLはステートレスで戻りの通信も許可が要る。1インスタンスに複数のSGを付けられる。Aはサブネット単位ではなくENI単位、C新規SGはインバウンドなし、EはOS上ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0452",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "NACLは番号の小さい順に評価し、最初に一致したルールを適用する。100（443を許可）に先に一致するので許可。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0453",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "一定時間のリクエスト数で送信元IPを自動ブロックするのはWAFのレートベースルール。SGはCloudFrontの前では使えず拒否ルールもない。Inspector・Trusted Advisorは遮断しない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0454",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ShieldはDDoS対策、WAFはHTTPリクエストの中身を検査するレイヤー7のファイアウォール。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0455",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "WAFのウェブACLはCloudFront・ALB・API Gateway・AppSync・Cognitoなどに関連付ける。NLB・EBS・S3バケットには直接付けられない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0456",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "盗まれた認証情報による不審なAPIはGuardDuty、EC2のネットワーク到達性はInspector（ネットワーク到達可能性の検出結果）。AのOS脆弱性はInspector、CのSQLiブロックはWAF、Eのカード番号はMacie。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0457",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "S3にアップロードされたオブジェクトのマルウェアスキャンはGuardDuty Malware Protection for S3。Macieは機密データ、InspectorはS3を対象にしない、Shieldはマルウェアを見ない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0458",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "Macieはカスタムデータ識別子で独自の機密データも検出でき、S3バケットの公開・暗号化の状態を評価して一覧で示す。RDSは対象外、暗号化し直し・遮断はしない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0459",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "サポートによく寄せられる質問と解決手順をまとめたのはAWS Knowledge Center（re:Postのナレッジセンター）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0460",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "セキュリティ速報（Security Bulletins）とAWSのセキュリティ・コンプライアンスの取り組みの全体像はAWS Security Center。re:Postはコミュニティ、Inspectorは自分の環境のスキャン。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0461",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "0.0.0.0/0 からのSSH許可は、送信元を必要なIPに絞る（またはSession Managerを使う）。Macie・サイズ変更・Shieldは見当違い。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0462",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "Trusted Advisorのセキュリティチェックにはルートユーザーの MFA、S3バケットのアクセス許可がある。OSの脆弱性はInspector、カード番号はMacie、DDoSの検知はShield。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0463",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "EBSのパブリックスナップショットのチェックは、作成ボリュームのアクセス許可が全員（public）になっている状態を警告する。",
+    "concerns": []
+  }
+]
