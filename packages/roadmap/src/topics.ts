@@ -105,6 +105,11 @@ export const TOPIC_LINKS: readonly TopicLink[] = [
   { tag: "cloud", exam: "saa", practice: { setId: "saa-p2-01", label: "レジリエントなアーキテクチャの設計の練習 第1回" } },
   { tag: "network", exam: "saa", practice: { setId: "saa-p3-01", label: "高パフォーマンスなアーキテクチャの設計の練習 第1回" } },
 
+  /* ---- AWS 認定 デベロッパー アソシエイト（4つの分野。2026-12-21 の DVA-5 で記事を書いたときに足した） ---- */
+  { tag: "programming", exam: "dva", practice: { setId: "dva-p1-01", label: "AWS のサービスによる開発の練習 第1回" } },
+  { tag: "security", exam: "dva", practice: { setId: "dva-p2-01", label: "セキュリティ（DVA）の練習 第1回" } },
+  { tag: "cloud", exam: "dva", practice: { setId: "dva-p3-01", label: "テストとデプロイの練習 第1回" } },
+
   /* ---- AWS 認定 AI Business Strategist（4つの分野） ---- */
   { tag: "ai", exam: "aib", practice: { setId: "aib-p1-01", label: "AI の基礎とリテラシーの練習 第1回" } },
   { tag: "business", exam: "aib", practice: { setId: "aib-p2-01", label: "AI 戦略とビジネス価値の創造の練習 第1回" } },
@@ -133,6 +138,7 @@ export const OVERVIEW_ARTICLES: Readonly<Partial<Record<ExamId, { slug: string; 
     slug: "saa-overview",
     title: "AWS 認定 ソリューションアーキテクト アソシエイト（SAA-C03）とは？ 試験の形式・4つの分野・合格点・受け方",
   },
+  dva: { slug: "dva-overview", title: "AWS 認定 デベロッパー アソシエイト（DVA-C03）とは？ 試験の形式・4つの分野・合格点・受け方" },
   aib: { slug: "aib-overview", title: "AWS 認定 AI Business Strategist（AIB-C01）とは？ 対象の人・試験の形式・4つの分野・合格点" },
   joho1: { slug: "joho1-overview", title: "共通テスト「情報Ⅰ」とは？ 試験の日程・時間・配点と大問の形" },
   bio: { slug: "kyotsu-kiso-overview", title: "共通テスト「生物基礎」とは？ 試験時間・配点・出題の形と分野" },
