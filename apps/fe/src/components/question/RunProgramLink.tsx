@@ -12,6 +12,9 @@
   ・"use client" ＝ ブラウザで動く部品の印。押したときに localStorage に書くので、ブラウザで動かす必要があります。
 */
 
+// withBasePath ＝ 住所の頭（/fe）を付ける関数。ふつうの <a> には Next.js が頭を付けないため（2026-12-21）
+import { withBasePath } from "@study-shiken/ui/base-path";
+
 import { programFromBlocks, saveImport } from "@/lib/playground-import";
 import type { Block } from "@/types/question";
 
@@ -34,7 +37,7 @@ export function RunProgramLink({ questionId, blocks }: { questionId: string; blo
         rel="noopener" ＝ 開いたタブから、この画面を操作できないようにする（新しいタブで開くときの決まり）。
       */}
       <a
-        href="/playground"
+        href={withBasePath("/playground")}
         target="_blank"
         rel="noopener"
         onClick={() => saveImport({ questionId, ...program })}

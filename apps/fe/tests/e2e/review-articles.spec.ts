@@ -22,7 +22,7 @@ const SHOT_DIR = process.env.REVIEW_SHOT_DIR;
  */
 async function submitBlank(page: Page) {
   page.on("dialog", (d) => d.accept());
-  await page.goto(`/sets/${SET_ID}`);
+  await page.goto(`/fe/sets/${SET_ID}`);
   await page.getByRole("button", { name: "開始する" }).click();
   await expect(page).toHaveURL(/\/exam\//);
   await page.getByRole("button", { name: "解答終了" }).click();
@@ -48,7 +48,8 @@ async function checkReview(page: Page): Promise<string[]> {
   await expect(groups.first()).toContainText("正答率60%未満");
   const hrefs = await review.getByTestId("review-article-link").evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""));
   expect(hrefs.length).toBeGreaterThan(0);
-  for (const h of hrefs) expect(h).toMatch(/^\/articles\/[a-z0-9-]+$/);
+  // リンクには住所の頭（/fe）が付いている（2026-12-21）
+  for (const h of hrefs) expect(h).toMatch(/^\/fe\/articles\/[a-z0-9-]+$/);
   expect(new Set(hrefs).size).toBe(hrefs.length); // 同じ記事は1回だけ
   return hrefs;
 }

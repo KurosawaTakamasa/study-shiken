@@ -15,7 +15,7 @@ const SET_ID = "practice-01";
 /** ゲストとして練習 第1回を何も答えずに提出し、結果画面が出るまで待つ */
 async function finishPracticeAsGuest(page: Page) {
   page.on("dialog", (d) => d.accept()); // 確認ダイアログは自動で「OK」にする
-  await page.goto(`/sets/${SET_ID}`);
+  await page.goto(`/fe/sets/${SET_ID}`);
   await page.getByRole("button", { name: "開始する" }).click();
   await expect(page).toHaveURL(/\/exam\//);
   await page.getByRole("button", { name: "解答終了" }).click();
@@ -28,7 +28,8 @@ async function createCard(page: Page): Promise<string> {
   await page.getByTestId("share-create").click();
   await expect(page.getByTestId("share-ready")).toBeVisible();
   const href = await page.getByRole("link", { name: "シェアのページを見る" }).getAttribute("href");
-  expect(href).toMatch(/^\/share\/[A-Za-z0-9_-]{22}$/);
+  // リンクには住所の頭（/fe）が付いている（2026-12-21）
+  expect(href).toMatch(/^\/fe\/share\/[A-Za-z0-9_-]{22}$/);
   return href!;
 }
 
@@ -78,11 +79,11 @@ test("ゲスト：結果のカードを作ると、画像・文面・X のリン
 */
 test("ない ID・形の違う ID：ページは「見つかりません」、画像は 404", async ({ page, request }) => {
   for (const id of ["A".repeat(22), "short"]) {
-    await page.goto(`/share/${id}`);
+    await page.goto(`/fe/share/${id}`);
     await expect(page.getByRole("heading", { level: 1, name: "ページが見つかりません" })).toBeVisible();
     await expect(page.getByTestId("share-card-image")).toHaveCount(0);
     await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
-    expect((await request.get(`/share/${id}/image`)).status()).toBe(404);
+    expect((await request.get(`/fe/share/${id}/image`)).status()).toBe(404);
   }
 });
 

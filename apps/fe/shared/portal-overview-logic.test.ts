@@ -287,7 +287,7 @@ describe("portalOverview（まとめ）", () => {
 
   it("既定のリンクの先は本番のサイト", () => {
     expect(DEFAULT_ORIGINS).toEqual({
-      fe: "https://fe.study-shiken.com",
+      fe: "https://study-shiken.com/fe",
       aif: "https://study-shiken.com/aif",
       clf: "https://study-shiken.com/clf",
       saa: "https://study-shiken.com/saa",
@@ -297,6 +297,8 @@ describe("portalOverview（まとめ）", () => {
       gk: "https://study-shiken.com/gkentei",
       // Python 3 実践試験（2026-12-15 の PY-4）。住所は試験の ID の pyj ではなく python-jissen
       pyj: "https://study-shiken.com/python-jissen",
+      // AWS デベロッパー アソシエイト（2026-12-21）。住所は試験の ID と同じ dva
+      dva: "https://study-shiken.com/dva",
     });
   });
 });

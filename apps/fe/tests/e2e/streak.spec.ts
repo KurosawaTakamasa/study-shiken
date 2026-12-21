@@ -37,7 +37,7 @@ async function login(page: Page, user: TestUser, next: string) {
 }
 
 test("ゲスト：トップページに、ログインすると記録できるという案内が出る", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/fe");
   await expect(page.getByTestId("study-streak")).toContainText("ログインすると");
 });
 
@@ -46,7 +46,7 @@ test("ログインした利用者：1問解くと、トップページとマイ�
   await login(page, member, "/");
 
   // まだ解いていないので「今日から…」の案内
-  await page.goto("/");
+  await page.goto("/fe");
   await expect(page.getByTestId("study-streak")).toContainText("今日から連続学習を始めましょう");
 
   /*
@@ -60,12 +60,12 @@ test("ログインした利用者：1問解くと、トップページとマイ�
   await expect(page.getByTestId("single-verdict")).toContainText(/正解です|不正解です/);
 
   // トップページ：1日連続、今日は記録済み
-  await page.goto("/");
+  await page.goto("/fe");
   await expect(page.getByTestId("study-streak-days")).toHaveText("1");
   await expect(page.getByTestId("study-streak")).toContainText("今日の学習は記録済みです");
 
   // マイページ：最長記録も出る
-  await page.goto("/mypage");
+  await page.goto("/fe/mypage");
   await expect(page.getByTestId("study-streak-days")).toHaveText("1");
   await expect(page.getByTestId("study-streak-longest")).toHaveText("最長記録：1日");
 });
@@ -75,7 +75,7 @@ test.describe("スマホ幅", () => {
 
   test("トップページの連続日数の欄が、横にはみ出さない", async ({ page }) => {
     await login(page, member, "/");
-    await page.goto("/");
+    await page.goto("/fe");
     // 「読み込んでいます…」のあいだではなく、日数が出てから確かめる（上のテストで1問解いているので1日以上）
     await expect(page.getByTestId("study-streak-days")).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);

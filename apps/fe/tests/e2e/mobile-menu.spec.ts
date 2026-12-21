@@ -43,7 +43,7 @@ test.describe("スマホ幅（375px）", () => {
   test.use({ viewport: { width: 375, height: 740 } });
 
   test("メニューを開け閉めでき、リンクで移動できる（aria-expanded・フォーカス・Esc・外を押す）", async ({ page }) => {
-    await page.goto("/mock");
+    await page.goto("/fe/mock");
     const header = page.getByRole("banner");
     const button = header.getByRole("button", { name: "メニュー" });
     const menu = page.getByTestId("mobile-menu");
@@ -91,7 +91,7 @@ test.describe("スマホ幅（375px）", () => {
     page,
   }) => {
     await prepareFakeInstallPrompt(page);
-    await page.goto("/mock");
+    await page.goto("/fe/mock");
     const button = page.getByRole("banner").getByRole("button", { name: "メニュー" });
     await expect(button).toBeVisible();
 
@@ -116,7 +116,7 @@ test.describe("PC の幅（1280px）", () => {
 
   test("メニューのボタンは出ず、出題モードのリンクがヘッダーに並ぶ。「ホーム画面に追加」も出ない", async ({ page }) => {
     await prepareFakeInstallPrompt(page);
-    await page.goto("/mock");
+    await page.goto("/fe/mock");
     const header = page.getByRole("banner");
     await expect(header.getByRole("navigation", { name: "出題モード" })).toBeVisible();
     await expect(header.getByRole("link", { name: "ログイン・新規登録" })).toBeVisible();

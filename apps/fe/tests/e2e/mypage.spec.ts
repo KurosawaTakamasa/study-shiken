@@ -79,7 +79,7 @@ function countdownText(days: number): RegExp {
  * マイページの履歴に、少なくとも1回分の受験があるようにするため。
  */
 async function solvePracticeOnce(page: Page) {
-  await page.goto("/sets/practice-01");
+  await page.goto("/fe/sets/practice-01");
   await page.getByRole("button", { name: "開始する" }).click();
   await expect(page).toHaveURL(/\/exam\//);
   await page.getByRole("button", { name: "解答終了" }).click();
@@ -89,10 +89,10 @@ async function solvePracticeOnce(page: Page) {
 }
 
 test("ゲスト：ログインの案内が出て、受験日はこのブラウザに保存できる", async ({ page }) => {
-  await page.goto("/mypage");
+  await page.goto("/fe/mypage");
   await expect(page.getByRole("heading", { name: /受験日/ }).first()).toBeVisible();
   // 成績はログインした人向けなので、ログインへの案内が出る
-  await expect(page.locator('main a[href^="/login"]').first()).toBeVisible();
+  await expect(page.locator('main a[href^="/fe/login"]').first()).toBeVisible();
   // ゲストには、成績の見出しは出ない
   await expect(page.getByRole("heading", { name: /受験の履歴/ })).toHaveCount(0);
 
@@ -110,7 +110,7 @@ test("ログインした利用者：概要・受験日・履歴・推移・正�
   await login(page, member, "/mypage");
   await solvePracticeOnce(page);
 
-  await page.goto("/mypage");
+  await page.goto("/fe/mypage");
   for (const name of [/受験日/, /受験の履歴/, /得点の推移/, /正答率/, /間違えた問題/]) {
     await expect(page.getByRole("heading", { name }).first()).toBeVisible();
   }
@@ -125,7 +125,7 @@ test("ログインした利用者：概要・受験日・履歴・推移・正�
   // 有料プランのころの「プランの状態」の欄・有料会員への案内・料金ページへのリンクは、もうない
   await expect(page.getByTestId("mypage-plan")).toHaveCount(0);
   await expect(page.locator("main")).not.toContainText("有料会員");
-  await expect(page.locator('main a[href="/pricing"]')).toHaveCount(0);
+  await expect(page.locator('main a[href="/fe/pricing"]')).toHaveCount(0);
 
   // 受験日を保存すると「あと○日」が出る。再読み込みしても残る（サーバーの UserSettings に保存されている）
   await saveExamDate(page, fromToday(45));
@@ -134,7 +134,7 @@ test("ログインした利用者：概要・受験日・履歴・推移・正�
   await expect(page.locator("main")).toContainText(countdownText(45));
 
   // 履歴の行から、その受験の結果と解説（出題のねらい）を開ける（解説は getReview でサーバーから受け取る）
-  const historyLink = page.locator('main a[href^="/result/"]:not([href="/result/guest"])').first();
+  const historyLink = page.locator('main a[href^="/fe/result/"]:not([href="/fe/result/guest"])').first();
   await expect(historyLink).toBeVisible();
   await historyLink.click();
   await expect(page).toHaveURL(/\/result\/(?!guest)[^/?#]+/);
@@ -154,7 +154,7 @@ test("ログインした利用者：「次にやること」が概要の下に�
   // 何も答えずに提出するので、間違えた問題（まだ克服していないもの）が必ずある
   await login(page, member, "/mypage");
   await solvePracticeOnce(page);
-  await page.goto("/mypage");
+  await page.goto("/fe/mypage");
 
   const next = page.getByTestId("mypage-next");
   await expect(next).toBeVisible();
@@ -187,7 +187,7 @@ test("ログインした利用者：「次にやること」が概要の下に�
     ?sub= で開くと、その細かい分野だけにチェックが付いた状態になる
     （2026-12-01 から、分野・細かい分野の選択欄はチェックの枠〈data-check-tiles〉に変わった。SingleScreen.tsx）
   */
-  await page.goto("/single?sub=array");
+  await page.goto("/fe/single?sub=array");
   const algorithm = page.locator('[data-check-tiles="sub-algorithm"]');
   await expect(algorithm.getByRole("checkbox", { name: /^配列/ })).toBeChecked();
   await expect(algorithm.getByRole("checkbox", { name: /^リスト/ })).not.toBeChecked();
@@ -200,7 +200,7 @@ test("ログインした利用者：「次にやること」が概要の下に�
  * @returns 解いた数
  */
 async function solveSingleUntilWrong(page: Page): Promise<number> {
-  await page.goto("/single");
+  await page.goto("/fe/single");
   await page.getByRole("button", { name: "開始する" }).click();
   for (let i = 1; i <= 10; i++) {
     await page.getByRole("button", { name: "ア", exact: true }).click();
@@ -224,7 +224,7 @@ test("ログインした利用者：1問ずつで解くと「1問ずつの記録
 }) => {
   await login(page, member, "/mypage");
   await solveSingleUntilWrong(page);
-  await page.goto("/mypage");
+  await page.goto("/fe/mypage");
 
   const record = page.getByTestId("single-record");
   await expect(record).toBeVisible();
@@ -263,7 +263,7 @@ test.describe("スマホ幅（375px）", () => {
   test.use({ viewport: { width: 375, height: 740 } });
 
   test("ゲストとログインした利用者のマイページが、横にはみ出さない", async ({ page }) => {
-    await page.goto("/mypage");
+    await page.goto("/fe/mypage");
     await expect(page.getByRole("heading", { name: /受験日/ }).first()).toBeVisible();
     await expectNoOverflow(page);
 

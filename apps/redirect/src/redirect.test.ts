@@ -23,9 +23,15 @@ describe("newLocationFor", () => {
     expect(newLocationFor(new URL("https://python-jissen.study-shiken.com/mock"))).toBe("https://study-shiken.com/python-jissen/mock");
     expect(newLocationFor(new URL("https://aif.study-shiken.com/mock"))).toBe("https://study-shiken.com/aif/mock");
   });
+  it("PM-4 で移した基本情報・情報Ⅰ・生物も、それぞれの住所へ", () => {
+    expect(newLocationFor(new URL("https://fe.study-shiken.com/"))).toBe("https://study-shiken.com/fe/");
+    expect(newLocationFor(new URL("https://fe.study-shiken.com/q/sns-0001?utm_source=x"))).toBe("https://study-shiken.com/fe/q/sns-0001?utm_source=x");
+    expect(newLocationFor(new URL("https://joho1.study-shiken.com/words/array"))).toBe("https://study-shiken.com/joho1/words/array");
+    expect(newLocationFor(new URL("https://bio.study-shiken.com/history"))).toBe("https://study-shiken.com/bio/history");
+  });
   it("知らないホストは null", () => {
     expect(newLocationFor(new URL("https://evil.example.com/"))).toBeNull();
-    expect(newLocationFor(new URL("https://fe.study-shiken.com/"))).toBeNull();
+    expect(newLocationFor(new URL("https://study-shiken.com/"))).toBeNull();
   });
 });
 

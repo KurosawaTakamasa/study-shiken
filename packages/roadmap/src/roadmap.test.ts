@@ -49,7 +49,8 @@ describe("データの抜け", () => {
         // Python 3 実践試験も、道の ID（pyj）と住所（python-jissen）が違う（2026-12-15 の決定 Q1）
         const host = n.id === "g-kentei" ? "gkentei" : n.id === "pyj" ? "python-jissen" : n.id;
         // 入口の下（study-shiken.com/<住所>）へ移した試験（2026-12-20〜。docs/spec/23-path-migration.md）
-        const moved = ["clf", "aib", "saa", "sc", "g-kentei", "pyj", "aif"];
+        // 2026-12-21 の PM-4 で、基本情報・情報Ⅰ・生物も移した（これで公開中の試験はすべて入口の下）
+        const moved = ["clf", "aib", "saa", "sc", "g-kentei", "pyj", "aif", "fe", "joho1", "bio"];
         expect(n.url).toBe(moved.includes(n.id) ? `https://study-shiken.com/${host}` : `https://${host}.study-shiken.com`);
         expect(n.features).toHaveLength(3);
         expect(n.badges.length).toBeLessThanOrEqual(2);
@@ -106,7 +107,8 @@ describe("データの抜け", () => {
   });
 
   it("予定の試験（応用情報・中小企業診断士）は planned で入っている。G検定は 2026-12-13 に公開した", () => {
-    for (const id of ["ap", "sme"] as const) expect(getNode(id)?.status, id).toBe("planned");
+    // AWS デベロッパー アソシエイト（dva。2026-12-21）は、問題がそろって公開するまで planned（入口に出さない）
+    for (const id of ["ap", "sme", "dva"] as const) expect(getNode(id)?.status, id).toBe("planned");
     expect(getNode("g-kentei")?.status).toBe("live");
   });
 });
@@ -206,7 +208,7 @@ describe("recommendNext の決まり", () => {
 
   it("道のない試験（生物）でも、同じ試験の練習を出す", () => {
     const steps = recommendNext({ where: "result", exam: "bio", passed: true });
-    expect(steps.map((s) => s.href)).toEqual(["https://bio.study-shiken.com/sets/bio-kiso-c1-01"]);
+    expect(steps.map((s) => s.href)).toEqual(["https://study-shiken.com/bio/sets/bio-kiso-c1-01"]);
   });
 
   it("情報Ⅰの次は基本情報（高校の情報Ⅰから国家試験へ）", () => {
@@ -237,7 +239,7 @@ describe("recommendNext の決まり", () => {
   });
 
   it("stepHref は公開中の試験だけ URL を作る", () => {
-    expect(stepHref("fe", "/sets/practice-01")).toBe("https://fe.study-shiken.com/sets/practice-01");
+    expect(stepHref("fe", "/sets/practice-01")).toBe("https://study-shiken.com/fe/sets/practice-01");
     expect(stepHref("ap", "/sets/x")).toBeNull();
   });
 

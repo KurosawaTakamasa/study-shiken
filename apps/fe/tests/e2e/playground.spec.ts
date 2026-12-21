@@ -39,7 +39,7 @@ const editor = (page: Page) => page.getByLabel("プログラム", { exact: true 
  * （PlaygroundScreen.tsx の canRun）ので、ボタンが押せるようになるのを目印に待ちます。
  */
 async function openPlayground(page: Page) {
-  await page.goto("/playground");
+  await page.goto("/fe/playground");
   await expect(page.getByRole("heading", { level: 1, name: "擬似言語を動かす" })).toBeVisible();
   await expect(runButton(page)).toBeEnabled();
 }
@@ -199,7 +199,7 @@ test("何回でも続けて実行できる（回数の制限や、料金プラ�
   }
   await expect(page.getByTestId("playground-status")).toContainText("7回目の実行：");
   // 料金プランへの案内（以前の /pricing へのリンク）は、どこにも出ない
-  await expect(page.locator('a[href="/pricing"]')).toHaveCount(0);
+  await expect(page.locator('a[href="/fe/pricing"]')).toHaveCount(0);
 });
 
 test("書いたプログラムは、開き直しても残っている", async ({ page }) => {
@@ -492,12 +492,12 @@ test("ステップ実行：スマホ幅で、操作のボタンが 44px 以上�
 });
 
 test("sitemap.xml とフッターに、このページへの入口がある", async ({ page, request }) => {
-  const xml = await (await request.get("/sitemap.xml")).text();
+  const xml = await (await request.get("/fe/sitemap.xml")).text();
   expect(xml).toContain("/playground</loc>");
 
-  await page.goto("/");
+  await page.goto("/fe");
   await page.getByRole("contentinfo").getByRole("link", { name: "擬似言語を動かす" }).click();
-  await expect(page).toHaveURL("/playground");
+  await expect(page).toHaveURL("/fe/playground");
 });
 
 /* ================================================================
@@ -658,13 +658,13 @@ test("Python から訳す：アクセシビリティの重大な問題がなく�
 });
 
 test("トップページと問題ページから、擬似言語を動かすページへ行ける（SEO：サイトの中のリンク）", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/fe");
   await page.getByRole("link", { name: "擬似言語を動かす", exact: true }).first().click();
-  await expect(page).toHaveURL("/playground");
+  await expect(page).toHaveURL("/fe/playground");
 });
 
 test("擬似言語を動かすページに、構造化データ（WebApplication・無料）が1つ入っている", async ({ page }) => {
-  await page.goto("/playground");
+  await page.goto("/fe/playground");
   const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
   const apps = blocks.map((t) => JSON.parse(t)).filter((d) => d["@type"] === "WebApplication");
   expect(apps).toHaveLength(1);
@@ -673,17 +673,17 @@ test("擬似言語を動かすページに、構造化データ（WebApplication
 });
 
 test("ヘッダーの「擬似言語を動かす」で、擬似言語を動かすページが開く", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/fe");
   const nav = page.getByRole("navigation", { name: "出題モード" });
   await nav.getByRole("link", { name: "擬似言語を動かす" }).click();
-  await expect(page).toHaveURL("/playground");
+  await expect(page).toHaveURL("/fe/playground");
   await expect(page.getByRole("tab", { name: "擬似言語を書いて実行" })).toHaveAttribute("aria-selected", "true");
   // 今いるページとして、ヘッダーのリンクに印（aria-current）が付く
   await expect(nav.getByRole("link", { name: "擬似言語を動かす" })).toHaveAttribute("aria-current", "page");
 });
 
 test("URL に ?tab=python を付けると、はじめから「Python から訳す」のタブが開く", async ({ page }) => {
-  await page.goto("/playground?tab=python");
+  await page.goto("/fe/playground?tab=python");
   await expect(page.getByRole("tab", { name: "Python から訳す" })).toHaveAttribute("aria-selected", "true");
 });
 
@@ -693,7 +693,7 @@ test("ヘッダー：リンク4つが1行に並び、横にはみ出さない。
     page.evaluate(() => {
       const links = [...document.querySelectorAll('nav[aria-label="出題モード"] a')];
       const rows = new Set(links.map((a) => Math.round(a.getBoundingClientRect().top))).size;
-      const logo = document.querySelector("header a[href='/']")!.getBoundingClientRect();
+      const logo = document.querySelector("header a[href='/fe/']")!.getBoundingClientRect();
       const right = document.querySelector("header .ml-auto")!.getBoundingClientRect();
       const sameRow = Math.abs(right.top + right.height / 2 - (logo.top + logo.height / 2)) < 12;
       return { rows, sameRow, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
@@ -705,7 +705,7 @@ test("ヘッダー：リンク4つが1行に並び、横にはみ出さない。
     はみ出さないことだけを確かめる。
   */
   await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto("/");
+  await page.goto("/fe");
   await expect(page.getByRole("banner").getByRole("button", { name: "メニュー" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "出題モード" })).toBeHidden();
   expect((await measure()).overflow, "375px のはみ出し").toBe(0);
@@ -715,13 +715,13 @@ test("ヘッダー：リンク4つが1行に並び、横にはみ出さない。
     リンクの行は出ず、はみ出さないことだけを確かめる（2026-12-13 に今の画面に合わせた）。
   */
   await page.setViewportSize({ width: 768, height: 800 });
-  await page.goto("/");
+  await page.goto("/fe");
   await expect(page.getByRole("navigation", { name: "出題モード" })).toBeHidden();
   expect((await measure()).overflow, "768px のはみ出し").toBe(0);
 
   // PC 幅では、リンクが1行に並び、ボタン（ログイン・マイページなど）もロゴと同じ1行に並ぶ（2026-11-15 の修正）
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/");
+  await page.goto("/fe");
   await expect(page.getByRole("navigation", { name: "出題モード" })).toBeVisible();
   const m = await measure();
   expect(m.rows, "1280px のリンクの行数").toBe(1);

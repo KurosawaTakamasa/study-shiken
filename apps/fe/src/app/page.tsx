@@ -161,12 +161,17 @@ const FEATURES: { title: string; text: string }[] = [
   openGraph に url: "/" を入れると layout.tsx の openGraph は浅い合成で置き換わるため、画像もここで指定します。
 */
 export const metadata = {
-  alternates: { canonical: "/" },
+  /*
+    トップの正規の URL は、サイトの住所をそのまま使う（2026-12-21。docs/spec/23-path-migration.md）。
+    "/" のままだと metadataBase とつないで「…/fe/」（最後に / あり）になり、Next.js がその住所を「/fe」へ転送するので、
+    正規の URL が転送先を指す形になってしまう。
+  */
+  alternates: { canonical: SITE_ORIGIN },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     locale: "ja_JP",
-    url: "/",
+    url: SITE_ORIGIN,
     title: OG_TITLE,
     description: TAGLINE,
     images: [{ url: SITE_OG_IMAGE_PATH, ...OG_IMAGE_SIZE, alt: OG_IMAGE_ALT }],
@@ -195,7 +200,7 @@ const WEBSITE_JSON_LD = {
   "@id": `${SITE_ORIGIN}/#website`,
   name: SITE_NAME,
   alternateName: FULL_NAME,
-  url: `${SITE_ORIGIN}/`,
+  url: SITE_ORIGIN, // 最後に / を付けない（/fe/ は /fe へ転送されるため。2026-12-21）
   inLanguage: "ja",
   description: SEO_HOME_DESCRIPTION,
   publisher: { "@id": ORGANIZATION["@id"] },
@@ -211,7 +216,7 @@ const WEBAPP_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   name: FULL_NAME,
-  url: `${SITE_ORIGIN}/`,
+  url: SITE_ORIGIN, // 最後に / を付けない（/fe/ は /fe へ転送されるため。2026-12-21）
   applicationCategory: "EducationalApplication",
   operatingSystem: "Web",
   inLanguage: "ja",

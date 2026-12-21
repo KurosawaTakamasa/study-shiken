@@ -126,7 +126,7 @@ export async function resetRateLimit(): Promise<void> {
  * @param next ログインのあとの戻り先（例："/mypage"）
  */
 export async function submitLogin(page: Page, user: TestUser, next: string): Promise<void> {
-  await page.goto(`/login?next=${next}`);
+  await page.goto(`/fe/login?next=${next}`);
   await page.getByLabel("メールアドレス", { exact: true }).fill(user.email);
   await page.getByLabel("パスワード", { exact: true }).fill(user.password);
   await page.getByRole("button", { name: "ログイン", exact: true }).click();

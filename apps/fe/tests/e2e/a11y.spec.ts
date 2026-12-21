@@ -85,7 +85,7 @@ async function login(page: Page, next: string) {
 
 /** ゲストで練習 第1回を始め、解答画面が出るまで待つ。解答画面の URL を返す */
 async function startGuestExam(page: Page): Promise<string> {
-  await page.goto(`/sets/${GUEST_SET_ID}`);
+  await page.goto(`/fe/sets/${GUEST_SET_ID}`);
   await page.getByRole("button", { name: "開始する" }).click();
   await expect(page).toHaveURL(/\/exam\//);
   await expect(page.getByRole("button", { name: "ア", exact: true })).toBeVisible();
@@ -167,7 +167,7 @@ async function expectNoOverflow(page: Page, name: string) {
 test.describe("axe：serious・critical の問題が0件", () => {
   for (const p of PUBLIC_PAGES) {
     test(`${p.path}（ゲスト）`, async ({ page }) => {
-      await page.goto(p.path);
+      await page.goto(p.path === "/" ? "/fe" : `/fe${p.path}`); // 住所の頭 /fe を付けて開く（2026-12-21）
       await expect(p.ready(page).first()).toBeVisible();
       await expectNoSeriousViolations(page, p.path);
     });
@@ -196,7 +196,7 @@ test.describe("axe：serious・critical の問題が0件", () => {
     await page.waitForLoadState("networkidle");
     await expectNoSeriousViolations(page, "/mypage");
 
-    await page.goto("/single");
+    await page.goto("/fe/single");
     await expect(page.getByTestId("single-overview")).toBeVisible();
     await expectNoSeriousViolations(page, "/single（ログインした利用者）");
   });
@@ -230,10 +230,10 @@ test.describe("axe：serious・critical の問題が0件", () => {
 // ---------------------------------------------------------------
 test.describe("キーボードだけで操作できる", () => {
   test("トップから、Tab と Enter で模擬試験の一覧へ移動できる", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/fe");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     // トップのデザインは作り直し中なので、リンクの文字ではなく行き先（href）で探す
-    const link = page.locator('main a[href="/mock"]').first();
+    const link = page.locator('main a[href="/fe/mock"]').first();
     await tabTo(page, link);
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/mock$/);
@@ -312,7 +312,7 @@ test.describe("スマホ幅（375px）で横にはみ出さない", () => {
 
   for (const p of PUBLIC_PAGES) {
     test(`${p.path}（ゲスト）`, async ({ page }) => {
-      await page.goto(p.path);
+      await page.goto(p.path === "/" ? "/fe" : `/fe${p.path}`); // 住所の頭 /fe を付けて開く（2026-12-21）
       await expect(p.ready(page).first()).toBeVisible();
       await expectNoOverflow(page, p.path);
     });

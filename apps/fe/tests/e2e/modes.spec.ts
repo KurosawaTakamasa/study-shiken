@@ -46,7 +46,7 @@ async function expectNoOverflow(page: Page) {
 test("模擬試験と練習の一覧：すべて無料の案内が出て、有料の印はなく、ゲストには第4回（練習は第6回）からログインの印が出る", async ({
   page,
 }) => {
-  await page.goto("/mock");
+  await page.goto("/fe/mock");
   // exact: true … 2026-11-21 に足した見出し「模擬試験と練習の違い」にも当たらないよう、名前が完全に同じ見出しだけを探す
   // 2026-12-01 から、見出しに試験の名前を小さく添えている（src/components/ExamHeading.tsx）
   await expect(page.getByRole("heading", { level: 1, name: "基本情報技術者試験 科目B 模擬試験", exact: true })).toBeVisible();
@@ -60,7 +60,7 @@ test("模擬試験と練習の一覧：すべて無料の案内が出て、有�
   await expect(page.locator('[data-set-id="mock-03"] [data-testid="login-badge"]')).toHaveCount(0);
   await expect(page.locator('[data-set-id="mock-04"] [data-testid="login-badge"]')).toHaveText("🔑 ログインが必要（無料）");
 
-  await page.goto("/practice");
+  await page.goto("/fe/practice");
   await expect(page.locator('[data-set-id="practice-05"] [data-testid="login-badge"]')).toHaveCount(0);
   await expect(page.locator('[data-set-id="practice-06"] [data-testid="login-badge"]')).toBeVisible();
   await expect(page.locator("[data-set-id]").filter({ hasText: /🔒|有料/ })).toHaveCount(0);
@@ -74,7 +74,7 @@ test("模擬試験と練習の一覧：すべて無料の案内が出て、有�
 });
 
 test("1問ずつ（ゲスト）：ログインの案内が出る", async ({ page }) => {
-  await page.goto("/single");
+  await page.goto("/fe/single");
   await expect(page.getByTestId("single-login")).toBeVisible();
 });
 
@@ -86,7 +86,7 @@ test("1問ずつ（ゲスト）：サーバーの HTML に、18 の細かい分�
     検索エンジンがまず読むのは、JavaScript を動かす前の HTML です。
     page.goto ではなく request.get で HTML の文字をそのまま受け取り、説明がサーバー側で出ていることを確かめます。
   */
-  const res = await request.get("/single");
+  const res = await request.get("/fe/single");
   expect(res.ok()).toBe(true);
   const html = await res.text();
   const labels = Object.values(SUB_CATEGORY_LABELS);
@@ -94,16 +94,16 @@ test("1問ずつ（ゲスト）：サーバーの HTML に、18 の細かい分�
   for (const label of labels) {
     expect(html, `分野「${label}」の名前`).toContain(`>${label}</dt>`);
   }
-  expect(html).toContain('href="/q"');
-  expect(html).toContain('href="/sets/mock-01"');
-  expect(html).toContain('href="/sets/practice-01"');
+  expect(html).toContain('href="/fe/q"');
+  expect(html).toContain('href="/fe/sets/mock-01"');
+  expect(html).toContain('href="/fe/sets/practice-01"');
 
   // 画面でも、ログインの案内（上）と説明の見出し（下）の両方が見える
-  await page.goto("/single");
+  await page.goto("/fe/single");
   await expect(page.getByTestId("single-login")).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "選べる分野" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "難易度の目安" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "模擬試験 第1回（20問・100分）" })).toHaveAttribute("href", "/sets/mock-01");
+  await expect(page.getByRole("link", { name: "模擬試験 第1回（20問・100分）" })).toHaveAttribute("href", "/fe/sets/mock-01");
 });
 
 test("1問ずつ（ログインした利用者）：絞り込んで解答すると、正誤と解説が出て、次の問題へ進める", async ({ page }) => {
@@ -281,13 +281,13 @@ test("1問ずつ（ログインした利用者）：出し方（ランダム・�
   ログインしていなければ登録・ログイン・先に問題を解いてみるの3つのボタン、ログインしていればあいさつと次にやること。
 */
 test("トップ：ゲストには登録・ログイン・先に問題を解いてみるの案内、ログインした人にはあいさつと次にやることが出る", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/fe");
   const guest = page.getByTestId("home-guest");
   await expect(guest).toBeVisible();
   await expect(page.getByTestId("home-member")).toHaveCount(0);
-  await expect(guest.getByRole("link", { name: "無料で登録" })).toHaveAttribute("href", "/login?tab=signup");
-  await expect(guest.getByRole("link", { name: "ログイン", exact: true })).toHaveAttribute("href", "/login");
-  await expect(guest.getByRole("link", { name: /先に問題を解いてみる/ })).toHaveAttribute("href", "/sets/mock-01");
+  await expect(guest.getByRole("link", { name: "無料で登録" })).toHaveAttribute("href", "/fe/login?tab=signup");
+  await expect(guest.getByRole("link", { name: "ログイン", exact: true })).toHaveAttribute("href", "/fe/login");
+  await expect(guest.getByRole("link", { name: /先に問題を解いてみる/ })).toHaveAttribute("href", "/fe/sets/mock-01");
   // 「無料で登録」からは、はじめから新規登録のタブが出る
   await guest.getByRole("link", { name: "無料で登録" }).click();
   await expect(page).toHaveURL(/\/login\?tab=signup/);
@@ -340,10 +340,10 @@ test("トップの「続きから」とマイページに、解いている途�
   const resume = page.getByTestId("home-resume");
   await expect(resume).toContainText("模擬試験 第2回");
   await expect(resume).toContainText("8 / 20 問 解答済み");
-  await expect(resume.getByRole("link", { name: "続きから解く" })).toHaveAttribute("href", "/sets/mock-02");
+  await expect(resume.getByRole("link", { name: "続きから解く" })).toHaveAttribute("href", "/fe/sets/mock-02");
   await expect(page.getByTestId("home-resume-row")).toHaveCount(3);
 
-  await page.goto("/mypage");
+  await page.goto("/fe/mypage");
   await expect(page.getByTestId("mypage-in-progress-row")).toHaveCount(5);
 });
 
@@ -351,7 +351,7 @@ test.describe("スマホ幅（375px）", () => {
   test.use({ viewport: { width: 375, height: 740 } });
 
   test("一覧と1問ずつモードが、横にはみ出さない", async ({ page }) => {
-    await page.goto("/practice");
+    await page.goto("/fe/practice");
     await expect(page.locator('[data-set-id="practice-01"]')).toBeVisible();
     await expectNoOverflow(page);
 

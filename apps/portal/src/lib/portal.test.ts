@@ -8,10 +8,10 @@ import { EXAM_CATEGORIES, EXAMS, examHref, groupExamsByCategory, statusLabel } f
 import { formatNewsDate, NEWS } from "./news";
 
 describe("試験の一覧（EXAMS）", () => {
-  it("基本情報は公開中で、リンク先は fe.study-shiken.com", () => {
+  it("基本情報は公開中で、リンク先は study-shiken.com/fe（2026-12-21 に fe.study-shiken.com から移した）", () => {
     const fe = EXAMS.find((e) => e.id === "fe")!;
     expect(fe.status).toBe("open");
-    expect(examHref(fe)).toBe("https://fe.study-shiken.com");
+    expect(examHref(fe)).toBe("https://study-shiken.com/fe");
   });
 
   it("AWS AI プラクティショナーは公開中で、リンク先は aif.study-shiken.com（2026-11-29 に公開）", () => {
@@ -45,7 +45,8 @@ describe("試験の一覧（EXAMS）", () => {
     // G検定は一覧の ID（g-kentei）と住所（gkentei）が違う（2026-12-12 の決定 Q1）。Python 3 実践試験も pyj と python-jissen（2026-12-15 の決定 Q1）
     const HOSTS: Record<string, string> = { "g-kentei": "gkentei", pyj: "python-jissen" };
     // 入口の下（study-shiken.com/<住所>）へ移した試験（2026-12-20〜。docs/spec/23-path-migration.md）
-    const MOVED = ["clf", "aib", "saa", "sc", "g-kentei", "pyj", "aif"];
+    // 2026-12-21 の PM-4 で、基本情報・情報Ⅰ・生物も移した（これで公開中の試験はすべて入口の下）
+    const MOVED = ["clf", "aib", "saa", "sc", "g-kentei", "pyj", "aif", "fe", "joho1", "bio"];
     for (const e of EXAMS) {
       const host = HOSTS[e.id] ?? e.id;
       expect(e.url).toBe(MOVED.includes(e.id) ? `https://study-shiken.com/${host}` : `https://${host}.study-shiken.com`);

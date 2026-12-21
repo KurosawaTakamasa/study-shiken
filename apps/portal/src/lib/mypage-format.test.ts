@@ -118,7 +118,7 @@ describe("examEntry・examMyPageUrl", () => {
   it("試験の ID から名前と、そのサイトのマイページの URL が分かる", () => {
     const fe = examEntry("fe")!;
     expect(fe.name).toBe("基本情報技術者試験 科目B");
-    expect(examMyPageUrl(fe)).toBe("https://fe.study-shiken.com/mypage");
+    expect(examMyPageUrl(fe)).toBe("https://study-shiken.com/fe/mypage");
     expect(examMyPageUrl(examEntry("aif")!)).toBe("https://study-shiken.com/aif/mypage");
     // G検定は記録の "gk" から一覧の "g-kentei" を探せる（見つからないと、ホームに空のます目ができていた。2026-12-13）
     const gk = examEntry("gk")!;

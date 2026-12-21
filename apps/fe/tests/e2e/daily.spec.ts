@@ -33,7 +33,7 @@ async function answerWithA(page: Page) {
 }
 
 test("ゲスト：トップのカードから今日のおすすめ問題を解くと、正誤と解説とログインの案内が出る", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/fe");
   const card = page.getByTestId("daily-card");
   await expect(card.getByRole("heading", { name: "今日のおすすめ問題" })).toBeVisible();
   await expect(card.getByTestId("daily-card-meta")).toBeVisible();
@@ -54,14 +54,14 @@ test("ゲスト：トップのカードから今日のおすすめ問題を解�
   await answerWithA(page);
   await expect(aimHeading).toBeVisible();
   await expect(page.getByText("ログインすると、苦手な分野からおすすめします")).toBeVisible();
-  await expect(page.getByRole("link", { name: "ログイン・新規登録" }).last()).toHaveAttribute("href", "/login?next=/daily");
+  await expect(page.getByRole("link", { name: "ログイン・新規登録" }).last()).toHaveAttribute("href", "/fe/login?next=/daily");
 });
 
 test.describe("スマホ幅（375px）", () => {
   test.use({ viewport: { width: 375, height: 740 } });
 
   test("ゲスト：解いたあとも横にはみ出さない", async ({ page }) => {
-    await page.goto("/daily");
+    await page.goto("/fe/daily");
     await answerWithA(page);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     expect(overflow).toBe(false);
@@ -98,7 +98,7 @@ test.describe("ログインした人（手元の API）", () => {
     await page.reload();
     await expect(page.getByTestId("daily-today")).toContainText("今日は解きました");
 
-    await page.goto("/");
+    await page.goto("/fe");
     await expect(page.getByTestId("daily-card-today")).toContainText("今日は解きました");
     await expect(page.getByTestId("daily-card").getByRole("link", { name: "もう一度解く" })).toBeVisible();
   });

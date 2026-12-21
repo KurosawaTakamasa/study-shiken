@@ -43,7 +43,7 @@ async function answerCurrent(page: Page) {
 
 /** 模擬試験を始めて、すべての中問に答えて提出する */
 async function solveMock(page: Page) {
-  await page.goto(`/sets/${MOCK_ID}`);
+  await page.goto(`/bio/sets/${MOCK_ID}`);
   await page.getByRole("button", { name: "模擬試験を始める" }).click();
   await expect(page.getByTestId("question")).toBeVisible();
   const items = await page.getByRole("navigation", { name: "問題の一覧" }).getByRole("button").count();
@@ -58,13 +58,13 @@ async function solveMock(page: Page) {
 }
 
 test("トップ：公式の事実（出典と確認日）・回の一覧・よくある質問・フッター", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/bio");
   // h1 には試験名の小さい行とアプリの名前が入る（2026-12-01 の SEO の点検）
   await expect(page.getByRole("heading", { level: 1 })).toContainText("共通テスト「生物基礎」");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("高校生物 演習");
   // 主なボタンは、模擬試験の第1回のページへ直接つながる。一覧へは2番めのリンク（2026-12-01）
-  await expect(page.getByRole("link", { name: "模擬試験 第1回を解く（登録なし）" })).toHaveAttribute("href", `/sets/${MOCK_ID}`);
-  await expect(page.getByRole("link", { name: "模擬試験の一覧を見る" })).toHaveAttribute("href", "/mock");
+  await expect(page.getByRole("link", { name: "模擬試験 第1回を解く（登録なし）" })).toHaveAttribute("href", `/bio/sets/${MOCK_ID}`);
+  await expect(page.getByRole("link", { name: "模擬試験の一覧を見る" })).toHaveAttribute("href", "/bio/mock");
   await expect(page.getByTestId("exam-facts")).toContainText("60分");
   await expect(page.getByText(/出典（2026-11-29 に確認）/)).toBeVisible();
   await expect(page.getByRole("link", { name: /令和9年度大学入学者選抜に係る大学入学共通テスト実施要項/ })).toHaveAttribute("href", /dnc\.ac\.jp/);
@@ -74,11 +74,11 @@ test("トップ：公式の事実（出典と確認日）・回の一覧・よ�
   await expect(entry.getByRole("tab")).toHaveText(["模擬試験", "章別の練習", "1問ずつ"]);
   await expect(entry.getByRole("tab", { name: "模擬試験" })).toHaveAttribute("aria-selected", "true");
   await expect(entry.getByTestId("home-tab-mock-sets").getByRole("link").first()).toBeVisible();
-  await expect(entry.getByRole("link", { name: "模擬試験の一覧へ" })).toHaveAttribute("href", "/mock");
+  await expect(entry.getByRole("link", { name: "模擬試験の一覧へ" })).toHaveAttribute("href", "/bio/mock");
   await expect(entry.getByRole("link", { name: "章別の練習の一覧へ" })).toBeHidden();
   // 「章別の練習」を押すと、そのパネルに切り替わる。キーボードの → で「1問ずつ」へ移れる
   await entry.getByRole("tab", { name: "章別の練習" }).click();
-  await expect(entry.getByRole("link", { name: "章別の練習の一覧へ" })).toHaveAttribute("href", "/practice");
+  await expect(entry.getByRole("link", { name: "章別の練習の一覧へ" })).toHaveAttribute("href", "/bio/practice");
   // 章別の練習のパネルは、各章の第1回（回のある章の数だけ。どれも「第1回」）
   const practiceLinks = entry.getByTestId("home-tab-practice-sets").getByRole("link");
   expect(await practiceLinks.count()).toBeGreaterThan(1);
@@ -86,8 +86,8 @@ test("トップ：公式の事実（出典と確認日）・回の一覧・よ�
   await expect(entry.getByRole("link", { name: "模擬試験の一覧へ" })).toBeHidden();
   await page.keyboard.press("ArrowRight");
   await expect(entry.getByRole("tab", { name: "1問ずつ" })).toHaveAttribute("aria-selected", "true");
-  await expect(entry.getByRole("link", { name: "第3章 ヒトの体の調節を1問ずつ" })).toHaveAttribute("href", "/single?field=3");
-  await expect(entry.getByRole("link", { name: "1問ずつ解く" })).toHaveAttribute("href", "/single");
+  await expect(entry.getByRole("link", { name: "第3章 ヒトの体の調節を1問ずつ" })).toHaveAttribute("href", "/bio/single?field=3");
+  await expect(entry.getByRole("link", { name: "1問ずつ解く" })).toHaveAttribute("href", "/bio/single");
   await expect(page.getByRole("heading", { name: "よくある質問" })).toBeVisible();
   const footer = page.locator("footer");
   await expect(footer.getByTestId("portal-link")).toHaveAttribute("href", PORTAL);
@@ -97,7 +97,7 @@ test("トップ：公式の事実（出典と確認日）・回の一覧・よ�
 });
 
 test("模擬試験：全部に答えて提出すると、得点・分野別・問う力別・解説が出て、この端末の記録に残る", async ({ page }) => {
-  await page.goto("/mock");
+  await page.goto("/bio/mock");
   await page.getByTestId("mock-sets").getByRole("link").first().click();
   await expect(page.getByRole("radio", { name: /30分/ })).toBeChecked();
   await solveMock(page);
@@ -107,20 +107,20 @@ test("模擬試験：全部に答えて提出すると、得点・分野別・�
   await expect(page.getByTestId("explanation").first()).toBeVisible();
   await expect(page.getByTestId("save-note")).toContainText("この端末");
   // 次の回を解くボタン（2026-12-01）。第1回の次は第2回
-  await expect(page.getByTestId("result-next-set")).toHaveAttribute("href", "/sets/bio-kiso-mock-02");
+  await expect(page.getByTestId("result-next-set")).toHaveAttribute("href", "/bio/sets/bio-kiso-mock-02");
   // いちばん正答率が低かった章の案内（全問正解でなければ出る）。練習・記事（または記事の一覧）・用語へのリンク
   const weak = page.getByTestId("result-weak-field");
   if (await weak.count()) {
-    await expect(weak.getByRole("link", { name: /を解く$/ })).toHaveAttribute("href", /^\/sets\/bio-kiso-c\d-01$/);
+    await expect(weak.getByRole("link", { name: /を解く$/ })).toHaveAttribute("href", /^\/bio\/sets\/bio-kiso-c\d-01$/);
     await expect(weak.getByRole("link", { name: /^第\d章の用語を見る$/ })).toBeVisible();
   }
   // この端末の記録のページに、今の結果が出る
-  await page.goto("/history");
+  await page.goto("/bio/history");
   await expect(page.getByTestId("history")).toContainText("模擬試験");
 });
 
 test("模擬試験：残り時間が出て、「2つ選べ」の問題には案内が出る", async ({ page }) => {
-  await page.goto(`/sets/${MOCK_ID}`);
+  await page.goto(`/bio/sets/${MOCK_ID}`);
   await page.getByRole("button", { name: "模擬試験を始める" }).click();
   await expect(page.getByRole("timer", { name: "残り時間" })).toHaveText(/残り (30:00|29:\d\d)/);
   await expect(page.getByTestId("question")).toBeVisible();
@@ -128,7 +128,7 @@ test("模擬試験：残り時間が出て、「2つ選べ」の問題には案�
     「2つ選べ」の問題を探す。模擬試験の第1回にはないので、それがある章別の練習 第1回（bio-0002・0003 が入っている）で確かめる
     （2026-11-29 に見本の回が正式な回に変わったため）
   */
-  await page.goto("/sets/bio-kiso-c1-01");
+  await page.goto("/bio/sets/bio-kiso-c1-01");
   await page.getByRole("button", { name: "練習を始める" }).click();
   await expect(page.getByTestId("question")).toBeVisible();
   const nav = page.getByRole("navigation", { name: "問題の一覧" }).getByRole("button");
@@ -145,7 +145,7 @@ test("解く前の画面のデータに、正解・解説が入っていない",
   page.on("response", async (r) => {
     if (r.request().method() === "POST") responses.push(await r.text().catch(() => ""));
   });
-  await page.goto(`/sets/${MOCK_ID}`);
+  await page.goto(`/bio/sets/${MOCK_ID}`);
   await page.getByRole("button", { name: "模擬試験を始める" }).click();
   await expect(page.getByTestId("question")).toBeVisible();
   const all = (await page.content()) + responses.join("\n");
@@ -161,9 +161,9 @@ test.describe("スマホ幅（375px）", () => {
   test.use({ viewport: { width: 375, height: 800 } });
 
   test("トップ・解答画面（グラフ・図・表）・結果の画面が横にはみ出さない", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/bio");
     expect(await noOverflow(page)).toBe(true);
-    await page.goto(`/sets/${MOCK_ID}`);
+    await page.goto(`/bio/sets/${MOCK_ID}`);
     await page.getByRole("button", { name: "模擬試験を始める" }).click();
     await expect(page.getByTestId("question")).toBeVisible();
     // すべての中問を開いて確かめる（グラフ・図・会話文・組合せの表がある）
@@ -185,19 +185,19 @@ test.describe("スマホ幅（375px）", () => {
 test("公開のあと（2026-11-29〜）：主なページは noindex がなく、robots.txt が sitemap を知らせる", async ({ page, request }) => {
   test.skip(IS_DEV_SITE, "dev の Worker は、どのページも noindex にしてあるため（ファイル内の IS_DEV_SITE の説明）");
   for (const path of ["/", "/mock", "/practice", `/sets/${MOCK_ID}`]) {
-    const res = await page.goto(path);
+    const res = await page.goto(path === "/" ? "/bio" : `/bio${path}`); // 住所の頭 /bio を付けて開く（2026-12-21）
     // robots のメタタグがないページもあるので、待たずに今ある分だけを読む（なければ空の文字）
     const robots = await page.evaluate(() => document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "");
     expect(robots, path).not.toMatch(/noindex/);
     expect(res?.headers()["x-robots-tag"] ?? "", path).not.toContain("noindex");
   }
-  const robots = await (await request.get("/robots.txt")).text();
-  expect(robots).toContain("Sitemap: https://bio.study-shiken.com/sitemap.xml");
+  const robots = await (await request.get("/bio/robots.txt")).text();
+  expect(robots).toContain("Sitemap: https://study-shiken.com/bio/sitemap.xml");
 });
 
 test("トップのあなたの欄：記録がないと、はじめての人向けの案内。1回解いて戻ると、次の回を解くボタンと最近の結果が出る（2026-12-06）", async ({ page }) => {
   // 記録がない形（Playwright はテストごとに新しいブラウザなので、localStorage は空）
-  await page.goto("/");
+  await page.goto("/bio");
   await expect(page.getByTestId("home-first")).toBeVisible();
   await expect(page.getByTestId("home-member")).toHaveCount(0);
   // このサイトはアカウントがないので、登録・ログインはすすめない
@@ -205,7 +205,7 @@ test("トップのあなたの欄：記録がないと、はじめての人向�
 
   // 1回解いてからトップに戻ると、「おかえりなさい」の欄に変わる
   await solveMock(page);
-  await page.goto("/");
+  await page.goto("/bio");
   const member = page.getByTestId("home-member");
   await expect(member).toBeVisible();
   // 記録のある人（ログインしている人）には、欄がヒーローより上に出て、ヒーローは題名と短い一文だけになる（packages/ui/src/mobile.css の 7章）

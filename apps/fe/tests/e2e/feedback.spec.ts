@@ -35,7 +35,7 @@ async function login(page: Page, user: TestUser, next: string) {
 
 test("ゲストの結果画面：解説の下に、ログインの案内だけが出る", async ({ page }) => {
   page.on("dialog", (d) => d.accept());
-  await page.goto("/sets/practice-01");
+  await page.goto("/fe/sets/practice-01");
   await page.getByRole("button", { name: "開始する" }).click();
   await page.getByRole("button", { name: "解答終了" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "提出する" }).click();
@@ -43,7 +43,7 @@ test("ゲストの結果画面：解説の下に、ログインの案内だけ�
 
   const first = page.getByTestId("expl-1");
   await expect(first).toContainText("ログインすると、この問題の評価と誤りの報告ができます。");
-  await expect(first.getByRole("link", { name: "ログイン・新規登録" })).toHaveAttribute("href", "/login");
+  await expect(first.getByRole("link", { name: "ログイン・新規登録" })).toHaveAttribute("href", "/fe/login");
   // ゲストには、星の評価も報告のボタンも出ない（送ってもサーバーが断るので、そもそも出さない）
   await expect(first.getByRole("button", { name: "誤りを報告する" })).toHaveCount(0);
   await expect(first.getByRole("group", { name: "この問題の評価（星1〜5）" })).toHaveCount(0);

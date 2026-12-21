@@ -48,7 +48,7 @@ export type Bindings = {
   SHARE_TOKEN_SECRET: string;
   /** 秘密：誤り報告などを知らせる管理者のメールアドレス（個人のアドレスをリポジトリに書かないため secret。空なら送らない） */
   ADMIN_NOTICE_EMAIL?: string;
-  /** 基本情報のサイトの URL（管理者へのメールに書くリンクに使う。本番は https://fe.study-shiken.com） */
+  /** 基本情報のサイトの URL（管理者へのメールに書くリンクに使う。本番は https://study-shiken.com/fe。2026-12-21 に住所の頭の下へ移した） */
   FE_ORIGIN: string;
   /** AWS AI・CLF・SAA・AIB・情報処理安全確保支援士（SC）のサイトの URL（入口のマイページの「次にやること」のリンクに使う。CF-5） */
   AIF_ORIGIN: string;
@@ -60,6 +60,8 @@ export type Bindings = {
   GK_ORIGIN: string;
   /** Python 3 実践試験のサイトの URL（2026-12-15 の PY-4。本番は https://study-shiken.com/python-jissen） */
   PYJ_ORIGIN: string;
+  /** AWS デベロッパー アソシエイトのサイトの URL（2026-12-21。本番は https://study-shiken.com/dva。docs/spec/25-aws-dva.md） */
+  DVA_ORIGIN: string;
   /** X に「今日の1問」を自動で投稿するか（"true" のときだけ。切り替え〈CF-10〉までは今の AWS が投稿するので "false"。CF-7） */
   SNS_POST_ENABLED?: string;
   /** 秘密：X の API の4つの鍵（自動で投稿するときだけ要る。CF-7） */

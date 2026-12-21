@@ -71,6 +71,8 @@ export const DEFAULT_ORIGINS = {
   gk: "https://study-shiken.com/gkentei",
   // Python 3 エンジニア認定実践試験（2026-12-15 の PY-4。docs/spec/22-python-jissen.md の冒頭の決定 Q1）
   pyj: "https://study-shiken.com/python-jissen",
+  // AWS 認定 デベロッパー アソシエイト（2026-12-21。docs/spec/25-aws-dva.md）。SAA と同じく study-shiken.com/dva/ に置く
+  dva: "https://study-shiken.com/dva",
 } as const;
 
 /**
@@ -197,7 +199,7 @@ export type FeInput = {
   history: readonly HistoryRow[]; //            本人の解答の記録（模擬試験・練習・1問ずつのすべて。AnswerHistory）
   metas: readonly QuestionMeta[]; //            問題の分類（細かい分野を出すため）
   mockSets: readonly { id: string; title: string }[]; // 模擬試験の回（第1回から）
-  origin: string; //                            基本情報のサイトの URL（例："https://fe.study-shiken.com"）
+  origin: string; //                            基本情報のサイトの URL（例："https://study-shiken.com/fe"）
 };
 
 /**

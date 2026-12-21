@@ -4,7 +4,7 @@
 */
 import { describe, expect, it } from "vitest";
 
-import { CROSS_SITE_ORIGINS, safeNext } from "./safe-next";
+import { CROSS_SITE_BASES, safeNext } from "./safe-next";
 
 describe("safeNext", () => {
   it("このサイトの中のパスは、そのまま使う", () => {
@@ -25,31 +25,37 @@ describe("safeNext", () => {
     }
   });
 
-  describe("情報Ⅰ・生物のサイトへ戻る（G-6）", () => {
-    const allowed = ["https://joho1.study-shiken.com", "https://bio.study-shiken.com"];
+  describe("情報Ⅰ・生物のサイトへ戻る（G-6。2026-12-21 の PM-4 で study-shiken.com/joho1・/bio に移した）", () => {
+    const allowed = ["https://study-shiken.com/joho1", "https://study-shiken.com/bio"];
 
     it("決めたサイトの URL は、そのまま使う", () => {
-      expect(safeNext("https://joho1.study-shiken.com/record#account", allowed)).toBe("https://joho1.study-shiken.com/record#account");
-      expect(safeNext("https://bio.study-shiken.com/history#account", allowed)).toBe("https://bio.study-shiken.com/history#account");
+      expect(safeNext("https://study-shiken.com/joho1/record#account", allowed)).toBe("https://study-shiken.com/joho1/record#account");
+      expect(safeNext("https://study-shiken.com/bio/history#account", allowed)).toBe("https://study-shiken.com/bio/history#account");
+      expect(safeNext("https://study-shiken.com/joho1", allowed)).toBe("https://study-shiken.com/joho1");
     });
 
-    it("一覧にないサイト・似た名前・名前の入った URL・http の URL は、/mypage にする", () => {
+    it("一覧にないサイト・頭の続きに字がある道・頭の外へ出る道・名前の入った URL・http の URL は、/mypage にする", () => {
       for (const v of [
-        "https://evil.example/record",
-        "https://joho1.study-shiken.com.evil.example/record",
-        "https://joho1.study-shiken.com@evil.example/record",
-        "https://user:pass@joho1.study-shiken.com/record",
-        "http://joho1.study-shiken.com/record",
-        "https://fe.study-shiken.com/mypage",
-        "https://joho1.study-shiken.com\\@evil.example",
-        "https://joho1.study-shiken.com/\t/x",
+        "https://evil.example/joho1/record",
+        "https://study-shiken.com.evil.example/joho1/record",
+        "https://study-shiken.com@evil.example/joho1/record",
+        "https://user:pass@study-shiken.com/joho1/record",
+        "http://study-shiken.com/joho1/record",
+        "https://study-shiken.com/mypage",
+        "https://study-shiken.com/joho1x/record",
+        "https://study-shiken.com/joho1/../mypage",
+        "https://study-shiken.com/fe/mypage",
+        // 移す前の古い住所（転送用の Worker が新しい住所へ 301 で送る）も、もう受け付けない
+        "https://joho1.study-shiken.com/record",
+        "https://study-shiken.com/joho1\\@evil.example",
+        "https://study-shiken.com/joho1/\t/x",
       ]) {
-        expect(safeNext(v, allowed)).toBe("/mypage");
+        expect(safeNext(v, allowed), v).toBe("/mypage");
       }
     });
 
     it("本番の一覧は、情報Ⅰ・生物の2つだけ", () => {
-      expect([...CROSS_SITE_ORIGINS]).toEqual(allowed);
+      expect([...CROSS_SITE_BASES]).toEqual(allowed);
     });
   });
 });

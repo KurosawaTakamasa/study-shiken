@@ -35,6 +35,8 @@ import Image from "next/image";
 
 import { splitBold, type Block, type FigureBlock, type GraphBlock } from "@study-shiken/bio-core/blocks";
 import { analyzeTable, bodyCellClass, headCellClass } from "@study-shiken/ui/table-layout";
+// withBasePath ＝ 住所の頭（/bio）を付ける関数（2026-12-21。docs/spec/23-path-migration.md）
+import { withBasePath } from "@study-shiken/ui/base-path";
 
 /**
  * 文の中の **太字** を太字にして表示する。
@@ -228,8 +230,12 @@ function FigureView({ block }: { block: FigureBlock }) {
   return (
     <figure data-testid="figure">
       <div className="relative mx-auto w-full max-w-xl">
+        {/*
+          src には住所の頭（/bio）を付ける。next/image は、リンクと違って src に頭を自動では付けないため
+          （Next.js の basePath の決まり。図のファイルは /bio/figures/… に置かれる。2026-12-21）
+        */}
         <Image
-          src={block.src}
+          src={withBasePath(block.src)}
           alt={block.alt}
           width={block.width}
           height={block.height}

@@ -13,11 +13,11 @@
 import { expect, test } from "@playwright/test";
 
 test("manifest：200 で、名前・起動のしかた・アイコンが正しい", async ({ request }) => {
-  const res = await request.get("/manifest.webmanifest");
+  const res = await request.get("/fe/manifest.webmanifest");
   expect(res.status()).toBe(200);
   const m = await res.json();
   expect(m.short_name).toBe("科目B模試");
-  expect(m.start_url).toBe("/");
+  expect(m.start_url).toBe("/fe/"); // 住所の頭の下（2026-12-21。packages/ui/src/pwa.ts が頭を付ける）
   expect(m.display).toBe("standalone");
   expect(m.lang).toBe("ja");
   expect(m.theme_color).toBe("#1f3a68");
@@ -30,14 +30,14 @@ test("manifest：200 で、名前・起動のしかた・アイコンが正し�
 });
 
 test("ページの <head> に manifest・theme-color・iPhone 用の設定がある", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", "/manifest.webmanifest");
+  await page.goto("/fe");
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", "/fe/manifest.webmanifest");
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#1f3a68");
   await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute("content", "科目B模試");
 });
 
 test("/offline：オフラインの案内が出て、検索に出さない（noindex）", async ({ page }) => {
-  const res = await page.goto("/offline");
+  const res = await page.goto("/fe/offline");
   expect(res?.status()).toBe(200);
   await expect(page.getByRole("heading", { level: 1, name: "インターネットにつながっていません" })).toBeVisible();
   await expect(page.getByRole("button", { name: "もう一度読み込む" })).toBeVisible();
@@ -47,7 +47,7 @@ test("/offline：オフラインの案内が出て、検索に出さない（noi
 test("本番の形：Service Worker が登録され、オフラインで /offline の案内が出る", async ({ page, context, browserName }) => {
   test.skip(!process.env.E2E_BASE_URL, "開発サーバーでは Service Worker を登録しないため（ファイル先頭の説明）");
 
-  await page.goto("/");
+  await page.goto("/fe");
   // Service Worker が動き始め、このページを受け持つ（controller が入る）まで待つ
   await page.waitForFunction(() => navigator.serviceWorker?.controller !== null && navigator.serviceWorker?.controller !== undefined);
   const scriptURL = await page.evaluate(async () => (await navigator.serviceWorker.ready).active?.scriptURL ?? "");
@@ -62,7 +62,7 @@ test("本番の形：Service Worker が登録され、オフラインで /offlin
 
   // オフラインにして、まだ開いていないページを開くと、/offline の案内が出る（URL は開こうとしたページのまま）
   await context.setOffline(true);
-  await page.goto("/mock");
+  await page.goto("/fe/mock");
   await expect(page.getByTestId("offline-notice")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1, name: "インターネットにつながっていません" })).toBeVisible();
   await context.setOffline(false);

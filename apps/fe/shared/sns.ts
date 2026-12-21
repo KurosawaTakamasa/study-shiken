@@ -112,7 +112,7 @@ export const X_POST_INCLUDES_LINK = true;
  * 問題ページの URL を作る。
  * utm_〜 は「どこから来たか」を記録するための、URL の後ろに付ける情報（UTM パラメーター）です。
  *
- * @param origin サイトの URL の頭（例："https://fe.study-shiken.com"）
+ * @param origin サイトの URL の頭（例："https://study-shiken.com/fe"）
  * @param questionId 配信専用の問題の ID
  */
 export function snsQuestionUrl(origin: string, questionId: string): string {

@@ -45,7 +45,7 @@ function aimOf(questionId: string): string {
  * 練習の標準は「制限なし」なので、残り時間や時間切れを確かめるために、時間を選んで始める。
  */
 async function startExam(page: Page) {
-  await page.goto(`/sets/${SET_ID}`);
+  await page.goto(`/fe/sets/${SET_ID}`);
   await page.getByLabel("試験時間").selectOption({ label: "25分" });
   await page.getByRole("button", { name: "開始する" }).click();
   await expect(page).toHaveURL(/\/exam\//);
@@ -65,7 +65,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("セットを選んで開始し、解答・チェック・終了確認のあと、結果と解説が出る", async ({ page }) => {
-  await page.goto("/practice");
+  await page.goto("/fe/practice");
   await page.locator(`[data-set-id="${SET_ID}"]`).click();
   await expect(page.getByRole("heading", { name: "練習 第1回" })).toBeVisible();
 
@@ -109,7 +109,7 @@ test("セットを選んで開始し、解答・チェック・終了確認の�
 
 test("結果画面：次にやることが得点の下にあり、正解した問題の解説は閉じ、不正解の問題の解説は開いている", async ({ page }) => {
   const ids = questionIdsOf(SET_ID);
-  await page.goto(`/sets/${SET_ID}`);
+  await page.goto(`/fe/sets/${SET_ID}`);
   await page.getByRole("button", { name: "開始する" }).click();
   await expect(page).toHaveURL(/\/exam\//);
 
@@ -122,7 +122,7 @@ test("結果画面：次にやることが得点の下にあり、正解した�
   // 次にやること：間違えた4問の解説へのボタンと、次の回（練習 第2回）へのリンク
   const steps = page.getByTestId("next-steps");
   await expect(steps.getByRole("button", { name: `間違えた${ids.length - 1}問の解説を見る` })).toBeVisible();
-  await expect(steps.getByTestId("next-set-link")).toHaveAttribute("href", "/sets/practice-02");
+  await expect(steps.getByTestId("next-set-link")).toHaveAttribute("href", "/fe/sets/practice-02");
   await expect(steps.getByTestId("next-set-link")).toContainText("練習 第2回");
 
   // 正解した問1の解説は閉じていて、押すと開く。不正解の問2は最初から開いている
@@ -149,7 +149,7 @@ test("結果画面：次にやることが得点の下にあり、正解した�
   ゲストが解けるのは、模擬試験の第1〜3回と練習の第1〜5回です（shared/guest-access.ts）。
 */
 test("以前は有料だった模擬試験 第2回も、ゲストのまま開始できる", async ({ page }) => {
-  await page.goto("/sets/mock-02");
+  await page.goto("/fe/sets/mock-02");
   await expect(page.getByRole("heading", { name: "模擬試験 第2回" })).toBeVisible();
   await page.getByRole("button", { name: "開始する" }).click();
   await expect(page).toHaveURL(/\/exam\//);
@@ -166,13 +166,13 @@ for (const [setId, title] of [
   ["practice-06", "練習 第6回"],
 ] as const) {
   test(`${title}は、ゲストにはログインの案内が出て、開始できない`, async ({ page }) => {
-    await page.goto(`/sets/${setId}`);
+    await page.goto(`/fe/sets/${setId}`);
     await expect(page.getByRole("heading", { name: title })).toBeVisible();
     const notice = page.getByTestId("login-required");
     await expect(notice).toContainText("このセットは、ログインすると解けます");
     await expect(notice.getByRole("link", { name: "ログイン・新規登録" })).toHaveAttribute(
       "href",
-      `/login?next=/sets/${setId}`,
+      `/fe/login?next=/sets/${setId}`,
     );
     await expect(page.getByRole("button", { name: "開始する" })).toHaveCount(0);
   });

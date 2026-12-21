@@ -2,7 +2,7 @@
   "name": "bio",
   "version": "0.1.0",
   "private": true,
-  "description": "高校生物 演習（生物基礎。bio.study-shiken.com）。ゲストだけで解ける共通テスト形式の模擬試験と章別の練習（docs/spec/11-biology.md）",
+  "description": "高校生物 演習（生物基礎。study-shiken.com/bio）。ゲストだけで解ける共通テスト形式の模擬試験と章別の練習（docs/spec/11-biology.md）",
   "scripts": {
     "dev": "next dev -p 3004",
     "build": "next build",
@@ -12,7 +12,7 @@
     "e2e": "playwright test",
     "content:check": "tsx scripts/check-content.ts",
     "content:build-sets": "tsx scripts/build-sets.ts",
-    "deploy:dev": "test -n \"$DEV_WORKERS_DEV\" && NEXT_PUBLIC_SITE_ENV=dev NEXT_PUBLIC_PORTAL_ORIGIN=https://study-shiken-portal-dev.$DEV_WORKERS_DEV opennextjs-cloudflare build && opennextjs-cloudflare deploy --env dev"
+    "deploy:dev": "test -n \"$DEV_WORKERS_DEV\" && NEXT_PUBLIC_SITE_ENV=dev NEXT_PUBLIC_PORTAL_ORIGIN=https://study-shiken-portal-dev.$DEV_WORKERS_DEV opennextjs-cloudflare build && node ../../scripts/hoist-assets-headers.mjs && opennextjs-cloudflare deploy --env dev"
   },
   "dependencies": {
     "next": "16.4.6",

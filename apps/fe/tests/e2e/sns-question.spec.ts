@@ -54,7 +54,7 @@ test.describe("配信専用の問題", () => {
   const id = target?.id ?? "";
 
   test("答えを選んで解答すると、正誤と解説が出て、無料の模擬試験へ進める", async ({ page }) => {
-    await page.goto(`/q/${id}`);
+    await page.goto(`/fe/q/${id}`);
     await expect(page.getByRole("heading", { level: 1, name: "今日の1問" })).toBeVisible();
     await expect(page.getByTestId("sns-question")).toBeVisible();
 
@@ -79,7 +79,7 @@ test.describe("配信専用の問題", () => {
     await expect(page.getByRole("heading", { name: "選択肢ごとの解説" })).toBeVisible();
 
     await page.getByRole("link", { name: "模擬試験を見る" }).click();
-    await expect(page).toHaveURL("/mock");
+    await expect(page).toHaveURL("/fe/mock");
   });
 
   test("解答の前とあとの画面に、アクセシビリティの重大な問題がなく、スマホ幅で横にはみ出さない", async ({ page }) => {
@@ -98,7 +98,7 @@ test.describe("配信専用の問題", () => {
     const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
     await page.setViewportSize({ width: 375, height: 800 });
-    await page.goto(`/q/${id}`);
+    await page.goto(`/fe/q/${id}`);
     await expect(page.getByTestId("sns-question")).toBeVisible();
     expect(await seriousIssues()).toEqual([]);
     expect(await overflow()).toBe(0);
@@ -117,7 +117,7 @@ test.describe("配信専用の問題", () => {
   test("まだ配信していない問題は、採点する前の HTML に、正解・解説が入っていない", async ({ request }) => {
     test.skip(!futureId, "これから配信する予定の問題がありません");
     // request.get ＝ ブラウザで開くのではなく、サーバーが返す HTML の文字そのものを受け取る
-    const html = await (await request.get(`/q/${futureId}`)).text();
+    const html = await (await request.get(`/fe/q/${futureId}`)).text();
     expect(html).toContain("今日の1問");
     expect(html).not.toContain("出題のねらい");
     expect(html).not.toContain("選択肢ごとの解説");
@@ -128,12 +128,12 @@ test.describe("配信専用の問題", () => {
   test("配信が終わった問題は、正解・解説が HTML に入っていて、「正解と解説を見る」を押すと開く", async ({ page, request }) => {
     test.skip(!pastId, "配信が終わった問題がまだありません");
     // 検索エンジンが読む HTML（サーバーが返す文字そのもの）に、解説まで入っている
-    const html = await (await request.get(`/q/${pastId}`)).text();
+    const html = await (await request.get(`/fe/q/${pastId}`)).text();
     expect(html).toContain("正解と解説を見る");
     expect(html).toContain("この問題のポイント");
 
     // 画面では、正解と解説ははじめは閉じていて、押すと開く（解く前にうっかり答えが目に入らないように）
-    await page.goto(`/q/${pastId}`);
+    await page.goto(`/fe/q/${pastId}`);
     const past = page.getByTestId("sns-past-explanation");
     await expect(past).toContainText("に配信した問題です");
     // 出題のねらいは「この問題のポイント」として、閉じずに見える（2026-12-13 の SEO の直し）。正解の記号は入っていない
@@ -150,7 +150,7 @@ test.describe("配信専用の問題", () => {
     // 画面に出るはずの記事（問題の細かい分野で選ぶ。選び方の細かい確かめは src/lib/articles.test.ts）
     const expected = pickArticlesForSubCategory(target!.subCategory, target!.category);
 
-    await page.goto(`/q/${id}`);
+    await page.goto(`/fe/q/${id}`);
     const section = page.getByRole("region", { name: "この分野の解説記事" });
     await expect(section).toBeVisible();
     // リンクの文字は記事の題名で、行き先は /articles/<名前>
@@ -158,17 +158,17 @@ test.describe("配信専用の問題", () => {
     await expect(links).toHaveCount(expected.length);
     for (const [i, a] of expected.entries()) {
       await expect(links.nth(i)).toHaveText(a.title);
-      await expect(links.nth(i)).toHaveAttribute("href", `/articles/${a.slug}`);
+      await expect(links.nth(i)).toHaveAttribute("href", `/fe/articles/${a.slug}`);
     }
 
     // 1本目を押すと、その記事が開く（見出し h1 が記事の題名）
     await links.first().click();
-    await expect(page).toHaveURL(`/articles/${expected[0].slug}`);
+    await expect(page).toHaveURL(`/fe/articles/${expected[0].slug}`);
     await expect(page.getByRole("heading", { level: 1, name: expected[0].title })).toBeVisible();
   });
 
   test("「今日の1問」の画像（PNG）が取れる", async ({ request }) => {
-    const response = await request.get(`/q/${id}/x-image`);
+    const response = await request.get(`/fe/q/${id}/x-image`);
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toContain("image/png");
     // 中身が空でないこと（PNG は必ず「\x89PNG」で始まる）
@@ -177,7 +177,7 @@ test.describe("配信専用の問題", () => {
 });
 
 test("sitemap.xml に、解説が載った問題ページが載っていて、まだ配信していない問題・問題プールの問題は載っていない（SEO）", async ({ request }) => {
-  const xml = await (await request.get("/sitemap.xml")).text();
+  const xml = await (await request.get("/fe/sitemap.xml")).text();
   // 配信が終わった（解説が載っている）問題があれば、その問題ページの URL が載っている
   if (pastId) expect(xml).toContain(`/q/${pastId}</loc>`);
   // まだ配信していない問題は載っていない（2026-11-21 から。中身の薄いページを検索に出さないため）
@@ -197,7 +197,7 @@ test("解説が載った問題ページには noindex がなく、まだ配信�
    * @param questionId 問題ID
    */
   const robotsOf = async (questionId: string) => {
-    const response = await request.get(`/q/${questionId}`);
+    const response = await request.get(`/fe/q/${questionId}`);
     expect(response.status(), questionId).toBe(200);
     const html = await response.text();
     return {
@@ -220,7 +220,7 @@ test("問題ページの題名と説明文は、ページごとに違う（SEO�
   test.skip(reviewed.length < 2, "比べられる問題が2問以上ありません");
   const metas = [];
   for (const b of reviewed) {
-    const html = await (await request.get(`/q/${b.id}`)).text();
+    const html = await (await request.get(`/fe/q/${b.id}`)).text();
     const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
     const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
     expect(title).toContain(`No.${Number(b.id.slice(4))}`);
@@ -231,14 +231,14 @@ test("問題ページの題名と説明文は、ページごとに違う（SEO�
 });
 
 test("問題プールの問題（alg-0001）は、公開の問題ページでは見られない", async ({ page, request }) => {
-  await page.goto("/q/alg-0001");
+  await page.goto("/fe/q/alg-0001");
   await expect(page.getByRole("heading", { level: 1, name: "ページが見つかりません" })).toBeVisible();
   await expect(page.getByTestId("sns-question")).toHaveCount(0);
 
   // 画像の URL も 404（画像には問題文がそのまま入るので、ここも閉じておく）
-  expect((await request.get("/q/alg-0001/x-image")).status()).toBe(404);
+  expect((await request.get("/fe/q/alg-0001/x-image")).status()).toBe(404);
   // 形は合っているが、ない番号も 404
-  expect((await request.get("/q/sns-9999/x-image")).status()).toBe(404);
+  expect((await request.get("/fe/q/sns-9999/x-image")).status()).toBe(404);
 });
 
 /*
@@ -247,19 +247,19 @@ test("問題プールの問題（alg-0001）は、公開の問題ページでは
 */
 test("今日の1問の一覧：配信した問題へのリンクが分野ごとに並び、まだ配信していない問題は並ばない", async ({ page }) => {
   test.skip(!pastId, "配信が終わった問題がまだありません");
-  await page.goto("/q");
+  await page.goto("/fe/q");
   await expect(page.getByRole("heading", { level: 1, name: "今日の1問 一覧" })).toBeVisible();
   await expect(page.getByText(/これまでに配信した問題：\d+問/)).toBeVisible();
-  await expect(page.locator(`main a[href="/q/${pastId}"]`)).toBeVisible();
-  if (futureId) await expect(page.locator(`main a[href="/q/${futureId}"]`)).toHaveCount(0);
+  await expect(page.locator(`main a[href="/fe/q/${pastId}"]`)).toBeVisible();
+  if (futureId) await expect(page.locator(`main a[href="/fe/q/${futureId}"]`)).toHaveCount(0);
 
   // 一覧から問題ページへ進め、問題ページのパンくずから一覧へ戻れる
-  await page.locator(`main a[href="/q/${pastId}"]`).click();
-  await expect(page).toHaveURL(`/q/${pastId}`);
+  await page.locator(`main a[href="/fe/q/${pastId}"]`).click();
+  await expect(page).toHaveURL(`/fe/q/${pastId}`);
   const crumbs = page.getByRole("navigation", { name: "パンくず" });
   await expect(crumbs.getByText(/^No\.\d+$/)).toHaveAttribute("aria-current", "page");
   await crumbs.getByRole("link", { name: "今日の1問" }).click();
-  await expect(page).toHaveURL("/q");
+  await expect(page).toHaveURL("/fe/q");
 });
 
 test("問題ページとセットの開始画面に、パンくずの構造化データ（BreadcrumbList）がある", async ({ request }) => {
@@ -268,7 +268,7 @@ test("問題ページとセットの開始画面に、パンくずの構造化�
     [`/q/${target?.id}`, ["トップ", "今日の1問"]],
     ["/sets/mock-01", ["トップ", "模擬試験", "模擬試験 第1回"]],
   ] as const) {
-    const html = await (await request.get(path)).text();
+    const html = await (await request.get(`/fe${path}`)).text(); // 住所の頭 /fe を付けて開く（2026-12-21）
     // <script type="application/ld+json"> の中身を全部取り出し、BreadcrumbList を探す
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     const crumb = blocks.find((b) => b["@type"] === "BreadcrumbList");
@@ -290,22 +290,23 @@ test("問題ページに、前に配信した問題・次に配信した問題�
   test.skip(delivered.length < 3, "配信した問題が3問以上ありません");
   const [newer, current, older] = delivered;
 
-  await page.goto(`/q/${current}`);
+  await page.goto(`/fe/q/${current}`);
   const related = page.getByTestId("sns-related");
   await expect(related.getByRole("heading", { level: 2, name: "ほかの問題も解く" })).toBeVisible();
 
   // リンクの文字は「前に配信した問題：No.◯：分野（…）」の形で、何の問題かが分かる（前・次は配信の順。番号の順ではない）
   const prevLink = related.getByRole("link", { name: /^前に配信した問題：No\.\d+：/ });
   const nextLink = related.getByRole("link", { name: /^次に配信した問題：No\.\d+：/ });
-  await expect(prevLink).toHaveAttribute("href", `/q/${older}`);
-  await expect(nextLink).toHaveAttribute("href", `/q/${newer}`);
+  await expect(prevLink).toHaveAttribute("href", `/fe/q/${older}`);
+  await expect(nextLink).toHaveAttribute("href", `/fe/q/${newer}`);
 
   // リンク先は、どれも配信した問題（これから配信する問題を前もって見せない）
   const hrefs = await related.getByRole("link").evaluateAll((links) => links.map((l) => l.getAttribute("href") ?? ""));
-  for (const href of hrefs.filter((h) => h.startsWith("/q/"))) {
-    expect(delivered).toContain(href.slice("/q/".length));
+  // リンクには住所の頭（/fe）が付いている（2026-12-21）
+  for (const href of hrefs.filter((h) => h.startsWith("/fe/q/"))) {
+    expect(delivered).toContain(href.slice("/fe/q/".length));
   }
-  if (futureId) expect(hrefs).not.toContain(`/q/${futureId}`);
+  if (futureId) expect(hrefs).not.toContain(`/fe/q/${futureId}`);
 
   // 「次に配信した問題」を押すと、その問題のページが開く
   /*
@@ -313,7 +314,7 @@ test("問題ページに、前に配信した問題・次に配信した問題�
     見えない形で残しておくことがある（getByTestId だと、前のページの問題も数えてしまう）ので、見出しで確かめる。
   */
   await nextLink.click();
-  await expect(page).toHaveURL(`/q/${newer}`);
+  await expect(page).toHaveURL(`/fe/q/${newer}`);
   await expect(page.getByRole("heading", { level: 1, name: `No.${Number(newer.slice(4))}：` })).toBeVisible();
   await expect(page.getByRole("article", { name: "問題" })).toBeVisible();
 });

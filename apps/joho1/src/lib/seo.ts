@@ -36,7 +36,7 @@ export const WEBSITE = {
   "@type": "WebSite",
   "@id": `${SITE_ORIGIN}/#website`,
   name: `${APP_NAME}｜${SITE_NAME}`,
-  url: `${SITE_ORIGIN}/`,
+  url: SITE_ORIGIN, // 最後に / を付けない（/joho1/ は /joho1 へ転送されるため）
   inLanguage: "ja",
   publisher: ORGANIZATION,
 };
@@ -195,7 +195,7 @@ export function fitTitle(head: string, name: string, tail: string): string {
  * ■ 正規の URL（canonical）
  *   「このページの本当の URL はこれです」と検索エンジンに伝える印。?topic=… や ?utm_source=… のようなクエリが付いた URL で
  *   開かれても、クエリのない URL を指すので、同じページが別々に数えられずに済みます。
- *   頭のドメインは layout.tsx の metadataBase（本番の https://joho1.study-shiken.com）。
+ *   頭のドメインは layout.tsx の metadataBase（本番の https://study-shiken.com/joho1）。
  *
  * @param p.title ページの題名（後ろに「｜スタディしけん」が付く。付けたあとの幅が SEARCH_TITLE_MAX_WIDTH 以内）
  * @param p.description 説明（検索結果の題名の下に出る。120字まで）
@@ -213,8 +213,20 @@ export function pageMetadata(p: { title: string; description: string; path: stri
     // absolute ＝ layout.tsx の title.template を使わず、この題名をそのまま <title> にする（Next.js の決まった書き方）
     title: { absolute: fullTitle },
     description: p.description,
-    alternates: { canonical: p.path },
-    openGraph: { type: "website" as const, siteName: SITE_NAME, locale: "ja_JP", url: p.path, title: social, description: p.description, ...og },
+    alternates: { canonical: pageUrl(p.path) },
+    openGraph: { type: "website" as const, siteName: SITE_NAME, locale: "ja_JP", url: pageUrl(p.path), title: social, description: p.description, ...og },
     twitter: { card: "summary_large_image" as const, title: social, description: p.description, ...tw },
   };
+}
+
+/**
+ * ページの正規の URL（canonical・og:url）。
+ * トップ（"/"）だけは、サイトの住所をそのまま使う。"/" のままだと metadataBase とつないで「…/joho1/」（最後に / あり）になり、
+ * Next.js がその住所を「/joho1」へ転送するので、正規の URL が転送先を指す形になってしまう（2026-12-21。docs/spec/23-path-migration.md）。
+ *
+ * @param path ページの道（例 "/mock"）
+ * @returns metadata に渡す URL（トップはサイトの住所、ほかは道のまま）
+ */
+function pageUrl(path: string): string {
+  return path === "/" ? SITE_ORIGIN : path;
 }

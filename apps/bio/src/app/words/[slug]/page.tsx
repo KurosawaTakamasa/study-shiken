@@ -24,6 +24,8 @@ import { notFound } from "next/navigation";
 
 import { fieldName } from "@study-shiken/bio-core/fields";
 import { findTerm, findTermByName, lectureName, relatedTerms, TERMS, termsOfField, type Term } from "@study-shiken/bio-core/terms";
+// withBasePath ＝ 住所の頭（/bio）を付ける関数（2026-12-21。docs/spec/23-path-migration.md）
+import { withBasePath } from "@study-shiken/ui/base-path";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
@@ -153,7 +155,7 @@ function TermBody({ slug }: { slug: string }) {
             */}
             <Image
               preload
-              src={t.figure.src}
+              src={withBasePath(t.figure.src)} // 住所の頭（/bio）を付ける（next/image は src に頭を自動では付けない。2026-12-21）
               alt={t.figure.alt}
               width={t.figure.width}
               height={t.figure.height}

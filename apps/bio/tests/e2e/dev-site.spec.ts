@@ -13,11 +13,11 @@ const IS_DEV_SITE = /^https:\/\/study-shiken-[a-z0-9]+-dev\./.test(process.env.E
 
 test("dev の Worker：robots.txt は Disallow で、ページに X-Robots-Tag: noindex が付く", async ({ request }) => {
   test.skip(!IS_DEV_SITE, "dev の Worker に当てたときだけ確かめる（ファイル先頭の説明）");
-  const robots = await (await request.get("/robots.txt")).text();
+  const robots = await (await request.get("/bio/robots.txt")).text();
   expect(robots).toContain("Disallow: /");
   expect(robots).not.toContain("Sitemap:");
   for (const path of ["/", "/words"]) {
-    const res = await request.get(path);
+    const res = await request.get(path === "/" ? "/bio" : `/bio${path}`); // 住所の頭 /bio を付けて開く（2026-12-21）
     expect(res.headers()["x-robots-tag"] ?? "", path).toContain("noindex");
   }
 });

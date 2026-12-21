@@ -56,14 +56,15 @@ type Sites = {
   sc: string;
   gk: string;
   pyj: string;
+  dva: string;
 };
 
 const LOCAL_SITES: Sites = {
   portal: "http://localhost:3002",
-  fe: "http://localhost:3000",
+  fe: "http://localhost:3000/fe", // 2026-12-21 に住所の頭 /fe の下へ（docs/spec/23-path-migration.md の PM-4）
   aif: "http://localhost:3001/aif",
-  joho1: "http://localhost:3003",
-  bio: "http://localhost:3004",
+  joho1: "http://localhost:3003/joho1",
+  bio: "http://localhost:3004/bio",
   // AWS 認定の画面（手元のポートは、各アプリの package.json の dev の番号に合わせる）
   clf: "http://localhost:3005/clf", // 住所の頭（basePath）/clf の下で動く（PM-2）
   saa: "http://localhost:3006/saa",
@@ -71,26 +72,28 @@ const LOCAL_SITES: Sites = {
   sc: "http://localhost:3008/sc", // 情報処理安全確保支援士 科目A-2（2026-12-05。docs/spec/15-sc.md）
   gk: "http://localhost:3009/gkentei", // G検定（2026-12-13 の GK-4。docs/spec/21-g-kentei.md）
   pyj: "http://localhost:3010/python-jissen", // Python 3 実践試験（2026-12-15 の PY-4。docs/spec/22-python-jissen.md）
+  dva: "http://localhost:3011/dva", // AWS デベロッパー アソシエイト（2026-12-21。docs/spec/25-aws-dva.md）
 };
 const DEV_SITES: Sites = {
   portal: `https://study-shiken-portal-dev.${DEV_WORKERS_DEV}`,
-  fe: `https://study-shiken-fe-dev.${DEV_WORKERS_DEV}`,
+  fe: `https://study-shiken-fe-dev.${DEV_WORKERS_DEV}/fe`,
   aif: `https://study-shiken-aif-dev.${DEV_WORKERS_DEV}/aif`,
-  joho1: `https://study-shiken-joho1-dev.${DEV_WORKERS_DEV}`,
-  bio: `https://study-shiken-bio-dev.${DEV_WORKERS_DEV}`,
+  joho1: `https://study-shiken-joho1-dev.${DEV_WORKERS_DEV}/joho1`,
+  bio: `https://study-shiken-bio-dev.${DEV_WORKERS_DEV}/bio`,
   clf: `https://study-shiken-clf-dev.${DEV_WORKERS_DEV}/clf`,
   saa: `https://study-shiken-saa-dev.${DEV_WORKERS_DEV}/saa`,
   aib: `https://study-shiken-aib-dev.${DEV_WORKERS_DEV}/aib`,
   sc: `https://study-shiken-sc-dev.${DEV_WORKERS_DEV}/sc`,
   gk: `https://study-shiken-gk-dev.${DEV_WORKERS_DEV}/gkentei`,
   pyj: `https://study-shiken-pyj-dev.${DEV_WORKERS_DEV}/python-jissen`,
+  dva: `https://study-shiken-dva-dev.${DEV_WORKERS_DEV}/dva`,
 };
 const PRODUCTION_SITES: Sites = {
   portal: "https://study-shiken.com",
-  fe: "https://fe.study-shiken.com",
+  fe: "https://study-shiken.com/fe", // 2026-12-21 に fe.study-shiken.com から移した（docs/spec/23-path-migration.md の PM-4）
   aif: "https://study-shiken.com/aif",
-  joho1: "https://joho1.study-shiken.com",
-  bio: "https://bio.study-shiken.com",
+  joho1: "https://study-shiken.com/joho1", // 2026-12-21 に joho1.study-shiken.com から移した（PM-4）
+  bio: "https://study-shiken.com/bio", // 2026-12-21 に bio.study-shiken.com から移した（PM-4）
   clf: "https://study-shiken.com/clf", // 2026-12-20 に clf.study-shiken.com から移した（docs/spec/23-path-migration.md の PM-2）
   saa: "https://study-shiken.com/saa",
   aib: "https://study-shiken.com/aib",
@@ -105,6 +108,12 @@ const PRODUCTION_SITES: Sites = {
     この住所を Worker に割り当てるのは開発者の手作業（PY-6 の公開のとき）。それまでは、この URL を開いても何も出ない
   */
   pyj: "https://study-shiken.com/python-jissen",
+  /*
+    AWS デベロッパー アソシエイト（2026-12-21。docs/spec/25-aws-dva.md）。住所は試験の ID と同じ「dva」。
+    はじめから study-shiken.com の下の住所で作る（サブドメインの時代がないので、転送用の Worker〈apps/redirect〉には足さない）。
+    この住所を Worker に割り当てるのは、公開のときの最初の本番の deploy（wrangler.jsonc の routes）。それまでは、この URL を開いても何も出ない
+  */
+  dva: "https://study-shiken.com/dva",
 };
 
 /*
@@ -174,6 +183,7 @@ export default defineConfig(({ mode }) => {
         SC_ORIGIN: bindings.text(sites.sc),
         GK_ORIGIN: bindings.text(sites.gk),
         PYJ_ORIGIN: bindings.text(sites.pyj),
+        DVA_ORIGIN: bindings.text(sites.dva),
         /*
           X への自動の投稿（src/scheduled/sns-daily-post.ts）。切り替え（CF-10）までは今の AWS の Lambda が毎朝投稿しているので、
           ここも投稿すると同じ問題が2回投稿される。切り替えの日に、AWS の投稿を止めてから本番だけ "true" にする（dev はずっと "false"）

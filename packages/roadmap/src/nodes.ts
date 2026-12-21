@@ -115,7 +115,7 @@ export const CATEGORIES: readonly Category[] = [
 /* ---------------------------------------------------------------- 試験 */
 
 /**
- * 試験の id。公開中の試験は、アプリの URL のサブドメインと同じ（fe → fe.study-shiken.com）。
+ * 試験の id。公開中の試験は、アプリの URL の住所の頭と同じ（fe → study-shiken.com/fe。2026-12-21 までは fe.study-shiken.com）。
  * 文字の組み合わせを型にしておくと、edges.ts・topics.ts で id を書きまちがえたとき、型チェックで見つかる。
  */
 export type ExamId =
@@ -133,7 +133,9 @@ export type ExamId =
   | "sme"
   // Python 3 エンジニア認定試験（2026-12-15）。pyj ＝ 実践試験（cert-core の試験の ID と同じ）、python-kiso ＝ 基礎試験
   | "pyj"
-  | "python-kiso";
+  | "python-kiso"
+  // AWS 認定 デベロッパー アソシエイト（2026-12-21。cert-core の試験の ID と同じ。docs/spec/25-aws-dva.md）
+  | "dva";
 
 /**
  * やさしい順の目安（1〜4）。このサイトの中で「どれから始めると無理がないか」を並べるための、おおまかな目安です。
@@ -243,7 +245,7 @@ export const NODES: readonly ExamNode[] = [
     id: "fe",
     name: "基本情報技術者試験 科目B",
     sub: "IPA（情報処理推進機構）の国家試験",
-    url: "https://fe.study-shiken.com",
+    url: "https://study-shiken.com/fe", // 2026-12-21 に fe.study-shiken.com から移した（docs/spec/23-path-migration.md の PM-4）
     status: "live",
     category: "ipa",
     level: 2,
@@ -429,7 +431,7 @@ export const NODES: readonly ExamNode[] = [
     id: "joho1",
     name: "共通テスト 情報Ⅰ",
     sub: "大学入学共通テスト「情報Ⅰ」",
-    url: "https://joho1.study-shiken.com",
+    url: "https://study-shiken.com/joho1", // 2026-12-21 に joho1.study-shiken.com から移した（PM-4）
     status: "live",
     category: "kyotsu",
     level: 1,
@@ -445,7 +447,7 @@ export const NODES: readonly ExamNode[] = [
     id: "bio",
     name: "高校生物（生物基礎）",
     sub: "大学入学共通テスト「生物基礎」・定期テスト",
-    url: "https://bio.study-shiken.com",
+    url: "https://study-shiken.com/bio", // 2026-12-21 に bio.study-shiken.com から移した（PM-4）
     status: "live",
     category: "kyotsu",
     level: 1,
@@ -477,6 +479,21 @@ export const NODES: readonly ExamNode[] = [
     category: "business",
     level: 4,
     tags: ["business"],
+  },
+  /*
+    AWS 認定 デベロッパー アソシエイト（DVA-C03。2026-12-21 に足した。docs/spec/25-aws-dva.md）。
+    サイト（apps/dva）は作ったが、問題がまだないので予定（planned）のまま。planned の試験は、入口のカード・
+    「次のステップ」・おすすめの順番のどれにも出ない（recommendNext・liveNodes が外す）。
+    問題がそろって公開するときに live にし、url・sub・badges・features・coverage を足す。
+    やさしさの目安は、SAA と同じアソシエイト（3）。
+  */
+  {
+    id: "dva",
+    name: "AWS 認定 デベロッパー アソシエイト",
+    status: "planned",
+    category: "cloud-ai",
+    level: 3,
+    tags: ["cloud", "programming", "security"],
   },
   /*
     Python 3 エンジニア認定試験（2026-12-15。docs/spec/22-python-jissen.md）。
