@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "AI研究の歴史（ブーム）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "単純パーセプトロンでは XOR（排他的論理和）が解けないことを示し，ニューラルネットワークの研究が下火になるきっかけを作った人物はだれですか。",
   "choices": [
     "ジェフリー・ヒントン",

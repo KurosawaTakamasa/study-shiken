@@ -4,10 +4,10 @@
   "domain": 10,
   "topic": "OECD AI原則",
   "level": "basic",
-  "status": "draft",
-  "question": "2019年に OECD（経済協力開発機構）が採択した，AIに関する国際的な原則はどれですか。",
+  "status": "reviewed",
+  "question": "2019年に国際機関で採択され，同じ年に大阪で合意された G20 の AI 原則のもとにもなった，政府間で合意した最初の AI の国際的な基準とされるものはどれですか。",
   "choices": [
-    "OECD AI原則（AIに関する理事会勧告）",
+    "OECD AI原則",
     "GDPR",
     "アシロマAI原則",
     "人間中心のAI社会原則"

@@ -75,5 +75,8 @@
       "「RReLU は α を常に 0」は誤りです。RReLU は α をランダムに選ぶことが特徴です。"
     ]
   ],
-  "syllabus": "gk-4-2"
+  "syllabus": "gk-4-2",
+  "exclude": {
+    "reason": "Parametric ReLU・Randomized ReLU はシラバス（gk-4-2）のキーワードになく（Leaky ReLU まで），範囲外の知識が答えの決め手。Leaky ReLU に作り直すと今ある gk-0053 と重なる（2026-12-21）"
+  }
 }

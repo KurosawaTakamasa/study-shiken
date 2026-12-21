@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "AI研究の歴史（ブーム）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "IBM が開発したチェス専用のコンピュータ Deep Blue についての説明として，最も適切なものはどれですか。",
   "choices": [
     "大規模言語モデルで次の一手を文章として生成し，第4次ブームの象徴になった。",

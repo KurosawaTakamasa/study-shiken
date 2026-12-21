@@ -3,11 +3,11 @@
   "answer": [
     "C"
   ],
-  "explanation": "正解：A が Few-shot，B が One-shot，C が Zero-shot\n「shot」は，与える例（データ）の数を表します。\nFew-shot Learning：少量（数個）のデータから学習する。写真を5枚与える A です。\nOne-shot Learning：1つのデータから学習する。写真1枚の B です。\nZero-shot Learning：データ（例）を示さず，指示や補足情報だけを与える。特徴を文章で与える C です。\n翻訳の例でも同じです。「りんご→apple，本→book」のように例をいくつか示してから訳させるのが Few-shot，例が1つなら One-shot，例なしで「英語に訳して」とだけ指示するのが Zero-shot です。ほかの組み合わせは，例の数と名前の対応がずれています。\n注意：パラメータを更新する場合もあれば，しない場合もあります。大規模言語モデルでプロンプトに例を入れるだけで仕事をさせるのは，重みを変えない In-Context Learning です。また，Zero-shot の定義は論文によって少しちがいます。",
+  "explanation": "正解：① が Few-shot，② が One-shot，③ が Zero-shot\n「shot」は，与える例（データ）の数を表します。\nFew-shot：少量（数個）のデータから学習する。写真を5枚与える①です。\nOne-shot：1つのデータから学習する。写真1枚の②です。\nZero-shot：データ（例）を示さず，指示や補足情報だけを与える。特徴を文章で与える③です。\n翻訳の例でも同じです。「りんご→apple，本→book」のように例をいくつか示してから訳させるのが Few-shot，例が1つなら One-shot，例なしで「英語に訳して」とだけ指示するのが Zero-shot です。ほかの組み合わせは，例の数と名前の対応がずれています。\n注意：パラメータを更新する場合もあれば，しない場合もあります。大規模言語モデルでプロンプトに例を入れるだけで仕事をさせるのは，重みを変えない In-Context Learning です。",
   "expl": [
     {
       "t": "p",
-      "text": "**正解：A が Few-shot，B が One-shot，C が Zero-shot**"
+      "text": "**正解：① が Few-shot，② が One-shot，③ が Zero-shot**"
     },
     {
       "t": "table",
@@ -45,9 +45,9 @@
     {
       "t": "ul",
       "items": [
-        "**Few-shot Learning**：少量（数個）のデータから学習する。写真を5枚与える A です。",
-        "**One-shot Learning**：1つのデータから学習する。写真1枚の B です。",
-        "**Zero-shot Learning**：データ（例）を示さず，指示や補足情報だけを与える。特徴を文章で与える C です。"
+        "Few-shot：少量（数個）のデータから学習する。写真を5枚与える①です。",
+        "One-shot：1つのデータから学習する。写真1枚の②です。",
+        "Zero-shot：データ（例）を示さず，指示や補足情報だけを与える。特徴を文章で与える③です。"
       ]
     },
     {
@@ -56,25 +56,25 @@
     },
     {
       "t": "p",
-      "text": "**注意：**パラメータを更新する場合もあれば，しない場合もあります。大規模言語モデルでプロンプトに例を入れるだけで仕事をさせるのは，重みを変えない **In-Context Learning** です。また，Zero-shot の定義は論文によって少しちがいます。"
+      "text": "注意：パラメータを更新する場合もあれば，しない場合もあります。大規模言語モデルでプロンプトに例を入れるだけで仕事をさせるのは，重みを変えない In-Context Learning です。"
     }
   ],
   "choiceNotes": [
     [
       "A",
-      "Few-shot Learning：少量（数個）のデータから学習する。写真を5枚与える A です。"
+      "5枚は少量の Few-shot，1枚は One-shot で，名前が入れかわっています。"
     ],
     [
       "B",
-      "One-shot Learning：1つのデータから学習する。写真1枚の B です。"
+      "1枚だけ与える②は One-shot，補足情報だけの③は Zero-shot です。"
     ],
     [
       "C",
-      "正解：A が Few-shot，B が One-shot，C が Zero-shot"
+      "例の数が数個なら Few-shot，1つなら One-shot，例なしなら Zero-shot です。"
     ],
     [
       "D",
-      "Zero-shot Learning：データ（例）を示さず，指示や補足情報だけを与える。特徴を文章で与える C です。"
+      "5枚与える①は Few-shot，例を与えない③は Zero-shot です。"
     ]
   ],
   "syllabus": "gk-6-6"

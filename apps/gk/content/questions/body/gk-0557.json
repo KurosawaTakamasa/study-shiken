@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "オントロジー",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "オントロジーにおいて，推移律が成り立たない推論の例として，最も適切なものはどれですか。",
   "choices": [
     "「すずめは鳥である」「鳥は動物である」から「すずめは動物である」とする",

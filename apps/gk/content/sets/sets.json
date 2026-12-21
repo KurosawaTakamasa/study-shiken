@@ -462,6 +462,27 @@
       ]
     },
     {
+      "id": "gk-p1-08",
+      "exam": "gk",
+      "mode": "practice",
+      "domain": 1,
+      "number": 8,
+      "title": "分野1の練習 第8回",
+      "minutes": null,
+      "questionIds": [
+        "gk-0487",
+        "gk-0480",
+        "gk-0486",
+        "gk-0470",
+        "gk-0427",
+        "gk-0479",
+        "gk-0472",
+        "gk-0481",
+        "gk-0462",
+        "gk-0440"
+      ]
+    },
+    {
       "id": "gk-p2-01",
       "exam": "gk",
       "mode": "practice",
