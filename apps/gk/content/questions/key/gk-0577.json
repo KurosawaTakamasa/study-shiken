@@ -1,0 +1,49 @@
+{
+  "id": "gk-0577",
+  "answer": [
+    "A"
+  ],
+  "explanation": "正解は「トロント大学のヒントンらのチーム SuperVision が，AlexNet を使って大差で優勝した」です。ILSVRC（ImageNet Large Scale Visual Recognition Challenge）は，画像に写っているものを当てる精度を競う大会です。2012年，ジェフリー・ヒントンが中心となった SuperVision は，ディープラーニングのモデル AlexNet で誤り率約15%を記録し，約26%だった2位に大差をつけました。これでディープラーニングが一気に注目されました。\n「ワトソン」は，2011年のクイズ番組で知られる質問応答システムです。\n「AlphaGo」は囲碁の AI です。\n「偏差値57.1」は東ロボくんの模試の結果です。\n「2012・トロント・ヒントン・AlexNet」をセットにしましょう。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**正解は「トロント大学のヒントンらのチーム SuperVision が，AlexNet を使って大差で優勝した」です。**ILSVRC（ImageNet Large Scale Visual Recognition Challenge）は，画像に写っているものを当てる精度を競う大会です。2012年，ジェフリー・ヒントンが中心となった SuperVision は，ディープラーニングのモデル AlexNet で誤り率約15%を記録し，約26%だった2位に大差をつけました。これでディープラーニングが一気に注目されました。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/gk/gk-0577.svg",
+      "alt": "ILSVRC 2012の誤り率の比較"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "「ワトソン」は，2011年のクイズ番組で知られる質問応答システムです。",
+        "「AlphaGo」は囲碁の AI です。",
+        "「偏差値57.1」は東ロボくんの模試の結果です。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「2012・トロント・ヒントン・AlexNet」をセットにしましょう。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ILSVRC（ImageNet Large Scale Visual Recognition Challenge）は，画像に写っているものを当てる精度を競う大会です。2012年，ジェフリー・ヒントンが中心となった SuperVision は，ディープラーニングのモデル AlexNet で誤り率約15%を記録し，約26%だった2位に大差をつけました。"
+    ],
+    [
+      "B",
+      "「ワトソン」は，2011年のクイズ番組で知られる質問応答システムです。"
+    ],
+    [
+      "C",
+      "「AlphaGo」は囲碁の AI です。"
+    ],
+    [
+      "D",
+      "「偏差値57.1」は東ロボくんの模試の結果です。"
+    ]
+  ],
+  "syllabus": "gk-2-4"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-0524",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "Mini-Max法・αβ法",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "自分→相手→自分の順に手を打つ3手先までの木を考える。根（自分）の子を P・Q，P の子を P1・P2，Q の子を Q1・Q2 とし，P1・P2・Q1・Q2（いずれも自分の手番）の下の盤面のスコアは次のとおりである。\nP1：5，1　P2：3，8　Q1：6，4　Q2：2，9\nMini-Max 法で求めた根の評価値はいくつですか。",
+  "choices": [
+    "5",
+    "6",
+    "8",
+    "9"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-0443",
+  "exam": "gk",
+  "domain": 1,
+  "topic": "AI研究の歴史（ブーム）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ダートマス会議の提案書で「人工知能（Artificial Intelligence）」という言葉を使い，その名付け親とされる人物はだれですか。",
+  "choices": [
+    "アラン・チューリング",
+    "マービン・ミンスキー",
+    "クロード・シャノン",
+    "ジョン・マッカーシー"
+  ],
+  "answerCount": 1
+}

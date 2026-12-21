@@ -1,0 +1,16 @@
+{
+  "id": "gk-0951",
+  "exam": "gk",
+  "domain": 7,
+  "topic": "DevOps",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "システムを開発しながら運用していく開発手法や考え方を，Development（開発）と Operations（運用）を組み合わせた言葉で何といいますか。",
+  "choices": [
+    "MLOps",
+    "DevOps",
+    "BPR",
+    "CRISP-DM"
+  ],
+  "answerCount": 1
+}

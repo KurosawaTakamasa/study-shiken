@@ -1,0 +1,16 @@
+{
+  "id": "gk-1059",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "階乗",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "異なる5冊の本を，本棚に1列に並べる並べ方は何通りですか。",
+  "choices": [
+    "3125通り",
+    "15通り",
+    "25通り",
+    "120通り"
+  ],
+  "answerCount": 1
+}

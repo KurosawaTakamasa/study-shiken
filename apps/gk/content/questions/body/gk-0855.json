@@ -1,0 +1,16 @@
+{
+  "id": "gk-0855",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "AlexNet",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "2012年の ILSVRC で，トロント大学のジェフリー・ヒントンらのチーム（SuperVision）が優勝したときに使ったモデルはどれですか。",
+  "choices": [
+    "LeNet",
+    "AlexNet",
+    "VGG",
+    "GoogLeNet"
+  ],
+  "answerCount": 1
+}

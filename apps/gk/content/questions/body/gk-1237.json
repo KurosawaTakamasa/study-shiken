@@ -1,0 +1,16 @@
+{
+  "id": "gk-1237",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "モデルカードとデータシート",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "学習済みモデルを公開するとき，そのモデルの性能，想定している用途，苦手なこと（限界）などをまとめて添える文書はどれですか。",
+  "choices": [
+    "モデルカード",
+    "AIポリシー",
+    "データシート（Datasheets for Datasets）",
+    "透明性レポート"
+  ],
+  "answerCount": 1
+}

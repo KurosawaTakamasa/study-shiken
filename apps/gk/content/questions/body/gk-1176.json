@@ -1,0 +1,16 @@
+{
+  "id": "gk-1176",
+  "exam": "gk",
+  "domain": 9,
+  "topic": "SaaS",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "インターネット経由でソフトウェアをサービスとして提供し，利用者は自分で開発や運用をせずに使える形態を何といいますか。",
+  "choices": [
+    "SaaS",
+    "PoC",
+    "PDS",
+    "NDA"
+  ],
+  "answerCount": 1
+}

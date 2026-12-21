@@ -1,0 +1,16 @@
+{
+  "id": "gk-1216",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "敵対的な攻撃",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "人には気づかない小さなノイズを画像に加えて，AIにまちがった判断をさせる攻撃はどれですか。",
+  "choices": [
+    "蒸留",
+    "敵対的な攻撃（Adversarial Examples）",
+    "データポイズニング",
+    "フィルターバブル"
+  ],
+  "answerCount": 1
+}

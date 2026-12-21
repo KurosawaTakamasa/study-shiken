@@ -1,0 +1,16 @@
+{
+  "id": "gk-0751",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "勾配降下法の問題点と最適化手法",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "最適化手法の改良の流れ（系譜）についての説明として，適切でないものはどれですか。",
+  "choices": [
+    "RMSprop は，AdaGrad を改良して学習率が小さくなりすぎるのを防いだ手法である。",
+    "AdaDelta は，AdaGrad を改良して過去の勾配を蓄積する範囲を制限した手法である。",
+    "Adam は，RMSprop にモーメンタムの考え方を取り入れた手法である。",
+    "AdaGrad は，Adam を改良して学習率を自動で調整できるようにした手法である。"
+  ],
+  "answerCount": 1
+}

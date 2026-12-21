@@ -1,0 +1,16 @@
+{
+  "id": "gk-0761",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "データの正規化と重みの初期値",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "活性化関数と重みの初期値の組み合わせとして，適切なものはどれですか。",
+  "choices": [
+    "ReLU には Xavier の初期値，シグモイドには He の初期値",
+    "どの活性化関数でも，重みをすべて 0 にする",
+    "どの活性化関数でも，He の初期値だけを使う",
+    "ReLU には He の初期値，シグモイドや tanh には Xavier の初期値"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-0944",
+  "exam": "gk",
+  "domain": 7,
+  "topic": "API",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ほかのサービスの機能を，決まった形の呼び出し（要求と応答）で使えるようにする仕組みを何といいますか。",
+  "choices": [
+    "CRISP-DM",
+    "PoC",
+    "API",
+    "GPU"
+  ],
+  "answerCount": 1
+}

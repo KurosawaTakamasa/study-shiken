@@ -1,0 +1,16 @@
+{
+  "id": "gk-0813",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "BPTT",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "RNN で，時間をさかのぼりながら誤差を伝える学習方法はどれですか。",
+  "choices": [
+    "k-means 法",
+    "BPTT（Backpropagation Through Time）",
+    "αβ法",
+    "ドロップアウト"
+  ],
+  "answerCount": 1
+}

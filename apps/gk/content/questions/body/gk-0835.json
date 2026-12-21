@@ -1,0 +1,16 @@
+{
+  "id": "gk-0835",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "Self-Attention",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "同じ文の中の単語どうしが，どれくらい関係しているかを計算する仕組みはどれですか。",
+  "choices": [
+    "Self-Attention",
+    "Source-Target Attention",
+    "プーリング",
+    "パディング"
+  ],
+  "answerCount": 1
+}

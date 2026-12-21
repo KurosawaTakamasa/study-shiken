@@ -1,0 +1,352 @@
+[
+  {
+    "id": "gk-0892",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "例を示さず「ステップごとに考えて」の一文だけを足すのは Zero-shot CoT。Few-shot CoT は推論の例を示す。RLHF は学習法，RAG は検索で根拠を足す方法。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0893",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "CTC は空白記号を加えた出力の並びを作り，同じ文字の連続をまとめて空白を消すことで入力より短い出力を得る。A・C は長さを無理にそろえる誤り。D は CTC と無関係。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0894",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "PCM は標本化（時間をとびとびに）→量子化（値をとびとびに）→符号化（ビット列に）の順。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0895",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ナイキスト周波数はサンプリング周波数の半分で 8 kHz。それより低い成分なら再現できる（サンプリング定理）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0896",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "フォルマントはスペクトル（包絡）のピークで，同じ音韻なら近い周波数に出る。A は量子化の説明，B はサンプリング周波数の説明，C のメル尺度は周波数に比例しない（高い音ほど差を感じにくい）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0897",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "DPマッチングは時間軸を伸縮させて対応づける。B は WaveNet の説明で HMM ではない。C の DNN-HMM は音声認識の音響モデル。D は符号化の説明。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0898",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "B は抑揚などのパラメータから作るパラメトリックTTS の説明で，波形接続TTS の説明としては誤り。A・C・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0899",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "2016年 DeepMind の WaveNet は波形を直接生成する。YOLO は物体検出，ResNet は画像認識，CLIP は画像と文の対応づけ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0900",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "報酬モデルは人の比較（どちらが良いか）の評価を学び，応答に点数（報酬）を付ける。A は RAG，B は LoRA，D は蒸留。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0901",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "DQN は Q学習＋深層学習で，経験再生とターゲットネットワークを使う。A は GAN，B はクラスタリング，D は Seq2Seq。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0902",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "経験再生はためた経験をランダムに取り出して時間的な相関を弱める。A はターゲットネットワーク，B はノイジーネットワーク，C はデュエリングネットワーク。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0903",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Q値を状態価値とアドバンテージに分けるのはデュエリングネットワークで，ダブルDQN（行動の選択と評価を別のネットワークで行い過大評価を抑える）の説明として誤り。B・C・D は正しい（Agent57 は57ゲームすべてで人間の基準を上回った）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0904",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "AlphaGo Zero は人の棋譜を使わず自己対戦だけで学んだので B が誤り。A・C・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0905",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "シミュレーションで学んだ方策を現実に移すことは sim2real。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0906",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ドメインランダマイゼーションはシミュレータの条件（見た目・物理パラメータ）をランダムに変えて学ぶ手法で，シミュレータを使わないとする D が誤り。A・B・C は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0907",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "モデルベースは環境モデルを使い，試行が少なく済むことがあるが正確なモデル作りが難しい。A はモデルフリーの説明が逆，C は誤り（DQN はモデルフリー），D は世界モデルは観測から環境を学ぶ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0908",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "GAN は生成器と識別器を競わせる。A は拡散モデル，C は VAE，D は単語埋め込み。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0909",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "生成モデルはデータの分布を学び新しいデータを作る。A は識別モデル，B は蒸留，C は強化学習。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0910",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "拡散モデルは拡散過程と逆拡散過程からなり，ノイズから画像を作る。A は GAN，C は VAE，D は NeRF。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0911",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "初代 DALL-E は dVAE とTransformer による自己回帰の生成で拡散モデルではなく，DALL-E 2 が拡散モデルを使う。よって C が誤り。A・B・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0912",
+    "answer": [
+      "B"
+    ],
+    "confidence": "medium",
+    "reasoning": "FixMatch は擬似ラベリングと一致性正則化（弱い加工と強い加工の予測の一致）を組み合わせる。",
+    "concerns": [
+      "FixMatch はシラバスのキーワードにない個別の手法（gk-6-6 は「半教師あり学習」まで）。手法の中身を知らないと解けないので，範囲の目安から外れていないか確かめてほしい。"
+    ]
+  },
+  {
+    "id": "gk-0913",
+    "answer": [
+      "D"
+    ],
+    "confidence": "medium",
+    "reasoning": "FixMatch は弱い加工の画像の予測（確信度が高いもの）を擬似ラベルにし，強い加工の画像の予測をそれに合わせる。C は弱・強が逆。",
+    "concerns": [
+      "FixMatch の弱い加工・強い加工の役割まで問う問題で，シラバスのキーワード（gk-6-6 は「半教師あり学習」まで）より細かい。範囲の目安から外れていないか確かめてほしい。"
+    ]
+  },
+  {
+    "id": "gk-0914",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "入力層付近は線や模様などの汎用的な特徴，出力層付近はタスク固有の特徴をとらえるため，前半を固定して後半だけ学習し直せる。A は逆，C・D は「必ず」「決して」の誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0915",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "新しいことを学ぶと以前の知識を失う現象は破滅的忘却（破壊的忘却）。B・C・D は別の現象。",
+    "concerns": [
+      "シラバス 1.4版（2026-05-11）で「破壊的忘却」は「破滅的忘却」に表記が変わった（docs/research/g-kentei/syllabus.md 0章）。正解の選択肢と topic を「破滅的忘却」にそろえるほうがよい。"
+    ]
+  },
+  {
+    "id": "gk-0916",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "5枚は Few-shot，1枚は One-shot，写真なしで補足情報だけは Zero-shot。",
+    "concerns": [
+      "問題文の方法に A〜C の記号を使っているが，画面が選択肢にも A〜D の記号を付けるので「A が One-shot…」の選択肢と混同しやすい。方法の記号を ①〜③ などに変えるほうがよい。"
+    ]
+  },
+  {
+    "id": "gk-0917",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "メタ学習は「学習の仕方を学ぶ」方法で，MAML は素早く適応できる初期値を学ぶ。B は蒸留，C は自己教師あり学習，D はアンサンブル学習。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0918",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "人が付けた正解ラベルを使う分類は教師あり学習で，プレテキストタスクではない。A・B・C はデータ自体から擬似的な正解を作るプレテキストタスク。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0919",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "例を1つだけ入れるので One-shot。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0920",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "A は 1,000×8＝8,000，B は 8×1,000＝8,000 で合計 16,000 個。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0921",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "RAG・Few-shot プロンプト・Chain-of-Thought はプロンプトや入力を変えるだけで重みを変えない。LoRA・RLHF・インストラクションチューニング・ファインチューニングは重みを変える（LoRA は追加の行列を学習）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0922",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "NIC は CNN で画像の特徴をとり，RNN（LSTM）の言語モデルで説明文を作る。A は Text-to-Image の拡散モデル，C は物体検出，D はオートエンコーダ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0923",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "MoE は入力ごとに一部の専門家だけを選んで使い，計算量を抑えるのが特徴なので C が誤り。A・B・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0924",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "CLIP は画像と文の対を対照学習し，画像と文の対応を判断できる。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0925",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "CLIP の Zero-shot 分類は「a photo of a {クラス名}」のような文をベクトルにし，画像ベクトルと最も似た文のクラスを選ぶ。A は追加学習あり，C・D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0926",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "蒸留は大きなモデルの出力で小さなモデルを学習する。B はプルーニング，C は量子化の説明で入れ替わっている。D は誤り（データ拡張）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0927",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "エッジAI は端末で処理するので通信の遅れが少なく，データを外に出さずに済む。B・C・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0928",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "1億×1バイト＝1億バイト＝100MB（400MB の 1/4）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0929",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "大きなネットワークの中に同等の性能の小さなサブネットワーク（当たりくじ）があるという宝くじ仮説。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "id": "gk-0863",
+  "answer": [
+    "A"
+  ],
+  "explanation": "正解：Depthwise Separable Convolution。ふつうの畳み込みは，空間方向（縦横）とチャネル方向をいっぺんに計算します。これを2つに分けるのがこの手法です。\nDepthwise Convolution：チャネルごとに別々の 3×3 などのフィルタで，空間方向だけを畳み込む。\nPointwise Convolution：1×1 の畳み込みで，チャネル方向だけを混ぜる。\n分けることで，パラメータ数と計算量が大きく減ります。\nInception モジュール：GoogLeNet の，複数のフィルタを並列に使うブロックです。\nSqueeze-and-Excitation ブロック：SENet の，チャネルごとに重みを付ける仕組みです。\nPyramid Pooling Module：PSPNet（セグメンテーション）の，複数の解像度でプーリングする部品です。\nDepth（深さ＝チャネル）ごとに分けて（Separable）計算する，と名前から覚えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**正解：Depthwise Separable Convolution**。ふつうの畳み込みは，空間方向（縦横）とチャネル方向を**いっぺんに**計算します。これを2つに分けるのがこの手法です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/gk/gk-0863.svg",
+      "alt": "MobileNetの図"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**Depthwise Convolution**：チャネルごとに別々の 3×3 などのフィルタで，空間方向だけを畳み込む。",
+        "**Pointwise Convolution**：1×1 の畳み込みで，チャネル方向だけを混ぜる。"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "分けることで，パラメータ数と計算量が大きく減ります。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Inception モジュール：GoogLeNet の，複数のフィルタを並列に使うブロックです。",
+        "Squeeze-and-Excitation ブロック：SENet の，チャネルごとに重みを付ける仕組みです。",
+        "Pyramid Pooling Module：PSPNet（セグメンテーション）の，複数の解像度でプーリングする部品です。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Depth（深さ＝チャネル）ごとに分けて（Separable）計算する，と名前から覚えます。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ふつうの畳み込みは，空間方向（縦横）とチャネル方向をいっぺんに計算します。これを2つに分けるのがこの手法です。"
+    ],
+    [
+      "B",
+      "Depthwise Convolution：チャネルごとに別々の 3×3 などのフィルタで，空間方向だけを畳み込む。"
+    ],
+    [
+      "C",
+      "問いの条件に合わないので，正解ではありません。"
+    ],
+    [
+      "D",
+      "問いの条件に合わないので，正解ではありません。"
+    ]
+  ],
+  "syllabus": "gk-6-1"
+}

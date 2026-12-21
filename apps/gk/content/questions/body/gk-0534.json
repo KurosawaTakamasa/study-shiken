@@ -1,0 +1,16 @@
+{
+  "id": "gk-0534",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "ゲームAIの発展",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ゲームAIと，そのAIが対象としたゲームの組み合わせとして，適切でないものはどれですか。",
+  "choices": [
+    "Deep Blue ― チェス",
+    "AlphaZero ― 囲碁・将棋・チェス",
+    "AlphaStar ― StarCraft II",
+    "OpenAI Five ― StarCraft II"
+  ],
+  "answerCount": 1
+}

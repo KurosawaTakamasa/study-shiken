@@ -1,0 +1,79 @@
+{
+  "id": "gk-0862",
+  "answer": [
+    "A"
+  ],
+  "explanation": "正解：B（AlexNet, 2012）→ D（GoogLeNet, 2014）→ C（ResNet, 2015）→ A（SENet, 2017）。\nB → C → D → A：ResNet（2015）と GoogLeNet（2014）の順が逆です。ResNet は「前年優勝の GoogLeNet の22層」に対して152層まで深くしたモデルです。\nD → B → C → A：AlexNet（2012）が最初です。GoogLeNet は AlexNet より2年あとです。\nB → D → A → C：SENet（2017）は ResNet（2015）よりあとで，ILSVRC 最後の年の優勝モデルです。\n流れで覚えると忘れにくいです。AlexNet（深層学習の始まり）→ GoogLeNet・VGG（さらに深く・工夫したブロック）→ ResNet（スキップ結合で一気に152層）→ SENet（チャネルの重み付け）。EfficientNet（2019）は大会の優勝モデルではありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**正解：B（AlexNet, 2012）→ D（GoogLeNet, 2014）→ C（ResNet, 2015）→ A（SENet, 2017）。**"
+    },
+    {
+      "t": "table",
+      "head": [
+        "年",
+        "優勝モデル（ILSVRC）",
+        "ポイント"
+      ],
+      "rows": [
+        [
+          "2012",
+          "AlexNet",
+          "トロント大学（ヒントンら）。深層学習が注目される"
+        ],
+        [
+          "2014",
+          "GoogLeNet（準優勝 VGG）",
+          "Google，22層，Inception モジュール"
+        ],
+        [
+          "2015",
+          "ResNet",
+          "Microsoft，152層，スキップ結合"
+        ],
+        [
+          "2017",
+          "SENet",
+          "チャネルの重み付け（Attention）"
+        ],
+        [
+          "参考 2019",
+          "EfficientNet（大会ではない）",
+          "Google，幅・深さ・解像度を複合係数で拡大"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        "B → C → D → A：ResNet（2015）と GoogLeNet（2014）の順が逆です。ResNet は「前年優勝の GoogLeNet の22層」に対して152層まで深くしたモデルです。",
+        "D → B → C → A：AlexNet（2012）が最初です。GoogLeNet は AlexNet より2年あとです。",
+        "B → D → A → C：SENet（2017）は ResNet（2015）よりあとで，ILSVRC 最後の年の優勝モデルです。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "流れで覚えると忘れにくいです。**AlexNet**（深層学習の始まり）→ **GoogLeNet・VGG**（さらに深く・工夫したブロック）→ **ResNet**（スキップ結合で一気に152層）→ **SENet**（チャネルの重み付け）。EfficientNet（2019）は大会の優勝モデルではありません。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "問いの条件に合う説明なので，これが正解です。"
+    ],
+    [
+      "B",
+      "B → C → D → A：ResNet（2015）と GoogLeNet（2014）の順が逆です。ResNet は「前年優勝の GoogLeNet の22層」に対して152層まで深くしたモデルです。"
+    ],
+    [
+      "C",
+      "D → B → C → A：AlexNet（2012）が最初です。GoogLeNet は AlexNet より2年あとです。"
+    ],
+    [
+      "D",
+      "B → D → A → C：SENet（2017）は ResNet（2015）よりあとで，ILSVRC 最後の年の優勝モデルです。"
+    ]
+  ],
+  "syllabus": "gk-6-1"
+}

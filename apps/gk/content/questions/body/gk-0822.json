@@ -1,0 +1,16 @@
+{
+  "id": "gk-0822",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "LSTMとGRUの比較",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "LSTM と GRU を比べた説明として，適切でないものはどれですか。",
+  "choices": [
+    "GRU は，LSTM を簡単にして計算量を減らしたモデルである。",
+    "GRU では，リセットゲートと更新ゲートが LSTM の3つのゲートの役割を果たす。",
+    "GRU は LSTM よりゲートの数が多いため，計算量も LSTM より多くなる。",
+    "LSTM も GRU も，勾配消失をおさえて長い時間の関係を扱うための RNN である。"
+  ],
+  "answerCount": 1
+}

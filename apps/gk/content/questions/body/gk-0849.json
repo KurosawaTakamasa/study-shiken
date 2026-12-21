@@ -1,0 +1,16 @@
+{
+  "id": "gk-0849",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "Cutout と Random Erasing",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "データ拡張の Cutout と Random Erasing のちがいの説明として，最も適切なものはどれですか。",
+  "choices": [
+    "Cutout は決まった大きさの正方形で画像の一部を隠し，Random Erasing は大きさや縦横比もランダムに変えた長方形で隠す。",
+    "Random Erasing は決まった大きさの正方形で画像の一部を隠し，Cutout は大きさや縦横比もランダムに変えた長方形で隠す。",
+    "Cutout は2枚の画像を一定の割合で重ね合わせ，Random Erasing は画像の一部を別の画像の一部と入れかえる。",
+    "どちらも画像を水平方向や垂直方向に反転する手法で，ちがいは反転する向きを決めるかどうかだけである。"
+  ],
+  "answerCount": 1
+}

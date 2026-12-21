@@ -10,6 +10,7 @@
   確かめること（1問ずつの決まりは src/check.ts の checkQuestion）
     1. 形・事実の確認（factCheck）・使ってはいけないサービスの名前・書き方の目安
     2. ファイル名と中の ID が同じか（違うと画面が別の問題を読んでしまう）
+    3. 解説の図（figure）の画像のファイルが apps/<試験>/public/figures/<試験ID>/ にあるか（2026-12-21。src の形と alt は 1 で見る）
   そのあとで、状態ごとの数と、分野×難易度の数の表を出します（計画の配分と比べ、足りないところから作るため）。
 
   エラーが1つでもあれば、終了コード1で止まります（ワークフローで並行して作るときに「失敗」と分かるように）。
@@ -19,7 +20,7 @@
 import { getExamSpec, parseExamId } from "@study-shiken/cert-core/exam-spec";
 
 import { checkQuestion, tallyTable, type TallyItem } from "../src/check";
-import { loadBatch, loadQuestions } from "../src/content";
+import { loadBatch, loadQuestions, missingFigureFiles } from "../src/content";
 import { GK_SYLLABUS, GK_SYLLABUS_VERSION } from "../src/gk-syllabus";
 import { PYJ_SYLLABUS, PYJ_SYLLABUS_VERSION } from "../src/pyj-syllabus";
 import { SERVICES_CHECKED_ON } from "../src/services";
@@ -56,6 +57,8 @@ for (const q of targets) {
   }
   const r = checkQuestion(q.body, q.key, today);
   errors.push(...r.errors.map((e) => `${q.id}：${e}`));
+  // 解説の図（figure）の画像のファイルが apps/<試験>/public/figures/ にあるか（ない図は画面に出ないため）
+  errors.push(...missingFigureFiles(exam, (q.key as { expl?: unknown } | undefined)?.expl).map((e) => `${q.id}：${e}`));
   warnings.push(...r.warnings.map((w) => `${q.id}：${w}`));
   const bodyId = (q.body as { id?: unknown }).id;
   if (bodyId !== q.id) errors.push(`${q.id}：ファイル名と body.id（${String(bodyId)}）が違います`);

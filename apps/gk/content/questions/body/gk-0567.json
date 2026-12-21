@@ -1,0 +1,16 @@
+{
+  "id": "gk-0567",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "機械学習",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "画像や音声などのデータから一定のパターンや特徴を見つけ出し，取り出す技術を何というか。音声認識・顔認識・文字認識などがその例である。",
+  "choices": [
+    "知識表現",
+    "推論エンジン",
+    "質問応答（Question-Answering）",
+    "パターン認識"
+  ],
+  "answerCount": 1
+}

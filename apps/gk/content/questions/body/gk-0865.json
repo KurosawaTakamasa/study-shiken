@@ -1,0 +1,16 @@
+{
+  "id": "gk-0865",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "NAS と AutoML",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "これまで専門家が決めていた，ネットワークの構造（層の数やカーネルのサイズなど）を，RNN や深層強化学習などを使って自動的に探し出す手法はどれですか。",
+  "choices": [
+    "転移学習（Transfer Learning）",
+    "Neural Architecture Search（NAS）",
+    "知識の蒸留（Distillation）",
+    "データ拡張（Data Augmentation）"
+  ],
+  "answerCount": 1
+}

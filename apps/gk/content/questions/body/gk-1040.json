@@ -1,0 +1,16 @@
+{
+  "id": "gk-1040",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "y についての偏微分",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "f(x, y) = x²y + y³ を y で偏微分したものはどれですか。",
+  "choices": [
+    "x² + y²",
+    "2xy + 3y²",
+    "2xy",
+    "x² + 3y²"
+  ],
+  "answerCount": 1
+}

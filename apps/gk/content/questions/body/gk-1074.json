@@ -1,0 +1,16 @@
+{
+  "id": "gk-1074",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "組み合わせの計算",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "10人のクラスから，文化祭の実行委員を3人選ぶ（役割の区別はない）。選び方は何通りですか。",
+  "choices": [
+    "30通り",
+    "720通り",
+    "120通り",
+    "1000通り"
+  ],
+  "answerCount": 1
+}

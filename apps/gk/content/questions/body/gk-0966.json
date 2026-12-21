@@ -1,0 +1,16 @@
+{
+  "id": "gk-0966",
+  "exam": "gk",
+  "domain": 7,
+  "topic": "産学官連携",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "企業・大学（研究機関）・行政（国や自治体）の三者が協力して，AIの研究や開発を進めることを何といいますか。",
+  "choices": [
+    "オープンデータ",
+    "BPR",
+    "産学連携",
+    "産学官連携"
+  ],
+  "answerCount": 1
+}

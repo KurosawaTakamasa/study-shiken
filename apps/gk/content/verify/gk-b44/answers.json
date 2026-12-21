@@ -1,0 +1,312 @@
+[
+  {
+    "id": "gk-0489",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "第1次ブームは推論・探索，第2次は知識，第3次は機械学習・特徴表現学習。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0490",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "1997年にカスパロフに勝ったのは IBM の Deep Blue。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0491",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "第1次ブームはトイ・プロブレムしか解けず現実の問題を解けないことが分かって終わった。A は第2次，C は DL，D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0492",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "先入れ先出しはキュー。スタックは後入れ先出し。",
+    "concerns": [
+      "データ構造（キュー・スタック・木構造・リーフ）はシラバスのキーワードにない（探索木の前提知識とみなせるが範囲の外）"
+    ]
+  },
+  {
+    "id": "gk-0493",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "後入れ先出しはスタック。",
+    "concerns": [
+      "0492 と同じく，スタック・キューはシラバスのキーワードにない"
+    ]
+  },
+  {
+    "id": "gk-0494",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "3,5,7 と積み，7 を取り出す。9 を積み，9 → 5 の順に取り出す。よって 7,9,5。",
+    "concerns": [
+      "スタックはシラバスのキーワードにない"
+    ]
+  },
+  {
+    "id": "gk-0495",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "子をもたないノードはリーフ（葉）。ルートは根，ブランチは枝。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0496",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "探索木は木構造でルールに基づいてデータを探す。B はスタック，C はエキスパートシステム，D は意味ネットワーク。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0497",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "幅優先は段ごと：A / B,C / D,E,F,G / H。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0498",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "深さ優先：S→A→D→I→E→B→F→C→G→H。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0499",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "幅優先：A,B,C,D,E,P で6番目。深さ優先：A,B,D,F,G,E,H,C,P で9番目。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0500",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "幅優先探索は近い順に調べるので最初に見つかった経路が最短。メモリに余裕があるので幅優先の欠点（メモリ）も問題ない。D は理由が逆。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0501",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "スタートをルート，分かれ道・行き止まりをノード，道をブランチとする。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0502",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "S→A,B／A→C,D／B→E／D→G。子をもたないのは C・E・G。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0503",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "1回に1枚，小さい円盤の上に大きい円盤を置けない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0504",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "最小手数 2^n−1 = 2^4−1 = 15。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0505",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "2^n−1=63 より n=6。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0506",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "探索で解くには問題をコンピュータが処理できる形式（木構造など）で表現できることが重要。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0507",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "小を B，大を C，小を C の3手。A は C に行かない，B・C はルール違反または誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0508",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "初期状態から目標状態までの行動計画を作るのはプランニング。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0509",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "棚に移す前提条件は本Aが机の上にあること。A は結果。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0510",
+    "answer": [
+      "A"
+    ],
+    "confidence": "medium",
+    "reasoning": "積み木の世界はコンピュータ内の仮想の単純化された世界（SHRDLU）。B〜D は別物。",
+    "concerns": [
+      "SHRDLU の積み木の世界の形は直方体・角錐（ピラミッド）・箱で，「円錐」は事実と合わない可能性がある（Winograd 1971）",
+      "公式テキストの言い回し・例をそのまま写したように見える：「コンピュータの中にある仮想的な世界」の言い回しが公式テキストと同じに見える"
+    ]
+  },
+  {
+    "id": "gk-0511",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "一般常識をデータベース化し人間と同様の推論をめざすのは Cyc プロジェクト。",
+    "concerns": [
+      "公式テキストの言い回し・例をそのまま写したように見える：問題文「一般常識もデータベース化して，人間と同様の推論システムを構築することを目的とする」が公式テキストの Cyc の説明とほぼ同じ"
+    ]
+  },
+  {
+    "id": "gk-0512",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "机の上の A・C を棚へ移せば目標状態。B は B が机にないので前提条件を満たさない，C・D は目標に達しない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0513",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "SHRDLU は積み木の世界の中でしか対話できず，現実の複雑な環境では使えない。A・B・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0514",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "オセロ約10^60，チェス約10^120，将棋約10^220，囲碁約10^360。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0515",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "約10^220は将棋。",
+    "concerns": [
+      "数値の暗記問題（シラバスのキーワードにない数値が決め手）"
+    ]
+  },
+  {
+    "id": "gk-0516",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "盤面に良し悪しの値を付ける概念はコスト（スコア）。プレイアウトはモンテカルロ法の用語。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0517",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "人が経験的に知っている知識はヒューリスティックな知識。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0518",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "30^4 = 810,000。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0519",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "30^5 / 30^3 = 30^2 = 900倍。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0520",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "全てのパターンを調べるのはブルートフォース。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0521",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "枝刈りは速いが切り捨てた中に最善手がありうる。B はブルートフォースの説明が逆，C の「必ず同じ」は誤り，D はブルートフォースの説明ではない。",
+    "concerns": []
+  }
+]

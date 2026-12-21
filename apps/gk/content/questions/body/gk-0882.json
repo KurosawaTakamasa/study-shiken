@@ -1,0 +1,16 @@
+{
+  "id": "gk-0882",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "BERT の事前学習",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "BERT の事前学習で使われる方法の組み合わせはどれですか。",
+  "choices": [
+    "左から右への次の単語の予測だけ",
+    "生成器と識別器を競わせる学習",
+    "MLM（マスク言語モデル）と NSP（次文予測）",
+    "人の評価による報酬モデルと強化学習"
+  ],
+  "answerCount": 1
+}

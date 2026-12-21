@@ -1,0 +1,16 @@
+{
+  "id": "gk-0706",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "誤差関数",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Triplet Network の誤差関数として L＝max(0, d(A,P)－d(A,N)＋α) を使う。A はアンカー（基準データ），P はポジティブ（類似データ），N はネガティブ（異なるデータ），d は距離，α はマージン（余裕）である。d(A,P)＝0.8，d(A,N)＝1.0，α＝0.5 のとき，L はいくつですか。",
+  "choices": [
+    "0",
+    "0.3",
+    "1.3",
+    "2.3"
+  ],
+  "answerCount": 1
+}

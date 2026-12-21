@@ -1,0 +1,16 @@
+{
+  "id": "gk-0585",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "生成AIの新しい論点",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "LLM に次のプロンプトを入力したところ，「peach」と答えた。このとき，モデルの重み（パラメータ）は変更していない。\nりんご → apple\nみかん → orange\nぶどう → grape\nもも →\nこのような使い方の説明として，最も適切なものはどれですか。",
+  "choices": [
+    "例を見せない Zero-shot による In-Context Learning",
+    "例を数個見せる Few-shot による In-Context Learning",
+    "少量のデータで重みを更新するファインチューニング",
+    "人の評価をもとに強化学習する RLHF"
+  ],
+  "answerCount": 1
+}

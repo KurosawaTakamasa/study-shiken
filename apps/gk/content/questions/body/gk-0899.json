@@ -1,0 +1,16 @@
+{
+  "id": "gk-0899",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "WaveNet",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "DeepMind が2016年に発表した，音声の波形を直接作り出すモデルはどれですか。",
+  "choices": [
+    "WaveNet",
+    "YOLO",
+    "ResNet",
+    "CLIP"
+  ],
+  "answerCount": 1
+}

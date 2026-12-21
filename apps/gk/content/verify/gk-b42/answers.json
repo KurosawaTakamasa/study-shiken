@@ -1,0 +1,307 @@
+[
+  {
+    "id": "gk-0424",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "A「模倣，支援，超越するための構成的なシステム」は山口高平，B「究極には人間と区別がつかない」は松原仁。ほかは浅田稔（定義できない）・松尾豊（人工的に作られた人間のような知能）と合わない。",
+    "concerns": [
+      "公式テキストの言い回し・例をそのまま写したように見える：研究者ごとの定義の一覧（公式テキストの表）の文言をそのまま使い，その表を暗記していないと解けない。シラバスのキーワードは「人工知能」だけで研究者名は含まれない"
+    ]
+  },
+  {
+    "id": "gk-0425",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "「知能の定義が明確でないので定義できない」は浅田稔。山口高平・松原仁・松尾豊は別の定義。",
+    "concerns": [
+      "公式テキストの言い回し・例をそのまま写したように見える：0424 と同じく公式テキストの研究者別の定義の表に依存している"
+    ]
+  },
+  {
+    "id": "gk-0426",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "人間と区別がつかない＝会話で人と区別できるかを試すチューリングテストの考え方。フレーム問題・SGP・知識獲得のボトルネックは定義の基準ではない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0427",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "「ないしはそれを作る技術」とあるので技術も含む。B は松原仁，C は浅田稔，D は山口高平の定義の特徴。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0428",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "データから入力と出力の関係を学ぶのはレベル3の機械学習を取り入れた人工知能。ルールベースの制御・古典的AIは学習しない。DL は特徴量まで学ぶ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0429",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "特徴量まで自分で学ぶのはディープラーニングを取り入れた人工知能（レベル4）。機械学習は特徴量を人が与える。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0430",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "エージェントは環境を観測・分析して行動を選ぶシステム。A・B・D は別の意味。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0431",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "1秒ごとに届くデータをその場で分析するので速度（Velocity）。量・多様性・正確性は合図がない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0432",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "二重登録や -3歳などのデータの誤りはデータの正確性（Veracity）の欠如。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0433",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "距離の差 2km×4,100=8,200円，築年数の差 5年×980=4,900円，計13,100円安い。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0434",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "DL は特徴量もデータから見つける。A はエキスパートシステム，B は（古典的）機械学習，D はルールベースの制御。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0435",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "単純な閾値の条件だけならルールベースの制御で十分。B・C・D は誤った一般化。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0436",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "しくみが分かると「考えていない」と知能と認めないのが AI 効果。B は導入効果，C はシンギュラリティの予想，D はイライザ効果。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0437",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "迷惑メール判定はソフトウェアだけで体を持たない。A〜C はロボット（体を持つ）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0438",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "鉄腕アトムは汎用型，将棋AIは特化型。ドラえもんは汎用型の例なので A・B は誤り。翻訳AIは特化型なので C は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0439",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "決まった仕事だけをこなすのは特化型AI。汎用型・強いAIは逆。ルールベースの制御は学習の有無の分類。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0440",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "しくみが分かると「ただの自動化」と思われるのが AI 効果。C はシンギュラリティ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0441",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "D は AI 効果の意味の取り違えで，「必ず効率が上がる」も誤り。A〜C は AI 効果の正しい説明。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0442",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ダートマス会議は1956年。1946 は ENIAC，1950 はチューリングの論文，1969 はフレーム問題・『パーセプトロン』。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0443",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "提案書で Artificial Intelligence の語を使ったのはジョン・マッカーシー。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0444",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "期待がしぼんで予算が減った時期は冬の時代。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0445",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "第3次ブームは機械学習・DL でデータから特徴やルールを学ぶ点が違う。B は第2次，C は第1次，D は ELIZA（1960年代）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0446",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "2016年にイ・セドルに勝ったのは DeepMind の AlphaGo。Deep Blue はチェス，Ponanza は将棋，ELIZA は会話。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0447",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "マッカーシーが開発したのは LISP。",
+    "concerns": [
+      "LISP はシラバスのキーワードにない（範囲の外の知識が答えの決め手）"
+    ]
+  },
+  {
+    "id": "gk-0448",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "1958年のローゼンブラットはパーセプトロン。ネオコグニトロンは福島邦彦，Transformer は2017年。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0449",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "1,500×20=30,000通り。足し算の 1,520 は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0450",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "1969年の『パーセプトロン』でミンスキーとパパートが単純パーセプトロンの限界（XOR）を示した。",
+    "concerns": [
+      "選択肢 B だけに「（とシーモア・パパート）」の補足があり，正解が目立つ"
+    ]
+  },
+  {
+    "id": "gk-0451",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "トイ・プロブレムは現実を単純化し，ルールとゴールが明確な問題。D はシンボルグラウンディング問題。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0452",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ハノイの塔はルールとゴールが明確なトイ・プロブレム。自動運転・診断・景気予測は現実の複雑な問題。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0453",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "フレーム問題は1969年にマッカーシーとヘイズが示した。サール・ハルナッドは中国語の部屋・SGP。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0454",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "1号は行動の副次的な結果（爆弾も動く）を考えなかった。B は2号，C は3号の失敗。D は話にない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0455",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "トイ・プロブレムは完全に解決されておらず，「どんな問題も解ける」は誤り。A〜C は一般的な説明。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0456",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "デネットの話で，1号は爆弾ごと運び出し，2号は副次的な結果を考え続け（無関係なことまで），3号は無関係なことの洗い出しが終わらなかった。",
+    "concerns": []
+  }
+]

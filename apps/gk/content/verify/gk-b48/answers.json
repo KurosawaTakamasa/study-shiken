@@ -1,0 +1,275 @@
+[
+  {
+    "id": "gk-0615",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "特徴量もランダムに選ぶのは木どうしの相関を下げて多様性を高めるため。A は逆。C は標準化の話。D はブースティング（AdaBoost）の考え方。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0616",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ブースティングは前のモデルの誤りを受けて直列に学習するので並列化しにくく，C が誤り。A・B・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0617",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "境界に最も近いデータがサポートベクトル，境界とそれとの距離がマージン。A は遠い，C は平均，D は用語の取り違え。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0618",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "|3×4 + 4×2 − 10| / √(9+16) = 10/5 = 2。B は分子だけ，D は 2/5 の取り違え。",
+    "concerns": [
+      "点と直線の距離の公式を「ヘッセの公式」と呼び，SVM のマージン計算と結びつける書き方は，市販の公式テキストの説明をなぞったように見える（解くには公式が問題文にあるので支障はない）"
+    ]
+  },
+  {
+    "id": "gk-0619",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ハードマージンは誤分類を許さず，ソフトマージンはスラック変数で誤分類をある程度許す。A は逆。B・D は無関係な区別。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0620",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "SVM は one-vs-rest などで多クラス分類にも，SVR で回帰にも使えるので C が誤り。A・B・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0621",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "同心円状のデータは直線で分けられないので，カーネル関数で高次元に写して超平面で分ける。A・C は直線のままで分けられない。D は情報を捨てて分けられない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0622",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "カーネルトリックは高次元への写像を明示的に計算せず，内積をカーネル関数で求めて計算量を抑える工夫。B は次元削減，C はブースティング，D はバギング。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0623",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "K=3：A, B, A で A が2票 → A。K=5：A, B, A, B, B で B が3票 → B。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0624",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "K を大きくしすぎると遠いデータまで入り精度が下がるので「必ず高くなる」が誤り。A・C・D は正しい（D は2クラスなら奇数で同数を避けられる）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0625",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "年収は円単位で数百万の差になり，距離がほぼ年収で決まる。正規化・標準化でスケールをそろえる。A は逆，B は次元の呪いの誤用，C はスケールが距離に効くので誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0626",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "k近傍法は予測のたびに全既知データとの距離を計算するので，データ量に比例して計算量が増える。B が誤り。A・C・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0627",
+    "answer": [
+      "C"
+    ],
+    "confidence": "medium",
+    "reasoning": "高次元では距離の差が相対的に小さくなり（距離の集中），近い・遠いの区別がつきにくくなる。A・B・D は誤り。",
+    "concerns": [
+      "「球面集中現象」という名前は一般的な呼び方（距離の集中・次元の呪い）ではなく，シラバスのキーワードにもない。市販の公式テキスト独自の用語・説明を写したように見える",
+      "k近傍法自体もシラバスのキーワードにはない（gk-3-1 の「代表的なモデル」としては扱える）"
+    ]
+  },
+  {
+    "id": "gk-0628",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "AR モデルは自分自身の過去の値で現在を表す。B は VAR，C は ARIMA，D は ARMA。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0629",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ARMA は AR と MA を組み合わせたもの。B は VAR，C は ARIMA，D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0630",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "平均が一定でない（非定常）系列を差分してから ARMA を当てはめるのは ARIMA。",
+    "concerns": [
+      "ARIMA・ARMA はシラバスのキーワードにない（gk-3-1 は AR・VAR のみ）。範囲外の知識がないと解けない"
+    ]
+  },
+  {
+    "id": "gk-0631",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "VAR はベクトル自己回帰（Vector AutoRegression）で，分散（Variance）ではない。A が誤り。B・C・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0632",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "104−100=4，110−104=6，118−110=8，128−118=10。A は2階差分，B・C は取り違え。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0633",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "x：(1+3+5)/3=3，y：(2+4+9)/3=5 → (3, 5)。A は合計，B・D は計算違い。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0634",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ウォード法は併合したときのクラスタ内の分散の増加が最小の組からまとめる階層的手法。B は群平均法，C は k-means，D は主成分分析。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0635",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "群平均法は2つのクラスタのデータどうしの距離の平均：(4+6)/2=5。A は最短距離法，D は最長距離法，B は合計。",
+    "concerns": [
+      "群平均法はシラバスのキーワードにない（gk-3-2 はウォード法のみ）。範囲外の知識がないと解けない"
+    ]
+  },
+  {
+    "id": "gk-0636",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "k-means は非階層的な手法で，デンドログラムでは表さない。C が誤り。A・B・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0637",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "デンドログラムで表せるのは階層クラスタリングのウォード法と群平均法。k-means・t-SNE・PCA は階層的でない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0638",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "PCA は相関のある多数の特徴量を少数の主成分にまとめる次元削減。A はトピックモデル，B は教師ありの分類，C は k-means。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0639",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "第1主成分は分散最大の方向，第2主成分はそれと直交する方向の中で分散最大。A は平行が誤り，B は教師あり，D は第1が最小で誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0640",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "t-SNE は t 分布を使い，高次元の近さの関係を保って2〜3次元に落とす可視化向けの手法。A は特異値分解，B は PCA，D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0641",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "A(m×n) ≒ U × Σ(r×r) × Vᵀ(r×n) なので U は m×r。積の行数が m，Σ と掛けるには列数 r。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0642",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "距離の表だけから距離関係を保って低次元に配置するのは MDS。PCA は元の特徴量が要る。k-means・協調フィルタリングは配置の手法ではない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0643",
+    "answer": [
+      "B"
+    ],
+    "confidence": "medium",
+    "reasoning": "LSA は特異値分解，PLSA は確率モデルにした LSA，LDA はディリクレ分布を事前分布に使う。",
+    "concerns": [
+      "LSA・PLSA はシラバスのキーワードにない（gk-3-2 は LDA・特異値分解・トピックモデルのみ）。LSA と特異値分解の関係を知らないと A と B を区別できない",
+      "D の「LDA：確率の考え方を導入」も内容としては正しい（LDA も確率モデル）。D は PLSA の部分で誤りになるので答えは一つに決まるが，組み合わせの各項が排他的になっていない"
+    ]
+  }
+]

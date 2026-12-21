@@ -1,0 +1,49 @@
+{
+  "id": "gk-0877",
+  "answer": [
+    "C"
+  ],
+  "explanation": "正解：DeepLab v3+ ＝ ASPP。ASPP（Atrous Spatial Pyramid Pooling）は，複数のスケールでプーリングする SPP を拡張したもので，間隔（dilation）のちがう Atrous convolution を並列に使い，狭い範囲から広い範囲までの特徴を集めます。DeepLab は Atrous convolution を取り入れたモデルで，v3+ ではこの ASPP を使っています。\nスキップ接続の U 字構造は U-Net の特徴です。\nPyramid Pooling Module は PSPNet の特徴です。特徴マップを 1×1〜6×6 などいくつかの大きさでプーリングします。\nFaster R-CNN にマスクの予測を加えたのは Mask R-CNN です。\n名前の Pyramid（ピラミッド）は「いろいろな大きさ」の意味。PSP は「プーリングの大きさ」，ASPP は「穴（間隔）の大きさ」を変えると区別します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**正解：DeepLab v3+ ＝ ASPP。**ASPP（Atrous Spatial Pyramid Pooling）は，複数のスケールでプーリングする SPP を拡張したもので，間隔（dilation）のちがう Atrous convolution を並列に使い，狭い範囲から広い範囲までの特徴を集めます。DeepLab は Atrous convolution を取り入れたモデルで，v3+ ではこの ASPP を使っています。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/gk/gk-0877.svg",
+      "alt": "PSPNet と DeepLab（ASPP）の図"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "スキップ接続の U 字構造は **U-Net** の特徴です。",
+        "Pyramid Pooling Module は **PSPNet** の特徴です。特徴マップを 1×1〜6×6 などいくつかの大きさでプーリングします。",
+        "Faster R-CNN にマスクの予測を加えたのは **Mask R-CNN** です。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "名前の Pyramid（ピラミッド）は「いろいろな大きさ」の意味。PSP は「プーリングの大きさ」，ASPP は「穴（間隔）の大きさ」を変えると区別します。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "スキップ接続の U 字構造は U-Net の特徴です。"
+    ],
+    [
+      "B",
+      "Pyramid Pooling Module は PSPNet の特徴です。特徴マップを 1×1〜6×6 などいくつかの大きさでプーリングします。"
+    ],
+    [
+      "C",
+      "ASPP（Atrous Spatial Pyramid Pooling）は，複数のスケールでプーリングする SPP を拡張したもので，間隔（dilation）のちがう Atrous convolution を並列に使い，狭い範囲から広い範囲までの特徴を集めます。DeepLab は Atrous convolution を取り入れたモデルで，v3+ ではこの ASPP を使っています。"
+    ],
+    [
+      "D",
+      "Faster R-CNN にマスクの予測を加えたのは Mask R-CNN です。"
+    ]
+  ],
+  "syllabus": "gk-6-1"
+}

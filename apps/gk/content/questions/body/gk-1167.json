@@ -1,0 +1,16 @@
+{
+  "id": "gk-1167",
+  "exam": "gk",
+  "domain": 9,
+  "topic": "契約ガイドライン",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "「AI・データの利用に関する契約ガイドライン」を作ったのはどこですか。",
+  "choices": [
+    "欧州委員会",
+    "文化庁",
+    "経済産業省",
+    "特許庁"
+  ],
+  "answerCount": 1
+}

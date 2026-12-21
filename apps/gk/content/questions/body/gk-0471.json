@@ -1,0 +1,16 @@
+{
+  "id": "gk-0471",
+  "exam": "gk",
+  "domain": 1,
+  "topic": "中国語の部屋",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "「強いAI」と「弱いAI」を提唱した人物はだれですか。",
+  "choices": [
+    "アラン・チューリング",
+    "ジョン・サール",
+    "レイ・カーツワイル",
+    "スティーブン・ハルナッド"
+  ],
+  "answerCount": 1
+}

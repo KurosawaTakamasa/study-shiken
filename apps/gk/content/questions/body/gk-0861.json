@@ -1,0 +1,16 @@
+{
+  "id": "gk-0861",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "SENet",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "2017年の ILSVRC で優勝した SENet（Squeeze-and-Excitation Networks）の特徴として，最も適切なものはどれですか。",
+  "choices": [
+    "物体の候補領域を，セレクティブサーチの代わりに CNN の Region Proposal Network で出すようにした。",
+    "畳み込み層が出力した特徴マップについて，チャネルごとの重要度を計算し，その重みを掛けて強調する仕組みを導入した。",
+    "ネットワークの幅・深さ・入力画像の解像度を，1つの複合係数でバランスよく大きくするようにした。",
+    "畳み込みを，チャネルごとに行う空間方向の畳み込みと，1×1 のチャネル方向の畳み込みに分けた。"
+  ],
+  "answerCount": 1
+}

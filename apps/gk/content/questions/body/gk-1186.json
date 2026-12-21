@@ -1,0 +1,16 @@
+{
+  "id": "gk-1186",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "AI事業者ガイドラインの3主体",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "AI事業者ガイドラインが対象とする3つの主体に，含まれないものはどれですか。",
+  "choices": [
+    "AI開発者",
+    "AI利用者",
+    "AI提供者",
+    "AI監査者"
+  ],
+  "answerCount": 1
+}

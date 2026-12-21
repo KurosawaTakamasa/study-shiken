@@ -1,0 +1,79 @@
+{
+  "id": "gk-0534",
+  "answer": [
+    "D"
+  ],
+  "explanation": "適切でないのは「OpenAI Five ― StarCraft II」です。OpenAI Five は，OpenAI が開発した，5人対5人で戦うゲーム Dota 2 のAIです。StarCraft II を対象にしたのは，DeepMind の AlphaStar（2019年）です。どちらも，相手の様子が一部しか見えず，リアルタイムで操作が必要なゲームです。\n「Deep Blue ― チェス」は正しい組み合わせです（1997年）。\n「AlphaZero ― 囲碁・将棋・チェス」は正しい組み合わせです。同じしくみで3つのゲームを学びました。\n「AlphaStar ― StarCraft II」は正しいです。\n「Star がつく AlphaStar ＝ StarCraft」「Five（5）がつく OpenAI Five ＝ 5人対5人の Dota 2」と，名前の中にヒントがあります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**適切でないのは「OpenAI Five ― StarCraft II」です。**OpenAI Five は，OpenAI が開発した，5人対5人で戦うゲーム Dota 2 のAIです。StarCraft II を対象にしたのは，DeepMind の AlphaStar（2019年）です。どちらも，相手の様子が一部しか見えず，リアルタイムで操作が必要なゲームです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "AI",
+        "開発",
+        "年",
+        "対象のゲーム"
+      ],
+      "rows": [
+        [
+          "Deep Blue",
+          "IBM",
+          "1997",
+          "チェス"
+        ],
+        [
+          "AlphaZero",
+          "DeepMind",
+          "2017",
+          "囲碁・将棋・チェス"
+        ],
+        [
+          "AlphaStar",
+          "DeepMind",
+          "2019",
+          "StarCraft II（リアルタイム戦略ゲーム）"
+        ],
+        [
+          "OpenAI Five",
+          "OpenAI",
+          "2018〜2019",
+          "Dota 2（5人対5人のゲーム）"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        "「Deep Blue ― チェス」は正しい組み合わせです（1997年）。",
+        "「AlphaZero ― 囲碁・将棋・チェス」は正しい組み合わせです。同じしくみで3つのゲームを学びました。",
+        "「AlphaStar ― StarCraft II」は正しいです。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「Star がつく AlphaStar ＝ StarCraft」「Five（5）がつく OpenAI Five ＝ 5人対5人の Dota 2」と，名前の中にヒントがあります。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "「Deep Blue ― チェス」は正しい組み合わせです（1997年）。"
+    ],
+    [
+      "B",
+      "「AlphaZero ― 囲碁・将棋・チェス」は正しい組み合わせです。同じしくみで3つのゲームを学びました。"
+    ],
+    [
+      "C",
+      "「AlphaStar ― StarCraft II」は正しいです。"
+    ],
+    [
+      "D",
+      "適切でないのは「OpenAI Five ― StarCraft II」です。OpenAI Five は，OpenAI が開発した，5人対5人で戦うゲーム Dota 2 のAIです。"
+    ]
+  ],
+  "syllabus": "gk-2-1"
+}

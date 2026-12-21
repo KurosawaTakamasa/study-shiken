@@ -1,0 +1,16 @@
+{
+  "id": "gk-1025",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "標準化（z値）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "テストの点数の平均が 50点，標準偏差が 10点のとき，70点の人を標準化した値（z値）はいくつですか。",
+  "choices": [
+    "0.5",
+    "1",
+    "20",
+    "2"
+  ],
+  "answerCount": 1
+}

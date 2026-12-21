@@ -1,0 +1,16 @@
+{
+  "id": "gk-1190",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "AI安全サミット",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "2023年11月にイギリスのブレッチリー・パークで開かれ，「ブレッチリー宣言」が出された国際会議はどれですか。",
+  "choices": [
+    "AI安全サミット",
+    "G20大阪サミット",
+    "G7広島サミット",
+    "ACM FAccT"
+  ],
+  "answerCount": 1
+}

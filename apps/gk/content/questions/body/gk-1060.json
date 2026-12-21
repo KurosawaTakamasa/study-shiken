@@ -1,0 +1,16 @@
+{
+  "id": "gk-1060",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "順列",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "5人の中から，委員長と副委員長を1人ずつ選ぶ選び方は何通りですか。",
+  "choices": [
+    "120通り",
+    "20通り",
+    "25通り",
+    "10通り"
+  ],
+  "answerCount": 1
+}

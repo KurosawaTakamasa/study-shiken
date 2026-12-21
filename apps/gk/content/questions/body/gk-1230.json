@@ -1,0 +1,16 @@
+{
+  "id": "gk-1230",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "説明可能なAI（XAI）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AIが，なぜその答えを出したのかを人が理解できるようにする技術や研究を何といいますか。",
+  "choices": [
+    "連合学習",
+    "GAN（敵対的生成ネットワーク）",
+    "データ拡張",
+    "XAI（説明可能なAI）"
+  ],
+  "answerCount": 1
+}

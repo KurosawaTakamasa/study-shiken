@@ -1,0 +1,16 @@
+{
+  "id": "gk-0838",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "Query・Key・Value の計算",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Attention の計算で，ある単語の Query と，3つの単語の Key との類似度（内積）が，順に 2，0，0 であった。この類似度に softmax 関数をかけて重みにし，3つの単語の Value（ここでは1つの数で表す）10，4，1 の重み付き和を出力とする。出力の値に最も近いものはどれか。なお e の2乗 ≈ 7.4，e の0乗 = 1 とし，√d で割る処理は省略する。",
+  "choices": [
+    "約 5.0",
+    "約 8.4",
+    "約 10.0",
+    "約 79.0"
+  ],
+  "answerCount": 1
+}

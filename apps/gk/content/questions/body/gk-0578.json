@@ -1,0 +1,16 @@
+{
+  "id": "gk-0578",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "深層学習",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のできごとを古い順に並べたものとして，正しいものはどれですか。\na 単純パーセプトロンが提案される\nb ILSVRC で AlexNet が大差で優勝する\nc 画像認識の誤り率で，ディープラーニングが人間を下回る\nd Transformer が発表される",
+  "choices": [
+    "a → c → b → d",
+    "b → a → d → c",
+    "a → b → c → d",
+    "a → b → d → c"
+  ],
+  "answerCount": 1
+}

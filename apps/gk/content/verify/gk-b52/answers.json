@@ -1,0 +1,285 @@
+[
+  {
+    "id": "gk-0734",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "1000÷100=10 回。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0735",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "1エポックは 2400÷80=30 イテレーション。600÷30=20 エポック。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0736",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "1エポックは 300÷100=3 回更新。7回=2エポック(6回)+1回なので，3エポック目の1つ目のミニバッチまで。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0737",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "w1 で偏微分すると w1² は 2w1，3w2 と 5 は定数なので 0。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0738",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "2.0−0.1×4=1.6。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0739",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "学習率が大きすぎると最小点を飛びこえて振動・発散する。B は小さすぎるとき。C・D は誤り。",
+    "concerns": [
+      "正解の選択肢だけが目立って長く（ほかは短い一文），長さで答えが分かってしまう。"
+    ]
+  },
+  {
+    "id": "gk-0740",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "学習率は人が決めるハイパーパラメータで，重みのように学習で求まる値ではない。B〜D は正しい（D は学習率の減衰）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0741",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ミニバッチ勾配降下法は複数件をランダムに選んで更新する，最急降下法と SGD の中間。A は最急降下法，B は SGD，C は誤差逆伝播法。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0742",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "1件ずつそのたびに更新するのは SGD で，学習方式はオンライン学習。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0743",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "限られた範囲でだけ最小の解は局所最適解。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0744",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "はじめは学習率を大きめにして局所解を抜け，のちに小さくする。A は局所解にとどまりやすい，B は飛び越えが起こる，D は学習しない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0745",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ある方向では極小，別の方向では極大で勾配0になる点は鞍点。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0746",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "勾配0の停留点には局所解・極大点・鞍点も含まれ，必ず大域最適解とは限らないので A が誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0747",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "v=0.9×(−0.2)−0.1×1.0=−0.28，w=1.0−0.28=0.72。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0748",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "先に進んだ位置で勾配を求めるモーメンタムの改良は NAG（ネステロフの加速勾配法）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0749",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "AdaGrad は過去の勾配の2乗和を蓄積して学習率を小さくしていき，小さくなりすぎて更新が止まるのが弱点。A はモーメンタム，C は AdaBound，D は RMSprop 寄りの説明で弱点が誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0750",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "過去の勾配を指数移動平均で弱め，学習率が小さくなりすぎるのを防いだ AdaGrad の改良は RMSprop。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0751",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "順序が逆で，Adam のほうが後に出た手法。AdaGrad が Adam の改良というのは誤り。A〜C は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0752",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "モーメンタムと RMSprop を組み合わせたのは Adam。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0753",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "3×4×3=36 回。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0754",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "範囲から分布に従ってランダムに指定回数だけ値を選ぶのはランダムサーチ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0755",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "過去の結果をもとに有望な範囲を重点的に試しつつ，未探索の範囲も試す（活用と探索）のはベイズ最適化。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0756",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "全組み合わせを調べるのはグリッドサーチで，ランダムサーチは全部は調べず最適解も保証されない。A が誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0757",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "標準化は平均0・分散1に変換する。A は正規化（Min-Max）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0758",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "(65−40)/(90−40)=0.5。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0759",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "白色化は無相関化を含むため計算コストが大きく，標準化のほうがよく使われる。A が誤り。B〜D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0760",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "少ないクラスを水増しするのはオーバーサンプリングで，代表は SMOTE。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0761",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ReLU には He，シグモイドや tanh には Xavier の初期値。A は逆，B はすべて0で対称性が崩れない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0762",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "√(2/50)=√0.04=0.2。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0763",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "すべて同じ値だと各ユニットが同じ出力・同じ勾配で同じように更新され（対称性が崩れず），多数のユニットを並べる意味がなくなる。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0764",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "バッチ正規化は各層への入力をミニバッチごとに平均0・分散1にそろえる（その後スケール・シフトも学習する）。",
+    "concerns": [
+      "正解の選択肢だけが目立って長く（ほかは短い一文），長さで答えが分かってしまう。"
+    ]
+  }
+]

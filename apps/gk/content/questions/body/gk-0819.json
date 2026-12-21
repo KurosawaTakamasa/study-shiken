@@ -1,0 +1,16 @@
+{
+  "id": "gk-0819",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "LSTMの仕組み",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "LSTM の説明として，正しいものはどれですか。",
+  "choices": [
+    "リセットゲートと更新ゲートの2つだけを持つ。",
+    "Attention だけで作られ，RNN を使わない。",
+    "入力ゲート・出力ゲート・忘却ゲートとセルで，長い時間の関係を覚えられる。",
+    "画像の分類のために作られた。"
+  ],
+  "answerCount": 1
+}

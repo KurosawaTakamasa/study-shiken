@@ -1,0 +1,16 @@
+{
+  "id": "gk-0999",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "外れ値と代表値",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "とても大きな値（外れ値）が1つ入っても，影響を受けにくい代表値はどれですか。",
+  "choices": [
+    "分散",
+    "中央値",
+    "平均値",
+    "標準偏差"
+  ],
+  "answerCount": 1
+}

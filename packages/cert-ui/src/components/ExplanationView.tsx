@@ -20,6 +20,8 @@
     流れの図（flow）と入れ子の図（nest）は、SVG ではなく、四角い枠（div）と矢印の文字（→・↓）で描きます。
     文字が長くても枠の中で折り返すので、スマホの幅でもはみ出しません。
     読み上げソフトでは、枠の中の文字がそのまま順に読まれます（矢印は aria-hidden で読ませない）。
+    2026-12-21 から、画像の図（figure。public/figures/ の SVG・PNG）も <img> で出せます（FigureView の説明）。
+    SVG を HTML として流し込まないので、SVG の中にプログラムがあっても動きません。
 
   ■ スマホでの表（2026-11-29）
     解説の表は、ほとんどが「選択肢｜判定｜理由」の3列です。375px の幅で3列に並べると、1列が狭くなり、
@@ -49,8 +51,16 @@
     リンクの文字も React に書き出してもらうので、HTML の文字列を流し込むことはありません。
 */
 
-import { splitInline, type CertExplBlock, type SeqExplBlock, type TermsExplBlock } from "@study-shiken/cert-core/explanation";
+import {
+  isFigureSrc,
+  splitInline,
+  type CertExplBlock,
+  type FigureExplBlock,
+  type SeqExplBlock,
+  type TermsExplBlock,
+} from "@study-shiken/cert-core/explanation";
 import type { PastSource, QuestionBlock } from "@study-shiken/cert-core/types";
+import { withBasePath } from "@study-shiken/ui/base-path";
 import { analyzeTable, bodyCellClass, headCellClass } from "@study-shiken/ui/table-layout";
 
 import { planExplLinks, type ExplLinkPlan, type LinkedPiece } from "../lib/glossary-link";
@@ -338,6 +348,56 @@ function SeqDiagram({ block }: { block: SeqExplBlock }) {
 }
 
 /**
+ * 画像の図（figure。2026-12-21。docs/spec/24-duet-import.md 3）。public/figures/<試験ID>/ の SVG・PNG を <img> で出す。
+ *
+ * ■ なぜ <img> なのか
+ *   SVG の文字を HTML として流し込む（dangerouslySetInnerHTML）と、SVG の中に <script> などがあったときに動いてしまう。
+ *   <img> で読んだ SVG は、ブラウザが「ただの絵」として扱い、中のプログラムを動かさないので安全です。
+ *   Next.js の next/image を使わないのは、この部品を Next.js のないところ（記事のページの写しなど）でも使えるようにしておくためと、
+ *   SVG は縮めても荒れないので、next/image の画像の最適化が要らないためです。
+ *
+ * ■ 住所の頭（basePath）
+ *   ふつうの <img> の src には、Next.js が住所の頭（例 "/gkentei"）を自動で付けない（next/image・next/link だけが付ける）。
+ *   サイトは study-shiken.com/gkentei/ の下にあり、画像も /gkentei/figures/… に置かれるので、withBasePath で頭を付ける
+ *   （packages/ui/src/base-path.ts。docs/spec/23-path-migration.md）。
+ *
+ * ■ 見た目
+ *   max-w-full（max-width:100%）と h-auto で、スマホの幅でも、縦横の比を保ったまま縮めて、はみ出さないようにする。
+ *   loading="lazy" … 画面に近づいてから読み込む（解説の下のほうの図のために、ページを開くのを遅くしない）。
+ *
+ * @param props.block 画像の図
+ */
+function FigureView({ block }: { block: FigureExplBlock }) {
+  /*
+    形式チェック（content:check）で src の形は確かめてあるが、念のため、決まりの形でない src は読み込まない。
+    万一ほかのサイトの画像の URL などが入っていても、利用者のブラウザから外へ読みに行かせないためです。
+    その場合は、代わりの文だけを出す（図の中身は伝わるように）。
+  */
+  if (!isFigureSrc(block.src)) {
+    return (
+      <p className="rounded-md border border-line bg-paper p-2 text-sm text-sub" data-expl-figure="">
+        （図）{block.alt}
+      </p>
+    );
+  }
+  return (
+    <figure data-expl-figure="">
+      {/* eslint-disable-next-line @next/next/no-img-element -- 自分のサイトの SVG・PNG を1枚。上の説明のとおり next/image は使わない */}
+      <img
+        src={withBasePath(block.src)}
+        alt={block.alt}
+        loading="lazy"
+        decoding="async"
+        // 地はいつも白にする。<img> で出した SVG の文字色（currentColor）はページの色を受け継がず黒になるため、
+        // 暗い表示（ダークモード）でも図の文字が読めるように、図の下に白を敷く
+        className="mx-auto block h-auto max-w-full rounded-md border border-line bg-white p-1"
+      />
+      <Caption text={block.caption} />
+    </figure>
+  );
+}
+
+/**
  * 解説の部品1つを表示する。
  *
  * @param props.block 解説の部品
@@ -346,6 +406,8 @@ function SeqDiagram({ block }: { block: SeqExplBlock }) {
  */
 function Block({ block, links, at }: { block: CertExplBlock; links?: Links; at?: string }) {
   switch (block.t) {
+    case "figure":
+      return <FigureView block={block} />;
     case "terms":
       return <TermsBox block={block} links={links} at={at} />;
     case "seq":

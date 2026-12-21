@@ -1,0 +1,16 @@
+{
+  "id": "gk-0452",
+  "exam": "gk",
+  "domain": 1,
+  "topic": "フレーム問題",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "トイ・プロブレムの例として，最も適切なものはどれですか。",
+  "choices": [
+    "自動車の自動運転",
+    "病気の診断",
+    "景気の予測",
+    "ハノイの塔"
+  ],
+  "answerCount": 1
+}

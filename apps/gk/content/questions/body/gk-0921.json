@@ -1,0 +1,16 @@
+{
+  "id": "gk-0921",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "重みを変える方法と変えない方法",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "LLM を自分たちの仕事に合わせて使う方法のうち，モデルの重み（パラメータ）を変えないものだけの組み合わせはどれですか。",
+  "choices": [
+    "LoRA，RAG，RLHF",
+    "インストラクションチューニング，Few-shot プロンプト，LoRA",
+    "ファインチューニング，RLHF，Chain-of-Thought",
+    "RAG，Few-shot プロンプト，Chain-of-Thought"
+  ],
+  "answerCount": 1
+}

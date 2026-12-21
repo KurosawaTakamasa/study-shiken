@@ -1,0 +1,16 @@
+{
+  "id": "gk-0432",
+  "exam": "gk",
+  "domain": 1,
+  "topic": "AIの大まかな分類（4レベル）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある店の会員データを集めたところ，同じ人の記録が二重に登録されていたり，年齢が「-3歳」になっていたりするものが多く見つかった。ビッグデータの4Vのうち，このデータで特に欠けているものはどれですか。",
+  "choices": [
+    "速度（Velocity）",
+    "正確性（Veracity）",
+    "量（Volume）",
+    "多様性（Variety）"
+  ],
+  "answerCount": 1
+}

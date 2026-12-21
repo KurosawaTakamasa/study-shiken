@@ -1,0 +1,16 @@
+{
+  "id": "gk-1053",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "条件付き確率",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "サイコロを1回ふって，偶数が出たことがわかった。その目が 6 である確率はいくつですか。",
+  "choices": [
+    "1/6",
+    "1/3",
+    "1/2",
+    "2/3"
+  ],
+  "answerCount": 1
+}

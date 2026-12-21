@@ -1,0 +1,16 @@
+{
+  "id": "gk-1128",
+  "exam": "gk",
+  "domain": 9,
+  "topic": "著作者人格権",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "著作者人格権に含まれないものはどれですか。",
+  "choices": [
+    "公表権",
+    "氏名表示権",
+    "同一性保持権",
+    "複製権"
+  ],
+  "answerCount": 1
+}

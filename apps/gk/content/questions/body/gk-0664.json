@@ -1,0 +1,16 @@
+{
+  "id": "gk-0664",
+  "exam": "gk",
+  "domain": 3,
+  "topic": "モデルの評価",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "5件のデータで，回帰モデルの誤差（実際の値−予測値）が 1，−1，1，−1，4 だった。MAE（平均絶対誤差）・MSE（平均二乗誤差）・RMSE（二乗平均平方根誤差）の組み合わせとして，正しいものはどれですか。",
+  "choices": [
+    "MAE 1.6・MSE 4.0・RMSE 16.0",
+    "MAE 1.6・MSE 4.0・RMSE 2.0",
+    "MAE 0.8・MSE 4.0・RMSE 2.0",
+    "MAE 1.6・MSE 2.0・RMSE 4.0"
+  ],
+  "answerCount": 1
+}

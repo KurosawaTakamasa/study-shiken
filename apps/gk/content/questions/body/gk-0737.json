@@ -1,0 +1,16 @@
+{
+  "id": "gk-0737",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "勾配降下法",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "誤差関数 E = w1² + 3w2 + 5 を，パラメータ w1 について偏微分した結果として正しいものはどれですか。",
+  "choices": [
+    "2w1",
+    "2w1 + 3",
+    "w1² + 3",
+    "3"
+  ],
+  "answerCount": 1
+}

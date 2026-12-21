@@ -1,0 +1,254 @@
+[
+  {
+    "id": "gk-0587",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "教師あり学習は特徴量と正解ラベルの組から入出力の対応を学ぶ。A は教師なし，B は強化学習，D は半教師あり。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0588",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "家賃の金額は連続値で回帰。B・C・D は分類。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0589",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "(a) 金額の予測は回帰，(b) ラベルなしのグループ化はクラスタリング，(c) 報酬で改善は強化学習。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0590",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "クラスタリングは教師なしなので正解のクラス名は不要。C が不適切。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0591",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "少量のラベル付きと大量のラベルなしを組み合わせる半教師あり学習。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0592",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "強化学習は正解行動ではなく報酬を手がかりに学ぶ。A は教師あり，B は次元削減，C はクラスタリング。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0593",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "4科目を2指標にまとめるのが次元削減。A は回帰，B はクラスタリング，D は分類。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0594",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "血液型・合否・S/M/L はすべて離散値。B・C・D は連続値を含む。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0595",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "予測したい売上が目的変数，気温が説明変数。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0596",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "傾き0.8×10＝8人。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0597",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "説明変数が複数なので重回帰。B は単回帰，C はクラスタリング，D は次元削減。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0598",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "3×25＋0.5×40＋20＝75＋20＋20＝115。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0599",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "㎡と坪は完全に比例するので多重共線性が起き，偏回帰係数の推定が不安定になる。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0600",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "最小二乗法は残差の2乗和を最小にする。D は SVM。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0601",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "2値はシグモイド，多クラス（4クラス）はソフトマックス。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0602",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "σ(0)=0.5，σは単調増加なので σ≥0.5 ⇔ z≥0。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0603",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "一般メールを迷惑メールと誤判定（偽陽性）を避けたいので閾値を高くする。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0604",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "シグモイドの出力は0〜1の範囲なので C が誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0605",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "最初は根ノード，末端は葉ノード。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0606",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "連続値の家賃を予測するので回帰木，葉には予測値が入る。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0607",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "1−(0.6²＋0.4²)＝1−0.52＝0.48。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0608",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "子ノードはどちらも 1−(0.8²＋0.2²)＝0.32，重み付き平均0.32。情報利得＝0.5−0.32＝0.18。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0609",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "p＝0.5，0.25，0.25。0.5×1＋0.25×2＋0.25×2＝1.5。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0610",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "深くしすぎると過学習するので「必ず高くなる」が不適切。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0611",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "分類は多数決，回帰は平均。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0612",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ブートストラップは復元抽出で無作為に取り出す。C はブースティングの考え方に近い。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0613",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "同じ番号が2回出るのは復元抽出でだけ起こる。A は復元抽出でも起こる，B は説明が逆，C は復元抽出が正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0614",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "1000×(1−1/1000)^1000≈1000×0.3677≈368。",
+    "concerns": []
+  }
+]

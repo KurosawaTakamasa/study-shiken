@@ -1,0 +1,16 @@
+{
+  "id": "gk-0795",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "移動不変性",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "入力画像の中で物体の位置がずれていても，同じ物体として正しく認識できるという CNN の性質を何といいますか。",
+  "choices": [
+    "勾配消失",
+    "過学習",
+    "移動不変性",
+    "局所最適解"
+  ],
+  "answerCount": 1
+}

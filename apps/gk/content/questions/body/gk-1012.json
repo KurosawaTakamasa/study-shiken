@@ -1,0 +1,16 @@
+{
+  "id": "gk-1012",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "階級値",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "度数分布表で「44点以上57点以下」の階級の階級値はどれですか。",
+  "choices": [
+    "50.5",
+    "101",
+    "13",
+    "44"
+  ],
+  "answerCount": 1
+}

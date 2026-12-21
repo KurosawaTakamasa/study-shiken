@@ -1,0 +1,294 @@
+[
+  {
+    "id": "gk-0522",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "自分は最大，相手は最小を仮定して選ぶのは Mini-Max 法。モンテカルロ法は乱数のプレイアウト，ブルートフォースは総当たり，STRIPS は行動計画。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0523",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "各手の最小値：A=4，B=5，C=2。最大の B（5）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0524",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "P1=max(5,1)=5，P2=max(3,8)=8，P=min=5。Q1=6，Q2=9，Q=6。根=max(5,6)=6。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0525",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Mini-Max 法の枝刈り版は αβ法。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0526",
+    "answer": [
+      "D"
+    ],
+    "confidence": "medium",
+    "reasoning": "αカットは相手（Min）ノードで値がα以下になったときに残りの相手の手を省略，βカットは自分（Max）ノードで値がβ以上になったときに残りの自分の手を省略。B は逆。A・C は意味がない。",
+    "concerns": [
+      "αカット・βカットの定義は資料によって逆に書かれることがある（αカット＝Maxノード側の打ち切りとする説明もある）。どちらの定義に立つかを問題文で示すか，解説で根拠を明記したい"
+    ]
+  },
+  {
+    "id": "gk-0527",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "P1=6。P2 の最初の7≥6 で残りの2を省略（1個）。P=6。Q1=max(3,5)=5 で Q≤5<6 となり Q2（9,1）を省略（2個）。合計3個。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0528",
+    "answer": [
+      "A"
+    ],
+    "confidence": "medium",
+    "reasoning": "P2 は Max ノードなので7以上，P（Min）では P1 の6以下が選べるので P2 は選ばれない。Max ノードでの打ち切りは βカット。C・D は P2 が7以下という誤り。",
+    "concerns": [
+      "αカット・βカットの定義は資料によって逆に書かれることがある（αカット＝Maxノード側の打ち切りとする説明もある）。どちらの定義に立つかを問題文で示すか，解説で根拠を明記したい"
+    ]
+  },
+  {
+    "id": "gk-0529",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "αβ法は Mini-Max 法と同じ値を少ない探索で得るので A が誤り。B・C（水平線効果）・D は適切。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0530",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Deep Blue は専用ハードによる大量探索と評価関数。B は AlphaGo Zero，C は MuZero，D は LLM。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0531",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "AlphaGo Zero は人間の棋譜を使わず自己対戦のみ。A は AlphaZero，B は MuZero，D は AlphaStar。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0532",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ルールを与えず環境モデルを学習して先読みするのは MuZero（2019年発表）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0533",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Deep Blue 1997，AlphaGo 2015〜2016，AlphaGo Zero 2017，MuZero 2019。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0534",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "OpenAI Five は Dota 2 が対象。StarCraft II は AlphaStar。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0535",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "第2次ブームは知識の時代。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0536",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "エキスパートシステムはルールベースで画像データを必要としない。A（知識獲得のボトルネック）・B・D は課題。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0537",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "第3次ブームはビッグデータ・計算能力・ディープラーニング。手作業のルール化は第2次ブームの特徴。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0538",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ダートマス会議1956→エキスパートシステム1980年代→Deep Blue 1997→ILSVRC 2012。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0539",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "第2次ブームの中心はエキスパートシステム。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0540",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "研究が打ち切られたわけではないので C が不適切。A・B・D は見方として妥当。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0541",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "人工無能はキーワードで決まった応答を返すプログラム。B はエキスパートシステム，C は LLM，D は機械学習。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0542",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "しくみを知りながら人間らしさを感じるのはイライザ効果。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0543",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "PARRY はケネス・コルビーの，偏執病（被害妄想）患者をまねるチャットボット。A は ELIZA，B は DENDRAL，D はワトソン。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0544",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "人工無能は決まった応答，エキスパートシステムは知識ベースと推論エンジンで推論。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0545",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "DENDRAL は未知の有機化合物の特定。B は MYCIN，C は Cyc，D は東ロボくん。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0546",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ルールを使って結論を導くのは推論エンジン。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0547",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "MYCIN は1970年代スタンフォード大，感染症の原因菌の判定。正答率は専門医より低く専門外の医師より高い（約65%）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0548",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "エキスパートシステムは学習データからルールを自動で作るしくみではないので C が不適切。A・B・D は知識獲得・あいまいさ・常識の課題。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0549",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "暗黙知を質問で引き出すのはインタビューシステム。A は第3次ブーム，C は常識の入力，D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0550",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "意味ネットワークは概念をノード，関係をリンクで表す。A はニューラルネット，C はセマンティックウェブ，D は LOD。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0551",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "上位概念・下位概念は is-a。B は part-of，C は has-a，D は属性。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0552",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "車 has-a タイヤ ⇔ タイヤ part-of 車。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0553",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "軽自動車 is-a 車 is-a 乗り物 で性質を継承。A は乗り物全体には言えない，B は part-of を is-a と取り違え，C は継承の向きが逆。",
+    "concerns": []
+  }
+]

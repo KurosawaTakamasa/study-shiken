@@ -1,0 +1,16 @@
+{
+  "id": "gk-0750",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "勾配降下法の問題点と最適化手法",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AdaGrad を改良した手法で，過去の勾配の影響を少しずつ弱めて新しい勾配の影響を大きくすることで，学習率が意図せず小さくなりすぎるのを防ぐものはどれですか。",
+  "choices": [
+    "Adam",
+    "RMSprop",
+    "NAG",
+    "SGD"
+  ],
+  "answerCount": 1
+}

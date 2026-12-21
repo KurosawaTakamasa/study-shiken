@@ -1,0 +1,16 @@
+{
+  "id": "gk-0872",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "FPN（特徴ピラミッド）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "物体検出で，大きさのちがう物体をうまく見つけるために，深い層の小さな特徴マップを拡大して浅い層の特徴マップと足し合わせ，いくつかの大きさの特徴マップのそれぞれで予測を行う仕組みはどれですか。",
+  "choices": [
+    "FPN（Feature Pyramid Network）",
+    "RoI プーリング（RoI Pooling）",
+    "セレクティブサーチ（Selective Search）",
+    "Inception モジュール（GoogLeNet）"
+  ],
+  "answerCount": 1
+}

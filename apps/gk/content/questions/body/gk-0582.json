@@ -1,0 +1,16 @@
+{
+  "id": "gk-0582",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "大規模言語モデル",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "大規模言語モデル GPT は，何の略ですか。",
+  "choices": [
+    "General Purpose Technology",
+    "Generative Probabilistic Tree",
+    "Generative Pre-trained Transformer",
+    "Graph Processing Transformer"
+  ],
+  "answerCount": 1
+}

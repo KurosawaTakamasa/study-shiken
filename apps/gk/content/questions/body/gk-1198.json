@@ -1,0 +1,16 @@
+{
+  "id": "gk-1198",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "組織と指針の組み合わせ",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "組織と，その組織が公表したAIの指針の組み合わせとして，正しいものはどれですか。",
+  "choices": [
+    "Partnership on AI ― アシロマAI原則",
+    "Future of Life Institute ― 信条（Tenets）",
+    "IEEE（米国電気電子学会）― Ethically Aligned Design（倫理的に調和された設計）",
+    "UNESCO ― AI Risk Management Framework"
+  ],
+  "answerCount": 1
+}

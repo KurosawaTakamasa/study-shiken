@@ -1,0 +1,16 @@
+{
+  "id": "gk-0958",
+  "exam": "gk",
+  "domain": 7,
+  "topic": "DevOps と MLOps",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "DevOps と MLOps についての説明のうち，誤っているものはどれですか。",
+  "choices": [
+    "DevOps は，Development と Operations を組み合わせた言葉である。",
+    "MLOps では，運用中のデータの変化に応じて再学習を行う。",
+    "MLOps では，モデルのコードを変えなければ精度は変わらないので，データの監視は必要ない。",
+    "MLOps は，特にAI（機械学習モデル）を開発しながら運用していく考え方である。"
+  ],
+  "answerCount": 1
+}

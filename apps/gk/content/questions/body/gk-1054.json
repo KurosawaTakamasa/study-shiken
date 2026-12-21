@@ -1,0 +1,16 @@
+{
+  "id": "gk-1054",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "期待値",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "サイコロを1回ふったときに出る目の期待値はいくつですか。",
+  "choices": [
+    "3.5",
+    "6",
+    "3",
+    "4"
+  ],
+  "answerCount": 1
+}

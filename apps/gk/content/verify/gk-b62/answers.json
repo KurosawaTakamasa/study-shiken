@@ -1,0 +1,283 @@
+[
+  {
+    "id": "gk-1061",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "1回の2値試行の分布がベルヌーイ。Bは二項，Cはポアソン，Dは正規。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1062",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "np=100×0.2=20。Bは分散np(1−p)=16。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1063",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "帰無仮説は『差がない』。Dは対立仮説。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1064",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "cosθで向きの近さ，−1〜1，同じ向きで1。Dは0は直交。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1065",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AI=IA=A，行列の積は一般に非可換。Aは単位行列の定義誤り，Bは転置の誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1066",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "(1000+100×2)/10=120円。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1067",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "(1/6)²=1/36。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1068",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "P(女|合格)=0.3/0.5=0.6。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1069",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "0.01×0.99=0.0099，0.99×0.05=0.0495，0.0099/0.0594≈16.7%。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1070",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "5C2/2⁵=10/32=31.25%。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1071",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "√(400×0.5×0.5)=√100=10。Cは分散。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1072",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "λ=1000/2000=0.5，P(0)=e^(−0.5)≈0.61。Aは1個以上。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1073",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "P(2)=2²e⁻²/2!=2×0.135=0.27。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1074",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "10C3=120。Bは順列。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1075",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "{2,3,4,6}で4/6=2/3（6の重複を引く）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1076",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "E[2X+3]=2×3.5+3=10。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1077",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "(10000+10000+10000)/1000=30円，50円で買うと平均20円損。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1078",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "検出力=1−β=0.8。",
+    "concerns": [
+      "検出力・第二種の誤り（β）は syllabus.md の gk-8-1 のキーワードにない（帰無仮説・対立仮説はある）。範囲の外の知識で答えが決まる"
+    ]
+  },
+  {
+    "id": "gk-1079",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "0.03>0.01なので帰無仮説を棄却できない。Bは有意水準を5%と取り違え，Dはp値の誤解釈。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1080",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "『表が出やすい』を示したいので対立仮説p>0.5の右片側検定。Dは『必ず』が誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1081",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "内積24/(5×5)=0.96。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1082",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "L2=√(36+64)=10，L1=6+8=14。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1083",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "[[1·5+2·7,1·6+2·8],[3·5+4·7,3·6+4·8]]=[[19,22],[43,50]]。Bは転置。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1084",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "(3×100)(100×3)→3×3。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1085",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "0.5×1+0.25×2+0.25×2=1.5ビット。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1086",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "H(0.5)=1，H(0.9)=−(0.9log₂0.9+0.1log₂0.1)≈0.469。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1087",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "−ln0.7≈0.357。Aは−ln0.1，Cは出力の値そのもの，Dは−ln0.3。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1088",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "I(X;Y)=H(X)=1ビット。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1089",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ベルヌーイ尤度の負の対数は2値交差エントロピー。Bは最小化の誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1090",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "積が和になりアンダーフローを防ぐ，単調増加なので最大点は不変。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1091",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "密度1/10=0.1，確率(5−2)×0.1=0.3。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "id": "gk-0515",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "ボードゲーム",
+  "level": "basic",
+  "status": "draft",
+  "question": "手の組み合わせの数が約10の220乗とされるボードゲームはどれですか。",
+  "choices": [
+    "オセロ",
+    "チェス",
+    "将棋",
+    "囲碁"
+  ],
+  "answerCount": 1
+}

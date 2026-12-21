@@ -1,0 +1,265 @@
+[
+  {
+    "id": "gk-0795",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "位置がずれても同じ物体と認識できる性質は移動不変性。A・B・D は学習の問題で性質の名前ではない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0796",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "重み共有は同じフィルタを全位置で使うもの。D は位置ごとに別のフィルタで逆。A〜C は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0797",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "バッチ正規化はチャネルごとにミニバッチ内の全データで平均・分散をとる。A はレイヤー正規化，B はインスタンス正規化，C はグループ正規化。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0798",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "バッチの大きさに依らずデータ1つごとに全特徴で正規化し，Transformer で使うのはレイヤー正規化。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0799",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "グループ正規化は1つのデータについてチャネルをグループに分け，グループ内の C と H×W でとる。D はデータをグループ分けしており誤り。A〜C は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0800",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "バッチ正規化で初期値や過学習の対策が「まったく不要」になるわけではない。A（γ・β），B（推論は移動平均），D（学習が速く安定）は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0801",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "プーリングは学習するパラメータを持たず，小さな位置ずれに強くなる。A・C・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0802",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "2×2 の各ブロックの最大：[1 5;3 2]→5，[2 0;6 4]→6，[7 1;2 8]→8，[0 3;5 1]→5。A は平均値プーリング，D は 8 を 7 と取りちがえ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0803",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "各ブロックの平均：(4+2+6+0)/4=3，(1+3+5+7)/4=4，(2+2+1+3)/4=2，(8+0+4+4)/4=4。B は最大値，C は合計，D は最後が誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0804",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "プーリングはダウンサンプリング・サブサンプリングとも呼ばれ，重みがないのでルールは学習で変わらない。",
+    "concerns": [
+      "問題文の空欄・項目の名前が A・B（A〜D）で，画面が選択肢に付ける記号 A〜D と同じ文字なので「A. A：…」「B → D → C → A」のように読みまちがえやすい。①②や（ア）（イ）などに変えたほうがよい。文末も「どれか」で，ほかの問題の「どれですか」とそろっていない。"
+    ]
+  },
+  {
+    "id": "gk-0805",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "X の (1,1) も Y の (2,2) も左上の 2×2 ブロックに入るので，どちらも左上だけ 9 の 2×2 になる。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0806",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "GAP はチャネルごとに全体の平均をとり1つの値にし，全結合層の代わりに使える。B は最大値プーリング，C はデータ拡張，D はドロップアウト。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0807",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "チャネルごとの平均：(2+4+6+8)/4=5，(1+1+1+5)/4=2，(0+3+3+6)/4=3。B は最大値，C は合計，D は全体の平均。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0808",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "A：7×7×512×1000+1000=25,089,000。B：512×1000+1000=513,000。比は約 1/48.9 で約 1/49。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0809",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "残差結合は F(x)+x。B は DenseNet の連結，C は誤り，D は RNN の再帰。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0810",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "1枚の写真は時間の順序を持たない。A・C・D は時刻順の系列。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0811",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "言語モデルは単語の出現確率などで言語をモデル化したもの。A はオートエンコーダ，B は CTC，D はルールベース。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0812",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "RNN の再帰構造をもつ層は回帰結合層。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0813",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "時間をさかのぼって誤差を伝えるのは BPTT。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0814",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "1 未満を何度もかけると0に近づき勾配消失，1 より大きいと発散して勾配爆発。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0815",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "勾配爆発には勾配の大きさに上限を設ける勾配クリッピング。A〜C は対策にならない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0816",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "エルマンネットワークは隠れ層の出力を次の時刻へ戻す。A はジョーダンネットワーク。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0817",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "隠れ層→次の隠れ層がエルマン，出力層→次の隠れ層がジョーダン。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0818",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "現在は無関係・未来には関係ある入力の重みで矛盾が起きるのは入力重み衝突。出力重み衝突は出力側の同様の問題。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0819",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "LSTM は入力・出力・忘却ゲートとセルを持つ。A は GRU，B は Transformer。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0820",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "入力ゲート＝入力重み衝突，出力ゲート＝出力重み衝突，忘却ゲート＝誤差が過剰にたまるのをリセット。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0821",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "GRU はリセットゲートと更新ゲート。B は LSTM。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0822",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "GRU はゲートが2つで LSTM より少なく計算量も少ない。C は逆。A・B・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0823",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "セルの古い情報を消すのは忘却ゲート。更新ゲートは GRU のもの。",
+    "concerns": []
+  }
+]

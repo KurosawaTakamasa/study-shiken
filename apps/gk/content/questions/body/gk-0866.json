@@ -1,0 +1,16 @@
+{
+  "id": "gk-0866",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "NASNet と MnasNet",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "NAS（Neural Architecture Search）とそれを使ったモデルについての説明として，適切でないものはどれですか。",
+  "choices": [
+    "MnasNet は，人が手作業で層を1つずつ設計した，大きなサーバーで動かすための大規模なモデルである。",
+    "NASNet は Google が発表したモデルで，NAS で見つけたブロック（セル）を積み重ねて作られている。",
+    "MnasNet は，精度だけでなく，モバイル端末で動かしたときの処理の速さも考えて構造を探索したモデルである。",
+    "NAS は，モデル作りを自動化する AutoML の考え方の1つである。"
+  ],
+  "answerCount": 1
+}

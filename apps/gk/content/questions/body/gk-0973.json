@@ -1,0 +1,16 @@
+{
+  "id": "gk-0973",
+  "exam": "gk",
+  "domain": 7,
+  "topic": "ROI",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるAIプロジェクトに 2,000万円を投資し，その投資によって 500万円の利益が得られる見込みである。ROI（投資利益率）＝ 利益 ÷ 投資額 × 100（％）とすると，ROI はいくつですか。",
+  "choices": [
+    "25％",
+    "40％",
+    "250％",
+    "4％"
+  ],
+  "answerCount": 1
+}

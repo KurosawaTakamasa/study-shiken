@@ -1,0 +1,310 @@
+[
+  {
+    "id": "gk-0964",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "仕様がはっきり決まっていて変更がほとんどない給与計算システムはウォーターフォール向き。A・C・D はアジャイル向き。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0965",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ウォーターフォールは各工程でドキュメントをていねいに作ることが多く，引き継ぎがしやすい。B は期間が短いのはアジャイル，C・D は特徴の取り違え。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0966",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "企業・大学・行政の三者の協力は産学官連携。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0967",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "組織の外のアイデアや技術を組み合わせるのはオープンイノベーション。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0968",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "関わる人が多いほど責任があいまいになりやすいので，契約で決める必要がないとする A が誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0969",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "市（官）・大学（学）・企業（産）の三者なので産学官連携。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0970",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "表形式のデータの読み込み・集計・加工には pandas。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0971",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Google が提供するブラウザ上の Python 実行環境は Google Colaboratory。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0972",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "PoC は本格的に作る前に小さく試し，技術的に実現できるか・効果があるかを確かめる。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0973",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "500万 ÷ 2,000万 × 100 ＝ 25％。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0974",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "評価の結果によっては中止や見直しもありうるので，必ず開発を進めなければならないとする A が誤り。",
+    "concerns": [
+      "文言が市販の公式テキストの言い回しに近い可能性がある（「今作るか1年後に作るかで，コストが大きく変わる」「予定していた方法でデータを集められないことがよくある」という言い回し）。原典と照らして言い換えを確かめてほしい。"
+    ]
+  },
+  {
+    "id": "gk-0975",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "一部のユーザーに試験的に提供して実際の精度を測り，運用しながら追加のデータで再学習する。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0976",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "PoC をくり返すだけで本番に進まない状態は PoC貧乏。対策は事前に目的と成功基準（本番に進む条件）を決めること。D は対策が逆。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0977",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "国や自治体などがだれでも使えるように公開するデータはオープンデータ。A・D は不正競争防止法，B は個人情報保護法の用語。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0978",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "MNIST は 0〜9 の手書き数字の白黒 28×28 画素の画像で，訓練6万枚・テスト1万枚。A は CIFAR-10，C は SQuAD など，D は WordNet。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0979",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "CIFAR-10・CIFAR-100 の数字はクラスの数。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0980",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ImageNet は約1400万枚・2万以上のクラスの大規模データセットで，手書き文字用の小さなデータセットではない。A・C・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0981",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "SQuAD は文章を読んで質問に答える読解のデータセット。WordNet は語彙の辞書，CIFAR-100・MNIST は画像。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0982",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "対象を網羅するように大量に集め，ノイズや誤りの多いデータは除くのが適切。A は偏り，B は質の軽視，C は量の軽視。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0983",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "重複・誤記・欠損・無関係なデータの修正・削除はデータクレンジング。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0984",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "正解ラベルやタグを付ける作業はアノテーション。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0985",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "1か所だけ1で残りが0の形にするのはワンホットエンコーディング。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0986",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "カウントエンコーディングはカテゴリの出現回数に置きかえるので O型は 12。A は割合（頻度エンコーディング），B はワンホット，C はラベルエンコーディング風。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0987",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ターゲットエンコーディングはカテゴリごとの目的変数の平均。グループA は (3,000＋5,000＋4,000)÷3＝4,000。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0988",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "5カテゴリで3番目が白なので [0, 0, 1, 0, 0]。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0989",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ラベル付けの基準を決めたマニュアルを作り，全員が同じ基準で作業する。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0990",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ラベルエンコーディングだと大小関係のない都道府県に数の大小・順番の意味が入り，線形回帰がそれを使ってしまう。A はワンホットの問題，C はカウントエンコーディングの問題。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0991",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "差分プライバシーはノイズを加えて統計的な有用性を保ちつつ個人を特定されにくくする。A は k-匿名化，C は連合学習，D は秘密計算。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0992",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "暗号化したまま計算するのは暗号計算（秘密計算）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0993",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "単独では特定しにくいが組み合わせると個人を特定できるおそれのある属性は準識別子。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0994",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ノイズの合計は 4−3−4＝−3。(240−3)÷3＝79点。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0995",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "どの組み合わせも k 件以上ある最大の k は最小の件数の 2。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0996",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "②グローバルモデルをダウンロード→①手元のデータで学習して差分を送る→③サーバが集約して更新，をくり返す。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0997",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "暗号化したまま共同で集計するのは秘密計算（暗号計算）で，k-匿名化ではない。A・B・C は正しい組み合わせ。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "id": "gk-0748",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "勾配降下法の問題点と最適化手法",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "モーメンタムを改良した手法で，前回の勢いでいったん先に進んだ位置で勾配を計算してから更新することで，行き過ぎをおさえるものはどれですか。",
+  "choices": [
+    "AdaGrad",
+    "RMSprop",
+    "NAG",
+    "AdaBound"
+  ],
+  "answerCount": 1
+}

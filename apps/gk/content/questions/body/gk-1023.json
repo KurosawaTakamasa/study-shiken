@@ -1,0 +1,16 @@
+{
+  "id": "gk-1023",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "分散の別の求め方",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "データ 1, 2, 3, 4, 5 について，「2乗の平均 − 平均の2乗」で分散を求めるといくらですか。",
+  "choices": [
+    "2",
+    "11",
+    "8",
+    "2.5"
+  ],
+  "answerCount": 1
+}

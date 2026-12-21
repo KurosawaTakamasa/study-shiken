@@ -1,0 +1,258 @@
+[
+  {
+    "id": "gk-0644",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "トピックモデル（LDA など）は1つの文書が複数のトピックを持つソフトな分け方。C が誤り。A・B・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0645",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "コールドスタート問題は新しいユーザー・商品に履歴がなく推薦できない問題。B はフィルターバブル的な問題，C は計算量，D はニューラルネットの初期の話。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0646",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "誰も視聴していない新作を作品情報で推薦するのはコンテンツベース。弱点は似た作品ばかり推薦されやすいこと。B・D は履歴がないので使えない。C はアイテムのコールドスタートが起きないので弱点として不適切。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0647",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "信頼度 = 100/200 = 0.5，ビールの支持度 = 250/1000 = 0.25，リフト = 0.5/0.25 = 2.0。A は信頼度，C は 100/250，D は支持度。",
+    "concerns": [
+      "アソシエーション分析・リフト値はシラバスのキーワードにない（gk-3-2・gk-8-1 にもない）。範囲外の知識（リフト値の定義）がないと解けない"
+    ]
+  },
+  {
+    "id": "gk-0648",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "同時に起こりやすい組み合わせ（相関ルール）を見つけるのはアソシエーション分析。協調フィルタリングは推薦，ウォード法はクラスタリング，PCA は次元削減。",
+    "concerns": [
+      "アソシエーション分析はシラバスのキーワードにない（消去法では答えられる）"
+    ]
+  },
+  {
+    "id": "gk-0649",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "エピソードは開始から終了までの1回分の試行。B は環境の説明，C は報酬の説明，D は方策の説明。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0650",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "10 + 0.9×0 + 0.9²×100 = 10 + 81 = 91。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0651",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "活用は今ある情報で最善の行動，探索は新しい情報を得るため他の行動を試す。D は逆。B・C は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0652",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "0.8 + 0.2 × 1/4 = 0.85（ランダムでも最良の腕が選ばれうる）。A はランダムの分を見落とし。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0653",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ε-greedy は確率 ε でランダムに探索，UCB は選んだ回数が少ない（不確かさが大きい）行動を優先。D は逆。A・C は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0654",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "マルコフ性は次の状態が現在の状態と行動だけで決まる性質。A は割引率，B は Actor-Critic，C は逆。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0655",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "行動価値関数は状態と行動の組の価値で Q 値と呼ぶ。D は状態価値関数との取り違え，B は Q 学習で使うので誤り，C は将来を含むので誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0656",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "TD 学習はエピソードの終了を待たず，1ステップごとに更新する（終了まで待つのはモンテカルロ法）。C が誤り。A・B・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0657",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "REINFORCE は方策勾配法（方策ベース）で，Q 値の表を更新する価値ベースではない。C が誤り。A・B・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0658",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "検証データはハイパーパラメータの調整に使い，最終性能の報告はテストデータ。B が誤り。A・C・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0659",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "2020年をテストにして，それより後の 2021〜2024年を訓練に含めると未来の情報が漏れる（リーケージ）。A・B・D は時間の順を守っている。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0660",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "適合率 = TP/(TP+FP) = 60/(60+20) = 0.75。B は再現率 0.6，D は正解率 0.7。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0661",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "見逃しを避けるなら再現率。45/60 = 0.75。A は正解率 (45+35)/100=0.80，C は適合率 45/50=0.90。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0662",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "F = 2×0.6×0.9/(0.6+0.9) = 1.08/1.5 = 0.72。A は積，D は算術平均。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0663",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "正解率は 990/1000 = 0.99 だが，TP=0 で再現率は 0。不正を1件も見つけていない。B・D は不均衡データで正解率だけを見る誤り，C は数値が誤り（陽性判定がなく適合率は定義できない）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0664",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "MAE = (1+1+1+1+4)/5 = 1.6，MSE = (1+1+1+1+16)/5 = 4.0，RMSE = 2.0。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0665",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "MSE は誤差を2乗するので単位も2乗になる。D が誤り。A・B・C は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0666",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ROC 曲線は縦軸 TPR・横軸 FPR，AUC 0.5 はランダム並み。B は PR 曲線との混同，C は AUC が 1 以下なので誤り，D は軸と意味が誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0667",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "FPR = 15/(15+35) = 0.3，TPR = 40/(40+10) = 0.8 → (0.3, 0.8)。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0668",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "オッカムの剃刀は同程度なら単純なモデルを選ぶ考え方なので A が誤り。B・C・D は正しい（BIC はデータ数の対数で罰則が大きくなる）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0669",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "訓練誤差は下がり続け，汎化誤差が途中から上がるのが過学習。B は未学習，C はうまく学習，A は通常起きない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0670",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ノイズはデータ自体のばらつきでモデルの工夫では減らせない（削減不能な誤差）。A が誤り。B・C・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0671",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ほぼ同じデータを大量に複製してもバリエーションは増えず，過学習を防ぐ効果は高まらない（むしろそのデータに過剰に合う）。C が誤り。A・B・D は正しい。",
+    "concerns": []
+  }
+]

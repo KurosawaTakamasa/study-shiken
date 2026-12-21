@@ -1,0 +1,16 @@
+{
+  "id": "gk-0821",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "GRUのゲート",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "GRU（Gated Recurrent Unit）が持つゲートの組み合わせとして，正しいものはどれですか。",
+  "choices": [
+    "リセットゲートと更新ゲート",
+    "入力ゲート・出力ゲート・忘却ゲート",
+    "入力ゲートと忘却ゲート",
+    "Query・Key・Value の3つのゲート"
+  ],
+  "answerCount": 1
+}

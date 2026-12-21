@@ -1,0 +1,16 @@
+{
+  "id": "gk-0710",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "過学習と正則化",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "線形回帰に正則化を加えた手法と，使う正則化の組み合わせとして，正しいものはどれですか。",
+  "choices": [
+    "ラッソ回帰：L1正則化／リッジ回帰：L2正則化／Elastic Net：L0正則化",
+    "ラッソ回帰：L2正則化／リッジ回帰：L1正則化／Elastic Net：L1とL2の両方",
+    "ラッソ回帰：L1正則化／リッジ回帰：L2正則化／Elastic Net：L1とL2の両方",
+    "ラッソ回帰：L1とL2の両方／リッジ回帰：L2正則化／Elastic Net：L1正則化"
+  ],
+  "answerCount": 1
+}

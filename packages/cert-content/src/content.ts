@@ -19,6 +19,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import type { ExamId } from "@study-shiken/cert-core/exam-spec";
+import { figureSources, isFigureSrc } from "@study-shiken/cert-core/explanation";
 
 /** リポジトリのいちばん上のフォルダ（このファイルは packages/cert-content/src にある） */
 export const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..", "..");
@@ -71,6 +72,36 @@ export function loadQuestions(exam: ExamId): LoadedQuestion[] {
       return { id, error: (e as Error).message };
     }
   });
+}
+
+/**
+ * 図の src（"/figures/gk/gk-1001.svg"）に当たる、画像のファイルの場所。
+ * Next.js は、アプリの public/ の中のファイルを、サイトの「/」の下に出す（public/figures/gk/a.svg → /figures/gk/a.svg）。
+ * そのため、src の頭に apps/<試験>/public を付けた場所に、ファイルがなければなりません。
+ *
+ * @param exam 試験の ID
+ * @param src 図の src（形は checkExpl で確かめたもの）
+ * @returns ファイルの場所
+ */
+export function figureFilePath(exam: ExamId, src: string): string {
+  return path.join(REPO_ROOT, "apps", exam, "public", ...src.split("/").filter(Boolean));
+}
+
+/**
+ * 解説の図の画像のファイルが、apps/<試験>/public/figures/ にあるかを確かめる。
+ * ファイルがないと、画面では画像が出ず、代わりの文だけが出てしまうため、形式チェックで止めます。
+ *
+ * @param exam 試験の ID
+ * @param expl key の expl（JSON から読んだ値）
+ * @param exists ファイルがあるかを答える関数（ふだんは fs.existsSync。テストで差しかえるための引数）
+ * @returns ないファイルの説明の並び（空ならすべてある）
+ */
+export function missingFigureFiles(exam: ExamId, expl: unknown, exists: (file: string) => boolean = fs.existsSync): string[] {
+  return figureSources(expl)
+    // 形の違う src は checkExpl がエラーにするので、ここでは形の合うもの（この試験のフォルダのもの）だけ見る
+    .filter((src) => isFigureSrc(src, exam))
+    .filter((src) => !exists(figureFilePath(exam, src)))
+    .map((src) => `key.expl の図のファイルがありません：apps/${exam}/public${src}`);
 }
 
 /** バッチのファイルの中身 */

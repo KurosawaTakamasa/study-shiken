@@ -1,0 +1,16 @@
+{
+  "id": "gk-0695",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "活性化関数",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ReLU 関数に x = −2 を入力したときの出力と，シグモイド関数 σ(x) = 1 / (1 + e^(−x)) に x = 0 を入力したときの出力の組み合わせとして正しいものはどれですか。",
+  "choices": [
+    "ReLU：−2 ／ シグモイド：0.5",
+    "ReLU：0 ／ シグモイド：0",
+    "ReLU：2 ／ シグモイド：1",
+    "ReLU：0 ／ シグモイド：0.5"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,303 @@
+[
+  {
+    "id": "gk-0554",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "a 上位下位は is-a，b 部分は part-of，c 所有は has-a。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0555",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "グルーバーの定義は「概念化の明示的な仕様」。A はサミュエルの機械学習，B は IBM の拡張知能，C は意味ネットワーク。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0556",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "is-a の推移律で軽自動車 is-a 乗り物。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0557",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "人が会社の一部という関係は物理的な部分関係と種類が違い，推移律が成り立たない。A・B・D は推移律が成り立つ。",
+    "concerns": [
+      "「足は○○さんの一部」「○○さんは△△社の一部」という推移律が成り立たない例は，公式テキストの例（人名と会社の組み合わせ）をほぼそのまま写したように見える。人名・場面を変えた独自の例にしたい"
+    ]
+  },
+  {
+    "id": "gk-0558",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ワトソンは質問の意味を人間のように理解しているわけではなく統計的に答えを選ぶので D が不適切。A・B・C は事実。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0559",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "東ロボくんは NII 中心で，2016年に東大合格を断念。B はワトソン，C は Cyc，D は事実と逆（偏差値は57.1）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0560",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "データマイニングは大量データから有益な情報を取り出す（ライトウェイトオントロジー寄り）。A はヘビーウェイト，C はセマンティックウェブ，D は LOD。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0561",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "property=\"author\" は著者というメタデータを付ける記述。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0562",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "LOD は Web 上でデータを公開・共有しリンクさせる技術の総称。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0563",
+    "answer": [
+      "B"
+    ],
+    "confidence": "medium",
+    "reasoning": "Deep Blue は探索と評価関数で1997年に勝利。A は LLM，C はワトソン，D は AlphaGo。",
+    "concerns": [
+      "「機械学習の手法は使わずに」は言い切りが強い。Deep Blue の評価関数の重みは，グランドマスターの棋譜データベースを使って一部自動で調整したとされる（Campbell, Hoane, Hsu 2002, Artificial Intelligence 134）。「深層学習は使わず」「主に探索と人が作った評価関数で」などにすると安全"
+    ]
+  },
+  {
+    "id": "gk-0564",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "サミュエルの定義「明示的にプログラムしなくても学習する能力を与える研究分野」。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0565",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ルールベースは人が値を決め，機械学習はデータから値を見つける。A は逆，B・C は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0566",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "単位をそろえて数値化するのが適切な前処理。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0567",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "パターン認識の説明。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0568",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "a はスパムフィルター，b はレコメンデーションエンジン。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0569",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "みにくいアヒルの子定理：仮定（特徴の重み付け）なしでは分類できない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0570",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "体重110g は醜いアヒルの子とB だけ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0571",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "コーパスの共起から確率的に訳を選ぶのは統計的自然言語処理。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0572",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ILSVRC は画像認識の大会。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0573",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AlexNet と Google の猫，どちらもディープラーニング。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0574",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "常識のルール化はアルゴリズムの発展ではなく第2次ブームの手法。A・B・C は要因として妥当。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0575",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ニューラルネットは神経回路をまねた数理モデル。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0576",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "1958年ローゼンブラットの単純パーセプトロン。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0577",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "2012年 SuperVision（ヒントンら）が AlexNet で優勝。B・C・D は事実と異なる。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0578",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "a 1958，b 2012，c 2015，d 2017。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0579",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "特徴量設計は人が特徴量を作る，特徴表現学習は特徴量そのものを学習。A は逆，C・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0580",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "課題にかかわらず深層学習を選ぶのは不適切。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0581",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "LLM は次の単語の確率をもとに文章をつなげる。確率の高い「晴れ」が選ばれやすい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0582",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Generative Pre-trained Transformer。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0583",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "学習済みモデルを少量データで追加学習するのはファインチューニング。1から作らないのでコストが低い。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0584",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "もっともらしい誤りはハルシネーション。再学習せずに外部文書を検索して答えるのは RAG。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0585",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "例を数個示し重みを変えずに答えさせるのは Few-shot の In-Context Learning。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0586",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "RLHF は人の評価から報酬モデルを作り強化学習する。A は RAG，B は LoRA，D は Chain-of-Thought。",
+    "concerns": []
+  }
+]

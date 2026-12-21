@@ -1,0 +1,16 @@
+{
+  "id": "gk-1088",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "相互情報量の計算",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "公平なコインを1回投げた結果を X とし，Y は「X と全く同じ値（Xを書き写したもの）」とする。X と Y の相互情報量は何ビットですか。",
+  "choices": [
+    "0ビット",
+    "0.5ビット",
+    "2ビット",
+    "1ビット"
+  ],
+  "answerCount": 1
+}

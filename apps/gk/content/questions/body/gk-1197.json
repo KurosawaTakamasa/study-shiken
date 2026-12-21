@@ -1,0 +1,16 @@
+{
+  "id": "gk-1197",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "G20 AI原則",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "2019年にG20が大阪で合意した「G20 AI原則」のもとになったものはどれですか。",
+  "choices": [
+    "UNESCO「AIの倫理に関する勧告」",
+    "アシロマAI原則",
+    "AI事業者ガイドライン",
+    "OECD AI原則"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-0535",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "AI研究の歴史（ブーム）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "第2次AIブーム（1980年代）は，何の時代と呼ばれますか。",
+  "choices": [
+    "推論・探索",
+    "知識",
+    "ディープラーニング",
+    "生成AI"
+  ],
+  "answerCount": 1
+}

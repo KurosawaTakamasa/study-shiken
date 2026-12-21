@@ -1,0 +1,274 @@
+[
+  {
+    "id": "gk-0765",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "全結合層の前に特徴マップを1列（ベクトル）に並べ直す平坦化を行う。A はパディング，C はセグメンテーション。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0766",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "7×7×64=3136。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0767",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "全結合層は取り出された特徴から目的の出力（クラスなど）を出す分類器の役割。A は畳み込み層，C はプーリング層，D はバッチ正規化。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0768",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "S細胞層が特徴抽出，C細胞層が位置ずれの許容（ぼかし）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0769",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "LeNet の畳み込み層は S細胞層（特徴抽出）に対応し，位置ずれを許すのはプーリング層＝C細胞層。D が誤り。A〜C は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0770",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "カラー画像は RGB の3チャネルで 縦×横×3。A は1列にすると位置関係が失われる，C の OCR は画像の文字を読み取る技術，D はモノクロも1チャネルとして扱える。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0771",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "畳み込みで得られる2次元データが特徴マップ。B はふつう入力より小さい，C はストライドはずらす幅，D はパディングの説明。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0772",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "出力のチャネル数はフィルタの枚数で 64。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0773",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ストライドはカーネルをずらす幅，パディングは入力の周りに値（ふつう0）を入れること。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0774",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "フィルタの値は学習で更新される重み。A は古典的な手設計フィルタ，C はプーリング層の性質で畳み込み層は持つ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0775",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "左上3×3の領域 [1 0 2][0 1 1][2 1 0] とカーネルの四隅と中心を掛けて 1+2+1+2+0=6。スクリプトでも確認。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0776",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "パディング後の左上領域 [0 0 0][0 2 1][0 1 3] で，四隅 0+0+0+3=3 と中心 2×2=4 で 7。大きさは (3+2−3)/1+1=3 で 3×3。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0777",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "(28−3)/1+1=26。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0778",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "(32+4−5)/1+1=32。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0779",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "(7−3)/2+1=3。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0780",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "縦 (10+2−4)/2+1=5，横 (20+2−4)/2+1=10。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0781",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "縦 (17+2−3)/S+1=5 から S=4，横 (29+2−3)/4+1=8 で一致。S=2・3・5 では合わない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0782",
+    "answer": [
+      "B"
+    ],
+    "confidence": "medium",
+    "reasoning": "(100−F)/3+1=33 から F=4（割り切れる）。",
+    "concerns": [
+      "割り切れない場合に切り捨てる一般的な実装（PyTorch など）の決まりだと，F=3 でも ⌊97/3⌋+1=33 となり，選択肢 A も 33×33 になる。「式がちょうど割り切れる」という条件が問題文にないので，正解が2つありうる。"
+    ]
+  },
+  {
+    "id": "gk-0783",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "1層目 64−5+1=60，2層目 (60+2−4)/2+1=30。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0784",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "(1) 32×32×32 →(2) 16×16×32 →(3) 14×14×64 →(4) 7×7×64。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0785",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "D は (32−3)/2+1=15.5 で整数にならない。A=30，B=32，C=16。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0786",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "出力=(56+2P−7)+1=56 から P=3。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0787",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "3×3×64×128=73,728 にバイアス128を足して 73,856。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0788",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "1024×10+10=10,250。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0789",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "A=9×256×256=589,824，B=256×64+9×64×64+64×256=69,632 で約8.5分の1。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0790",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "全結合は 784×676=529,984，畳み込みは重み共有で 3×3=9。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0791",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "最大値プーリングも GAP も学習するパラメータを持たない。B のバッチ正規化は γ・β を持つ，A・D には畳み込み・全結合がある。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0792",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "1×1 畳み込みの主な目的はチャネル数を減らして計算量を減らすこと。B はプーリング，C はデータ拡張。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0793",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "1×1 畳み込みもチャネル方向の重み（とバイアス）を学習するので D が誤り。A〜C は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0794",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "一部の狭い範囲だけを見る性質は局所的受容野。重み共有は同じフィルタを使い回す性質。",
+    "concerns": []
+  }
+]

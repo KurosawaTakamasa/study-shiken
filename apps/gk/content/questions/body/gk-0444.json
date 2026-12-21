@@ -1,0 +1,16 @@
+{
+  "id": "gk-0444",
+  "exam": "gk",
+  "domain": 1,
+  "topic": "AI研究の歴史（ブーム）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ブームとブームの間の，AIへの期待がしぼんで研究予算も減った時期を何と呼びますか。",
+  "choices": [
+    "シンギュラリティ",
+    "AI効果",
+    "知識獲得のボトルネック",
+    "冬の時代"
+  ],
+  "answerCount": 1
+}

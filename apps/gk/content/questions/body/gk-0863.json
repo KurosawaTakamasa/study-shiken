@@ -1,0 +1,16 @@
+{
+  "id": "gk-0863",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "MobileNet",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "スマートフォンなどのモバイル端末でも使えるように計算量やメモリの使用量を減らした MobileNet で，中心となっている手法はどれですか。",
+  "choices": [
+    "Depthwise Separable Convolution",
+    "Inception モジュール",
+    "Squeeze-and-Excitation ブロック",
+    "Pyramid Pooling Module"
+  ],
+  "answerCount": 1
+}

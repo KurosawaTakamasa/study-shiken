@@ -1,0 +1,16 @@
+{
+  "id": "gk-0489",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "AI研究の歴史（ブーム）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "第1次AIブームは，主に何によって問題を解く時代でしたか。",
+  "choices": [
+    "推論・探索",
+    "知識",
+    "機械学習・特徴表現学習",
+    "大規模言語モデル"
+  ],
+  "answerCount": 1
+}

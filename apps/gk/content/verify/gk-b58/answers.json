@@ -1,0 +1,310 @@
+[
+  {
+    "id": "gk-0930",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "①は入力の分布が変わったのでデータドリフト，②は同じ入力に対する正解（入力と答えの関係）が変わったのでコンセプトドリフト。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0931",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "MLOps では運用中も精度と入力の分布を監視し，ドリフトで精度が落ちたら新しいデータで再学習する。A・C・D は不適切。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0932",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "責任の所在が決まっていないと被害者が救済されないおそれがあるため。A・B・C は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0933",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "最初に解決したい課題・目的をはっきりさせる。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0934",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "対応表で答えが一意に決まるので，AIではなくルールベース（表の参照）で作るのが適切。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0935",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "費用や利益に関係なく使い続けなければならないというのは誤り。B・C・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0936",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "費用に見合う利益が出ないので，計画の見直しや AIを使わない選択肢も検討する。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0937",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "CRISP-DM はデータマイニングの標準的なプロセスモデルで，6つのフェーズを行き来しながら進める。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0938",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "CRISP-DM はビジネスの理解→データの理解→データの準備→モデリング→評価→展開。モデリングの次は評価で，ビジネスの目的を満たすかを確かめる。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0939",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "CRISP-ML(Q) は「ビジネスとデータの理解」を1つにまとめ，「監視と保守」の段階を加えた。B・C・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0940",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "評価で目的とのずれがわかったらビジネスの理解に戻って目的・成功基準を見直す（CRISP-DM は行き来する）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0941",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "費用対効果と，データを集められるかを確かめる。A・B・D は「だけ」で不十分。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0942",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "BPR は業務の流れを根本から組み直すこと。定型の読み取りは AI，例外の判断は人に分けて流れを作り直す D が適切。C は人の確認をなくす点が不適切。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0943",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "クラウド上で Web サービスとして定額などで提供し，AIを定期的に更新して価値を高める。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0944",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "決まった形の要求と応答で機能を呼び出す仕組みは API。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0945",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Web API は HTTP/HTTPS で呼び出せる API を提供し，使用回数などに応じて課金する形がある。A はエッジでの提供。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0946",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "通信が不安定でその場ですぐ判定したいので，エッジデバイスで推論し，通信できるときにモデルを更新する。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0947",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "エッジデバイスのモデルも通信などで更新できるので，一度出荷したら更新できないとする D が誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0948",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "初期の AIは精度が粗く，データをためて精度を高めていく必要があるので長く提供し続けるのが現実的。B・C・D は誤り。",
+    "concerns": [
+      "文言が市販の公式テキストの言い回しに近い可能性がある（「初期のAIは荒削りで予測が大まかなことが多く」「提供して終わりにせず，長く提供し続ける」という言い回し）。原典と照らして言い換えを確かめてほしい。"
+    ]
+  },
+  {
+    "id": "gk-0949",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "本番環境に配置して使えるようにすることはデプロイ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0950",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "デプロイ後も本番の入力や精度を監視し，下がれば再学習して再デプロイする。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0951",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Development と Operations を合わせた言葉は DevOps。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0952",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "MLOps は作って終わりにせず，運用・監視・再学習を回し続ける仕組みや考え方。B は差分プライバシー，C は BPR。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0953",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "精度の低下には新しいデータで再学習する。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0954",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "入力データの分布が学習時から変わることはデータドリフト。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0955",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "同じ入力に対する正解（不正かどうか）の関係が変わったのでコンセプトドリフト。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0956",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "判定の基準は同じで入力（画像の明るさ）の分布が変わったのでデータドリフト。新しいカメラの画像を加えて再学習する。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0957",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "監視で精度低下やドリフトを検知→新しいデータで再学習→評価・テスト→再デプロイの順。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0958",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "コードを変えなくてもデータの変化で精度は落ちるので，データの監視が要らないとする C が誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0959",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "データの分析やモデルの構築を担うのはデータサイエンティスト。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0960",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "プロジェクトと何の関わりもない他国の通行人は利害関係者にあたらない。顧客・従業員・株主はステークホルダー。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0961",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "やってみないと精度がわからない AI 開発には，小さく作って試し，くり返し直すアジャイル的な進め方が向く。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0962",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ウォーターフォールは上流から下流へ順に完成させ，全体像を先に固めるのでマネジメントしやすい。B・C・D はアジャイルの特徴（D は誤りを含む）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0963",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "最初に全体像を固めて完成図が見えやすいのはウォーターフォールの特徴で，アジャイルの説明として誤り。",
+    "concerns": []
+  }
+]

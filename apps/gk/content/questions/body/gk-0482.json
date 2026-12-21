@@ -1,0 +1,16 @@
+{
+  "id": "gk-0482",
+  "exam": "gk",
+  "domain": 1,
+  "topic": "シンギュラリティ",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "レイ・カーツワイルが，シンギュラリティが来ると予想した年はどれですか。",
+  "choices": [
+    "1997年",
+    "2012年",
+    "2030年",
+    "2045年"
+  ],
+  "answerCount": 1
+}

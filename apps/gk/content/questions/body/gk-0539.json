@@ -1,0 +1,16 @@
+{
+  "id": "gk-0539",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "AI研究の歴史（ブーム）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "第2次AIブーム（1980年代）の中心となった技術はどれですか。",
+  "choices": [
+    "ディープラーニング",
+    "エキスパートシステム",
+    "大規模言語モデル",
+    "探索木だけを使うゲームAI"
+  ],
+  "answerCount": 1
+}

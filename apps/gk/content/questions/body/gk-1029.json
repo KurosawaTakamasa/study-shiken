@@ -1,0 +1,16 @@
+{
+  "id": "gk-1029",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "片側の範囲",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "成人の身長が平均170cm，標準偏差6cmの正規分布に従うとする。170cm以上182cm以下の人はおよそ何％ですか。",
+  "choices": [
+    "約34%",
+    "約47.5%",
+    "約95%",
+    "約68%"
+  ],
+  "answerCount": 1
+}

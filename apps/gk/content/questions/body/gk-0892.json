@@ -1,0 +1,16 @@
+{
+  "id": "gk-0892",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "Chain-of-Thought",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "文章題の正答率を上げるために，解き方の例は1つも示さず，質問の最後に「ステップごとに考えてください」という一文だけを加えた。この工夫として，最も適切なものはどれですか。",
+  "choices": [
+    "Zero-shot CoT（Chain-of-Thought）",
+    "Few-shot CoT（Chain-of-Thought）",
+    "RLHF",
+    "RAG"
+  ],
+  "answerCount": 1
+}

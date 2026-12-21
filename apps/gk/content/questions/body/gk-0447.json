@@ -1,0 +1,16 @@
+{
+  "id": "gk-0447",
+  "exam": "gk",
+  "domain": 1,
+  "topic": "AI研究の歴史（ブーム）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ジョン・マッカーシーが開発した，AI研究で長く使われたプログラミング言語はどれですか。",
+  "choices": [
+    "Python",
+    "Java",
+    "C",
+    "LISP"
+  ],
+  "answerCount": 1
+}

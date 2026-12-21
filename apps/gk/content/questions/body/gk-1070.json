@@ -1,0 +1,16 @@
+{
+  "id": "gk-1070",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "二項分布の確率",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "表が出る確率が 1/2 のコインを5回投げるとき，表がちょうど2回出る確率はいくつですか。",
+  "choices": [
+    "40%",
+    "3.125%",
+    "31.25%",
+    "6.25%"
+  ],
+  "answerCount": 1
+}

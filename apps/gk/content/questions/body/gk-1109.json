@@ -1,0 +1,16 @@
+{
+  "id": "gk-1109",
+  "exam": "gk",
+  "domain": 9,
+  "topic": "GDPR",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "GDPR について，正しいものはどれですか。",
+  "choices": [
+    "EU の外の会社には，まったく関係がない。",
+    "日本は EU から「十分性認定」を受けており，EU から個人データを持ち出せる。",
+    "日本の法律である。",
+    "IP アドレスや Cookie は，個人情報に含まれない。"
+  ],
+  "answerCount": 1
+}

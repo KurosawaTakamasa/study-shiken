@@ -1,0 +1,16 @@
+{
+  "id": "gk-0687",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "ディープラーニングを実現するには（ハードウェアとデータ量）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "TPU（Tensor Processing Unit）の説明として，最も適切なものはどれですか。",
+  "choices": [
+    "NVIDIAが提供する，GPUを利用した開発プラットフォーム",
+    "GPUを画像処理以外の汎用計算に利用する技術",
+    "パソコンの頭脳として汎用的な演算を逐次的に行う装置",
+    "Googleが開発した，機械学習に特化した演算処理装置"
+  ],
+  "answerCount": 1
+}

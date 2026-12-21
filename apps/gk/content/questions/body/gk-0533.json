@@ -1,0 +1,16 @@
+{
+  "id": "gk-0533",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "ゲームAIの発展",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のゲームAIを，発表・活躍した年の古い順に並べたものとして，正しいものはどれですか。\nDeep Blue　AlphaGo　AlphaGo Zero　MuZero",
+  "choices": [
+    "AlphaGo → Deep Blue → MuZero → AlphaGo Zero",
+    "Deep Blue → AlphaGo Zero → AlphaGo → MuZero",
+    "Deep Blue → AlphaGo → MuZero → AlphaGo Zero",
+    "Deep Blue → AlphaGo → AlphaGo Zero → MuZero"
+  ],
+  "answerCount": 1
+}

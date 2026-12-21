@@ -1,0 +1,16 @@
+{
+  "id": "gk-1042",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "勾配（グラディエント）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "f(x, y) = x² + y² の，点 (1, 2) における勾配ベクトル (∂f/∂x, ∂f/∂y) はどれですか。",
+  "choices": [
+    "(4, 2)",
+    "(1, 4)",
+    "(2, 4)",
+    "(5, 0)"
+  ],
+  "answerCount": 1
+}

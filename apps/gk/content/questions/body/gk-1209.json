@@ -1,0 +1,16 @@
+{
+  "id": "gk-1209",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "FAT",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AIの活用で議論される「FAT」の3つの頭文字が表すものの組み合わせとして，正しいものはどれですか。",
+  "choices": [
+    "Fidelity（忠実性）・Autonomy（自律性）・Traceability（追跡可能性）",
+    "Feature（特徴量）・Attention（注意）・Transformer",
+    "Fairness（公平性）・Accountability（説明責任）・Transparency（透明性）",
+    "Fairness（公平性）・Accuracy（正確性）・Trust（信頼）"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-1228",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "コンテンツの来歴（C2PA）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Adobe や Microsoft などが参加し，画像や動画などのコンテンツの出所と編集履歴を記録するための技術標準を作っている団体はどれですか。",
+  "choices": [
+    "Partnership on AI",
+    "AISI",
+    "C2PA",
+    "ACM FAccT"
+  ],
+  "answerCount": 1
+}

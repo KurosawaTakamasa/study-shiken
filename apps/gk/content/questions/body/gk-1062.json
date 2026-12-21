@@ -1,0 +1,16 @@
+{
+  "id": "gk-1062",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "二項分布の期待値",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "1回の成功確率が 0.2 の試行を 100 回くり返すとき，成功回数の期待値（平均）はいくつですか。",
+  "choices": [
+    "20回",
+    "16回",
+    "50回",
+    "4回"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-1076",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "期待値",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "サイコロの出た目を X とする。「出た目を2倍して3を足した点数」2X + 3 の期待値はいくつですか。",
+  "choices": [
+    "13",
+    "7",
+    "10",
+    "6.5"
+  ],
+  "answerCount": 1
+}

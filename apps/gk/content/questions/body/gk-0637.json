@@ -1,0 +1,16 @@
+{
+  "id": "gk-0637",
+  "exam": "gk",
+  "domain": 3,
+  "topic": "クラスタリング（k-means法・ウォード法・群平均法）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "クラスタリングの途中経過を樹形図（デンドログラム）で表すことができる手法の組み合わせとして，最も適切なものはどれですか。",
+  "choices": [
+    "k-means法とウォード法",
+    "群平均法とt-SNE法",
+    "k-means法と主成分分析",
+    "ウォード法と群平均法"
+  ],
+  "answerCount": 1
+}

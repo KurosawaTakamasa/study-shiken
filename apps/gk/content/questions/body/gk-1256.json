@@ -1,0 +1,16 @@
+{
+  "id": "gk-1256",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "人間の関与のしかた",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "工場の設備を制御するAIは，ふだんは自動で動き続けている。担当者は画面でAIの動作を監視し，異常があればすぐに止められるようにしている。この人間の関与のしかたを表す言葉として，最も適切なものはどれですか。",
+  "choices": [
+    "アジャイル・ガバナンス",
+    "データの来歴",
+    "Human-in-the-Loop",
+    "Human-on-the-Loop"
+  ],
+  "answerCount": 1
+}

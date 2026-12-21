@@ -1,0 +1,16 @@
+{
+  "id": "gk-0458",
+  "exam": "gk",
+  "domain": 1,
+  "topic": "中国語の部屋",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "チューリングテストの考え方をもとに，1991年から開かれてきた会話プログラムのコンテストはどれですか。",
+  "choices": [
+    "ローブナー賞",
+    "チューリング賞",
+    "ILSVRC",
+    "NeurIPS"
+  ],
+  "answerCount": 1
+}

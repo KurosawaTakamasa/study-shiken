@@ -1,0 +1,16 @@
+{
+  "id": "gk-0971",
+  "exam": "gk",
+  "domain": 7,
+  "topic": "Jupyter Notebook と Google Colaboratory",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Google が提供し，Webブラウザ上で Python のコードを書いて実行でき，自分のパソコンに環境を作らなくても使える開発環境はどれですか。",
+  "choices": [
+    "Docker",
+    "GitHub",
+    "Kaggle",
+    "Google Colaboratory"
+  ],
+  "answerCount": 1
+}

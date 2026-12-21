@@ -1,0 +1,85 @@
+{
+  "id": "gk-1198",
+  "answer": [
+    "C"
+  ],
+  "explanation": "IEEE（米国電気電子学会）は，技術者の学会として「Ethically Aligned Design（倫理的に調和された設計）」を公表しました。この組み合わせが正しいです。\nPartnership on AI：2016年に Amazon・Google・Facebook・IBM・Microsoft などが設立した団体で，公表したのは「信条（Tenets）」。アシロマAI原則ではない。\nFuture of Life Institute：公表したのは「アシロマAI原則」（2017年，23の原則）。信条ではない。\nUNESCO：公表したのは「AIの倫理に関する勧告」（2021年11月）。AI Risk Management Framework は NIST のもの。\n「FLI＝アシロマ」「PAI＝信条」「IEEE＝倫理的に調和された設計」「NIST＝AI RMF」と，ペアで覚えましょう。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**IEEE**（米国電気電子学会）は，技術者の学会として「**Ethically Aligned Design（倫理的に調和された設計）**」を公表しました。この組み合わせが正しいです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "組織",
+        "種類",
+        "公表した指針"
+      ],
+      "rows": [
+        [
+          "IEEE",
+          "米国電気電子学会",
+          "Ethically Aligned Design"
+        ],
+        [
+          "Partnership on AI",
+          "IT企業などの団体（2016年設立）",
+          "信条（Tenets）"
+        ],
+        [
+          "Future of Life Institute",
+          "NPO",
+          "アシロマAI原則（2017年）"
+        ],
+        [
+          "NIST",
+          "米国国立標準技術研究所",
+          "AI Risk Management Framework（2023年）"
+        ],
+        [
+          "UNESCO",
+          "国連の専門機関",
+          "AIの倫理に関する勧告（2021年）"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Partnership on AI：2016年に Amazon・Google・Facebook・IBM・Microsoft などが設立した団体で，公表したのは「**信条（Tenets）**」。アシロマAI原則ではない。",
+        "Future of Life Institute：公表したのは「**アシロマAI原則**」（2017年，23の原則）。信条ではない。",
+        "UNESCO：公表したのは「AIの倫理に関する勧告」（2021年11月）。AI Risk Management Framework は NIST のもの。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「FLI＝アシロマ」「PAI＝信条」「IEEE＝倫理的に調和された設計」「NIST＝AI RMF」と，ペアで覚えましょう。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Partnership on AI：2016年に Amazon・Google・Facebook・IBM・Microsoft などが設立した団体で，公表したのは「信条（Tenets）」。アシロマAI原則ではない。"
+    ],
+    [
+      "B",
+      "Future of Life Institute：公表したのは「アシロマAI原則」（2017年，23の原則）。信条ではない。"
+    ],
+    [
+      "C",
+      "IEEE（米国電気電子学会）は，技術者の学会として「Ethically Aligned Design（倫理的に調和された設計）」を公表しました。この組み合わせが正しいです。"
+    ],
+    [
+      "D",
+      "UNESCO：公表したのは「AIの倫理に関する勧告」（2021年11月）。AI Risk Management Framework は NIST のもの。"
+    ]
+  ],
+  "syllabus": "gk-10-1",
+  "factCheck": {
+    "checkedOn": "2026-12-12",
+    "sources": [
+      "https://www.soumu.go.jp/main_content/001002576.pdf"
+    ]
+  }
+}

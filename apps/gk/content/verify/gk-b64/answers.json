@@ -1,0 +1,263 @@
+[
+  {
+    "id": "gk-1121",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "文化庁の考え方では、人が創作的寄与をした加筆・修正部分は著作物となりうる。A は創作的寄与が乏しい、B は規約で著作物性は決まらない、D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1122",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "生成・利用段階の侵害判断は類似性と依拠性。B は特許、C は AI 原則、D は営業秘密の要件の一部。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1123",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "文化庁の考え方は開発・学習段階（30条の4等）と生成・利用段階（通常の侵害判断）を分けている。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1124",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "文化庁の考え方：利用者が知らなくても、既存著作物が学習データに含まれていれば通常は依拠性があったと推認される。A・C・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1125",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "創作的な表現。A はアイデア、B は人の創作がない、C は事実のデータで、いずれも著作物でない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1126",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "著作権法10条3項：プログラム言語・規約・解法（アルゴリズム）は保護されない。A〜C は表現として保護されうる。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1127",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "著作権法12条の2：情報の選択又は体系的な構成によって創作性を有するもの。B〜D は要件でない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1128",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "複製権は財産権としての著作権（21条）。公表権・氏名表示権・同一性保持権が著作者人格権（18〜20条）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1129",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "著作者人格権は一身専属で譲渡できない（59条）ので不行使特約を結ぶのが実務。B・D は誤り、C は契約なしでは移らない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1130",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "内容の改変は同一性保持権（20条）。A は財産権、C・D は別の権利。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1131",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "著作権法15条の職務著作（法人著作）。C は特許法の職務発明。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1132",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "死後70年の翌年1月1日起算（51条・57条）。2018年12月30日の改正時点で2000年没の作品は保護期間中なので70年に延長され、2070年12月31日まで。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1133",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "引用の要件は主従関係・明瞭区別・出所明示など（32条・48条、判例）。引用部分のほうが長いのは主従関係に反する。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1134",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "35条1項本文とただし書き。市販のドリル・問題集の複製は典型的な例。A・C・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1135",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "秘密管理性は営業秘密の要件。特許は新規性・進歩性・産業上の利用可能性（特許法29条）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1136",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "先願主義（特許法39条）で先に出願した B が特許を受けうる。A は先使用権の余地はあるが特許は受けられない。B・C・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1137",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "出願から1年6か月で出願公開（特許法64条）。A は営業秘密に登録制度はない、C・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1138",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "特許法35条3項・4項（2015年改正）：勤務規則等で定めれば特許を受ける権利は原始的に使用者等に帰属し、従業者は相当の利益を受ける権利をもつ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1139",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "専用実施権の範囲では特許権者も実施できず（68条ただし書き・77条2項）、設定は登録が効力発生要件（98条1項2号）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1140",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "産業財産権は特許権・実用新案権・意匠権・商標権。著作権は文化庁の所管。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1141",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "名前・ロゴは商標法。A・D は技術、C はデザイン。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1142",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "実用新案法1条・2条（物品の形状・構造・組合せに係る考案、高度性不要）と無審査登録（14条）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1143",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "特許権は出願日から20年（67条1項）。A 商標は更新できる、C 著作権は無方式で死後70年、D 実用新案は出願から10年。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1144",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "著作権は文化庁の所管。A・C・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1145",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "正当な価格競争は禁止されない。A は2条1項4号、C は3号（形態模倣）、D は19号（ドメイン名）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1146",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "不正競争防止法2条6項：秘密管理性・有用性・非公知性。D は限定提供データの要件。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1147",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "アクセス制限・『社外秘』表示は秘密管理措置で、秘密管理性の要件（経産省『営業秘密管理指針』）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1148",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "営業秘密管理指針で、失敗した実験データ（ネガティブ・インフォメーション）も有用性が認められうる。A・C・D は誤り（脱税情報は有用性が否定される例）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1149",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "刊行物などで公知なので非公知性がない。A は特許の要件、C・D は理由にならない。",
+    "concerns": []
+  }
+]

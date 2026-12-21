@@ -4,6 +4,7 @@
     - 太字の中のコード・閉じていない印
     - バッククォートのない文では、今までの splitBold と同じ切り方になる（ほかの試験の見た目が変わらない）。
       API に同梱した全部の試験の解説の文で確かめる。
+  2026-12-21 から、画像の図の部品（figure）の形の確かめ（checkExpl・isFigureSrc・figureSources）も、いちばん下で確かめる。
 */
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -12,7 +13,7 @@ import { describe, expect, it } from "vitest";
 
 import type { PoolFile } from "./build-files";
 import { EXAM_IDS } from "./exam-spec";
-import { splitBold, splitInline, type CertExplBlock, type InlinePart } from "./explanation";
+import { checkExpl, explPlainText, figureSources, isFigureSrc, splitBold, splitInline, type CertExplBlock, type InlinePart } from "./explanation";
 
 /** 切れを短い文字にする（読みやすく比べるため）：太字は **…**、コードは `…`、太字のコードは **`…`** */
 const show = (parts: InlinePart[]) =>
@@ -88,6 +89,8 @@ function textsOf(expl: readonly CertExplBlock[]): string[] {
         return [...b.actors, ...b.steps.map((s) => s.text), b.caption ?? ""];
       case "code":
         return [b.caption ?? ""];
+      case "figure":
+        return [b.alt, b.caption ?? ""];
       default:
         return [b.text];
     }
@@ -137,5 +140,68 @@ describe("バッククォートのない文では splitBold と同じ", () => {
       // コードの外にバッククォートが残っていない（閉じていない印がない）
       expect(parts.filter((p) => !p.code).some((p) => p.text.includes("`")), t).toBe(false);
     }
+  });
+});
+
+/*
+  画像の図（figure。2026-12-21。docs/spec/24-duet-import.md 3）の形の確かめ。
+  src は "/figures/<試験ID>/<名前>.svg|png" だけを許し、alt は必須にする。
+*/
+describe("画像の図（figure）", () => {
+  const ok = { t: "figure", src: "/figures/gk/gk-1001.svg", alt: "畳み込み層とプーリング層が交互に並ぶ図", caption: "CNN の層の並び" };
+
+  it("決まりどおりの図はエラーなし（caption はなくてもよい・png もよい）", () => {
+    expect(checkExpl([ok])).toEqual([]);
+    expect(checkExpl([{ t: "figure", src: "/figures/saa/saa-0012-2.png", alt: "図" }])).toEqual([]);
+  });
+
+  it("src の形が違えばエラー（ほかのサイト・さかのぼる道・拡張子・大文字・試験ID なし）", () => {
+    for (const src of [
+      "https://example.com/a.svg",
+      "/figures/gk/../secret.svg",
+      "/figures/gk/a.gif",
+      "/figures/gk/A.svg",
+      "/figures/a.svg",
+      "figures/gk/a.svg",
+      "/figures/gk/sub/a.svg",
+      "javascript:alert(1)",
+      123,
+    ]) {
+      const errors = checkExpl([{ ...ok, src }]);
+      expect(errors, String(src)).toHaveLength(1);
+      expect(errors[0]).toContain("expl[0]（figure）：src は");
+    }
+  });
+
+  it("試験の ID を渡すと、ほかの試験のフォルダの図はエラー", () => {
+    expect(checkExpl([ok], undefined, "gk")).toEqual([]);
+    expect(checkExpl([ok], undefined, "saa")).toEqual(["expl[0]（figure）：src の試験ID のフォルダが、この試験（saa）と違います：/figures/gk/gk-1001.svg"]);
+  });
+
+  it("alt がない・空ならエラー。caption が空・知らない項目もエラー", () => {
+    const { alt: _alt, ...noAlt } = ok;
+    expect(checkExpl([noAlt])).toEqual(["expl[0]（figure）：alt（図の代わりの文）は必須です"]);
+    expect(checkExpl([{ ...ok, alt: " " }])).toEqual(["expl[0]（figure）：alt（図の代わりの文）は必須です"]);
+    expect(checkExpl([{ ...ok, caption: "" }])).toEqual(["expl[0]（figure）：caption が空です"]);
+    expect(checkExpl([{ ...ok, html: "<svg/>" }])).toEqual(["expl[0]（figure）：知らない項目 html があります"]);
+  });
+
+  it("図のあとの部品のエラーの番号がずれない", () => {
+    expect(checkExpl([ok, { t: "p", text: "" }]).some((e) => e.startsWith("expl[1]"))).toBe(true);
+  });
+
+  it("isFigureSrc・figureSources・explPlainText", () => {
+    expect(isFigureSrc("/figures/gk/gk-1001.svg")).toBe(true);
+    expect(isFigureSrc("/figures/gk/gk-1001.svg", "gk")).toBe(true);
+    expect(isFigureSrc("/figures/gk/gk-1001.svg", "clf")).toBe(false);
+    expect(isFigureSrc(undefined)).toBe(false);
+    // 同じ図が2回あっても1つにまとめる。図でない部品・形の違うものは飛ばす
+    expect(figureSources([ok, { t: "p", text: "a" }, ok, { t: "figure", src: "/figures/gk/b.png", alt: "b" }, null])).toEqual([
+      "/figures/gk/gk-1001.svg",
+      "/figures/gk/b.png",
+    ]);
+    expect(figureSources("expl ではない")).toEqual([]);
+    // 文にするときは、場所（src）ではなく、代わりの文と説明を入れる
+    expect(explPlainText([ok as CertExplBlock])).toBe("畳み込み層とプーリング層が交互に並ぶ図\nCNN の層の並び");
   });
 });

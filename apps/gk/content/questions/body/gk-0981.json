@@ -1,0 +1,16 @@
+{
+  "id": "gk-0981",
+  "exam": "gk",
+  "domain": 7,
+  "topic": "オープンデータセット（自然言語）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある会社が，文章を読んで質問に答える「読解AI」の性能を，ほかの研究と同じ基準で比べたい。使うデータセットとして最も適切なものはどれですか。",
+  "choices": [
+    "WordNet",
+    "CIFAR-100",
+    "SQuAD",
+    "MNIST"
+  ],
+  "answerCount": 1
+}

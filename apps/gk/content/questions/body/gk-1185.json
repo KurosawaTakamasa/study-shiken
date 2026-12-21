@@ -1,0 +1,16 @@
+{
+  "id": "gk-1185",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "ガバナンス・ガイドライン",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "「AI原則実践のためのガバナンス・ガイドライン」（2021年）を公表したのはどこですか。",
+  "choices": [
+    "総務省",
+    "内閣府",
+    "経済産業省",
+    "文部科学省"
+  ],
+  "answerCount": 1
+}

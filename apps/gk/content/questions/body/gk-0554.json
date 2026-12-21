@@ -1,0 +1,16 @@
+{
+  "id": "gk-0554",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "意味ネットワーク",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次の a〜c の文を意味ネットワークで表すとき，使う関係の組合せとして正しいものはどれですか。\na 犬は哺乳類である\nb しっぽは犬の一部である\nc パソコンはキーボードを持っている",
+  "choices": [
+    "a is-a　　b part-of　c has-a",
+    "a is-a　　b has-a　　c part-of",
+    "a part-of　b is-a　　c has-a",
+    "a has-a　　b part-of　c is-a"
+  ],
+  "answerCount": 1
+}

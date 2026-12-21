@@ -1,0 +1,77 @@
+{
+  "id": "gk-0836",
+  "answer": [
+    "D"
+  ],
+  "explanation": "正解：Source-Target Attention（Encoder-Decoder Attention）\nトランスフォーマーでは，入力文を Source，出力文を Target と呼びます。Source-Target Attention は，デコーダが今作っている出力の単語（Query）と，エンコーダが処理した入力文の各単語（Key・Value）の関連度を計算します。これでデコーダは入力文全体の情報を使って次の単語を選べます。\nエンコーダの Self-Attention は，Query・Key・Value のすべてを入力文からとり，入力文の中の関係を計算します。\nデコーダの Masked Self-Attention は，Query・Key・Value のすべてを出力文（ここまでに出した部分）からとります。\n位置エンコーディングは，単語の位置の情報を加える処理で，Attention ではありません。\n見分けるコツ：Query・Key・Value が「どの文から来ているか」を見ます。全部同じ文なら Self，Query と Key・Value が別の文なら Source-Target です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**正解：Source-Target Attention（Encoder-Decoder Attention）**"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Attention の種類",
+        "ある場所",
+        "Query の出どころ",
+        "Key・Value の出どころ"
+      ],
+      "rows": [
+        [
+          "Self-Attention",
+          "エンコーダ",
+          "入力文",
+          "入力文"
+        ],
+        [
+          "Masked Self-Attention",
+          "デコーダ",
+          "出力文（ここまで）",
+          "出力文（ここまで）"
+        ],
+        [
+          "Source-Target Attention",
+          "デコーダ",
+          "出力文（デコーダ）",
+          "入力文（エンコーダの出力）"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "トランスフォーマーでは，入力文を **Source**，出力文を **Target** と呼びます。**Source-Target Attention** は，デコーダが今作っている出力の単語（Query）と，エンコーダが処理した入力文の各単語（Key・Value）の関連度を計算します。これでデコーダは入力文全体の情報を使って次の単語を選べます。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "エンコーダの Self-Attention は，Query・Key・Value のすべてを入力文からとり，入力文の中の関係を計算します。",
+        "デコーダの Masked Self-Attention は，Query・Key・Value のすべてを出力文（ここまでに出した部分）からとります。",
+        "位置エンコーディングは，単語の位置の情報を加える処理で，Attention ではありません。"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**見分けるコツ：**Query・Key・Value が「どの文から来ているか」を見ます。全部同じ文なら Self，Query と Key・Value が別の文なら Source-Target です。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "エンコーダの Self-Attention は，Query・Key・Value のすべてを入力文からとり，入力文の中の関係を計算します。"
+    ],
+    [
+      "B",
+      "デコーダの Masked Self-Attention は，Query・Key・Value のすべてを出力文（ここまでに出した部分）からとります。"
+    ],
+    [
+      "C",
+      "位置エンコーディングは，単語の位置の情報を加える処理で，Attention ではありません。"
+    ],
+    [
+      "D",
+      "正解：Source-Target Attention（Encoder-Decoder Attention）"
+    ]
+  ],
+  "syllabus": "gk-5-7"
+}

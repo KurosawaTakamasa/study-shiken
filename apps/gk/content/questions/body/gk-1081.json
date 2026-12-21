@@ -1,0 +1,16 @@
+{
+  "id": "gk-1081",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "コサイン類似度の計算",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "2つの単語ベクトル a = (3, 4)，b = (4, 3) のコサイン類似度はいくつですか。",
+  "choices": [
+    "0.96",
+    "0.5",
+    "24",
+    "0"
+  ],
+  "answerCount": 1
+}

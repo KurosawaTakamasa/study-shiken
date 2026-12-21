@@ -1,0 +1,16 @@
+{
+  "id": "gk-1016",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "分散の計算",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "5人の点数 40, 60, 80, 30, 40 の分散（データの数で割る）はどれですか。",
+  "choices": [
+    "400",
+    "約17.9",
+    "320",
+    "1600"
+  ],
+  "answerCount": 1
+}

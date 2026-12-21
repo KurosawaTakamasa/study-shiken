@@ -1,0 +1,16 @@
+{
+  "id": "gk-0577",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "深層学習",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "2012年の画像認識の大会 ILSVRC で起きたこととして，最も適切なものはどれですか。",
+  "choices": [
+    "トロント大学のヒントンらのチーム SuperVision が，AlexNet を使って大差で優勝した",
+    "IBM のワトソンが画像認識部門で優勝し，クイズ番組への出場が決まった",
+    "DeepMind の AlphaGo が，画像認識の誤り率で初めて人間を下回った",
+    "東ロボくんが画像から入試問題を読み取り，偏差値57.1を記録した"
+  ],
+  "answerCount": 1
+}

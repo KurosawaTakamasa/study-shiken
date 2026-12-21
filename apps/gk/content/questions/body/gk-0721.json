@@ -1,0 +1,16 @@
+{
+  "id": "gk-0721",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "誤差逆伝播法・信用割当問題",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "u＝2x＋1，y＝u² という合成関数がある。誤差逆伝播法で使われる連鎖律を用いて，x＝1 における dy/dx を求めるといくつになりますか。",
+  "choices": [
+    "6",
+    "9",
+    "12",
+    "18"
+  ],
+  "answerCount": 1
+}

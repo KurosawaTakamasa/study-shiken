@@ -1,0 +1,16 @@
+{
+  "id": "gk-0466",
+  "exam": "gk",
+  "domain": 1,
+  "topic": "中国語の部屋",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "特化型AIの例として，適切でないものはどれですか。",
+  "choices": [
+    "はじめて見る仕事でも，人と同じように学んで何でもこなすAI",
+    "囲碁を打つAI",
+    "レントゲン画像から病気の疑いを見つけるAI",
+    "迷惑メールを見分けるAI"
+  ],
+  "answerCount": 1
+}

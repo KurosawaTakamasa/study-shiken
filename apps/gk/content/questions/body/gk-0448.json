@@ -1,0 +1,16 @@
+{
+  "id": "gk-0448",
+  "exam": "gk",
+  "domain": 1,
+  "topic": "AI研究の歴史（ブーム）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "1958年にフランク・ローゼンブラットが発表した，ニューラルネットワークのもとになったモデルはどれですか。",
+  "choices": [
+    "ネオコグニトロン",
+    "ELIZA",
+    "パーセプトロン",
+    "Transformer"
+  ],
+  "answerCount": 1
+}

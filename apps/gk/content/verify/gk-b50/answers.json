@@ -1,0 +1,289 @@
+[
+  {
+    "id": "gk-0672",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "単純パーセプトロンは1958年にローゼンブラットが提案。A は形式ニューロン（1943年），B は限界を指摘した人，C は誤差逆伝播法の普及。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0673",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "バイアスは入力に関係なく総入力に足され，発火のしやすさを調整する値。B は重み，C は活性化関数，D は学習率。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0674",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "0.5×1 + (−0.2)×0 + 0.3×1 − 0.6 = 0.2。0 以上なので出力 1。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0675",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "(0,0):−0.7→0，(0,1)・(1,0):−0.2→0，(1,1):0.3→1 で AND。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0676",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "非線形な活性化関数を隠れ層で使うので非線形な境界を表せる。A〜C は意味をなさない。",
+    "concerns": [
+      "誤りの選択肢 A〜C（重みを同じ値・入力層だけ・学習率を 0）が明らかにありえず，正解がすぐ分かる。試験の難しさに比べてやさしすぎる"
+    ]
+  },
+  {
+    "id": "gk-0677",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "y = 2(3x+1) + 4 = 6x + 6。恒等関数では層を重ねても1次式のまま。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0678",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "入力から出力へ一方向に伝わるのは順伝播型（フィードフォワード）。A・B・C は結合に戻りがある。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0679",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "4×3 + 3 = 15，3×2 + 2 = 8，合計 23。A はバイアスなし，B・D は数え違い。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0680",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "層を増やせば重みの数も増える。A が誤り。B・C・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0681",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ムーアの法則は半導体の集積密度が一定期間ごとに約2倍になる経験則。A はメトカーフの法則，B はバーニーおじさんのルール，D はシンギュラリティ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0682",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "6年 = 72か月 = 18か月 × 4 なので 2⁴ = 16 倍。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0683",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "GPU は数千のコアで単純な演算を並列に大量処理するのが得意。A は CPU，B は TPU，C はストレージ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0684",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "GPU は CPU よりコアが多く，1つ1つのコアは単純。A が誤り。B・C・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0685",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "GPU を画像処理以外の汎用計算に使うのは GPGPU。TPU は Google の専用チップ，C・D は別の概念。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0686",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "CUDA は NVIDIA の GPU 向け汎用並列計算のプラットフォーム。A・B の説明は TPU のもの。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0687",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "TPU は Google が開発した機械学習（テンソル計算）に特化した演算処理装置。A は CUDA，B は GPGPU，C は CPU。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0688",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "バーニーおじさんのルールはパラメータ数の約10倍のデータが必要という経験則。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0689",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "10×20 + 20 = 220，20×5 + 5 = 105，計 325 パラメータ。10倍で 3,250。A はパラメータ数そのもの，B はバイアス抜き。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0690",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "データが足りないのにモデルを大きくするとパラメータが増え，さらに足りなくなる（過学習しやすい）。A が不適切。B・C・D は正しい対応。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0691",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "並列計算が得意で学習を速くするのは GPU。",
+    "concerns": [
+      "誤りの選択肢（キーボード・ルーター・HDD）が計算装置ですらなく，ほとんど考えずに答えが分かる。G検定の難しさに合わない"
+    ]
+  },
+  {
+    "id": "gk-0692",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "tanh の微分の最大値は 1（x=0），シグモイドは 0.25 なので，層を重ねても勾配が小さくなりにくい。D はシグモイドの出力範囲の説明で理由にならない。",
+    "concerns": [
+      "誤りの選択肢 B・C（出力がいつも 0・微分がいつも 0）がありえない内容で，事実上 A と D の2択になる"
+    ]
+  },
+  {
+    "id": "gk-0693",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "e^(ln2)=2，e^(ln1)=1 なので 2/(2+1+1) = 0.5。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0694",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "シグモイドの微分の最大値は 1/4。4層で (1/4)⁴ = 1/256。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0695",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ReLU(−2) = max(0, −2) = 0，σ(0) = 1/(1+1) = 0.5。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0696",
+    "answer": [
+      "B"
+    ],
+    "confidence": "medium",
+    "reasoning": "Parametric ReLU は負側の傾き α を学習で決め，Randomized ReLU は学習時に α を範囲内からランダムに選ぶ。A は逆，C・D は誤り。",
+    "concerns": [
+      "Parametric ReLU・Randomized ReLU はシラバスのキーワードにない（gk-4-2 は Leaky ReLU・ReLU など）。範囲外の知識がないと A と B を区別できない"
+    ]
+  },
+  {
+    "id": "gk-0697",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "回帰の出力層は恒等関数で，ソフトマックスは確率を出す多クラス分類用。B が不適切。A・C・D は一般的な組み合わせ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0698",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ReLU は正の入力で微分が 1 で勾配消失しにくいが，負の入力では微分 0 で学習が止まることがある（dying ReLU）。A はシグモイド，B は tanh，C はソフトマックスの説明（C の後半は誤り）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0699",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "層ごとに違う活性化関数を使ってよい（隠れ層 ReLU・出力層ソフトマックス など）。D が誤り。A・B・C は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0700",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "分類には交差エントロピー，回帰には平均二乗誤差が一般的。決定係数・AUC は評価指標で，学習の損失には通常使わない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0701",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "交差エントロピー = −ln 0.7 ≈ 0.3567 → 0.357。A は常用対数 −log10 0.7 ≈ 0.155，D は −ln 0.1。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0702",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "誤差 −1, 0.5, 1 → 2乗の和 1 + 0.25 + 1 = 2.25，÷3 = 0.75。D は和のまま。",
+    "concerns": []
+  }
+]

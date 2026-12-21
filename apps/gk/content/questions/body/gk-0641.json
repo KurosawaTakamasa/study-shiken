@@ -1,0 +1,16 @@
+{
+  "id": "gk-0641",
+  "exam": "gk",
+  "domain": 3,
+  "topic": "次元削減（主成分分析・t-SNE・特異値分解・MDS）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "m行n列の行列Aを，特異値分解によって3つの行列の積 A ≒ U × Σ × Vᵀ で近似する。Σ が r行r列，Vᵀ が r行n列のとき，U の大きさとして正しいものはどれか（r は m，n より小さいとする）。",
+  "choices": [
+    "r行m列",
+    "m行n列",
+    "n行r列",
+    "m行r列"
+  ],
+  "answerCount": 1
+}

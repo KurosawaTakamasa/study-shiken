@@ -1,0 +1,16 @@
+{
+  "id": "gk-1130",
+  "exam": "gk",
+  "domain": 9,
+  "topic": "著作者人格権",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "作者に無断で，小説の結末を書きかえてWebで公開した。主に侵害される著作者人格権はどれですか。",
+  "choices": [
+    "貸与権",
+    "同一性保持権",
+    "氏名表示権",
+    "公表権"
+  ],
+  "answerCount": 1
+}

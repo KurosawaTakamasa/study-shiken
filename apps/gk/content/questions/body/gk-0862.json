@@ -1,0 +1,16 @@
+{
+  "id": "gk-0862",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "ILSVRC の優勝モデルの年代順",
+  "level": "advanced",
+  "status": "draft",
+  "question": "次の A〜D のモデルを，ILSVRC で優勝した年の古い順に並べたものとして，正しいものはどれか。　A：SENet　B：AlexNet　C：ResNet　D：GoogLeNet",
+  "choices": [
+    "B → D → C → A",
+    "B → C → D → A",
+    "D → B → C → A",
+    "B → D → A → C"
+  ],
+  "answerCount": 1
+}

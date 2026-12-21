@@ -1,0 +1,16 @@
+{
+  "id": "gk-0854",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "ILSVRC と ImageNet",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ILSVRC と ImageNet についての説明として，最も適切なものはどれですか。",
+  "choices": [
+    "ImageNet は，手書きの数字の画像を集めた，約7万枚のデータセットである。",
+    "ILSVRC は，チェスや囲碁などのゲームを指すAIの強さを競った大会である。",
+    "ImageNet の画像には正解ラベルが付いておらず，教師なし学習だけに使われる。",
+    "ILSVRC は，ImageNet の画像を使って，物体認識などの精度を競った大会である。"
+  ],
+  "answerCount": 1
+}

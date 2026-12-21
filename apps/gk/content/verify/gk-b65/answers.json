@@ -1,0 +1,265 @@
+[
+  {
+    "id": "gk-1150",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "限定提供データの要件は限定提供性・相当蓄積性・電磁的管理性（不正競争防止法2条7項）。非公知性は営業秘密の要件（2条6項）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1151",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "業として特定の者に提供（限定提供性）、相当量蓄積（相当蓄積性）、ID・パスワード管理（電磁的管理性）を満たす。A は電磁的でない、B は無償公開、C は蓄積がない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1152",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "不正競争防止法3条（差止め）・4条（損害賠償）・21条（営業秘密侵害罪）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1153",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "独占禁止法2条9項5号の優越的地位の濫用。A・B・D は他の法律。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1154",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "公正取引委員会。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1155",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "カルテル（2条6項・3条後段）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1156",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "手段がアルゴリズムでも、競争者間の意思の連絡があれば不当な取引制限にあたりうる（公取委『アルゴリズム/AIと競争政策』報告書の考え方）。B〜D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1157",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "独占禁止法2条5項の私的独占。A は不当な取引制限、D は抱き合わせ（不公正な取引方法）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1158",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "買収を重ねて市場を実質的に支配するおそれ＝企業結合規制の問題。A・C・D は別の法律の論点。",
+    "concerns": [
+      "法令の用語の混在：『事業支配力の過度な集中』は独占禁止法9条（会社グループの規模による一般集中の規制）の言葉で、問題文の場面（買収で一定の市場を実質的に支配するおそれ）は10条・15条・16条など『一定の取引分野における競争を実質的に制限することとなる』企業結合の規制にあたる（公取委 https://www.jftc.go.jp/dk/kiketsu/guideline/guideline/9guideline.html）。答えは B と決められるが、選択肢 B を『企業結合（合併・買収）による競争の実質的制限』とするか、トピック名と場面を9条に合わせたほうがよい。"
+    ]
+  },
+  {
+    "id": "gk-1159",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "公取委『デジタル・プラットフォーム事業者と個人情報等を提供する消費者との取引における優越的地位の濫用に関する独占禁止法上の考え方』（2019年12月）の例（利用目的を知らせない取得・目的外利用）。A・C・D は望ましい行為。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1160",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "民法632条の請負。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1161",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "準委任（民法656条）は事務処理の委託で完成義務なし。A は委任（643条）、B は報酬の特約は可能、C は請負。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1162",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "法律行為でない事務（分析作業）の委託＝準委任。A・B は法律行為の委任、D は請負。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1163",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "経産省 契約ガイドライン（AI編）：学習済みモデルの性能は事前に予測しにくく、完成を約束しにくい。A・D は法律の誤り、B は善管注意義務を負う。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1164",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "民法521条・522条2項（契約自由の原則）。B は著作権、D は特許。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1165",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "改正民法で瑕疵担保責任は契約不適合責任に（559条・562条以下・636条等）。準委任は善管注意義務（644条・656条）。A・C・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1166",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "民法648条の2（成果完成型の報酬）。成果に対して報酬を払う型でも完成義務はない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1167",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "経済産業省（2018年6月策定、2019年12月改訂）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1168",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ガイドラインの探索的段階型：アセスメント＝秘密保持契約、PoC＝導入検証契約、開発＝ソフトウェア開発契約。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1169",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ガイドラインの定義：学習済みパラメータが組み込まれた推論プログラム。B は生データ、D は学習用データセット。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1170",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ガイドラインは権利帰属だけでなく利用条件の取り決めを重視。A・C の『法律で必ず帰属』は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1171",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ガイドラインの用語：既存の学習済みモデルの入出力を学習用データセットとして新たに作るのが蒸留モデル。再利用モデルは追加学習で作るもの。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1172",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "データ編の3類型はデータ提供型・データ創出型・データ共用型（プラットフォーム型）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1173",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "一方が保持するデータを他方に提供する＝データ提供型。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1174",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "複数の当事者が関与して新たにデータが生み出される＝データ創出型。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1175",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "データは無体物で所有権の対象にならない（民法85条・206条）ため、契約で利用権限を定める（データ編の考え方）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1176",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "SaaS。B は概念実証、C はパーソナルデータストア、D は秘密保持契約。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1177",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "データの権利と品質（精度・稼働率等）を規約・SLA で定め同意を得る。A・C・D は不適切。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1178",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "民法548条の2〜548条の4（定型約款）。",
+    "concerns": []
+  }
+]

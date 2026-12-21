@@ -1,0 +1,49 @@
+{
+  "id": "gk-0533",
+  "answer": [
+    "D"
+  ],
+  "explanation": "正解は「Deep Blue → AlphaGo → AlphaGo Zero → MuZero」です。Deep Blue は1997年（チェス），AlphaGo は2016年（イ・セドル九段に勝利），AlphaGo Zero は2017年（自己対戦だけで学習），MuZero は2019年（ルールも教えられずに学習）です。\n「AlphaGo → Deep Blue → …」は誤りです。Deep Blue は約20年前です。\n「Deep Blue → AlphaGo Zero → AlphaGo → …」は誤りです。Zero は AlphaGo の発展形です。\n「… → MuZero → AlphaGo Zero」は誤りです。MuZero は2019年で，いちばん新しいです。\n「探索中心 → 学習の導入 → 人の棋譜なし → ルールもなし」と，人が与えるものが減っていく順に並びます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**正解は「Deep Blue → AlphaGo → AlphaGo Zero → MuZero」です。**Deep Blue は1997年（チェス），AlphaGo は2016年（イ・セドル九段に勝利），AlphaGo Zero は2017年（自己対戦だけで学習），MuZero は2019年（ルールも教えられずに学習）です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/gk/gk-0533.svg",
+      "alt": "Deep Blue，AlphaGo，AlphaGo Zero，MuZeroの年表"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "「AlphaGo → Deep Blue → …」は誤りです。Deep Blue は約20年前です。",
+        "「Deep Blue → AlphaGo Zero → AlphaGo → …」は誤りです。Zero は AlphaGo の発展形です。",
+        "「… → MuZero → AlphaGo Zero」は誤りです。MuZero は2019年で，いちばん新しいです。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「探索中心 → 学習の導入 → 人の棋譜なし → ルールもなし」と，人が与えるものが減っていく順に並びます。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "「AlphaGo → Deep Blue → …」は誤りです。Deep Blue は約20年前です。"
+    ],
+    [
+      "B",
+      "「Deep Blue → AlphaGo Zero → AlphaGo → …」は誤りです。Zero は AlphaGo の発展形です。"
+    ],
+    [
+      "C",
+      "「… → MuZero → AlphaGo Zero」は誤りです。MuZero は2019年で，いちばん新しいです。"
+    ],
+    [
+      "D",
+      "Deep Blue は1997年（チェス），AlphaGo は2016年（イ・セドル九段に勝利），AlphaGo Zero は2017年（自己対戦だけで学習），MuZero は2019年（ルールも教えられずに学習）です。"
+    ]
+  ],
+  "syllabus": "gk-2-1"
+}

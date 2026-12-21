@@ -1,0 +1,55 @@
+{
+  "id": "gk-1209",
+  "answer": [
+    "C"
+  ],
+  "explanation": "FAT は，Fairness（公平性）・Accountability（説明責任）・Transparency（透明性）の頭文字です。AIを提供する企業には，人種や宗教などで差別しない公平な結果を出し，その結果を説明し，情報を開示する責任が求められます。ACM（米国計算機学会）の国際会議「ACM FAccT」（2018〜2019年は FAT* という名前）が，この分野の会議として有名です。\nAccuracy・Trust：A は正確性ではなく説明責任（Accountability）。\nFeature・Attention・Transformer：ディープラーニングの用語を並べたひっかけ。\nFidelity・Autonomy・Traceability：FAT の意味ではない。\nFAccT の「cc」は Accountability の cc と覚えると，A＝説明責任を忘れにくくなります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**FAT** は，**Fairness（公平性）・Accountability（説明責任）・Transparency（透明性）**の頭文字です。AIを提供する企業には，人種や宗教などで差別しない公平な結果を出し，その結果を説明し，情報を開示する責任が求められます。ACM（米国計算機学会）の国際会議「**ACM FAccT**」（2018〜2019年は FAT* という名前）が，この分野の会議として有名です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/gk/gk-1209.svg",
+      "alt": "分類の図"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Accuracy・Trust：A は正確性ではなく説明責任（Accountability）。",
+        "Feature・Attention・Transformer：ディープラーニングの用語を並べたひっかけ。",
+        "Fidelity・Autonomy・Traceability：FAT の意味ではない。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "FAccT の「cc」は Accountability の cc と覚えると，A＝説明責任を忘れにくくなります。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Fidelity・Autonomy・Traceability：FAT の意味ではない。"
+    ],
+    [
+      "B",
+      "Feature・Attention・Transformer：ディープラーニングの用語を並べたひっかけ。"
+    ],
+    [
+      "C",
+      "FAT は，Fairness（公平性）・Accountability（説明責任）・Transparency（透明性）の頭文字です。AIを提供する企業には，人種や宗教などで差別しない公平な結果を出し，その結果を説明し，情報を開示する責任が求められます。"
+    ],
+    [
+      "D",
+      "Accuracy・Trust：A は正確性ではなく説明責任（Accountability）。"
+    ]
+  ],
+  "syllabus": "gk-10-3",
+  "factCheck": {
+    "checkedOn": "2026-12-12",
+    "sources": [
+      "https://www.soumu.go.jp/main_content/001002576.pdf"
+    ]
+  }
+}

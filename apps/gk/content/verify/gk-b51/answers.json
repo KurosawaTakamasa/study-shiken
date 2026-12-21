@@ -1,0 +1,289 @@
+[
+  {
+    "id": "gk-0703",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "気温は数値の回帰なので平均二乗誤差，3クラス分類は交差エントロピー誤差，同一人物を近く別人を遠くする距離学習は Triplet Loss。ほかは組み合わせの入れ替え。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0704",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "深層距離学習はネットワークで似たものが近くなる埋め込み（距離）を学ぶ。A は交差エントロピーによる分類，B は MSE による回帰，D は固定の距離を使う k 近傍法。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0705",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Siamese Network はペア（2つ）を入力し Contrastive Loss を使う。3つ組と Triplet Loss は Triplet Network。C の交差エントロピーは分類用。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0706",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "0.8−1.0+0.5=0.3 で 0 より大きいので L=0.3。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0707",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "交差エントロピー −log p は正解クラスの確率が1に近いほど小さくなるので A が誤り。B・C・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0708",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "訓練・検証ともに誤差が大きいのは未学習（アンダーフィッティング）で，表現力を上げる・正則化を弱めるのが対策。過学習は訓練誤差が小さい状態。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0709",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "L1 は絶対値の和で重みが0になりやすく（スパース），L2 は2乗和で重みを全体に小さくする。B・D は入れ替え，A は L0 の説明。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0710",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ラッソ=L1，リッジ=L2，Elastic Net=L1とL2の併用。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0711",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "L1=3+4+12=19，L2=√(9+16+144)=√169=13。C の169は2乗和のまま。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0712",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "過学習は訓練データに合いすぎて訓練誤差が小さく汎化誤差が大きい状態。B は未学習。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0713",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ドロップアウトは学習時にランダムにニューロンを無効化し，アンサンブルに近い効果を持つ。テスト時には休ませない。C は枝刈り，D は無関係。",
+    "concerns": [
+      "正解の選択肢だけが目立って長く（ほかは短い一文），長さで答えが分かってしまう。"
+    ]
+  },
+  {
+    "id": "gk-0714",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "早期終了は検証誤差が上がり始めた時点で学習を止める。B は過学習を招く，C はウォームアップに近い，D はドロップアウト。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0715",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "どの問題にも万能なアルゴリズムはないという主張はノーフリーランチ定理。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0716",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ヒントンが早期終了を beautiful free lunch と呼んだ。手軽に多くのモデルの過学習を抑えられることが理由。C は早期終了だが理由が逆。B の万能アルゴリズムはノーフリーランチ定理に反する。D はバッチ正規化で理由も誤り。",
+    "concerns": [
+      "「Beautiful FREE LUNCH」という言い方と，早期終了と結びつける出し方が，市販の公式テキストの書き方・例をそのまま使ったように見える（シラバスのキーワードではなく，テキスト由来の逸話を知らないと解けない）。"
+    ]
+  },
+  {
+    "id": "gk-0717",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "汎化誤差がいったん増えてまた減るのは二重降下現象で，どこで止めるとよいか判断が難しくなる。B は「必ず1回目の谷」が誤り。C・D は別の現象。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0718",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "誤差逆伝播法は出力の誤差を出力層から入力層へ逆にたどって各重みの勾配を求める方法。A は順伝播。",
+    "concerns": [
+      "正解の選択肢だけが目立って長く（ほかは短い一文），長さで答えが分かってしまう。"
+    ]
+  },
+  {
+    "id": "gk-0719",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "信用割当問題は，誤りに対してどのパラメータに責任があるか分からない問題。A は勾配消失，B は過学習，C はフレーム問題。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0720",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ステップ関数は微分がほぼ至る所0（0では微分できない）なので勾配が伝わらない。B はシグモイドの性質，C は誤り（0か1を出す），D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0721",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "dy/dx=2u×2=4u，x=1 で u=3 なので 12。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0722",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "逆伝播では順伝播で求めた各層の値（入力や活性）を使って局所的な微分を計算するので A が誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0723",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "掛け算ノードの逆伝播は相手の値を掛ける。∂L/∂x=1.5×y=1.5×(−2)=−3.0。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0724",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "0.25^5=0.0009765… で約0.00098。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0725",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "勾配消失は入力層側へ勾配が小さくなり重みが更新されない問題。A は勾配爆発，B は過学習，C は信用割当問題。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0726",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "シグモイドの微分の最大値0.25が小さいことは勾配消失の原因で，勾配爆発の原因ではない。A〜C は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0727",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ステップ関数は微分が0で勾配が伝わらず，勾配消失をやわらげない。ReLU・Xavier/He の初期値・バッチ正規化は対策。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0728",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "入力層側だけ更新されないのはシグモイドによる勾配消失で，ReLU への変更が対策。A の学習率を上げるのは対策でなく爆発とも合わない。C・D は症状と合わない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0729",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "バッチ学習は全訓練データで誤差を求めて更新し，安定するが計算負担が大きい。A はオンライン学習，B はミニバッチ学習，D はホールドアウト検証。",
+    "concerns": [
+      "選択肢 B の「両者の中間的な性質」の「両者」が，その選択肢の中で何を指すか書かれていない（ほかの選択肢を読まないと意味が通らない）。"
+    ]
+  },
+  {
+    "id": "gk-0730",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "データが次々に届き，すぐ更新したく，メモリも少ないのでオンライン学習。k分割交差検証は投入方法ではない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0731",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "全データを一度に使うのはバッチ学習で，オンライン学習は1件ずつ更新するため不安定になりやすい。A が誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0732",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "メモリはバッチ＞ミニバッチ＞オンラインで正しい。A・D は大小が逆，C も異常データの影響はオンラインが最も大きいので逆。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0733",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "バッチサイズは1つのミニバッチに含まれるデータの件数。A はエポック数，B はイテレーション数，D はデータ数。",
+    "concerns": []
+  }
+]

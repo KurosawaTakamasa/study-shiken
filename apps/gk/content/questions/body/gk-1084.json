@@ -1,0 +1,16 @@
+{
+  "id": "gk-1084",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "転置と積の形",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "100件のデータに3つの特徴量があり，100行3列の行列 X で表す。X の転置 Xᵀ と X の積 XᵀX は何行何列になりますか。",
+  "choices": [
+    "100行100列",
+    "かけ算できない",
+    "3行3列",
+    "3行100列"
+  ],
+  "answerCount": 1
+}

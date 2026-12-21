@@ -1,0 +1,16 @@
+{
+  "id": "gk-0490",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "AI研究の歴史（ブーム）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "1997年に，チェスの世界チャンピオン（ガルリ・カスパロフ）に勝った IBM のコンピュータはどれですか。",
+  "choices": [
+    "AlphaGo",
+    "Watson",
+    "Deep Blue",
+    "ELIZA"
+  ],
+  "answerCount": 1
+}

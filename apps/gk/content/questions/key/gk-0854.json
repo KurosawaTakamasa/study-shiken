@@ -1,0 +1,49 @@
+{
+  "id": "gk-0854",
+  "answer": [
+    "D"
+  ],
+  "explanation": "正解：ILSVRC は ImageNet を使った画像認識の大会。ImageNet は，1,400万枚以上の画像に「何が写っているか」のラベルを付けた大規模なデータベースです。ILSVRC（ImageNet Large Scale Visual Recognition Challenge）は，その一部を使い，1,000クラスの分類などの精度を競いました。2012年に AlexNet が大差で優勝し，ディープラーニングが注目されるきっかけになりました。\n手書き数字の約7万枚のデータセットは MNIST です。\nゲームのAIの大会ではありません。囲碁では AlphaGo が有名です。\nImageNet にはラベルが付いています（ただし，まちがったラベルも少しあります）。\n「ImageNet＝データ」「ILSVRC＝大会」と区別します。優勝モデルは年とセットで覚えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**正解：ILSVRC は ImageNet を使った画像認識の大会。**ImageNet は，1,400万枚以上の画像に「何が写っているか」のラベルを付けた大規模なデータベースです。ILSVRC（ImageNet Large Scale Visual Recognition Challenge）は，その一部を使い，1,000クラスの分類などの精度を競いました。2012年に AlexNet が大差で優勝し，ディープラーニングが注目されるきっかけになりました。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/gk/gk-0854.svg",
+      "alt": "ILSVRC と ImageNetの図"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "手書き数字の約7万枚のデータセットは **MNIST** です。",
+        "ゲームのAIの大会ではありません。囲碁では AlphaGo が有名です。",
+        "ImageNet にはラベルが付いています（ただし，まちがったラベルも少しあります）。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「ImageNet＝データ」「ILSVRC＝大会」と区別します。優勝モデルは年とセットで覚えます。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "手書き数字の約7万枚のデータセットは MNIST です。"
+    ],
+    [
+      "B",
+      "ゲームのAIの大会ではありません。囲碁では AlphaGo が有名です。"
+    ],
+    [
+      "C",
+      "ImageNet にはラベルが付いています（ただし，まちがったラベルも少しあります）。"
+    ],
+    [
+      "D",
+      "ImageNet は，1,400万枚以上の画像に「何が写っているか」のラベルを付けた大規模なデータベースです。ILSVRC（ImageNet Large Scale Visual Recognition Challenge）は，その一部を使い，1,000クラスの分類などの精度を競いました。"
+    ]
+  ],
+  "syllabus": "gk-6-1"
+}

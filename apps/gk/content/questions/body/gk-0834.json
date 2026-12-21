@@ -1,0 +1,16 @@
+{
+  "id": "gk-0834",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "提案された論文と年",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "トランスフォーマーが提案された論文として，正しいものはどれですか。",
+  "choices": [
+    "2017年の論文「Attention Is All You Need」",
+    "2012年の論文「ImageNet Classification with Deep Convolutional Neural Networks」",
+    "2014年の論文「Generative Adversarial Nets」",
+    "2015年の論文「Deep Residual Learning for Image Recognition」"
+  ],
+  "answerCount": 1
+}

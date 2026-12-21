@@ -1,0 +1,16 @@
+{
+  "id": "gk-0878",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "Mask R-CNN と YOLACT",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "画像の中の物体を1つずつ区別して，画素単位で切り分ける（インスタンスセグメンテーションの）代表的なモデルはどれですか。",
+  "choices": [
+    "U-Net",
+    "YOLO",
+    "word2vec",
+    "Mask R-CNN"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-0873",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "IoU の計算",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "物体検出で，予測したバウンディングボックス A と正解のバウンディングボックス B の重なり具合を IoU（Intersection over Union）で評価する。座標を（x, y）で表し，A は左上（0, 0）・右下（4, 4），B は左上（2, 1）・右下（7, 5）の長方形とする。IoU の値として最も近いものはどれですか。",
+  "choices": [
+    "0.17",
+    "0.30",
+    "0.20",
+    "0.38"
+  ],
+  "answerCount": 1
+}

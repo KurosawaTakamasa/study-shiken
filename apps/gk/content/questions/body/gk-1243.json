@@ -1,0 +1,16 @@
+{
+  "id": "gk-1243",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "LAWS",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "人間の判断なしに，殺傷能力のある攻撃の対象を自ら選んで攻撃する兵器システムを何といいますか。",
+  "choices": [
+    "LoRA",
+    "MYCIN",
+    "PoC",
+    "LAWS（自律型致死兵器システム）"
+  ],
+  "answerCount": 1
+}

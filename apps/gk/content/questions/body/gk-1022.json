@@ -1,0 +1,16 @@
+{
+  "id": "gk-1022",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "標準偏差の計算（8個）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "データ 2, 4, 4, 4, 5, 5, 7, 9 の標準偏差（データの数で割る）はどれですか。",
+  "choices": [
+    "約2.14",
+    "1.5",
+    "4",
+    "2"
+  ],
+  "answerCount": 1
+}

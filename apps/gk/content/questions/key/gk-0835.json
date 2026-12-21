@@ -1,0 +1,53 @@
+{
+  "id": "gk-0835",
+  "answer": [
+    "A"
+  ],
+  "explanation": "正解：Self-Attention\nSelf-Attention（自己注意機構）は，同じ文の中の単語どうしの関連度を計算します。たとえば「This is a red pen.」なら，「red」と「pen」，「this」と「pen」などの関係を数値で表し，各単語の表現に文脈を取りこみます。単語の組ごとの計算は，ほかの計算の結果を待たずにできるので，まとめて並列に計算でき，速いのが特徴です。\nSource-Target Attention は，入力文（Source）と出力文（Target）という2つの文の間の関連度を計算します。Encoder-Decoder Attention とも呼ばれます。\nプーリングは，CNN で特徴マップを小さくまとめる処理です。\nパディングは，入力の周りを0などでうめて大きさを調整する処理です。文の長さをそろえるときにも使います。\nSelf は「自分（同じ文）の中」，Source-Target は「入力の文と出力の文の間」。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**正解：Self-Attention**"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/gk/gk-0835.svg",
+      "alt": "Self-Attentionの図"
+    },
+    {
+      "t": "p",
+      "text": "**Self-Attention**（自己注意機構）は，**同じ文の中**の単語どうしの関連度を計算します。たとえば「This is a red pen.」なら，「red」と「pen」，「this」と「pen」などの関係を数値で表し，各単語の表現に文脈を取りこみます。単語の組ごとの計算は，ほかの計算の結果を待たずにできるので，**まとめて並列に計算**でき，速いのが特徴です。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**Source-Target Attention** は，入力文（Source）と出力文（Target）という**2つの文の間**の関連度を計算します。Encoder-Decoder Attention とも呼ばれます。",
+        "プーリングは，CNN で特徴マップを小さくまとめる処理です。",
+        "パディングは，入力の周りを0などでうめて大きさを調整する処理です。文の長さをそろえるときにも使います。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Self は「自分（同じ文）の中」，Source-Target は「入力の文と出力の文の間」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "正解：Self-Attention"
+    ],
+    [
+      "B",
+      "Source-Target Attention は，入力文（Source）と出力文（Target）という2つの文の間の関連度を計算します。Encoder-Decoder Attention とも呼ばれます。"
+    ],
+    [
+      "C",
+      "プーリングは，CNN で特徴マップを小さくまとめる処理です。"
+    ],
+    [
+      "D",
+      "パディングは，入力の周りを0などでうめて大きさを調整する処理です。文の長さをそろえるときにも使います。"
+    ]
+  ],
+  "syllabus": "gk-5-7"
+}

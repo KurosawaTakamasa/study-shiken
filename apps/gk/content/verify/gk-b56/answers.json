@@ -1,0 +1,346 @@
+[
+  {
+    "id": "gk-0854",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ILSVRC は ImageNet を使った画像認識の大会。A は MNIST の説明，C はラベル付き。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0855",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "2012年の SuperVision のモデルは AlexNet。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0856",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "VGG はオックスフォード大学，3×3 を重ねて深くし，2014年は準優勝（優勝は GoogLeNet）。A は GoogLeNet，B は ResNet，C は SENet。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0857",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "受容野は 3×3 を2層で 5×5。(a) 5×5×64×64=102,400，(b) 2×3×3×64×64=73,728。A は1層分だけ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0858",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "1×1 畳み込みでチャネル数を減らし，後の計算量とパラメータ数を抑える。A はプーリング，C は残差結合，D は Dilated。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0859",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ResNet はスキップ結合で152層。A は FCN，B は VGG，D は ViT。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0860",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "DenseNet はブロック内で前の層の出力を後ろのすべての層に連結。Wide ResNet は幅を広げ層を浅くしたもので A は逆，D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0861",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "SENet はチャネルごとの重要度で重み付けする SE ブロック。A は Faster R-CNN，C は EfficientNet，D は MobileNet。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0862",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "AlexNet(2012)→GoogLeNet(2014)→ResNet(2015)→SENet(2017)＝B→D→C→A。",
+    "concerns": [
+      "問題文の空欄・項目の名前が A・B（A〜D）で，画面が選択肢に付ける記号 A〜D と同じ文字なので「A. A：…」「B → D → C → A」のように読みまちがえやすい。①②や（ア）（イ）などに変えたほうがよい。文末も「どれか」で，ほかの問題の「どれですか」とそろっていない。"
+    ]
+  },
+  {
+    "id": "gk-0863",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "MobileNet の中心は Depthwise Separable Convolution。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0864",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "通常 3×3×32×64=18,432。DS：3×3×32=288 ＋ 1×1×32×64=2,048 ＝ 2,336。B は depthwise だけ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0865",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "構造を自動で探すのは NAS。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0866",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "MnasNet は NAS でモバイルの速度も考えて探索したモデルで，手作業の大規模モデルではない。B・C・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0867",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "バウンディングボックスは物体を囲む矩形。A は一般物体認識，D は特定物体認識の説明で入れちがい，C は分類の説明。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0868",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "HOG は小領域ごとの輝度勾配の向きのヒストグラム。C は MFCC。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0869",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "R-CNN はセレクティブサーチ→領域をリサイズ→CNN で特徴→SVM。A は Fast R-CNN，B は Faster R-CNN，C は YOLO。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0870",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Fast R-CNN は画像全体を1回 CNN に通し RoI プーリング，Faster R-CNN は RPN で End-to-End。B は逆。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0871",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "1段階モデル（YOLO・SSD）は候補を別に出さず速い。A は逆，B は SSD が1段階で誤り，C はセグメンテーション。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0872",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "深い層を拡大して浅い層と足し，複数スケールで予測するのは FPN。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0873",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "A の面積 16，B は 5×4=20。重なりは x 2〜4・y 1〜4 で 2×3=6。和集合 16+20-6=30。IoU=6/30=0.20。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0874",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "同じクラスを区別しない画素ごとの分類はセマンティックセグメンテーション。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0875",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "U-Net はエンコーダの特徴マップをスキップ接続でデコーダに渡して連結する。SegNet は最大値の位置（プーリングのインデックス）を渡す。A・C・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0876",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "間隔2（dilation 2）の 3×3 は 5×5 の範囲を見るが重みは 9 個のまま。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0877",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "DeepLab v3+ は ASPP。A は U-Net，B は PSPNet の説明で入れちがい，D は Mask R-CNN。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0878",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "インスタンスセグメンテーションの代表は Mask R-CNN。U-Net はセマンティック，YOLO は検出。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0879",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "関節の位置から姿勢を推定するのは OpenPose。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0880",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ViT は最初の層から全体のパッチの関係を見られるが，局所性の帰納バイアスがないので大量データが必要になりやすい。A は逆，C・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0881",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "単語に区切り品詞を決めるのは形態素解析。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0882",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "BERT の事前学習は MLM と NSP。A は GPT，B は GAN/ELECTRA，D は RLHF。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0883",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "one-hot はどの2単語も直交するので意味の近さを表せない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0884",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "指示語の指す先を推定するのは照応解析。談話解析は文どうしの関係，係り受けは文内の修飾関係。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0885",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "単語2-gram は隣り合う2単語ずつ：今日 は／は 良い／良い 天気。C は文字2-gram。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0886",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "猫2・は1・が1・好き1・犬0。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0887",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "内積 1+1+0+1+0=3，|A|=|B|=2，3/4=0.75。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0888",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "TF-IDF はその文書で多く，ほかの文書で珍しい単語ほど高い。D は分散表現。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0889",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "前提と仮説の含意・矛盾を判定するのは自然言語推論。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0890",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "word2vec は単語ごとに1つの固定ベクトルで文脈により変わらない。D が不適切。A・B・C は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0891",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ある規模をこえて急に現れる能力は創発的能力。スケーリング則は規模と性能のなだらかな関係。",
+    "concerns": []
+  }
+]

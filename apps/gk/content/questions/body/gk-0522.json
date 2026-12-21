@@ -1,0 +1,16 @@
+{
+  "id": "gk-0522",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "Mini-Max法・αβ法",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "A と B がボードゲームを行うとき，A が手を打つときは A が有利になる手を，B が手を打つときは A が不利になる手を打つと考えて，数手先の盤面から A にとって最適な手を選ぶ手法はどれですか。",
+  "choices": [
+    "モンテカルロ法",
+    "Mini-Max法",
+    "ブルートフォース",
+    "STRIPS"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-0442",
+  "exam": "gk",
+  "domain": 1,
+  "topic": "AI研究の歴史（ブーム）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ダートマス会議が開かれた年はどれですか。",
+  "choices": [
+    "1946年",
+    "1950年",
+    "1956年",
+    "1969年"
+  ],
+  "answerCount": 1
+}

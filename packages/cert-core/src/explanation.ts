@@ -53,11 +53,87 @@ export const TERMS_ITEMS = { min: 1, max: 6 } as const;
 export const SEQ_ACTORS = { min: 2, max: 4 } as const;
 export const SEQ_STEPS = { min: 2, max: 10 } as const;
 
-/** CLF・SAA・SC の解説の部品1つ（AWS AI の部品 ＋ コード ＋ 前提知識の箱 ＋ やりとりの図） */
-export type CertExplBlock = ExplBlock | CodeExplBlock | TermsExplBlock | SeqExplBlock;
+/*
+  ■ 画像の図（figure）（2026-12-21。Claude Duet で作った問題の取り込み。docs/spec/24-duet-import.md 3）
+    取り込む問題の解説には、SVG の図（G検定）や、ノードと矢印の図（AWS）があります。
+    それらを画像のファイルにして、サイトの public/figures/<試験ID>/ に置き、解説の中で <img> として出します。
+    SVG の文字を HTML としてそのまま流し込まないのは、SVG の中に <script> などが入っていても動かないようにするためです
+    （<img> で読んだ SVG は、ブラウザが「ただの絵」として扱い、中のプログラムを動かさない。CLAUDE.md のルール7の考え方）。
+
+    ・src … 画像の場所。"/figures/<試験ID>/<名前>.svg" か ".png" の形だけを許す（FIGURE_SRC）。
+            形をしぼるのは、ほかのサイトの画像（https://…）や、フォルダをさかのぼる道（../）を書けないようにするため。
+            住所の頭（basePath。例 /gkentei）は付けずに書く。画面の部品が付ける（packages/ui/src/base-path.ts）。
+    ・alt … 代わりの文（必須）。画像が見えない人の読み上げソフト、画像が読めなかったときのために、図の中身を文で書く。
+    ・caption … 図の下の説明（なくてもよい）。
+*/
+
+/** 画像の図の部品 */
+export type FigureExplBlock = { t: "figure"; src: string; alt: string; caption?: string };
+
+/**
+ * 図の src の形。"/figures/<試験ID>/<名前>.svg|png" だけ。
+ * 試験ID は英小文字と数字（gk・saa など）、名前は英小文字・数字・ハイフン（gk-1001・gk-1001-2 など）。
+ * 「.」や「/」を名前に使えないので、"../" でフォルダをさかのぼる道は書けない。
+ * () で囲んだ1つめが試験ID（match の [1]）。問題の試験と同じフォルダかを確かめるのに使う。
+ */
+export const FIGURE_SRC = /^\/figures\/([a-z0-9]+)\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:svg|png)$/;
+
+/** CLF・SAA・SC の解説の部品1つ（AWS AI の部品 ＋ コード ＋ 前提知識の箱 ＋ やりとりの図 ＋ 画像の図） */
+export type CertExplBlock = ExplBlock | CodeExplBlock | TermsExplBlock | SeqExplBlock | FigureExplBlock;
 
 /** 空でない文字か */
 const isText = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
+
+/**
+ * 図の src が決まりの形かを確かめる（画面の部品が、出す前にも使う）。
+ *
+ * @param src 図の場所（JSON から読んだ値）
+ * @param exam 試験の ID（渡すと、src の試験ID のフォルダがこの試験と同じかも確かめる。省略すると形だけ）
+ * @returns 決まりの形なら true
+ */
+export function isFigureSrc(src: unknown, exam?: string): src is string {
+  if (typeof src !== "string") return false;
+  const m = FIGURE_SRC.exec(src);
+  return m !== null && (exam === undefined || m[1] === exam);
+}
+
+/**
+ * 画像の図（figure）を確かめる。
+ * @param b 部品（JSON から読んだ値）
+ * @param at エラーの文の頭（"expl[0]（figure）" など）
+ * @param exam 試験の ID（渡すと、src の試験ID のフォルダが同じかも確かめる）
+ * @returns 決まりに合わないところの説明の並び
+ */
+function checkFigure(b: Record<string, unknown>, at: string, exam?: string): string[] {
+  const errors: string[] = [];
+  const extra = Object.keys(b).filter((k) => !["t", "src", "alt", "caption"].includes(k));
+  if (extra.length > 0) errors.push(`${at}：知らない項目 ${extra.join("・")} があります`);
+  if (!isFigureSrc(b.src)) {
+    errors.push(`${at}：src は "/figures/<試験ID>/<名前>.svg" か ".png" の形にしてください（名前は英小文字・数字・ハイフン）：${String(b.src)}`);
+  } else if (exam !== undefined && !isFigureSrc(b.src, exam)) {
+    // ほかの試験のフォルダの画像は、その試験のサイトにしか置かれないので、このサイトでは見えない
+    errors.push(`${at}：src の試験ID のフォルダが、この試験（${exam}）と違います：${b.src}`);
+  }
+  // 代わりの文は必須（画像が見えない人・画像が読めなかったときのため）
+  if (!isText(b.alt)) errors.push(`${at}：alt（図の代わりの文）は必須です`);
+  if (b.caption !== undefined && !isText(b.caption)) errors.push(`${at}：caption が空です`);
+  return errors;
+}
+
+/**
+ * 解説の部品の並びの中の図の src を集める（形式チェックで、画像のファイルが public にあるかを調べるため）。
+ *
+ * @param expl 解説の部品の並び（JSON から読んだ値。形が違うものは飛ばす）
+ * @returns 図の src の並び（同じものは1つにまとめる）
+ */
+export function figureSources(expl: unknown): string[] {
+  if (!Array.isArray(expl)) return [];
+  const srcs = expl.flatMap((b: unknown) => {
+    const o = b as { t?: unknown; src?: unknown } | null;
+    return o && typeof o === "object" && o.t === "figure" && typeof o.src === "string" ? [o.src] : [];
+  });
+  return [...new Set(srcs)];
+}
 
 /**
  * 前提知識の箱（terms）を確かめる。
@@ -123,9 +199,10 @@ function checkSeq(b: Record<string, unknown>, at: string): string[] {
  *
  * @param expl key の expl（JSON から読んだ値なので、型は分からない前提で調べる）
  * @param langs コードの部品に使ってよい言語（試験の設定の codeLangs。省略すると AWS 認定の言語。SC は Java なども使える）
+ * @param exam 試験の ID（渡すと、図の src がこの試験のフォルダ /figures/<試験ID>/ かも確かめる。省略すると形だけ）
  * @returns 決まりに合わないところの説明の並び（空なら問題なし）
  */
-export function checkExpl(expl: unknown, langs: readonly string[] = CODE_LANGS): string[] {
+export function checkExpl(expl: unknown, langs: readonly string[] = CODE_LANGS, exam?: string): string[] {
   if (!Array.isArray(expl) || expl.length === 0) return ["expl は1つ以上の部品の並びにしてください"];
   const errors: string[] = [];
   const stand = expl.map((b: unknown, i) => {
@@ -143,6 +220,11 @@ export function checkExpl(expl: unknown, langs: readonly string[] = CODE_LANGS):
     if (t === "seq") {
       errors.push(...checkSeq(b as Record<string, unknown>, `expl[${i}]（seq）`));
       return { t: "p", text: "（やりとりの図）" };
+    }
+    // 画像の図も同じく、ここで確かめる（aif-core は figure を知らないため）
+    if (t === "figure") {
+      errors.push(...checkFigure(b as Record<string, unknown>, `expl[${i}]（figure）`, exam));
+      return { t: "p", text: "（図）" };
     }
     return b;
   });
@@ -163,11 +245,13 @@ export function explBlocksOf(key: { explanation: string; expl?: CertExplBlock[] 
  * 解説の部品の中の文をすべてつなげる（中身の比べ合わせ・検索などに使う）。
  *
  * @param expl 解説の部品の並び
- * @returns 文をつなげたもの（** は外す。コードは中身をそのまま入れる）
+ * @returns 文をつなげたもの（** は外す。コードは中身をそのまま入れる。図は代わりの文と説明を入れる）
  */
 export function explPlainText(expl: CertExplBlock[]): string {
   return expl
     .map((b) => {
+      // 図は、画像の場所（src）ではなく、中身を文で書いた alt と caption を入れる（比べ合わせ・検索で、図の中身も見られるように）
+      if (b.t === "figure") return [b.alt, b.caption ?? ""].filter(Boolean).join("\n").replaceAll("**", "");
       if (b.t === "code") return [b.caption ?? "", b.text].filter(Boolean).join("\n");
       if (b.t === "terms") return [b.title ?? "", ...b.items.map((it) => `${it.term}：${it.desc}`)].filter(Boolean).join("\n").replaceAll("**", "");
       if (b.t === "seq")

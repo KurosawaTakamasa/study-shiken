@@ -1,0 +1,303 @@
+[
+  {
+    "id": "gk-0457",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "今の実用AIはタスクを限定して考える範囲を絞っているのでフレーム問題に悩まされにくい。C は誤り（未解決），B は不可能，A は一般の画像認識AIに当てはまらない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0458",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "チューリングテストの形式の会話コンテストで1991年からはローブナー賞（コンテスト）。チューリング賞は計算機科学の賞，ILSVRC は画像認識，NeurIPS は学会。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0459",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ワイゼンバウムのカウンセラー風の会話プログラムは ELIZA。MYCIN・DENDRAL はエキスパートシステム，ロジック・セオリストは定理証明。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0460",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "単純なプログラムに理解を感じてしまうのはイライザ効果。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0461",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "中国語の部屋はジョン・サール（1980年）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0462",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "中国語の部屋は，会話ができれば知能があるとみなすチューリングテスト（と強いAI）への批判。",
+    "concerns": [
+      "正解の A だけに括弧の説明が付いていて目立つ"
+    ]
+  },
+  {
+    "id": "gk-0463",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "部屋の中の人は意味を理解せずマニュアルどおりに記号を操作しているだけ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0464",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "強いAIは心・意識を持ち本当に理解するAI。A（弱いAIは役に立つ）・C（未実現）・D（速さではない）は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0465",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AGI はさまざまな問題に対応できる汎用のAI。A・C は特化型，B は制御プログラム。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0466",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "何でもこなすAIは汎用型で，特化型の例ではない。B〜D は特化型。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0467",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "カーツワイルはシンギュラリティ。フレーム問題はマッカーシーとヘイズ。B〜D は正しい組み合わせ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0468",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "1950年にチューリングテストを提案したのはアラン・チューリング。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0469",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ローブナーコンテストはチューリングテストの形式で最も人間らしい会話プログラムを選ぶ。A はチューリング賞，C は画像認識，D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0470",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "サールの立場では，正しい応答ができても意味の理解とは言えない。B はサールが否定する立場。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0471",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "強いAI・弱いAIの区別はサールが1980年の論文で示した。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0472",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "強いAIは登場しておらず A は誤り。B・C・D は一般的な説明（ペンローズ『皇帝の新しい心』は強いAIに否定的）。",
+    "concerns": [
+      "D のロジャー・ペンローズ『皇帝の新しい心』はシラバスのキーワードにない（正解の決め手ではないが，受験者は真偽を判断しにくい）"
+    ]
+  },
+  {
+    "id": "gk-0473",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "シンボルグラウンディング問題は1990年にハルナッドが示した。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0474",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "体を通じた外界とのかかわりが知能に欠かせないとする考え方は身体性。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0475",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "「簡単なパズルしか解けない」はトイ・プロブレムで，SGP は記号と実世界の対象を結びつける問題。A〜C は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0476",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "言葉と体験から得た概念の結びつけが身体性の観点でコンピュータには難しい。A・B・D はコンピュータが得意。",
+    "concerns": [
+      "公式テキストの言い回し・例をそのまま写したように見える：ガラスのコップを落として割れる・透明・丁寧に扱うの例が公式テキストの身体性の説明の例とほぼ同じ"
+    ]
+  },
+  {
+    "id": "gk-0477",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "身体性はロルフ・ファイファー。SGP はハルナッド，中国語の部屋はサール。",
+    "concerns": [
+      "ロルフ・ファイファー・ハンス・モラベックはシラバスのキーワードにない（人名の対応が決め手）"
+    ]
+  },
+  {
+    "id": "gk-0478",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "高度な推論は易しく，子どもの運動・知覚は難しいことを表すのはモラベックのパラドックス。",
+    "concerns": [
+      "「モラベックのパラドックス」はシラバスのキーワードにない。範囲の外の知識が答えの決め手になっている"
+    ]
+  },
+  {
+    "id": "gk-0479",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "記号の知識を実物と結びつけられないのが SGP の典型例（シマウマ）。B はフレーム問題，C は AI 効果，D はトイ・プロブレム。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0480",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "コンピュータは記号と意味を結びつけられないので「意味を理解して想像できる」が誤り。B〜D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0481",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "シンギュラリティは AI が人間の知能を超え，その先が予測できなくなる時点。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0482",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "カーツワイルはシンギュラリティを2045年と予想。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0483",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "専門家の知識の聞き出しと形式化が難しく量も膨大なのが知識獲得のボトルネック。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0484",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "翻訳には文脈・一般常識が要るが，それを人がすべてルール化するのは困難。B〜D は事実でない・論点が違う。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0485",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ルールベース（1970年代〜）→統計的（1990年代〜）→ニューラル（2010年代〜）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0486",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "統計的機械翻訳はニューラルネットではなくコーパスに基づく統計の方法で，1970年代後半から実務で使われたのはルールベース。B〜D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0487",
+    "answer": [
+      "A"
+    ],
+    "confidence": "medium",
+    "reasoning": "A は「人類より賢くなる瞬間に必ず変革」が誤り（カーツワイルは2029年に人間を超え，2045年に特異点とし時期がずれる）。D は自己改良による加速，B は脅威論で正しい。",
+    "concerns": [
+      "選択肢 C「ヴァーナー・ヴィンジが提唱し，広めた」は出典によって説明が分かれる（語はフォン・ノイマン／ウラムにさかのぼり，広めたのはカーツワイルとされることも多い）。C も適切でないと読む受験者がいる",
+      "A の「必ず」の誤りがどの事実と食い違うのかがやや分かりにくい"
+    ]
+  },
+  {
+    "id": "gk-0488",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "カーツワイルは2029年に人間より賢くなり，2045年にシンギュラリティが来ると予想。",
+    "concerns": []
+  }
+]

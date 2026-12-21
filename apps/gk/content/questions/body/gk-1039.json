@@ -1,0 +1,16 @@
+{
+  "id": "gk-1039",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "偏微分の計算",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "f(x, y) = x² + 3xy を x で偏微分したものはどれですか。",
+  "choices": [
+    "x² + 3y",
+    "2x",
+    "2x + 3y",
+    "3x"
+  ],
+  "answerCount": 1
+}

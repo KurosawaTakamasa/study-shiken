@@ -1,0 +1,49 @@
+{
+  "id": "gk-0951",
+  "answer": [
+    "B"
+  ],
+  "explanation": "DevOps（デブオプス）は，Development（開発）と Operations（運用）を組み合わせた造語です。開発チームと運用チームが協力し，開発しながら運用し，運用で得たことを開発にすぐ返す考え方です。\nMLOps は，Machine Learning（機械学習）と Operations の造語で，特にAI（機械学習モデル）を開発しながら運用する考え方です。DevOps の機械学習版と考えるとよいでしょう。\nBPR は業務の流れを作り直すことです。\nCRISP-DM はデータ分析の進め方の型です。\nDev＋Ops＝開発＋運用，ML＋Ops＝機械学習＋運用。名前の組み立てで覚えましょう。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**DevOps**（デブオプス）は，Development（開発）と Operations（運用）を組み合わせた造語です。開発チームと運用チームが協力し，**開発しながら運用し，運用で得たことを開発にすぐ返す**考え方です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/gk/gk-0951.svg",
+      "alt": "DevOpsの図"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**MLOps** は，Machine Learning（機械学習）と Operations の造語で，特にAI（機械学習モデル）を開発しながら運用する考え方です。DevOps の機械学習版と考えるとよいでしょう。",
+        "**BPR** は業務の流れを作り直すことです。",
+        "**CRISP-DM** はデータ分析の進め方の型です。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Dev＋Ops＝開発＋運用，ML＋Ops＝機械学習＋運用。名前の組み立てで覚えましょう。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "MLOps は，Machine Learning（機械学習）と Operations の造語で，特にAI（機械学習モデル）を開発しながら運用する考え方です。DevOps の機械学習版と考えるとよいでしょう。"
+    ],
+    [
+      "B",
+      "DevOps（デブオプス）は，Development（開発）と Operations（運用）を組み合わせた造語です。開発チームと運用チームが協力し，開発しながら運用し，運用で得たことを開発にすぐ返す考え方です。"
+    ],
+    [
+      "C",
+      "BPR は業務の流れを作り直すことです。"
+    ],
+    [
+      "D",
+      "CRISP-DM はデータ分析の進め方の型です。"
+    ]
+  ],
+  "syllabus": "gk-7-1"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-1043",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "勾配降下法の1ステップ",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "誤差関数 E(w) = (w − 3)² を勾配降下法で小さくする。今 w = 5，学習率が 0.1 のとき，1回更新した後の w はいくつですか。",
+  "choices": [
+    "5.4",
+    "1.0",
+    "4.6",
+    "4.8"
+  ],
+  "answerCount": 1
+}

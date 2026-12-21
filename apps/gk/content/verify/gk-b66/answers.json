@@ -1,0 +1,258 @@
+[
+  {
+    "id": "gk-1179",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "人間中心のAI社会原則の7原則は、人間中心・教育リテラシー・プライバシー確保・セキュリティ確保・公正競争確保・公平性説明責任透明性・イノベーション。A・B・Dは含まれる。Cは含まれない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1180",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "2019年5月にOECD理事会が採択した「AIに関する理事会勧告」がOECD AI原則（2024年5月に改訂されたが2019年採択は正しい）。GDPRはEUのデータ保護規則、アシロマはFLI、人間中心のAI社会原則は日本。",
+    "concerns": [
+      "問題文に「OECD」とあり、選択肢のうち A だけが同じ語を含むため、知識がなくても選べてしまう（手がかりが露骨）。"
+    ]
+  },
+  {
+    "id": "gk-1181",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "EU AI法はリスクベースアプローチで、リスクの大きさに応じて規制の強さを変える。Aは誤り、Bは規則（Regulation）で法的拘束力あり、Dは逆。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1182",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "社会的スコアリングは第5条の禁止行為（2025年2月2日から適用）。ゲームAI・スパムフィルタは最小リスク、チャットボットは透明性義務（限定的リスク）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1183",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "基本理念は「人間の尊厳が尊重される社会」「多様な背景を持つ人々が多様な幸せを追求できる社会」「持続性ある社会」の3つ。経済成長最優先は含まれない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1184",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "人間中心のAI社会原則は2019年3月に統合イノベーション戦略推進会議（内閣府）が決定。Aは2024年のAI事業者ガイドライン、Bは総務省のAI開発ガイドライン案（2017）、Cは経産省のガバナンス・ガイドライン（2021）と混同させる誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1185",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "「AI原則実践のためのガバナンス・ガイドライン Ver1.0」は2021年7月に経済産業省が公表（2022年1月にVer1.1）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1186",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AI事業者ガイドライン（第1.2版、2026年3月31日の本文でも）は主体をAI開発者・AI提供者・AI利用者の3つに大別。AI監査者はない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1187",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "第1.2版の本文でも「非拘束的なソフトロー」「Living Document」とされ、罰則はない。B・C・Dは本文と合う（共通の指針は人間中心・安全性・公平性・プライバシー保護など10項目）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1188",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AI推進法 第22条「本部の長は、人工知能戦略本部長…とし、内閣総理大臣をもって充てる」。AISIはIPA内の組織で本部ではない。統合イノベーション戦略推進会議は別の会議。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1189",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AI推進法は推進法で罰則の規定はない（条文に罰則の章なし）。第18条で人工知能基本計画を定める。Dは EU AI法の制裁金の説明で、日本の法律には当てはまらない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1190",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "2023年11月の英国ブレッチリー・パークのAI安全サミットでブレッチリー宣言。G20大阪は2019、G7広島は2023年5月、FAccTは学会。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1191",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "採用・選考のAIは附属書IIIの高リスク。Bは最小リスク、Cは禁止（許容できないリスク）、Dは最小リスク。デジタル・オムニバス（規則(EU)2026/1744）で附属書IIIの高リスクの義務の適用は2027年12月に延びたが、区分は変わらない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1192",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "チャットボットなどはAIと対話していることを知らせる透明性の義務（第50条）。A・Dは過大、Cは誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1193",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "最小リスクは特段の義務なし（任意の行動規範）。B・C・Dは正しい組み合わせ（高リスクの義務の適用時期はオムニバスで延びたが、義務の内容は同じ）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1194",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "欧州委員会が2021年4月に提案、2024年に成立（2024年8月1日発効）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1195",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "NIST AI RMF 1.0（2023年1月）の機能は GOVERN・MAP・MEASURE・MANAGE。DEPLOY はない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1196",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "2022年10月のOSTPの「Blueprint for an AI Bill of Rights」は法的拘束力のない考え方の文書。AはOECD AI原則、BはNIST AI RMF、Cは誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1197",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "G20 AI原則（2019年6月、大阪）はOECD AI原則をもとにしている。UNESCO勧告は2021年、アシロマは2017年、AI事業者ガイドラインは2024年。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1198",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "IEEEの Ethically Aligned Design は正しい。アシロマはFLI、Tenets（信条）はPartnership on AI（A・Bは入れ替え）、AI RMFはNIST。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1199",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "プライバシー・バイ・デザインは企画・設計段階からプライバシー保護を組み込む考え方。B〜Dは逆か無関係。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1200",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "今のプライバシー権は自己情報コントロール権も含むと考えられるので C が誤り。B（1890年 Warren & Brandeis）、D（1964年「宴のあと」事件 東京地裁判決）は正しい。Aも妥当。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1201",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "7原則の1つは「事後的・救済的でなく事前的・予防的」なので B が含まれない。A・C・Dは原則に含まれる。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1202",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "アン・カブキアン（オンタリオ州の元情報・プライバシー・コミッショナー）が提唱し、GDPR第25条に取り入れられた。パリサーはフィルターバブル、フリードマンは価値に配慮した設計。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1203",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "事前にプライバシーへの影響を評価する手法はPIA。レッドチーミングは攻撃者視点の評価、透明性レポートは公開報告、シリアス・ゲームは教育用ゲーム。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1204",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "カメラ画像利活用ガイドブックはIoT推進コンソーシアム・総務省・経済産業省が公表（ver3.0、2022年）。",
+    "concerns": [
+      "問題文の「カメラの画像を活用する」と正解の名前「カメラ画像利活用ガイドブック」がほぼ同じ言葉で、ほかの選択肢がカメラと無関係のため、知識がなくても選べてしまう（手がかりが露骨）。"
+    ]
+  },
+  {
+    "id": "gk-1205",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "公開していない健康状態を購買履歴から推定し望まない広告を出すのは推論によるプライバシー侵害。A・C・Dは適切な扱い。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1206",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "利用目的の事前通知と仮名化・一般化（年代への加工）が適切。A・C・Dは不適切。",
+    "concerns": []
+  }
+]

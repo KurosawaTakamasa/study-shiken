@@ -1,0 +1,53 @@
+{
+  "id": "gk-0834",
+  "answer": [
+    "A"
+  ],
+  "explanation": "正解：2017年の論文「Attention Is All You Need」\nトランスフォーマーは，2017年に Google の研究者らが発表した論文「Attention Is All You Need」（必要なのは Attention だけ）で提案されました。題名のとおり，RNN も CNN も使わず，Attention だけで翻訳モデルを作れることを示しました。\n2012年の論文は AlexNet の論文です。ILSVRC 2012 で優勝し，ディープラーニングが注目されるきっかけになりました。\n2014年の論文は GAN（敵対的生成ネットワーク）の論文です。イアン・グッドフェローらが発表しました。\n2015年の論文は ResNet の論文です。スキップ結合で，とても深い CNN を学習できるようにしました。\n「2012 AlexNet → 2014 GAN → 2015 ResNet → 2017 Transformer → 2018 BERT・GPT」と，年表の流れで覚えましょう。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**正解：2017年の論文「Attention Is All You Need」**"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/gk/gk-0834.svg",
+      "alt": "提案された論文と年の図"
+    },
+    {
+      "t": "p",
+      "text": "トランスフォーマーは，2017年に Google の研究者らが発表した論文「Attention Is All You Need」（必要なのは Attention だけ）で提案されました。題名のとおり，RNN も CNN も使わず，Attention だけで翻訳モデルを作れることを示しました。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "2012年の論文は **AlexNet** の論文です。ILSVRC 2012 で優勝し，ディープラーニングが注目されるきっかけになりました。",
+        "2014年の論文は **GAN**（敵対的生成ネットワーク）の論文です。イアン・グッドフェローらが発表しました。",
+        "2015年の論文は **ResNet** の論文です。スキップ結合で，とても深い CNN を学習できるようにしました。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「2012 AlexNet → 2014 GAN → 2015 ResNet → 2017 Transformer → 2018 BERT・GPT」と，年表の流れで覚えましょう。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "正解：2017年の論文「Attention Is All You Need」"
+    ],
+    [
+      "B",
+      "問いの条件に合わないので，正解ではありません。"
+    ],
+    [
+      "C",
+      "問いの条件に合わないので，正解ではありません。"
+    ],
+    [
+      "D",
+      "問いの条件に合わないので，正解ではありません。"
+    ]
+  ],
+  "syllabus": "gk-5-7"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-1028",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "偏差値の計算",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "平均55点，標準偏差10点の試験で70点をとった人の偏差値はいくつですか。",
+  "choices": [
+    "1.5",
+    "15",
+    "65",
+    "70"
+  ],
+  "answerCount": 1
+}

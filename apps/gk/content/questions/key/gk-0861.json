@@ -1,0 +1,49 @@
+{
+  "id": "gk-0861",
+  "answer": [
+    "B"
+  ],
+  "explanation": "正解：チャネルごとに重みを付けて強調する（Attention の一種）。SENet は，特徴マップを各チャネルの平均にまとめ（Squeeze），全結合層で「どのチャネルが予測に大事か」の重みを0〜1で求め（Excitation），元の特徴マップのチャネルに掛けます。この仕組み（SEブロック）は汎用的で，VGG や ResNet などにも組みこめます。\nRPN で候補領域を出すのは Faster R-CNN です。\n複合係数で幅・深さ・解像度を大きくするのは EfficientNet です。\n空間方向とチャネル方向に分けるのは MobileNet の Depthwise Separable Convolution です。\nSENet＝「2017年・ILSVRC 最後の優勝・チャネルの重み付け（Attention）」。Attention は「大事なところに重みを置く」仕組み全般を指す言葉です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**正解：チャネルごとに重みを付けて強調する（Attention の一種）。**SENet は，特徴マップを各チャネルの平均にまとめ（Squeeze），全結合層で「どのチャネルが予測に大事か」の重みを0〜1で求め（Excitation），元の特徴マップのチャネルに掛けます。この仕組み（SEブロック）は汎用的で，VGG や ResNet などにも組みこめます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/gk/gk-0861.svg",
+      "alt": "SENetの図"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "RPN で候補領域を出すのは **Faster R-CNN** です。",
+        "複合係数で幅・深さ・解像度を大きくするのは **EfficientNet** です。",
+        "空間方向とチャネル方向に分けるのは MobileNet の **Depthwise Separable Convolution** です。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "SENet＝「2017年・ILSVRC 最後の優勝・チャネルの重み付け（Attention）」。Attention は「大事なところに重みを置く」仕組み全般を指す言葉です。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "RPN で候補領域を出すのは Faster R-CNN です。"
+    ],
+    [
+      "B",
+      "SENet は，特徴マップを各チャネルの平均にまとめ（Squeeze），全結合層で「どのチャネルが予測に大事か」の重みを0〜1で求め（Excitation），元の特徴マップのチャネルに掛けます。この仕組み（SEブロック）は汎用的で，VGG や ResNet などにも組みこめます。"
+    ],
+    [
+      "C",
+      "複合係数で幅・深さ・解像度を大きくするのは EfficientNet です。"
+    ],
+    [
+      "D",
+      "空間方向とチャネル方向に分けるのは MobileNet の Depthwise Separable Convolution です。"
+    ]
+  ],
+  "syllabus": "gk-6-1"
+}

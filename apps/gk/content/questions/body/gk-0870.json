@@ -1,0 +1,16 @@
+{
+  "id": "gk-0870",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "Fast R-CNN と Faster R-CNN",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "R-CNN から Fast R-CNN，Faster R-CNN へと改良された点の組み合わせとして，最も適切なものはどれですか。",
+  "choices": [
+    "Fast R-CNN は画像全体を1回だけ CNN に通して RoI プーリングを使い，Faster R-CNN は候補抽出を RPN にして End-to-End で学習できるようにした。",
+    "Fast R-CNN は候補抽出を RPN にして End-to-End で学習できるようにし，Faster R-CNN は画像全体を1回だけ CNN に通して RoI プーリングを使った。",
+    "Fast R-CNN は SVM を HOG 特徴量に置きかえて処理を速くし，Faster R-CNN は候補領域の抽出にセレクティブサーチを新しく加えて精度を上げた。",
+    "Fast R-CNN は物体の形を画素単位で表すマスクの予測を加え，Faster R-CNN は CNN の部分をすべて Transformer に置きかえて速くした。"
+  ],
+  "answerCount": 1
+}

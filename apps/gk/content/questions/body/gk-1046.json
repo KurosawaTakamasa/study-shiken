@@ -1,0 +1,16 @@
+{
+  "id": "gk-1046",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "組み合わせ",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "5人の中から2人を選ぶ組み合わせは何通りですか。",
+  "choices": [
+    "25通り",
+    "120通り",
+    "20通り",
+    "10通り"
+  ],
+  "answerCount": 1
+}

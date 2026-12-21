@@ -1,0 +1,16 @@
+{
+  "id": "gk-1204",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "カメラ画像利活用ガイドブック",
+  "level": "basic",
+  "status": "draft",
+  "question": "店舗や街頭に設置したカメラの画像を活用するときに配慮すべきポイント（通知・公表など）をまとめ，経済産業省と総務省が公表したものはどれですか。",
+  "choices": [
+    "AI Risk Management Framework",
+    "透明性レポート",
+    "AI利活用ガイドライン",
+    "カメラ画像利活用ガイドブック"
+  ],
+  "answerCount": 1
+}

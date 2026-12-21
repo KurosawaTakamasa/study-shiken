@@ -1,0 +1,16 @@
+{
+  "id": "gk-0833",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "Transformerの特徴",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Transformer の説明として，最も適切なものはどれですか。",
+  "choices": [
+    "RNN を何層も重ねたモデルである。",
+    "畳み込み層だけで作られている。",
+    "2012年の画像認識コンテストで優勝した。",
+    "RNN を使わず Self-Attention を使い，並列に計算できる。単語の順番は位置エンコーディングで入れる。"
+  ],
+  "answerCount": 1
+}

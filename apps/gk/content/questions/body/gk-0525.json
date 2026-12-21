@@ -1,0 +1,16 @@
+{
+  "id": "gk-0525",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "Mini-Max法・αβ法",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Mini-Max 法を改良し，深くまで読む必要がない手を見つけたら，それ以降の探索を省略することで探索を効率化した手法はどれですか。",
+  "choices": [
+    "αβ法",
+    "幅優先探索",
+    "モンテカルロ法",
+    "ブルートフォース"
+  ],
+  "answerCount": 1
+}

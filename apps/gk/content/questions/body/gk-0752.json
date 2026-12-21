@@ -1,0 +1,16 @@
+{
+  "id": "gk-0752",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "勾配降下法の問題点と最適化手法",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "学習率を自動で調整する最適化手法で，モーメンタムと RMSprop の考えを組み合わせたものはどれですか。",
+  "choices": [
+    "Adam",
+    "SGD",
+    "AdaGrad",
+    "ドロップアウト"
+  ],
+  "answerCount": 1
+}

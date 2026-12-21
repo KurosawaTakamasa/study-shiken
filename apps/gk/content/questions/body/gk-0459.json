@@ -1,0 +1,16 @@
+{
+  "id": "gk-0459",
+  "exam": "gk",
+  "domain": 1,
+  "topic": "中国語の部屋",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "1960年代にジョセフ・ワイゼンバウムが作った，精神科のカウンセラーのように，相手の言葉を使って聞き返しながら会話するプログラムはどれですか。",
+  "choices": [
+    "MYCIN",
+    "DENDRAL",
+    "ELIZA",
+    "ロジック・セオリスト"
+  ],
+  "answerCount": 1
+}

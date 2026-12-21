@@ -1,0 +1,16 @@
+{
+  "id": "gk-0879",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "OpenPose",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "人の体の関節の位置を見つけて，姿勢を推定するモデルはどれですか。",
+  "choices": [
+    "word2vec",
+    "WaveNet",
+    "OpenPose",
+    "BERT"
+  ],
+  "answerCount": 1
+}

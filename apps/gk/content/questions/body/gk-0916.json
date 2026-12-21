@@ -1,0 +1,16 @@
+{
+  "id": "gk-0916",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "Few-shot・One-shot・Zero-shot",
+  "level": "advanced",
+  "status": "draft",
+  "question": "動物を分類する学習済みモデルに，新しい動物を覚えさせたい。次の A〜C の方法の名前の組み合わせとして，最も適切なものはどれですか。\nA：新しい動物の写真を5枚与える。\nB：新しい動物の写真を1枚だけ与える。\nC：写真は与えず，その動物の特徴を文章などの補足情報で与える。",
+  "choices": [
+    "A が One-shot，B が Few-shot，C が Zero-shot",
+    "A が Few-shot，B が Zero-shot，C が One-shot",
+    "A が Few-shot，B が One-shot，C が Zero-shot",
+    "A が Zero-shot，B が One-shot，C が Few-shot"
+  ],
+  "answerCount": 1
+}

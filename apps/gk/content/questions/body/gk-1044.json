@@ -1,0 +1,16 @@
+{
+  "id": "gk-1044",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "合成関数の微分（連鎖律）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "f(x) = (2x + 1)² を x で微分したものはどれですか。",
+  "choices": [
+    "2x + 1",
+    "4(2x + 1)",
+    "2(2x + 1)",
+    "4x"
+  ],
+  "answerCount": 1
+}

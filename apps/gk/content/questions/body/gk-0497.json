@@ -1,0 +1,16 @@
+{
+  "id": "gk-0497",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "探索木",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "A をルートとし，A の子を B・C，B の子を D・E，C の子を F・G，E の子を H とする木がある。この木の全てのノードを幅優先探索で訪れるとき，訪問順として正しいものはどれか。なお，同じ段では左（先に書いた子）から訪れるものとする。",
+  "choices": [
+    "A→B→D→E→H→C→F→G",
+    "A→B→C→D→E→H→F→G",
+    "A→B→C→D→E→F→G→H",
+    "H→G→F→E→D→C→B→A"
+  ],
+  "answerCount": 1
+}

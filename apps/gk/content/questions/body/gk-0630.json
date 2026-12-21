@@ -1,0 +1,16 @@
+{
+  "id": "gk-0630",
+  "exam": "gk",
+  "domain": 3,
+  "topic": "時系列分析",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある商品の月別売上は年々右肩上がりで，平均が時間とともに大きくなっている。このように平均が一定でない時系列に対して，前の時点との差分をとってからARMAモデルを当てはめる手法はどれですか。",
+  "choices": [
+    "ARMAモデル",
+    "ARIMAモデル",
+    "VARモデル",
+    "MAモデル"
+  ],
+  "answerCount": 1
+}

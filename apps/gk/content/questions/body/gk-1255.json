@@ -1,0 +1,16 @@
+{
+  "id": "gk-1255",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "Human-in-the-Loop",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AIの判断の途中に，人が確認・判断する段階を入れておく考え方を何といいますか。",
+  "choices": [
+    "Human-in-the-Loop",
+    "早期終了",
+    "転移学習",
+    "データ拡張"
+  ],
+  "answerCount": 1
+}

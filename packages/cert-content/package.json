@@ -19,6 +19,7 @@
   "scripts": {
     "content:check": "tsx scripts/check-content.ts",
     "content:compare": "tsx scripts/compare.ts",
+    "content:import-duet-gk": "tsx scripts/import-duet-gk.ts",
     "content:run": "tsx scripts/run-python.ts",
     "test": "vitest run",
     "lint": "eslint",

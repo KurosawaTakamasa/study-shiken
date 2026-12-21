@@ -244,7 +244,9 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
   if (new Set(answer).size !== answer.length) errors.push("key.answer に同じ記号が2回あります");
   if (!isText(key.explanation)) errors.push("key.explanation（解説の文）が空です");
   if (key.expl === undefined) errors.push("key.expl（読みやすい形の解説）がありません");
-  else errors.push(...checkExpl(key.expl, spec.codeLangs).map((e) => `key.${e}`));
+  // 試験の ID も渡し、図（figure）の src がこの試験のフォルダ（/figures/<試験ID>/）かも見る。
+  // 画像のファイルが本当にあるかは、ファイルを読むので、ここではなく scripts/check-content.ts で見る（content.ts の missingFigureFiles）
+  else errors.push(...checkExpl(key.expl, spec.codeLangs, spec.id).map((e) => `key.${e}`));
   // すべての選択肢について「なぜ正しい・なぜ誤り」を書く（5-4 の8。傾向メモの解説の形）
   const notes = Array.isArray(key.choiceNotes) ? key.choiceNotes : [];
   const noted = notes.map((n) => (Array.isArray(n) ? n[0] : undefined));

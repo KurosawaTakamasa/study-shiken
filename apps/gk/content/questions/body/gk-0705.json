@@ -1,0 +1,16 @@
+{
+  "id": "gk-0705",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "誤差関数",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "深層距離学習の手法である Siamese Network について，使用するデータの数と，誤差関数の組み合わせとして最も適切なものはどれですか。",
+  "choices": [
+    "2つのデータ（ペア）を使用する ― Triplet Loss",
+    "3つのデータ（基準・類似・異なる）を使用する ― Contrastive Loss",
+    "3つのデータ（基準・類似・異なる）を使用する ― 交差エントロピー誤差",
+    "2つのデータ（ペア）を使用する ― Contrastive Loss"
+  ],
+  "answerCount": 1
+}

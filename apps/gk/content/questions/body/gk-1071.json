@@ -1,0 +1,16 @@
+{
+  "id": "gk-1071",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "二項分布の分散・標準偏差",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "表が出る確率 0.5 のコインを 400 回投げるとき，表が出る回数の標準偏差はいくつですか。",
+  "choices": [
+    "200",
+    "10",
+    "100",
+    "20"
+  ],
+  "answerCount": 1
+}

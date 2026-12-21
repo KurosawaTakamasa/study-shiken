@@ -1,0 +1,16 @@
+{
+  "id": "gk-0576",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "深層学習",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "1958年に提案された，入力層と出力層だけからなる初期のニューラルネットワークはどれか。これを多層化したものが，のちのディープラーニングにつながった。",
+  "choices": [
+    "単純パーセプトロン",
+    "AlexNet",
+    "Transformer",
+    "ResNet"
+  ],
+  "answerCount": 1
+}

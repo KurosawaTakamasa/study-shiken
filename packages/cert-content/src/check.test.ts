@@ -2,13 +2,14 @@
   形式チェック（check.ts）・サービスの名前の一覧（services.ts）・検証の照合（verify.ts）の単体テスト。
   正しい問題を1つ用意し、1か所ずつ壊して、決まりどおりにエラーや警告が出ることを確かめます。
   最後に、置いてある本物の問題（apps/clf・apps/saa の content）がすべてエラーなしであることも確かめます。
+  2026-12-21 から、解説の図（figure）の形と、画像のファイルがあるかの確かめ（missingFigureFiles）も、いちばん下で確かめます。
 */
 import { describe, expect, it } from "vitest";
 
 import { CLF, SAA } from "@study-shiken/cert-core/exam-spec";
 
 import { boldProblems, checkQuestion, tallyTable } from "./check";
-import { loadQuestions } from "./content";
+import { figureFilePath, loadQuestions, missingFigureFiles } from "./content";
 import { findGkSyllabusItem, GK_SYLLABUS } from "./gk-syllabus";
 import { findPyjSyllabusItem, PYJ_SYLLABUS } from "./pyj-syllabus";
 import { findLifecycle, findOutOfScope } from "./services";
@@ -502,5 +503,38 @@ describe("boldProblems：太字の印と Python の **（Python 3 実践試験�
     expect(boldProblems("あまった 5 は **\\*args** に入る")).toHaveLength(1);
     expect(boldProblems("名前の合わない引数 → **kw（辞書）")).toHaveLength(1);
     expect(boldProblems("`print(1) と書く")).toHaveLength(1);
+  });
+});
+
+/*
+  解説の図（figure。2026-12-21。docs/spec/24-duet-import.md 3）の形式チェック。
+  src の形・試験のフォルダ・alt は checkQuestion で、画像のファイルがあるかは missingFigureFiles で見る。
+*/
+describe("解説の図（figure）", () => {
+  const fig = { t: "figure", src: "/figures/clf/clf-9001.svg", alt: "CloudTrail が API の操作を記録する流れの図" };
+
+  it("決まりどおりの図があっても、エラーも警告もない", () => {
+    const a = validClf();
+    expect(checkQuestion(a.body, { ...a.key, expl: [...a.key.expl, fig] }, TODAY)).toEqual({ errors: [], warnings: [] });
+  });
+
+  it("src の形が違う・ほかの試験のフォルダ・alt がないとエラー", () => {
+    const a = validClf();
+    const errorsOf = (b: object) => checkQuestion(a.body, { ...a.key, expl: [b] }, TODAY).errors;
+    expect(errorsOf({ ...fig, src: "/images/clf-9001.svg" })).toEqual([expect.stringContaining("key.expl[0]（figure）：src は")]);
+    expect(errorsOf({ ...fig, src: "/figures/saa/clf-9001.svg" })).toEqual([expect.stringContaining("この試験（clf）と違います")]);
+    expect(errorsOf({ ...fig, alt: "" })).toEqual(["key.expl[0]（figure）：alt（図の代わりの文）は必須です"]);
+  });
+
+  it("missingFigureFiles：public にない画像だけを知らせる", () => {
+    const expl = [fig, { t: "figure", src: "/figures/clf/clf-9001-2.png", alt: "2つめ" }, { t: "p", text: "文" }];
+    // テストでは本物のファイルを置かずに、「あるファイル」を決めて調べる
+    const have = new Set([figureFilePath("clf", "/figures/clf/clf-9001.svg")]);
+    expect(missingFigureFiles("clf", expl, (f) => have.has(f))).toEqual(["key.expl の図のファイルがありません：apps/clf/public/figures/clf/clf-9001-2.png"]);
+    // ファイルの場所は apps/<試験>/public の下
+    expect(figureFilePath("gk", "/figures/gk/gk-1001.svg")).toMatch(/apps[\\/]gk[\\/]public[\\/]figures[\\/]gk[\\/]gk-1001\.svg$/);
+    // 形の違う src（ほかの試験のフォルダなど）は checkQuestion のエラーに任せ、ここでは二重に数えない
+    expect(missingFigureFiles("clf", [{ ...fig, src: "/figures/saa/a.svg" }], () => false)).toEqual([]);
+    expect(missingFigureFiles("clf", undefined, () => false)).toEqual([]);
   });
 });

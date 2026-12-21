@@ -1,0 +1,256 @@
+[
+  {
+    "id": "gk-1207",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "採用データのかたよりで特定の性別に不利な判断をするのは公平性の問題。ほかは性能・UIの問題。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1208",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "データのかたよりを確かめ、グループごとの結果の差を評価するのが適切。A・B・Dは逆効果。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1209",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "FAT は Fairness・Accountability・Transparency。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1210",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "期待に合う結果だけを重視して報告するのは観察者バイアス。アルゴリズムバイアス・サンプリングバイアスは別、代理変数はバイアスの名前ではない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1211",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "性別と相関が強い変数（代理変数）が残ると、性別の列を消しても差が残る。B〜Dは原因にならない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1212",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "医療など、センシティブ属性が必要な場合もあり、必ず削除しなければならないわけではない。A〜Cは正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1213",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Tay（2016年）は公開後に利用者から差別的な発言を学び、約16時間で停止。Aは敵対的な例、BはCOMPAS、DはAmazonの採用AI。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1214",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "COMPASは米国の再犯予測で、2016年のProPublicaの報道で人種による誤りの率の差が指摘された。Bの内容はTay、Dの内容はAmazonで入れ替え。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1215",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "自分で計算した：適格者の中の合格率は A 40/50=80%、B 20/25=80%で機会均等を満たす。全体の合格率は 40% と 20% で統計的パリティを満たさない。A・B・Dは誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1216",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "人に気づかれない小さなノイズで誤判断させるのは敵対的な攻撃（Adversarial Examples）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1217",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "敵対的な例を学習データに混ぜる敵対的学習が頑健性を高める。Dはモデル窃取などへの対策で、敵対的な攻撃への頑健性そのものは上がらない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1218",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "学習データに誤ったラベルのデータを混ぜて性能を下げるのはデータ汚染攻撃（データポイズニング）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1219",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "出所のわからない学習済みモデルに悪意ある仕掛けがあるのはモデル汚染攻撃で、信頼できる提供元のモデルを使うのが対策。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1220",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "大量の問い合わせの入出力から模倣モデルを作るのはモデル窃取攻撃。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1221",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "確信度を細かく出すと推測の手がかりが増えるので不適切。A・B・Dは対策になる。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1222",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "テストしてもリスクはゼロにならず、事後の対処も考える必要がある。A・C・Dは正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1223",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "特定のトリガー（マーク）があるときだけ誤動作するよう学習データに仕込むのはバックドア攻撃。敵対的な攻撃は推論時のノイズで、学習データへの仕込みではない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1224",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "処理するデータ（メール本文）に指示を仕込む間接的なプロンプトインジェクション。ジェイルブレイクは利用者が安全対策を回避させる手口で、ここでは当てはまらない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1225",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "攻撃者の立場で弱点を探す評価はレッドチーミング。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1226",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "顔や声を合成して本物そっくりの偽物を作る技術はディープフェイク。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1227",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "生成物と分からないように表示や透かしを付けないのは対抗策と逆。B（来歴）・C（YouTube などの開示）・D（検出AI）は対抗策。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1228",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "C2PA（Coalition for Content Provenance and Authenticity）は Adobe・Microsoft などが参加するコンテンツ来歴の技術標準の団体。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1229",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "規約にもとづく利用停止と悪用防止の対策が適切。A（記録の消去）・C・Dは不適切。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1230",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "判断の理由を人が理解できるようにする研究は XAI。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1231",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "DARPA の XAI プログラム（2016〜2017年に開始）が発端とされる。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1232",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Grad-CAMは勾配を使って CNN の注目箇所をヒートマップで示す。BはSHAPの説明、Cはデータ汚染、Dは敵対的な攻撃。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1233",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "1人の申込者の1つの予測について理由を示しているので局所的説明。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1234",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "説明責任はすべての情報を例外なく公開することまでは求めない（営業秘密などとの釣り合い）。A・C・Dは妥当。",
+    "concerns": [
+      "市販の公式テキストの言い回しをそのまま写したように見える（「開発の流れ，パラメータ，出力結果などを，利害関係者に可能な限り説明する」「バイアスが生じないようにどのような対策をとり，実際にバイアスがないかを説明する」が教科書の文に近い）。言い換えを検討してほしい。"
+    ]
+  }
+]

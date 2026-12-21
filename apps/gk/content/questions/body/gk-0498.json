@@ -1,0 +1,16 @@
+{
+  "id": "gk-0498",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "探索木",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "S をルートとし，S の子を A・B・C，A の子を D・E，B の子を F，C の子を G・H，D の子を I とする木がある。この木の全てのノードを深さ優先探索で訪れるとき，訪問順として正しいものはどれか。なお，子は左（先に書いた子）から順に調べるものとする。",
+  "choices": [
+    "S→A→B→C→D→E→F→G→H→I",
+    "S→A→D→E→I→B→F→C→G→H",
+    "S→A→D→I→B→E→F→C→G→H",
+    "S→A→D→I→E→B→F→C→G→H"
+  ],
+  "answerCount": 1
+}

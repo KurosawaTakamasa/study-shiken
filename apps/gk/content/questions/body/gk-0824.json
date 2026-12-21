@@ -1,0 +1,16 @@
+{
+  "id": "gk-0824",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "双方向RNN",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "過去から未来の向きと，未来から過去の向きの両方の情報を使う RNN はどれですか。",
+  "choices": [
+    "双方向RNN",
+    "ジョーダンネットワーク",
+    "オートエンコーダ",
+    "単純パーセプトロン"
+  ],
+  "answerCount": 1
+}

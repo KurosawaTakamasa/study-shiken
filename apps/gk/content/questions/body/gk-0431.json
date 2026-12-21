@@ -1,0 +1,16 @@
+{
+  "id": "gk-0431",
+  "exam": "gk",
+  "domain": 1,
+  "topic": "AIの大まかな分類（4レベル）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "工場の機械に付けたセンサーから，データが1秒ごとに届く。届いたデータをその場ですぐに分析し，故障の前ぶれを見つけたい。ビッグデータの4Vのうち，この場面で特に重要なものはどれですか。",
+  "choices": [
+    "多様性（Variety）",
+    "正確性（Veracity）",
+    "速度（Velocity）",
+    "量（Volume）"
+  ],
+  "answerCount": 1
+}

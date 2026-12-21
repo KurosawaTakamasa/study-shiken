@@ -1,0 +1,16 @@
+{
+  "id": "gk-0905",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "sim2real",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "シミュレーションの中で学んだロボットの動きを，現実の世界でも使えるようにすることを何といいますか。",
+  "choices": [
+    "sim2real",
+    "データ拡張",
+    "蒸留",
+    "形態素解析"
+  ],
+  "answerCount": 1
+}

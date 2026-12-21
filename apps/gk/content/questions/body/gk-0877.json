@@ -1,0 +1,16 @@
+{
+  "id": "gk-0877",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "PSPNet と DeepLab（ASPP）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "セマンティックセグメンテーションのモデルとその特徴の組み合わせとして，正しいものはどれですか。",
+  "choices": [
+    "PSPNet：エンコーダの各段の特徴マップを，デコーダの対応する段にスキップ接続で渡す U 字の構造を持つ。",
+    "U-Net：エンコーダとデコーダの間に Pyramid Pooling Module を置き，複数の解像度でプーリングする。",
+    "DeepLab v3+：間隔のちがう Atrous convolution を並列に使う ASPP で，いろいろな広さの範囲の情報を集める。",
+    "FCN：Faster R-CNN に物体の形を予測する部分を加え，物体検出とマスクの予測を同時に行う。"
+  ],
+  "answerCount": 1
+}

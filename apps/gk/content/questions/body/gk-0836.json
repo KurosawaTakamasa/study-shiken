@@ -1,0 +1,16 @@
+{
+  "id": "gk-0836",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "Source-Target Attention",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "トランスフォーマーのデコーダで，Query をデコーダ側（出力文）からとり，Key と Value をエンコーダの出力（入力文）からとって関連度を計算する Attention はどれですか。",
+  "choices": [
+    "エンコーダの Self-Attention",
+    "デコーダの Masked Self-Attention",
+    "位置エンコーディング",
+    "Source-Target Attention"
+  ],
+  "answerCount": 1
+}

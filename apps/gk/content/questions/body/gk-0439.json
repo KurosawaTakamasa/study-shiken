@@ -1,0 +1,16 @@
+{
+  "id": "gk-0439",
+  "exam": "gk",
+  "domain": 1,
+  "topic": "ロボットとAI効果",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "将棋だけ，画像の分類だけ，のように，決まった仕事だけをこなすAIを何といいますか。",
+  "choices": [
+    "汎用型AI",
+    "特化型AI",
+    "強いAI",
+    "ルールベースの制御"
+  ],
+  "answerCount": 1
+}

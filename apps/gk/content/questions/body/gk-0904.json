@@ -1,0 +1,16 @@
+{
+  "id": "gk-0904",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "AlphaGo から MuZero へ",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "DeepMind が開発したボードゲームのAIの説明として，適切でないものはどれですか。",
+  "choices": [
+    "AlphaGo は，モンテカルロ木探索と深層強化学習を組み合わせ，2016年にトップ棋士のイ・セドル氏に勝った。",
+    "AlphaGo Zero は，人のプロ棋士の棋譜を大量に学習してから自己対戦を行い，AlphaGo より強くなった。",
+    "AlphaZero は，同じしくみで囲碁・将棋・チェスを，人の棋譜を使わずに自己対戦で学んだ。",
+    "MuZero は，ゲームのルールを教えられなくても，環境のモデルを自分で学びながら強くなった。"
+  ],
+  "answerCount": 1
+}

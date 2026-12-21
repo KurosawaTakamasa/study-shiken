@@ -1,0 +1,16 @@
+{
+  "id": "gk-0425",
+  "exam": "gk",
+  "domain": 1,
+  "topic": "AIの定義",
+  "level": "basic",
+  "status": "draft",
+  "question": "「知能の定義が明確でないので，人工知能を明確に定義できない」と述べた研究者はだれですか。",
+  "choices": [
+    "山口高平",
+    "浅田稔",
+    "松原仁",
+    "松尾豊"
+  ],
+  "answerCount": 1
+}

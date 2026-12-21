@@ -1,0 +1,256 @@
+[
+  {
+    "id": "gk-1235",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "政府からのデータ開示要請の件数などを公開する報告書は透明性レポート（Google Transparency Report など）。モデルカードはモデルの説明文書。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1236",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "データの入手元と加工の経緯を記録・開示するのはデータの来歴。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1237",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "モデルの性能・用途・限界をまとめるのはモデルカード。データシートはデータセットの文書。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1238",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "フィルターバブルはアルゴリズムの選別で、エコーチェンバーは似た意見の人とのつながりで起きる（AI事業者ガイドライン第1.2版でも両方がリスクとして挙がる）。Dは逆。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1239",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "イーライ・パリサー『The Filter Bubble』（2011年）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1240",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "大規模モデルの学習は大量の電力を使い、発電によるCO2排出が増える。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1241",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "データセンターの冷却に大量の水が使われると言われる。B〜Dは誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1242",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "数年ですべて完全に置き換わるとは考えられていない。A・B・Dは妥当。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1243",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "LAWS（Lethal Autonomous Weapons Systems）。LoRAは微調整の手法、MYCINはエキスパートシステム、PoCは概念実証。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1244",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "2019年11月のCCW締約国会議で、LAWSに関する11の指針（人間の責任が残ることなど）が採択された。Aは広島AIプロセスの国際行動規範（2023年）、Cはまだない、DはOECD AI原則。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1245",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "AWSのうち殺傷能力をもつものがLAWS。A・B・Dは誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1246",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "2018年、50人以上のAI研究者がKAISTとの共同研究のボイコットを表明し、KAISTの学長が自律型致死兵器の研究はしないと表明した。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1247",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ダイバーシティは違いを認め尊重すること、インクルージョンは多様な人がみな受け入れられ力を発揮できる状態。Dは逆。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1248",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "故人を AI で再現することの是非として、死者への敬意（本人の意思を確かめられない）が議論された。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1249",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ソフトローは法的強制力の弱いガイドラインや自主規制。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1250",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "倫理は地域・時代・文化で変わるので環境に合わせた対応が必要。B〜Dは誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1251",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ソフトローはハードローより変更しやすく、技術の変化に合わせやすいので C が誤り。B（信頼できるAIのための倫理ガイドラインとAI法）・A・Dは正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1252",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "リスクベースでは人の健康に関わる診断支援AIをより厳しく管理する。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1253",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "日本は AI事業者ガイドライン（ソフトロー）と罰則のないAI推進法、米国は連邦レベルでは大統領令やNIST AI RMF などが中心、EUはAI法（ハードロー）を設けた。D がもっとも適切。米国では州法（コロラド州AI法など）もあるが「中心」という言い方なら D で一通りに決まる。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1254",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "AIガバナンスは規則にもとづいて開発・利用を管理し、リスクを抑え便益を大きくする組織の仕組みと運用。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1255",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "判断の途中に人の確認を入れるのは Human-in-the-Loop。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1256",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AIは自動で動き、人は監視して必要なときに介入するので Human-on-the-Loop。Human-in-the-Loopは判断ごとに人が関わる。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1257",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "GOVERNANCE INNOVATION のアジャイル・ガバナンスは、環境・リスク分析→ゴール設定→システムデザイン→運用→評価をくり返し、環境の変化に応じて見直す。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1258",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "チェックリストなどで倫理面を網羅的・定期的に評価するのは倫理アセスメント。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1259",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "トレーサビリティのため、データとモデルのバージョンなど開発のプロセスを日常的に文書化しておく。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1260",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "再現性は同じ入力で同じ（近い）結果が得られることで、Bは逆なので誤り。A・C・Dは正しい。",
+    "concerns": [
+      "市販の公式テキストの言い回しをそのまま写したように見える（Aの「「誰かが確認しているだろう」と無責任な開発になりやすい」、Cの「社内外のステークホルダーに伝えることが大切」などが教科書の文に近い）。言い換えを検討してほしい。"
+    ]
+  },
+  {
+    "id": "gk-1261",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "事前に手順を決め、起きたら早く原因を調べて関係者に説明するのが適切。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1262",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "起きた事態に対して事前の手順で被害の拡大を防ぐのはクライシス・マネジメント。リスク・マネジメントは起きる前の予防・低減が中心。",
+    "concerns": []
+  }
+]

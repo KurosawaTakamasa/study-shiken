@@ -1,0 +1,16 @@
+{
+  "id": "gk-1150",
+  "exam": "gk",
+  "domain": 9,
+  "topic": "限定提供データ",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "不正競争防止法の「限定提供データ」の要件に含まれないものはどれですか。",
+  "choices": [
+    "非公知性",
+    "相当蓄積性",
+    "限定提供性",
+    "電磁的管理性"
+  ],
+  "answerCount": 1
+}

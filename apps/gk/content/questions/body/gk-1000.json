@@ -1,0 +1,16 @@
+{
+  "id": "gk-1000",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "偶数個のデータの中央値",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "データ 42, 48, 56, 62, 82, 90 の中央値はどれですか。",
+  "choices": [
+    "59",
+    "62",
+    "63.3",
+    "56"
+  ],
+  "answerCount": 1
+}

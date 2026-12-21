@@ -1,0 +1,16 @@
+{
+  "id": "gk-0691",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "GPU",
+  "level": "basic",
+  "status": "draft",
+  "question": "ディープラーニングの学習を速くするために使われる，たくさんの計算を並列に行うのが得意な装置はどれですか。",
+  "choices": [
+    "GPU",
+    "キーボード",
+    "ルーター",
+    "HDD"
+  ],
+  "answerCount": 1
+}

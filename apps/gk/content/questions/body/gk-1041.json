@@ -1,0 +1,16 @@
+{
+  "id": "gk-1041",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "微分と接線の傾き",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "f(x) = x² − 4x のグラフについて，x = 3 の点での接線の傾きはいくつですか。",
+  "choices": [
+    "−3",
+    "2",
+    "6",
+    "−4"
+  ],
+  "answerCount": 1
+}

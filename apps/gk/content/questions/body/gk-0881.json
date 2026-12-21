@@ -1,0 +1,16 @@
+{
+  "id": "gk-0881",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "形態素解析",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "日本語の文を単語に区切り，品詞を決める処理を何といいますか。",
+  "choices": [
+    "構文解析",
+    "物体検出",
+    "姿勢推定",
+    "形態素解析"
+  ],
+  "answerCount": 1
+}

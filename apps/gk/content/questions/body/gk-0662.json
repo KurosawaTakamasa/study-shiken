@@ -1,0 +1,16 @@
+{
+  "id": "gk-0662",
+  "exam": "gk",
+  "domain": 3,
+  "topic": "モデルの評価",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるモデルの適合率が0.6，再現率が0.9だった。このモデルのF値はどれですか。",
+  "choices": [
+    "0.54",
+    "0.72",
+    "0.90",
+    "0.75"
+  ],
+  "answerCount": 1
+}

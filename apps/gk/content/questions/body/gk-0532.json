@@ -1,0 +1,16 @@
+{
+  "id": "gk-0532",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "ゲームAIの発展",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ゲームのルールも教えられないまま，環境のモデルを自分で学習し，それを使って先読みして強くなった AI（2019年）はどれですか。",
+  "choices": [
+    "MuZero",
+    "AlphaGo",
+    "OpenAI Five",
+    "AlphaZero"
+  ],
+  "answerCount": 1
+}

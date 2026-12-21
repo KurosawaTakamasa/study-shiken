@@ -1,0 +1,16 @@
+{
+  "id": "gk-0766",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "平坦化したときの値の数",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "大きさが 縦7×横7×64チャネル の特徴マップを平坦化（flatten）して全結合層に入れる。全結合層に入る値の数はいくつですか。",
+  "choices": [
+    "64",
+    "448",
+    "3136",
+    "21952"
+  ],
+  "answerCount": 1
+}

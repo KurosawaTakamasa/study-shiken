@@ -1,0 +1,16 @@
+{
+  "id": "gk-0504",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "迷路とハノイの塔",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ハノイの塔で，円盤が4枚のとき，全ての円盤を別の杭に移すための最小の手数はいくつですか。",
+  "choices": [
+    "8回",
+    "15回",
+    "16回",
+    "31回"
+  ],
+  "answerCount": 1
+}

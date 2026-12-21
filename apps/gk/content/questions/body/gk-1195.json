@@ -1,0 +1,16 @@
+{
+  "id": "gk-1195",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "NIST AI RMF",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "アメリカの NIST（米国国立標準技術研究所）が2023年1月に公表した「AI Risk Management Framework（AI RMF 1.0）」の4つの機能に，含まれないものはどれですか。",
+  "choices": [
+    "MAP（把握）",
+    "MEASURE（測定）",
+    "GOVERN（統治）",
+    "DEPLOY（展開）"
+  ],
+  "answerCount": 1
+}

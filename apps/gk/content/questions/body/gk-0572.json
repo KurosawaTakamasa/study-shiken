@@ -1,0 +1,16 @@
+{
+  "id": "gk-0572",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "AI研究の歴史（ブーム）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "第3次AIブームのきっかけとなった「ILSVRC」は，何の性能を競う大会ですか。",
+  "choices": [
+    "将棋の強さ",
+    "画像認識（画像に写っているものを当てること）",
+    "人との会話",
+    "音声の聞き取り"
+  ],
+  "answerCount": 1
+}

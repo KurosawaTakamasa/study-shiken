@@ -1,0 +1,48 @@
+{
+  "id": "gk-0582",
+  "answer": [
+    "C"
+  ],
+  "explanation": "正解は「Generative Pre-trained Transformer」です。GPT は OpenAI が2018年から発表している大規模言語モデルです。Generative は「生成する」，Pre-trained は「事前学習済み」，Transformer は「トランスフォーマーという構造を使う」という意味です。Transformer は2017年の論文 \"Attention Is All You Need\" で発表されました。\n「General Purpose Technology」は「汎用技術」という経済学の言葉で，別物です。\n「Generative Probabilistic Tree」と「Graph Processing Transformer」は，GPT の略ではありません。\nG＝生成，P＝事前学習，T＝Transformer と覚えましょう。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**正解は「Generative Pre-trained Transformer」です。**GPT は OpenAI が2018年から発表している大規模言語モデルです。Generative は「生成する」，Pre-trained は「事前学習済み」，Transformer は「トランスフォーマーという構造を使う」という意味です。Transformer は2017年の論文 \"Attention Is All You Need\" で発表されました。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/gk/gk-0582.svg",
+      "alt": "GPTの3文字の意味"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "「General Purpose Technology」は「汎用技術」という経済学の言葉で，別物です。",
+        "「Generative Probabilistic Tree」と「Graph Processing Transformer」は，GPT の略ではありません。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "G＝生成，P＝事前学習，T＝Transformer と覚えましょう。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "「General Purpose Technology」は「汎用技術」という経済学の言葉で，別物です。"
+    ],
+    [
+      "B",
+      "「Generative Probabilistic Tree」と「Graph Processing Transformer」は，GPT の略ではありません。"
+    ],
+    [
+      "C",
+      "GPT は OpenAI が2018年から発表している大規模言語モデルです。Generative は「生成する」，Pre-trained は「事前学習済み」，Transformer は「トランスフォーマーという構造を使う」という意味です。"
+    ],
+    [
+      "D",
+      "問いの条件に合わないので，正解ではありません。"
+    ]
+  ],
+  "syllabus": "gk-2-4"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-0485",
+  "exam": "gk",
+  "domain": 1,
+  "topic": "シンギュラリティ",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次の機械翻訳の手法を，使われ始めた時期の古い順に並べたものとして，正しいものはどれですか。\nA：ニューラル機械翻訳\nB：ルールベース機械翻訳\nC：統計的機械翻訳",
+  "choices": [
+    "A → C → B",
+    "B → A → C",
+    "B → C → A",
+    "C → B → A"
+  ],
+  "answerCount": 1
+}

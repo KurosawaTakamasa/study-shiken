@@ -1,0 +1,16 @@
+{
+  "id": "gk-1140",
+  "exam": "gk",
+  "domain": 9,
+  "topic": "産業財産権",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "特許庁が所管する「産業財産権」に含まれないものはどれですか。",
+  "choices": [
+    "意匠権",
+    "特許権",
+    "商標権",
+    "著作権"
+  ],
+  "answerCount": 1
+}

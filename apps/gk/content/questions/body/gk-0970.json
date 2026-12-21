@@ -1,0 +1,16 @@
+{
+  "id": "gk-0970",
+  "exam": "gk",
+  "domain": 7,
+  "topic": "ライブラリ（pandas）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Python で，表の形のデータを読み込んだり，集計・加工したりするのによく使われるライブラリはどれですか。",
+  "choices": [
+    "BERT",
+    "YOLO",
+    "OpenPose",
+    "pandas"
+  ],
+  "answerCount": 1
+}

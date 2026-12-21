@@ -1,0 +1,16 @@
+{
+  "id": "gk-0919",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "In-Context Learning（Zero/One/Few-shot）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "LLM に「次の英語を日本語に訳してください。例：dog → 犬　では，cat →」というプロンプトを入力した。このように，プロンプトの中に例を1つだけ入れて仕事をさせる方法を何といいますか。",
+  "choices": [
+    "Zero-shot",
+    "Few-shot",
+    "One-shot",
+    "ファインチューニング"
+  ],
+  "answerCount": 1
+}

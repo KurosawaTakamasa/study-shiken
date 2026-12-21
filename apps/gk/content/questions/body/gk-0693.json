@@ -1,0 +1,16 @@
+{
+  "id": "gk-0693",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "活性化関数",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "3クラス分類の出力層にソフトマックス関数を使う。出力層への入力が（ln 2，ln 1，ln 1）のとき，1つ目のクラスの出力（確率）はどれか。ln は自然対数で，e^(ln a) = a である。",
+  "choices": [
+    "0.25",
+    "0.33",
+    "0.50",
+    "1.00"
+  ],
+  "answerCount": 1
+}

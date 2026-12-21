@@ -1,0 +1,16 @@
+{
+  "id": "gk-1015",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "分散と標準偏差の関係",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "分散が 16 のとき，標準偏差はいくつですか。",
+  "choices": [
+    "4",
+    "8",
+    "256",
+    "16"
+  ],
+  "answerCount": 1
+}

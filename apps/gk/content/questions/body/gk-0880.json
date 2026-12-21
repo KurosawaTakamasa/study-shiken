@@ -1,0 +1,16 @@
+{
+  "id": "gk-0880",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "CNN と ViT の比較",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "CNN と Vision Transformer（ViT）の一般的な比較として，最も適切なものはどれですか。",
+  "choices": [
+    "CNN は Self-Attention で最初の層から画像全体の関係を見ており，ViT は小さなフィルタで近くの画素の特徴だけを見ている。",
+    "ViT は最初の層から画像全体のパッチの関係を見られるが，CNN のような局所性の前提がないため，大量の学習データが必要になりやすい。",
+    "ViT は，畳み込み層を何層も重ねることで，パッチどうしの関係を計算している。",
+    "ViT は，学習データがどれだけ少なくても，CNN より必ず高い精度を出すことができる。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,283 @@
+[
+  {
+    "id": "gk-0998",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "合計20/5=4，並べた真ん中は3。A・Dは中央値，B・Dは平均の誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0999",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "中央値は順位で決まるので外れ値の影響を受けにくい。平均・分散・標準偏差は外れ値に引っぱられる。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1000",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "6個なので3番目と4番目の平均(56+62)/2=59。Bは4番目だけ，Dは3番目だけ，Cは平均に近い誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1001",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "合計960/6=160，中央値(56+62)/2=59。Bは入れ替え，C・Dは計算違い。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1002",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "1が6回で最も多い。Bは回数，A・Cは他の値。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1003",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "(60+140+240)/6=440/6≈73.3。Bは重みの合計で割らない誤り(/3)，C・Dは単一の値。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1004",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "右に裾が長いと大きな値に平均が引っぱられ平均>中央値。Cは対称分布のときだけ，Dは『必ず』が誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1005",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "移動平均は期間をずらしながら平均してならす手法。Aは最頻値，Bは中央値，Cは相関係数。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1006",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "(14+13+16)/3=43/3≈14.33。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1007",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "(4+8+6)/3=6，(8+6+10)/3=8，(6+10+12)/3=9.33。3期移動平均は3つ計算できる。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1008",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "(100×1+110×2+130×3)/6=710/6≈118.3。Bは/3，Cは重みの付け方が逆，Dは単純平均。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1009",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "期間を長くすると平滑化が強まりなめらかになるが反応が遅れる。Bは逆，A・Cは誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1010",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ヒストグラムは横軸に階級，縦軸に度数。Aは散布図，Bは逆，Dは時系列グラフ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1011",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "12/30=0.4。Dは度数そのもの。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1012",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "(44+57)/2=50.5。Bは和，Cは幅，Dは下限。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1013",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "階級値36.5,50.5,64.5,78.5,92.5に人数をかけて合計1907，/30≈63.57。Bは最多階級の階級値，Dは/5。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1014",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "57点以下は2+8=10人，10/30≈33%。Aは58点以上の割合，Bは44〜57点だけ（8/30），Cは該当しない値。",
+    "concerns": [
+      "問題文が「前問と同じ」と前の問題を前提にしている。出題の順番が変わると意味が通らない（データは書いてあるので解けはする）"
+    ]
+  },
+  {
+    "id": "gk-1015",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "標準偏差は分散の正の平方根，√16=4。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1016",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "平均50，偏差の2乗100,100,900,400,100の合計1600，/5=320。Aは/4（不偏分散），Bは標準偏差，Dは合計。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1017",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "√320≈17.89→17.9。Dは分散。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1018",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "偏差平方和1600を4で割って400。Dは/5。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1019",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "定数を足すと平均は同じだけ増え，ばらつき(分散)は変わらない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1020",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "a倍で標準偏差はa倍，分散はa²倍。2倍なら2倍と4倍。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1021",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "偏差の合計は常に0になるため2乗して平均する。Aは誤り（負とは限らない）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1022",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "平均5，偏差の2乗合計32，/8=4，√4=2。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1023",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "2乗の平均55/5=11，平均の2乗9，11−9=2。Dは不偏分散。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1024",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "68-95-99.7則で±2σはおよそ95%。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1025",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "(70−50)/10=2。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1026",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "平均±1σで約68%，50±17.89=32.11〜67.89。Dは±2σ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1027",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "76=60+2×8。±2σの外側約5%の片側で約2.5%（正確には約2.3%）。Bは+1σ以上，Cは両側。",
+    "concerns": []
+  },
+  {
+    "id": "gk-1028",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "偏差値=50+10×(70−55)/10=65。Aはz値，Bは差。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "id": "gk-0705",
+  "answer": [
+    "D"
+  ],
+  "explanation": "正解の理由：Siamese Network（シャムネットワーク）は，2つのデータ（ペア）を同じ重みを共有したネットワークに通し，それぞれの特徴の距離を求めます。類似する画像ペアの距離は小さく，異なる画像ペアの距離は大きくなるように学習します。誤差関数には，2つの画像を使って誤差を求めるContrastive Lossが使われます。\n「2つのデータ ― Triplet Loss」：Triplet Loss は3つのデータを使う Triplet Network の誤差関数です。\n「3つのデータ ― Contrastive Loss」：3つのデータを使うのは Triplet Network で，組み合わせる誤差関数は Triplet Loss です。\n「3つのデータ ― 交差エントロピー誤差」：交差エントロピー誤差は分類問題で使う誤差関数で，距離学習のものではありません。\nSiamese は「シャム双生児」が語源で2つ，Triplet は「三つ子」で3つ。「双子はContrast（比べる），三つ子はTriplet」とペアで覚えましょう。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**正解の理由**：**Siamese Network**（シャムネットワーク）は，**2つのデータ（ペア）**を同じ重みを共有したネットワークに通し，それぞれの特徴の距離を求めます。**類似する画像ペアの距離は小さく，異なる画像ペアの距離は大きく**なるように学習します。誤差関数には，2つの画像を使って誤差を求める**Contrastive Loss**が使われます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/gk/gk-0705.svg",
+      "alt": "Siamese Networkの構造とContrastive Loss"
+    },
+    {
+      "t": "h",
+      "text": "ほかの選択肢"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "「2つのデータ ― Triplet Loss」：Triplet Loss は3つのデータを使う Triplet Network の誤差関数です。",
+        "「3つのデータ ― Contrastive Loss」：3つのデータを使うのは Triplet Network で，組み合わせる誤差関数は Triplet Loss です。",
+        "「3つのデータ ― 交差エントロピー誤差」：交差エントロピー誤差は分類問題で使う誤差関数で，距離学習のものではありません。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Siamese は「シャム双生児」が語源で**2つ**，Triplet は「三つ子」で**3つ**。「双子はContrast（比べる），三つ子はTriplet」とペアで覚えましょう。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "「2つのデータ ― Triplet Loss」：Triplet Loss は3つのデータを使う Triplet Network の誤差関数です。"
+    ],
+    [
+      "B",
+      "「3つのデータ ― Contrastive Loss」：3つのデータを使うのは Triplet Network で，組み合わせる誤差関数は Triplet Loss です。"
+    ],
+    [
+      "C",
+      "「3つのデータ ― 交差エントロピー誤差」：交差エントロピー誤差は分類問題で使う誤差関数で，距離学習のものではありません。"
+    ],
+    [
+      "D",
+      "Siamese Network（シャムネットワーク）は，2つのデータ（ペア）を同じ重みを共有したネットワークに通し，それぞれの特徴の距離を求めます。類似する画像ペアの距離は小さく，異なる画像ペアの距離は大きくなるように学習します。"
+    ]
+  ],
+  "syllabus": "gk-4-3"
+}

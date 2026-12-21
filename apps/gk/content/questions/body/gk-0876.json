@@ -1,0 +1,16 @@
+{
+  "id": "gk-0876",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "Atrous（Dilated）convolution",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "3×3 のフィルタを，画素を1つおきに（間隔を2にして）あてて畳み込む Atrous convolution（Dilated convolution）を考える。この畳み込み1回が見る範囲と，フィルタの重みの数の組み合わせとして正しいものはどれですか。",
+  "choices": [
+    "見る範囲 5×5，重みの数 9個",
+    "見る範囲 3×3，重みの数 9個",
+    "見る範囲 5×5，重みの数 25個",
+    "見る範囲 7×7，重みの数 49個"
+  ],
+  "answerCount": 1
+}

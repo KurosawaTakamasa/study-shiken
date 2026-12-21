@@ -1,0 +1,16 @@
+{
+  "id": "gk-0495",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "探索木",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "木構造（ツリー構造）で，子をもたないノードを何と呼びますか。",
+  "choices": [
+    "ルート",
+    "ブランチ",
+    "スタック",
+    "リーフ"
+  ],
+  "answerCount": 1
+}

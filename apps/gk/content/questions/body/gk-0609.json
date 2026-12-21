@@ -1,0 +1,16 @@
+{
+  "id": "gk-0609",
+  "exam": "gk",
+  "domain": 3,
+  "topic": "決定木",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "決定木のあるノードに，クラスAが4個，クラスBが2個，クラスCが2個のデータがある。このノードのエントロピー（−Σpᵢ log₂pᵢ）はいくらですか。",
+  "choices": [
+    "1.0",
+    "1.5",
+    "2.0",
+    "0.625"
+  ],
+  "answerCount": 1
+}

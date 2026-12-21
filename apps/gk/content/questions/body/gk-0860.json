@@ -1,0 +1,16 @@
+{
+  "id": "gk-0860",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "DenseNet と Wide ResNet",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ResNet をもとにした派生モデルについての説明として，最も適切なものはどれですか。",
+  "choices": [
+    "Wide ResNet は，層を1000層以上に深くするかわりに，各層のチャネル数（幅）を小さくしたモデルである。",
+    "DenseNet は，スキップ結合をすべて取りのぞき，層を1列に順番につなぐだけにしたモデルである。",
+    "DenseNet は，ブロックの中で，ある層の出力をそれより後ろのすべての層の入力に連結し，特徴を再利用する。",
+    "Wide ResNet は，畳み込み層をすべて Transformer に置きかえて，パッチどうしの関係を計算する。"
+  ],
+  "answerCount": 1
+}

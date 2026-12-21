@@ -1,0 +1,274 @@
+[
+  {
+    "id": "gk-0824",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "両方向の情報を使うのは双方向RNN。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0825",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "エンコーダが入力を数値（ベクトル）にまとめ，デコーダがそれから出力を作る。C は役割が逆。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0826",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "双方向RNN は系列の未来側の情報が要るので，入力が終わっていないリアルタイム字幕には向かない。A・C・D は系列全体がそろっている。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0827",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "画像1枚の2クラス分類は系列→系列ではない。A・C・D は Seq2Seq の典型。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0828",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "教師強制は前の時刻の出力ではなく正解を次の入力にするので，まちがいが連鎖せず学習が安定する。A は推論では正解が使えない，C・D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0829",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "入力全体を1つの固定長ベクトルにまとめるので長い文では情報が入りきらない。B は Transformer の説明に近いが RNN は逐次処理。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0830",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Attention は入力の各時刻の重要度を重みにして情報をまとめる。B はドロップアウト，C は最大値プーリング，D は BPTT。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0831",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "重みの合計は 1 なので X4=1-0.9=0.1。最大は X2 の 0.5。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0832",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "RNN は逐次計算で並列化できない点を Transformer が解決。B・C・D は RNN の性質として誤り（重みは時刻で共有）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0833",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Transformer は RNN を使わず Self-Attention で並列計算，順序は位置エンコーディング。C は AlexNet。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0834",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Transformer は 2017 年の Attention Is All You Need。B は AlexNet，C は GAN，D は ResNet。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0835",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "同じ文の中の単語どうしの関係は Self-Attention。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0836",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Query がデコーダ，Key・Value がエンコーダ出力なのは Source-Target Attention（Encoder-Decoder Attention）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0837",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "並び順の情報を加えるのは位置エンコーディング。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0838",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "softmax の重み 7.4/9.4≈0.787，1/9.4≈0.106，0.106。出力≈0.787×10+0.106×4+0.106×1≈8.40。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0839",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Attention だけでは順序がわからないので位置エンコーディングが必要。C が不適切。A・B・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0840",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "オートエンコーダは入力と出力が同じになるよう学習し中間層で圧縮。B は GAN。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0841",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "入力→隠れ層がエンコード，隠れ層→出力がデコード。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0842",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "隠れ層を小さくすると恒等写像の丸写しを防ぎ，重要な特徴を圧縮して取り出させられる。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0843",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "エンコードで重要な特徴だけ残るので汚れが落ち，デコードで復元される。D は GAN の取りちがえ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0844",
+    "answer": [
+      "D"
+    ],
+    "confidence": "medium",
+    "reasoning": "積層オートエンコーダの事前学習は入力層に近い層から1層ずつオートエンコーダとして（ラベルなしで）学習する。",
+    "concerns": [
+      "「ジェフリー・ヒントンが提唱した積層オートエンコーダ」は，公式テキストの言い回しをそのまま写したように見える。また歴史的には，ヒントン（2006）が提案したのは制限付きボルツマンマシンを積み重ねる深層信念ネットワークの事前学習で，オートエンコーダを積み重ねる形（積層オートエンコーダ）は Bengio ら（2007）とされることが多い。人名を外すか「ヒントンらが示した事前学習の考え方」などにしたほうが安全。"
+    ]
+  },
+  {
+    "id": "gk-0845",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "事前学習のあとにソフトマックスの出力層（ロジスティック回帰層）を足し，全体を小さい学習率で微調整（ファインチューニング）する。A は回帰で分類にならず重みを一から学ぶのも誤り，B・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0846",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "積層オートエンコーダの事前学習はラベルを使わない（教師なし）。A・B・D は正しい。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0847",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "反転・回転・切り抜きでデータを増やすのがデータ拡張。A は量子化。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0848",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "明るさの分布を広げてコントラストを高めるのはヒストグラム平坦化。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0849",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Cutout は固定サイズの正方形，Random Erasing は大きさ・縦横比もランダムな長方形で隠す。B は逆。C は Mixup と CutMix の説明。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0850",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "CutMix は切り取った領域に別画像を貼り，ラベルを面積比で混ぜる。A は Mixup，C は Cutout，D は RandAugment。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0851",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "6 を180度回すと 9 に見えるのでラベルが変わってしまう。A〜C は意味を保つ拡張。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0852",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "アフィン変換は平行移動と線形変換の組み合わせ。A は明るさ調整で Random Flip ではない，B は Mixup，D は Cutout。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0853",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "テキストも言い換え（パラフレーズ）で増やせる。A：その場で作って使える，B：現実にない変化は逆効果，D：ラベルは通常そのまま。",
+    "concerns": []
+  }
+]

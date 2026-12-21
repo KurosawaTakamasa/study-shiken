@@ -1,0 +1,56 @@
+{
+  "id": "gk-1196",
+  "answer": [
+    "D"
+  ],
+  "explanation": "「Blueprint for an AI Bill of Rights」は「AI権利章典の青写真」と訳されます。Bill of Rights は「権利章典」という意味です。ホワイトハウスの科学技術政策局（OSTP）が2022年10月に公表し，AIの時代に人々の権利を守るための考え方を示しました。「青写真（設計図）」なので法的拘束力はありません。\n制裁金のある法律：アメリカのAIのルールは基本的にソフトロー中心。制裁金があるのは EU AI法。\nNIST・4つの機能：AI Risk Management Framework（2023年1月）の説明。\nOECD加盟国・最初の国際原則：OECD AI原則（2019年）の説明。\nアメリカの2つは「ホワイトハウス＝権利章典（2022）」「NIST＝リスク管理の枠組み（2023）」と，出した機関で区別します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "「Blueprint for an AI Bill of Rights」は「**AI権利章典の青写真**」と訳されます。Bill of Rights は「権利章典」という意味です。**ホワイトハウスの科学技術政策局（OSTP）**が2022年10月に公表し，AIの時代に人々の権利を守るための考え方を示しました。「青写真（設計図）」なので**法的拘束力はありません**。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/gk/gk-1196.svg",
+      "alt": "アメリカの2つの文書"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "制裁金のある法律：アメリカのAIのルールは基本的にソフトロー中心。制裁金があるのは EU AI法。",
+        "NIST・4つの機能：AI Risk Management Framework（2023年1月）の説明。",
+        "OECD加盟国・最初の国際原則：OECD AI原則（2019年）の説明。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "アメリカの2つは「ホワイトハウス＝権利章典（2022）」「NIST＝リスク管理の枠組み（2023）」と，出した機関で区別します。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "OECD加盟国・最初の国際原則：OECD AI原則（2019年）の説明。"
+    ],
+    [
+      "B",
+      "NIST・4つの機能：AI Risk Management Framework（2023年1月）の説明。"
+    ],
+    [
+      "C",
+      "問いの条件に合わないので，正解ではありません。"
+    ],
+    [
+      "D",
+      "「Blueprint for an AI Bill of Rights」は「AI権利章典の青写真」と訳されます。Bill of Rights は「権利章典」という意味です。"
+    ]
+  ],
+  "syllabus": "gk-10-1",
+  "factCheck": {
+    "checkedOn": "2026-12-12",
+    "sources": [
+      "https://www.soumu.go.jp/main_content/001002576.pdf",
+      "https://www.nist.gov/itl/ai-risk-management-framework"
+    ]
+  }
+}

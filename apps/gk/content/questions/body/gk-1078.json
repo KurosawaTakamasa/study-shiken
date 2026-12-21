@@ -1,0 +1,16 @@
+{
+  "id": "gk-1078",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "検出力",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある検定で，第二種の誤りが起こる確率 β が 0.2 である。この検定の検出力はいくつですか。",
+  "choices": [
+    "0.2",
+    "0.8",
+    "0.05",
+    "0.95"
+  ],
+  "answerCount": 1
+}

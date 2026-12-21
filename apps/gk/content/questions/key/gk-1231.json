@@ -1,0 +1,76 @@
+{
+  "id": "gk-1231",
+  "answer": [
+    "A"
+  ],
+  "explanation": "XAIの研究は，アメリカ国防総省の機関であるDARPA（国防高等研究計画局）の研究プログラムが発端とされています。AIの判断を人が理解し，信頼して使えるようにすることが目的でした。\nNIST：商務省の傘下の研究所。2023年1月に AI Risk Management Framework（AI RMF 1.0）を公表した。\nOECD：先進国を中心とした国際機関。2019年に OECD AI原則を採択した。\nIEEE：技術者の学会。「Ethically Aligned Design（倫理的に調和された設計）」を公表した。\nアメリカの組織は「DARPA＝XAI（研究）」「NIST＝AI RMF（リスク管理）」「ホワイトハウス＝AI権利章典の青写真」と役割で分けて覚えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "XAIの研究は，アメリカ国防総省の機関である**DARPA（国防高等研究計画局）**の研究プログラムが発端とされています。AIの判断を人が理解し，信頼して使えるようにすることが目的でした。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "アメリカの組織",
+        "関係するもの"
+      ],
+      "rows": [
+        [
+          "DARPA（国防総省の機関）",
+          "XAI の研究の発端"
+        ],
+        [
+          "NIST（商務省の傘下）",
+          "AI Risk Management Framework（2023年）"
+        ],
+        [
+          "ホワイトハウス（OSTP）",
+          "AI権利章典の青写真（2022年）"
+        ],
+        [
+          "IEEE（学会）",
+          "Ethically Aligned Design"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        "NIST：商務省の傘下の研究所。2023年1月に AI Risk Management Framework（AI RMF 1.0）を公表した。",
+        "OECD：先進国を中心とした国際機関。2019年に OECD AI原則を採択した。",
+        "IEEE：技術者の学会。「Ethically Aligned Design（倫理的に調和された設計）」を公表した。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "アメリカの組織は「DARPA＝XAI（研究）」「NIST＝AI RMF（リスク管理）」「ホワイトハウス＝AI権利章典の青写真」と役割で分けて覚えます。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "XAIの研究は，アメリカ国防総省の機関であるDARPA（国防高等研究計画局）の研究プログラムが発端とされています。AIの判断を人が理解し，信頼して使えるようにすることが目的でした。"
+    ],
+    [
+      "B",
+      "OECD：先進国を中心とした国際機関。2019年に OECD AI原則を採択した。"
+    ],
+    [
+      "C",
+      "NIST：商務省の傘下の研究所。2023年1月に AI Risk Management Framework（AI RMF 1.0）を公表した。"
+    ],
+    [
+      "D",
+      "IEEE：技術者の学会。「Ethically Aligned Design（倫理的に調和された設計）」を公表した。"
+    ]
+  ],
+  "syllabus": "gk-10-6",
+  "factCheck": {
+    "checkedOn": "2026-12-12",
+    "sources": [
+      "https://www.soumu.go.jp/main_content/001002576.pdf",
+      "https://www.nist.gov/itl/ai-risk-management-framework"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-0446",
+  "exam": "gk",
+  "domain": 1,
+  "topic": "AI研究の歴史（ブーム）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "2016年に，囲碁のトップ棋士イ・セドル氏に勝った，Google傘下の DeepMind（ディープマインド）社のAIはどれですか。",
+  "choices": [
+    "AlphaGo",
+    "Deep Blue",
+    "Ponanza",
+    "ELIZA"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-1231",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "XAIの発端",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "説明可能なAI（XAI）の研究の発端とされる，アメリカの研究機関はどれですか。",
+  "choices": [
+    "DARPA（アメリカ国防高等研究計画局）",
+    "OECD（経済協力開発機構）",
+    "NIST（米国国立標準技術研究所）",
+    "IEEE（米国電気電子学会）"
+  ],
+  "answerCount": 1
+}
