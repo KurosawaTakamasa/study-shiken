@@ -37,6 +37,9 @@ export const SUBDOMAIN_TO_PATH: Readonly<Record<string, string>> = {
   "bio.study-shiken.com": "/bio",
 };
 
+/** 入口のサイト（study-shiken.com）にある、規約・ポリシーの道 */
+const LEGAL_PATHS: ReadonlySet<string> = new Set(["/legal/terms", "/legal/privacy"]);
+
 /**
  * 古い住所のリクエストを、新しい住所に直す。
  * 道（/sets/clf-mock-01）と問い合わせ（?from=x）は、そのまま引き継ぐ。
@@ -47,6 +50,11 @@ export const SUBDOMAIN_TO_PATH: Readonly<Record<string, string>> = {
 export function newLocationFor(url: URL): string | null {
   const head = SUBDOMAIN_TO_PATH[url.hostname];
   if (head === undefined) return null;
+  /*
+    基本情報の前の規約・ポリシーの住所（fe.study-shiken.com/legal/terms・/legal/privacy）は、入口のページへ直接送る。
+    /fe/legal/… へ送ると、基本情報のアプリ（next.config.ts の redirects）がもう1回転送するので、2回の転送になるため（2026-12-21）。
+  */
+  if (url.hostname === "fe.study-shiken.com" && LEGAL_PATHS.has(url.pathname)) return `${NEW_ORIGIN}${url.pathname}${url.search}`;
   // いちばん上（"/"）は "/clf/" に。それ以外は "/clf" ＋ 道
   const path = url.pathname === "/" ? `${head}/` : `${head}${url.pathname}`;
   return `${NEW_ORIGIN}${path}${url.search}`;
