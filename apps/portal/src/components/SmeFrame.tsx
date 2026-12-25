@@ -32,7 +32,7 @@ export function SmeHeader() {
             tone="onDark"
             siteName={SITE_NAME}
             examName={exam}
-            examNameShort="中小企業診断士"
+            examNameShort="中小企業診断士/1次試験"
           />
         </Link>
         <nav

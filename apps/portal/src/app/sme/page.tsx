@@ -1,10 +1,11 @@
-import Link from "next/link";
 import { PageHeader, Card } from "@study-shiken/ui/Card";
 import { buttonClass } from "@study-shiken/ui/Button";
 import { Modes } from "./Modes";
 import { publicPage } from "@/lib/seo";
 import { subjects, years } from "@/lib/sme-catalog.json";
 import { RecordPanel } from "./RecordPanel";
+import { Tile } from "./Tile";
+import { Icon } from "@study-shiken/ui/icons";
 export const metadata = publicPage(
   "/sme",
   "中小企業診断士 第1次試験の過去問・練習問題",
@@ -105,14 +106,19 @@ export default function Home() {
                     2026年度は登録なしで解けます。ほかの年度は無料ログインで利用できます。
                   </p>
                   <div className="my-5 grid gap-3 sm:grid-cols-2">
-                    {years.slice(0, 4).map((y) => (
-                      <a
+                    {years.slice(0, 4).map((y, n) => (
+                      <Tile
                         key={y.id}
-                        className="text-navy underline"
+                        plain
                         href={"/sme/study?year=" + y.id + "&mock=1"}
-                      >
-                        ›　模擬試験 {y.id}年度
-                      </a>
+                        badge={<Icon name="exam" size={20} />}
+                        title={"模擬試験 " + y.id + "年度"}
+                        meta={
+                          n
+                            ? "7科目・無料ログインで利用"
+                            : "7科目・登録なしで解ける"
+                        }
+                      />
                     ))}
                   </div>
                   <a href="#years" className={buttonClass("primary", "lg")}>
@@ -138,16 +144,22 @@ export default function Home() {
                     id={i ? "singles" : "subjects"}
                     className="grid gap-3 sm:grid-cols-2"
                   >
-                    {subjects.map((s) => (
-                      <a
+                    {subjects.map((s, n) => (
+                      <Tile
                         key={s.id}
-                        className="subj text-navy underline"
+                        plain
+                        className="subj"
                         href={
                           "/sme/study?subject=" + s.id + (i ? "&single=1" : "")
                         }
-                      >
-                        ›　{s.name}
-                      </a>
+                        badge={n + 1}
+                        title={s.name}
+                        meta={
+                          i
+                            ? "ランダムに1問・すぐ解説"
+                            : "500問・本試験 " + s.minutes + "分"
+                        }
+                      />
                     ))}
                   </div>
                 </Card>
@@ -189,49 +201,55 @@ export default function Home() {
       </section>
       <section id="years" className="mb-10">
         <h2 className="section-title mb-3">年度別の過去問</h2>
-        <Card>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {years.map((y) => (
-              <Link
-                key={y.id}
-                href={"/sme/" + y.id}
-                className="text-navy underline"
-              >
-                {y.id.slice(0, 4)}年度{y.id.endsWith("r") ? " 再試験" : ""}
-              </Link>
-            ))}
-          </div>
-        </Card>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {years.map((y) => (
+            <Tile
+              key={y.id}
+              href={"/sme/" + y.id}
+              title={y.id.slice(0, 4) + "年度"}
+              meta={
+                (y.id.endsWith("r") ? "再試験・" : "") +
+                (y.id === "2026" ? "登録なし" : "7科目")
+              }
+            />
+          ))}
+        </div>
       </section>
       <section className="mb-10">
         <h2 className="section-title mb-3">科目別の学習ガイド</h2>
-        <Card>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {subjects.map((s) => (
-              <Link
-                key={s.id}
-                href={"/sme/" + s.id}
-                className="text-navy underline"
-              >
-                {s.name}
-              </Link>
-            ))}
-          </div>
-        </Card>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {subjects.map((s, n) => (
+            <Tile
+              key={s.id}
+              href={"/sme/" + s.id}
+              badge={n + 1}
+              title={s.name}
+              meta={"出題範囲と学習の進め方・本試験 " + s.minutes + "分"}
+            />
+          ))}
+        </div>
       </section>
       <section className="mb-10">
         <h2 className="section-title mb-3">試験対策の記事</h2>
-        <Card>
-          <div className="grid gap-4 font-bold text-navy underline underline-offset-4">
-            <Link href="/sme/articles#week">
-              7科目はどれから始める？ 最初の1週間の使い方
-            </Link>
-            <Link href="/sme/articles#past">年度別過去問の復習手順</Link>
-            <Link href="/sme/articles#strategy">
-              企業経営理論の例題｜市場開拓と製品開発
-            </Link>
-          </div>
-        </Card>
+        <div className="grid gap-3">
+          {[
+            ["week", "7科目はどれから始める？ 最初の1週間の使い方", "学習計画"],
+            ["past", "年度別過去問の復習手順", "過去問の使い方"],
+            [
+              "strategy",
+              "企業経営理論の例題｜市場開拓と製品開発",
+              "例題と解説",
+            ],
+          ].map(([id, title, meta]) => (
+            <Tile
+              key={id}
+              href={"/sme/articles#" + id}
+              badge={<Icon name="article" size={20} />}
+              title={title}
+              meta={meta}
+            />
+          ))}
+        </div>
       </section>
       <p className="text-sm text-sub">
         制度や統計は出題当時のものです。正答率は配点ではなく採点対象の解答数を基に計算します。
