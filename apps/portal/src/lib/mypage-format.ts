@@ -355,7 +355,8 @@ export function examIdOfRoadmap(id: string): string {
  * @param entry 試験の一覧の項目
  * @returns mark（大きな文字。例 "GK"）・color（CSS の色の指定）・exam（記録の ID）
  */
-export function examLook(entry: ExamEntry): { mark: string; color: string; exam: PortalExamId } {
+export function examLook(entry: ExamEntry): { mark: string; color: string; exam: PortalExamId | "sme" } {
+  if (entry.id === "sme") return { mark: "SME", color: "var(--color-cat-biz)", exam: "sme" };
   const exam = examIdOfRoadmap(entry.id) as PortalExamId;
   return { mark: exam.toUpperCase(), color: `var(--color-exam-${exam})`, exam };
 }
@@ -369,8 +370,8 @@ export function examLook(entry: ExamEntry): { mark: string; color: string; exam:
  * @param exam 記録の試験の ID
  * @returns 模様の名前。ない試験は undefined
  */
-export function artMotifOfExam(exam: PortalExamId): ArtMotif | undefined {
-  return exam === "gk" || exam === "pyj" || exam === "dva" ? undefined : exam;
+export function artMotifOfExam(exam: PortalExamId | "sme"): ArtMotif | undefined {
+  return exam === "gk" || exam === "pyj" || exam === "dva" || exam === "sme" ? undefined : exam;
 }
 
 /**

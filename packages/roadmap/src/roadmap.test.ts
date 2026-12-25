@@ -51,7 +51,7 @@ describe("データの抜け", () => {
         // 入口の下（study-shiken.com/<住所>）へ移した試験（2026-12-20〜。docs/spec/23-path-migration.md）
         // 2026-12-21 の PM-4 で、基本情報・情報Ⅰ・生物も移した（これで公開中の試験はすべて入口の下）
         // AWS デベロッパー アソシエイト（dva。2026-12-21）は、はじめから入口の下
-        const moved = ["clf", "aib", "saa", "sc", "g-kentei", "pyj", "aif", "fe", "joho1", "bio", "dva"];
+        const moved = ["clf", "aib", "saa", "sc", "g-kentei", "pyj", "aif", "fe", "joho1", "bio", "dva", "sme"];
         expect(n.url).toBe(moved.includes(n.id) ? `https://study-shiken.com/${host}` : `https://${host}.study-shiken.com`);
         expect(n.features).toHaveLength(3);
         expect(n.badges.length).toBeLessThanOrEqual(2);
@@ -107,8 +107,9 @@ describe("データの抜け", () => {
     }
   });
 
-  it("予定の試験（応用情報・中小企業診断士）は planned で入っている。G検定は 2026-12-13、DVA は 2026-12-21 に公開した", () => {
-    for (const id of ["ap", "sme"] as const) expect(getNode(id)?.status, id).toBe("planned");
+  it("応用情報は準備中、G検定・DVA・中小企業診断士は公開中", () => {
+    expect(getNode("ap")?.status).toBe("planned");
+    expect(getNode("sme")?.status).toBe("live");
     expect(getNode("g-kentei")?.status).toBe("live");
     expect(getNode("dva")?.status).toBe("live");
   });
@@ -127,6 +128,7 @@ describe("入口の今の表示と同じ（2026-12-06 に apps/portal/src/lib/ex
       ["g-kentei", "G検定（ジェネラリスト検定）"],
       ["joho1", "共通テスト 情報Ⅰ"],
       ["bio", "高校生物（生物基礎）"],
+      ["sme", "中小企業診断士"],
       ["pyj", "Python 3 エンジニア認定実践試験"],
     ]);
   });

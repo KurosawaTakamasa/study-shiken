@@ -164,13 +164,13 @@ describe("passProgress", () => {
 });
 
 describe("isRecordedExam・notStartedExams・guestOnlyExams", () => {
-  it("記録が残る試験だけを「まだ解いていない試験」にし、共通テストは「登録なしで使う試験」に分ける", () => {
+  it("記録が残る試験だけを「まだ解いていない試験」にし、共通テストと中小企業診断士は「登録なしで使う試験」に分ける", () => {
     expect(isRecordedExam("fe")).toBe(true);
     expect(isRecordedExam("joho1")).toBe(false);
     const rest = notStartedExams([ov("fe", null), ov("aif", null)]).map((e) => e.id);
     // G検定は入口の一覧では "g-kentei"（記録では "gk"。2026-12-13 に公開）。Python 3 実践試験は "pyj"（2026-12-15 に公開）
     // AWS デベロッパー アソシエイト（dva）は 2026-12-21 に公開し、SAA の後ろに並ぶ
     expect(rest).toEqual(["sc", "clf", "saa", "dva", "aib", "g-kentei", "pyj"]);
-    expect(guestOnlyExams().map((e) => e.id)).toEqual(["joho1", "bio"]);
+    expect(guestOnlyExams().map((e) => e.id)).toEqual(["joho1", "bio", "sme"]);
   });
 });

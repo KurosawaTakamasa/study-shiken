@@ -166,7 +166,8 @@ export function groupExamsByCategory(
  * @returns リンク先の URL。準備中なら null
  */
 export function examHref(exam: ExamEntry): string | null {
-  return exam.status === "open" ? exam.url : null;
+  if (exam.status !== "open") return null;
+  return exam.id === "sme" ? "/sme" : exam.url;
 }
 
 /**

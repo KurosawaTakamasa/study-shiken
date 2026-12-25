@@ -47,7 +47,7 @@ describe("試験の一覧（EXAMS）", () => {
     // 入口の下（study-shiken.com/<住所>）へ移した試験（2026-12-20〜。docs/spec/23-path-migration.md）
     // 2026-12-21 の PM-4 で、基本情報・情報Ⅰ・生物も移した（これで公開中の試験はすべて入口の下）
     // AWS デベロッパー アソシエイト（dva。2026-12-21）は、はじめから入口の下
-    const MOVED = ["clf", "aib", "saa", "sc", "g-kentei", "pyj", "aif", "fe", "joho1", "bio", "dva"];
+    const MOVED = ["clf", "aib", "saa", "sc", "g-kentei", "pyj", "aif", "fe", "joho1", "bio", "dva", "sme"];
     for (const e of EXAMS) {
       const host = HOSTS[e.id] ?? e.id;
       expect(e.url).toBe(MOVED.includes(e.id) ? `https://study-shiken.com/${host}` : `https://${host}.study-shiken.com`);
@@ -70,17 +70,18 @@ describe("分野（EXAM_CATEGORIES）と、分野ごとのまとめ（2026-11-29
     expect(new Set(EXAM_CATEGORIES.map((c) => c.id)).size).toBe(EXAM_CATEGORIES.length);
   });
 
-  it("分野の順に並び、試験のない分野（ビジネス・経営）は出さない", () => {
+  it("ビジネスを含め、分野の順に並ぶ", () => {
     const groups = groupExamsByCategory();
     // プログラミングの資格は 2026-12-15 に Python 3 実践試験を公開して出るようになった
-    expect(groups.map((g) => g.category.id)).toEqual(["ipa", "cloud-ai", "programming", "kyotsu"]);
+    expect(groups.map((g) => g.category.id)).toEqual(["ipa", "cloud-ai", "programming", "business", "kyotsu"]);
     expect(groups.find((g) => g.category.id === "kyotsu")!.exams.map((e) => e.id)).toEqual(["joho1", "bio"]);
   });
 
-  it("試験を足すと、その分野に入る（新しい分野にも入る）", () => {
-    const sme = { ...EXAMS[0], id: "sme", name: "中小企業診断士", category: "business" };
-    const groups = groupExamsByCategory([...EXAMS, sme]);
-    expect(groups.map((g) => g.category.id)).toEqual(["ipa", "cloud-ai", "programming", "business", "kyotsu"]);
+  it("ビジネスから同じポータルの診断士アプリへ進める", () => {
+    const business = groupExamsByCategory().find((g) => g.category.id === "business")!;
+    expect(business.exams.map((e) => e.id)).toEqual(["sme"]);
+    expect(examHref(business.exams[0])).toBe("/sme");
+    expect(groupExamsByCategory(EXAMS.filter((e) => e.id !== "sme")).some((g) => g.category.id === "business")).toBe(false);
   });
 
   it("AWS 認定は、おすすめの順番（CLF → AIF → SAA）とカードの並びが同じで、その後ろに AI Business Strategist（2026-12-03）と G検定（2026-12-13）", () => {

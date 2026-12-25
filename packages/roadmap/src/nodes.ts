@@ -56,7 +56,7 @@ export type Category = {
 
 /**
  * 分野（トップに出す順）。
- * 公開中の試験が1つもない分野（今は business）は、トップに出ません（入口の groupExamsByCategory が外す）。
+ * 公開中の試験が1つもない分野は、トップに出ません（入口の groupExamsByCategory が外す）。
  */
 export const CATEGORIES: readonly Category[] = [
   {
@@ -502,7 +502,15 @@ export const NODES: readonly ExamNode[] = [
   {
     id: "sme",
     name: "中小企業診断士",
-    status: "planned",
+    status: "live",
+    url: "https://study-shiken.com/sme",
+    sub: "第1次試験（7科目）",
+    badges: ["全問登録不要", "解説つき"],
+    features: [
+      "科目・分野・難易度を選んで練習できる3,500問",
+      "2007〜2026年度の過去問4,738問を年度別・科目別に出題",
+      "このブラウザに解答履歴を保存し、間違えた問題を復習",
+    ],
     category: "business",
     level: 4,
     tags: ["business"],
