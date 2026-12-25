@@ -19,10 +19,12 @@ const nextConfig: NextConfig = {
   */
   async redirects() {
     return [
-      ...["year", "subject"].map((key) => ({
-        source: "/sme", has: [{ type: "query" as const, key }],
+      {
+        source: "/sme", has: [{ type: "query", key: "subject" }],
         destination: "/sme/study", permanent: false,
-      })),
+      },
+      // 年度別の過去問のページ（/sme/2025・/sme/2023r など）は 2026-12-26 に終わったので、診断士のトップへ送る
+      { source: "/sme/:year(20\\d{2}r?)", destination: "/sme", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.study-shiken.com" }],

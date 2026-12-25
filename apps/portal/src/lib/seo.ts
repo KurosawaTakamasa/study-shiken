@@ -25,8 +25,9 @@ import { AUTHOR_TITLE, SITE_NAME, SITE_ORIGIN, TAGLINE } from "./brand";
  * トップページの題名（ブラウザのタブと検索結果の題名）。layout.tsx の既定の題名と、トップの SNS のカードの題名に使う。
  * 検索されそうな試験の名前を前に置き、サイトの名前を後ろに置く（ほかのページの「○○｜スタディしけん」と同じ順）。
  * 全角で約30字に収めるため、試験の名前は短い呼び名にし、「模擬試験」は「模試」と書く（くわしい名前は説明 TAGLINE に入れた）。
+ * 2026-12-26 に、公開中の試験に合わせて診断士と G検定を入れた（30字に収めるため、共通テスト・支援士・Python は説明の TAGLINE に任せる）。
  */
-export const HOME_TITLE = `基本情報・AWS 認定・共通テストの無料模試｜${SITE_NAME}`;
+export const HOME_TITLE = `基本情報・診断士・AWS・G検定の無料模試｜${SITE_NAME}`;
 
 /** SNS のカードの画像（2026-11-29 から入口専用の画像。src/app/opengraph-image.tsx が作る） */
 export const OG_IMAGE = { url: `${SITE_ORIGIN}/opengraph-image`, width: 1200, height: 630, alt: SITE_NAME };

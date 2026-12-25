@@ -1,0 +1,468 @@
+{
+  "total": 4738,
+  "recentFrom": 2022,
+  "subjects": {
+    "chusho": {
+      "total": 884,
+      "recent": 252,
+      "fields": [
+        {
+          "name": "経営：中小企業の構造・統計",
+          "total": 182,
+          "recent": 52
+        },
+        {
+          "name": "経営：白書のテーマ",
+          "total": 174,
+          "recent": 50
+        },
+        {
+          "name": "政策：金融・共済",
+          "total": 111,
+          "recent": 34
+        },
+        {
+          "name": "政策：補助金・支援機関",
+          "total": 111,
+          "recent": 38
+        },
+        {
+          "name": "政策：経営強化法・各種計画",
+          "total": 85,
+          "recent": 15
+        },
+        {
+          "name": "政策：取引適正化・組合",
+          "total": 61,
+          "recent": 12
+        },
+        {
+          "name": "政策：中小企業基本法・定義",
+          "total": 58,
+          "recent": 18
+        },
+        {
+          "name": "経営：開業・廃業・事業承継",
+          "total": 57,
+          "recent": 20
+        },
+        {
+          "name": "政策：税制",
+          "total": 28,
+          "recent": 8
+        },
+        {
+          "name": "政策：事業承継",
+          "total": 17,
+          "recent": 5
+        }
+      ]
+    },
+    "houmu": {
+      "total": 513,
+      "recent": 150,
+      "fields": [
+        {
+          "name": "民法",
+          "total": 67,
+          "recent": 24
+        },
+        {
+          "name": "資本市場・国際取引",
+          "total": 65,
+          "recent": 9
+        },
+        {
+          "name": "特許法・実用新案法",
+          "total": 52,
+          "recent": 17
+        },
+        {
+          "name": "意匠法・商標法",
+          "total": 47,
+          "recent": 12
+        },
+        {
+          "name": "会社法：設立・株式",
+          "total": 44,
+          "recent": 13
+        },
+        {
+          "name": "会社法：機関",
+          "total": 43,
+          "recent": 17
+        },
+        {
+          "name": "会社法：計算・組織再編",
+          "total": 43,
+          "recent": 11
+        },
+        {
+          "name": "経済法・消費者保護",
+          "total": 30,
+          "recent": 12
+        },
+        {
+          "name": "事業承継・相続",
+          "total": 28,
+          "recent": 9
+        },
+        {
+          "name": "著作権法",
+          "total": 27,
+          "recent": 9
+        },
+        {
+          "name": "不正競争防止法・その他知財",
+          "total": 27,
+          "recent": 6
+        },
+        {
+          "name": "会社法：その他の事業体",
+          "total": 14,
+          "recent": 4
+        },
+        {
+          "name": "国際出願・条約",
+          "total": 13,
+          "recent": 6
+        },
+        {
+          "name": "倒産処理・事業再生",
+          "total": 13,
+          "recent": 1
+        }
+      ]
+    },
+    "joho": {
+      "total": 520,
+      "recent": 145,
+      "fields": [
+        {
+          "name": "システム開発",
+          "total": 61,
+          "recent": 13
+        },
+        {
+          "name": "情報セキュリティ",
+          "total": 56,
+          "recent": 17
+        },
+        {
+          "name": "経営と情報システム",
+          "total": 55,
+          "recent": 19
+        },
+        {
+          "name": "データベース",
+          "total": 48,
+          "recent": 15
+        },
+        {
+          "name": "Web技術・クラウド",
+          "total": 47,
+          "recent": 9
+        },
+        {
+          "name": "AI・データ分析・統計",
+          "total": 47,
+          "recent": 15
+        },
+        {
+          "name": "ネットワーク",
+          "total": 44,
+          "recent": 15
+        },
+        {
+          "name": "ハードウェア",
+          "total": 37,
+          "recent": 6
+        },
+        {
+          "name": "ソフトウェア・OS",
+          "total": 34,
+          "recent": 6
+        },
+        {
+          "name": "プロジェクト管理・運用",
+          "total": 34,
+          "recent": 15
+        },
+        {
+          "name": "信頼性・IT投資",
+          "total": 29,
+          "recent": 8
+        },
+        {
+          "name": "データ表現・アルゴリズム",
+          "total": 28,
+          "recent": 7
+        }
+      ]
+    },
+    "keiei": {
+      "total": 862,
+      "recent": 238,
+      "fields": [
+        {
+          "name": "マーケティング：4P",
+          "total": 129,
+          "recent": 35
+        },
+        {
+          "name": "人的資源管理・労働関連法規",
+          "total": 104,
+          "recent": 25
+        },
+        {
+          "name": "マーケティング：基礎・STP・消費者行動",
+          "total": 97,
+          "recent": 26
+        },
+        {
+          "name": "経営戦略：イノベーション・技術経営",
+          "total": 79,
+          "recent": 15
+        },
+        {
+          "name": "組織論：組織文化・学習・変革",
+          "total": 69,
+          "recent": 23
+        },
+        {
+          "name": "経営戦略：資源ベース論・企業間関係",
+          "total": 64,
+          "recent": 20
+        },
+        {
+          "name": "経営戦略：全社戦略",
+          "total": 59,
+          "recent": 16
+        },
+        {
+          "name": "組織論：モチベーション・リーダーシップ",
+          "total": 55,
+          "recent": 16
+        },
+        {
+          "name": "マーケティング：サービス・関係性・デジタル",
+          "total": 54,
+          "recent": 18
+        },
+        {
+          "name": "経営戦略：競争戦略",
+          "total": 53,
+          "recent": 17
+        },
+        {
+          "name": "経営戦略：国際経営・CSR",
+          "total": 52,
+          "recent": 15
+        },
+        {
+          "name": "組織論：組織構造",
+          "total": 47,
+          "recent": 12
+        }
+      ]
+    },
+    "keizai": {
+      "total": 525,
+      "recent": 150,
+      "fields": [
+        {
+          "name": "マクロ：国民経済計算・景気指標",
+          "total": 59,
+          "recent": 22
+        },
+        {
+          "name": "マクロ：財市場と乗数",
+          "total": 52,
+          "recent": 14
+        },
+        {
+          "name": "ミクロ：市場均衡・弾力性・余剰分析",
+          "total": 49,
+          "recent": 16
+        },
+        {
+          "name": "ミクロ：生産者行動・費用曲線",
+          "total": 46,
+          "recent": 17
+        },
+        {
+          "name": "ミクロ：国際貿易・労働市場",
+          "total": 42,
+          "recent": 14
+        },
+        {
+          "name": "マクロ：IS-LM分析と財政・金融政策",
+          "total": 41,
+          "recent": 12
+        },
+        {
+          "name": "マクロ：国際マクロ経済",
+          "total": 40,
+          "recent": 15
+        },
+        {
+          "name": "ミクロ：市場の失敗",
+          "total": 40,
+          "recent": 11
+        },
+        {
+          "name": "ミクロ：消費者行動",
+          "total": 39,
+          "recent": 6
+        },
+        {
+          "name": "ミクロ：不完全競争・ゲーム理論",
+          "total": 39,
+          "recent": 8
+        },
+        {
+          "name": "マクロ：物価・失業・賃金",
+          "total": 38,
+          "recent": 8
+        },
+        {
+          "name": "マクロ：貨幣・金融政策",
+          "total": 26,
+          "recent": 5
+        },
+        {
+          "name": "マクロ：経済成長",
+          "total": 14,
+          "recent": 2
+        }
+      ]
+    },
+    "unei": {
+      "total": 908,
+      "recent": 260,
+      "fields": [
+        {
+          "name": "店舗・販売：流通情報システム・法規",
+          "total": 153,
+          "recent": 46
+        },
+        {
+          "name": "生産管理：生産形態・レイアウト・生産計画",
+          "total": 118,
+          "recent": 33
+        },
+        {
+          "name": "生産管理：IE",
+          "total": 91,
+          "recent": 23
+        },
+        {
+          "name": "店舗・販売：物流",
+          "total": 91,
+          "recent": 27
+        },
+        {
+          "name": "店舗・販売：商品予算・計数管理",
+          "total": 86,
+          "recent": 22
+        },
+        {
+          "name": "店舗・販売：立地・商圏・まちづくり",
+          "total": 69,
+          "recent": 21
+        },
+        {
+          "name": "店舗・販売：店舗施設・陳列",
+          "total": 67,
+          "recent": 17
+        },
+        {
+          "name": "生産管理：JIT・生産情報システム・環境",
+          "total": 51,
+          "recent": 13
+        },
+        {
+          "name": "生産管理：在庫管理・購買",
+          "total": 50,
+          "recent": 13
+        },
+        {
+          "name": "生産管理：工程管理",
+          "total": 49,
+          "recent": 18
+        },
+        {
+          "name": "生産管理：品質管理",
+          "total": 42,
+          "recent": 12
+        },
+        {
+          "name": "生産管理：設備保全",
+          "total": 41,
+          "recent": 15
+        }
+      ]
+    },
+    "zaimu": {
+      "total": 526,
+      "recent": 149,
+      "fields": [
+        {
+          "name": "会計制度・会計基準",
+          "total": 81,
+          "recent": 30
+        },
+        {
+          "name": "簿記・財務諸表",
+          "total": 67,
+          "recent": 22
+        },
+        {
+          "name": "原価計算・CVP分析",
+          "total": 63,
+          "recent": 13
+        },
+        {
+          "name": "ファイナンス：資本コスト・資本構成",
+          "total": 60,
+          "recent": 10
+        },
+        {
+          "name": "ファイナンス：企業価値評価",
+          "total": 52,
+          "recent": 18
+        },
+        {
+          "name": "ファイナンス：CAPM・ポートフォリオ理論",
+          "total": 50,
+          "recent": 11
+        },
+        {
+          "name": "意思決定会計・投資評価",
+          "total": 49,
+          "recent": 15
+        },
+        {
+          "name": "経営分析",
+          "total": 45,
+          "recent": 13
+        },
+        {
+          "name": "ファイナンス：デリバティブ・リスク管理",
+          "total": 29,
+          "recent": 9
+        },
+        {
+          "name": "キャッシュ・フロー計算書",
+          "total": 19,
+          "recent": 4
+        },
+        {
+          "name": "連結会計",
+          "total": 11,
+          "recent": 4
+        }
+      ]
+    }
+  }
+}

@@ -24,7 +24,7 @@ it("未認証・期限切れでは限定データを取得しない", async () =
 });
 
 it("ログイン後は指定範囲だけを返し、共有キャッシュに残さない", async () => {
-  const file = "kakomon/2023r_zaimu.json";
+  const file = "zaimu_02.json";
   session.mockResolvedValueOnce(Response.json({ user: { id: "member" } }));
   const body = readFileSync("content/sme/" + file);
   get.mockResolvedValueOnce({ body });

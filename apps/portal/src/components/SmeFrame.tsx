@@ -78,7 +78,6 @@ export function SmeFooter() {
         links={[
           { href: "/sme/articles", label: "試験対策記事" },
           { href: "/sme#practice", label: "科目別の練習" },
-          { href: "/sme#years", label: "年度別の過去問" },
           { href: "/about", label: "運営者について" },
           ...LEGAL_LINKS.map((l) => ({ ...l, external: true })),
         ]}

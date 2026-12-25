@@ -2,14 +2,15 @@ import { PageHeader, Card } from "@study-shiken/ui/Card";
 import { buttonClass } from "@study-shiken/ui/Button";
 import { Modes } from "./Modes";
 import { publicPage } from "@/lib/seo";
-import { subjects, years } from "@/lib/sme-catalog.json";
+import { subjects } from "@/lib/sme-catalog.json";
 import { RecordPanel } from "./RecordPanel";
+import { SME_ARTICLES } from "@/lib/sme-articles";
 import { Tile } from "./Tile";
 import { Icon } from "@study-shiken/ui/icons";
 export const metadata = publicPage(
   "/sme",
-  "中小企業診断士 第1次試験の過去問・練習問題",
-  "中小企業診断士第1次試験の全7科目を無料で演習。2007〜2026年度の過去問4,738問と分野別の練習問題3,500問を収録。採点後に解説を読み、間違えた問題を復習できます。",
+  "中小企業診断士 第1次試験の練習問題・模擬試験",
+  "中小企業診断士第1次試験の全7科目を無料で演習。分野別の練習問題3,500問を収録。採点後に解説を読み、間違えた問題を復習できます。",
 );
 export default function Home() {
   return (
@@ -22,10 +23,10 @@ export default function Home() {
             "@graph": [
               {
                 "@type": "WebApplication",
-                name: "中小企業診断士 第1次試験の過去問・練習問題",
+                name: "中小企業診断士 第1次試験の練習問題・模擬試験",
                 url: "https://study-shiken.com/sme",
                 description:
-                  "中小企業診断士第1次試験の全7科目を無料で演習。2007〜2026年度の過去問4,738問と分野別の練習問題3,500問を収録。無料登録で全問に対応。採点後に解説を読み、間違えた問題を復習できます。",
+                  "中小企業診断士第1次試験の全7科目を無料で演習。分野別の練習問題3,500問を収録。無料登録で全問に対応。採点後に解説を読み、間違えた問題を復習できます。",
                 inLanguage: "ja",
                 applicationCategory: "EducationalApplication",
                 operatingSystem: "Web",
@@ -69,22 +70,18 @@ export default function Home() {
               中小企業診断士 第1次試験
             </>
           }
-          description="7科目の練習問題3,500問と、2007〜2026年度の過去問4,738問を収録。採点後に解説を読み、間違えた問題を解き直せます。"
+          description="7科目の練習問題を3,500問収録。採点後に解説を読み、間違えた問題を解き直せます。"
         >
           <div className="mb-3 flex flex-col gap-3 sm:flex-row">
-            <a
-              id="openKakomon"
-              className={buttonClass("primary", "lg")}
-              href={"/sme/study?year=2026"}
-            >
-              2026年度の過去問を解く（登録なし）
+            <a className={buttonClass("primary", "lg")} href={"/sme/study?subject=keizai"}>
+              経済学・経済政策から解く（登録なし）
             </a>
             <a href="#practice" className={buttonClass("secondary", "lg")}>
               科目を選んで練習する
             </a>
           </div>
           <p className="text-sm text-sub">
-            各科目の練習50問と2026年度の過去問は登録不要です。無料ログインで全8,238問を解けます。
+            各科目の練習50問は登録不要です。無料ログインで全3,500問を解けます。
           </p>
         </PageHeader>
         <RecordPanel />
@@ -100,30 +97,23 @@ export default function Home() {
                 <Card>
                   <h3 className="font-bold text-navy">模擬試験</h3>
                   <p className="mt-2">
-                    年度別の過去問を本試験の順に解き、最後にまとめて採点します。
+                    1科目を選び、全分野から本試験に近い問題数をまとめて解いて、最後に採点します。
                   </p>
                   <p className="mt-2 text-sm text-sub">
-                    2026年度は登録なしで解けます。ほかの年度は無料ログインで利用できます。
+                    問題はこのサイトで作った練習問題です。登録なしでも、各科目50問の中から出題します。
                   </p>
-                  <div className="my-5 grid gap-3 sm:grid-cols-2">
-                    {years.slice(0, 4).map((y, n) => (
+                  <div id="mocks" className="mt-5 grid gap-3 sm:grid-cols-2">
+                    {subjects.map((s) => (
                       <Tile
-                        key={y.id}
+                        key={s.id}
                         plain
-                        href={"/sme/study?year=" + y.id + "&mock=1"}
+                        href={"/sme/study?subject=" + s.id + "&mock=1"}
                         badge={<Icon name="exam" size={20} />}
-                        title={"模擬試験 " + y.id + "年度"}
-                        meta={
-                          n
-                            ? "7科目・無料ログインで利用"
-                            : "7科目・登録なしで解ける"
-                        }
+                        title={s.name}
+                        meta={(s.minutes > 60 ? 40 : 25) + "問・本試験 " + s.minutes + "分"}
                       />
                     ))}
                   </div>
-                  <a href="#years" className={buttonClass("primary", "lg")}>
-                    年度別過去問の一覧へ
-                  </a>
                 </Card>
               ),
             },
@@ -173,8 +163,8 @@ export default function Home() {
         <div className="grid gap-4 sm:grid-cols-2">
           {[
             [
-              "本試験の順に挑戦",
-              "年度と科目を選び、問題番号を行き来しながら最後にまとめて採点できます。",
+              "本試験に近い問題数で挑戦",
+              "科目を選び、問題番号を行き来しながら最後にまとめて採点できます。",
             ],
             [
               "7科目の練習問題",
@@ -199,22 +189,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <section id="years" className="mb-10">
-        <h2 className="section-title mb-3">年度別の過去問</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {years.map((y) => (
-            <Tile
-              key={y.id}
-              href={"/sme/" + y.id}
-              title={y.id.slice(0, 4) + "年度"}
-              meta={
-                (y.id.endsWith("r") ? "再試験・" : "") +
-                (y.id === "2026" ? "登録なし" : "7科目")
-              }
-            />
-          ))}
-        </div>
-      </section>
       <section className="mb-10">
         <h2 className="section-title mb-3">科目別の学習ガイド</h2>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -232,27 +206,19 @@ export default function Home() {
       <section className="mb-10">
         <h2 className="section-title mb-3">試験対策の記事</h2>
         <div className="grid gap-3">
-          {[
-            ["week", "7科目はどれから始める？ 最初の1週間の使い方", "学習計画"],
-            ["past", "年度別過去問の復習手順", "過去問の使い方"],
-            [
-              "strategy",
-              "企業経営理論の例題｜市場開拓と製品開発",
-              "例題と解説",
-            ],
-          ].map(([id, title, meta]) => (
+          {SME_ARTICLES.map((a) => (
             <Tile
-              key={id}
-              href={"/sme/articles#" + id}
+              key={a.slug}
+              href={"/sme/articles/" + a.slug}
               badge={<Icon name="article" size={20} />}
-              title={title}
-              meta={meta}
+              title={a.heading}
+              meta={a.kind}
             />
           ))}
         </div>
       </section>
       <p className="text-sm text-sub">
-        制度や統計は出題当時のものです。正答率は配点ではなく採点対象の解答数を基に計算します。
+        問題はこのサイトで作ったもので、実際の試験問題ではありません。正答率は、解いた問題の数をもとに計算します。
       </p>
     </main>
   );

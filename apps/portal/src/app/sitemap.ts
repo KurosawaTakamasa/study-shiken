@@ -14,7 +14,8 @@ import type { MetadataRoute } from "next";
 
 import { SITE_ORIGIN } from "@/lib/brand";
 import { NEWS } from "@/lib/news";
-import { subjects, years } from "@/lib/sme-catalog.json";
+import { SME_ARTICLES, SME_ARTICLES_DATE } from "@/lib/sme-articles";
+import { subjects } from "@/lib/sme-catalog.json";
 
 /** sitemap.xml の中身 */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -22,10 +23,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_ORIGIN}/sme`, lastModified: "2026-12-26" },
     { url: `${SITE_ORIGIN}/sme/articles`, lastModified: "2026-12-26" },
-    ...[...subjects, ...years].map(({ id }) => ({ url: `${SITE_ORIGIN}/sme/${id}`, lastModified: "2026-12-26" })),
+    ...SME_ARTICLES.map(({ slug }) => ({ url: `${SITE_ORIGIN}/sme/articles/${slug}`, lastModified: SME_ARTICLES_DATE })),
+    ...subjects.map(({ id }) => ({ url: `${SITE_ORIGIN}/sme/${id}`, lastModified: "2026-12-26" })),
     { url: `${SITE_ORIGIN}/`, lastModified: latest },
     // 2026-11-29 … 扱っている試験に情報Ⅰ・高校生物が加わり、試験のサイトへのリンクとパンくずを足した
-    { url: `${SITE_ORIGIN}/about`, lastModified: "2026-11-29" },
+    { url: `${SITE_ORIGIN}/about`, lastModified: "2026-12-26" },
     // 規約・ポリシー（2026-11-29 に基本情報のサイトから移した。すべてのサイトで共通の文書）
     { url: `${SITE_ORIGIN}/legal/terms`, lastModified: "2026-11-29" },
     { url: `${SITE_ORIGIN}/legal/privacy`, lastModified: "2026-11-29" },

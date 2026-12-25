@@ -3,10 +3,16 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { Card } from "@study-shiken/ui/Card";
 import { subjects } from "@/lib/sme-catalog.json";
 import { HomeMemberPanel } from "@study-shiken/ui/HomeWelcome";
+import { setHomeMember } from "@study-shiken/ui/display-prefs";
 import { Icon, type IconName } from "@study-shiken/ui/icons";
 import { displayStreak, type StreakView } from "../../../../fe/shared/streak";
 import { jstDate } from "../../../../fe/shared/date";
 type RecordRow = { answeredAt?: string; questionId: string; last: number };
+/*
+  過去問の掲載は 2026-12-26 に終わった。前に過去問（id が k2025-… の形）を解いた記録はアカウントに残してあるが、
+  もう開けない問題なので、この画面の数と「解き直す」からは外す。
+*/
+const isPractice = (row: RecordRow) => !/^k[0-9]/.test(row.questionId);
 export function RecordPanel() {
   const [streak, setStreak] = useState<StreakView>();
   const [stats, setStats] = useState<{ member: boolean; rows: RecordRow[] }>();
@@ -41,18 +47,16 @@ export function RecordPanel() {
         if (!r.ok) return;
         const data = await r.json();
         if (data.account === user.id)
-          setStats({ member: true, rows: data.results });
+          setStats({ member: true, rows: data.results.filter(isPractice) });
       } else {
         const guest = JSON.parse(
           localStorage.getItem("shindanshi-log-v1") || "{}",
         );
-        delete guest["k2021-chusho-24-1"];
         setStats({
           member: false,
-          rows: Object.keys(guest).map((questionId) => ({
-            questionId,
-            last: guest[questionId].last,
-          })),
+          rows: Object.keys(guest)
+            .map((questionId) => ({ questionId, last: guest[questionId].last }))
+            .filter(isPractice),
         });
       }
     }
@@ -60,9 +64,15 @@ export function RecordPanel() {
     return () => controller.abort();
   }, []);
   useLayoutEffect(() => {
-    document.documentElement.classList.toggle("home-member", !!stats?.member);
+    /*
+      クラスを付けるだけでなく、setHomeMember でこの端末にも印を覚える。
+      共通の表示スクリプト（display-prefs.ts）が、読み込みの完了時や画面の幅が変わったときに、
+      覚えた印を見てクラスを付け直すため。覚えていないと、スマホを回転させただけでログイン前の案内に戻ってしまう。
+      まだ分からない間（stats がない間）は、前に覚えた印のままにして、画面のちらつきを防ぐ。
+    */
+    if (stats) setHomeMember(stats.member);
     return () => document.documentElement.classList.remove("home-member");
-  }, [stats?.member]);
+  }, [stats]);
   if (!stats) return null;
   const total = stats.rows.length;
   const latest = stats.rows.reduce<RecordRow | undefined>(
@@ -95,7 +105,7 @@ export function RecordPanel() {
           <div>
             <h2 className="font-bold text-navy">あなたの学習記録</h2>
             <p id="stats" className="mt-1 text-sm text-sub">
-              収録 <b>8,238</b>問　解いた問題{" "}
+              収録 <b>3,500</b>問　解いた問題{" "}
               <b>{total.toLocaleString("ja-JP")}</b>問　直近の正答率{" "}
               <b>
                 {total
@@ -120,17 +130,15 @@ export function RecordPanel() {
             <summary className="cursor-pointer font-bold text-navy">
               科目別の進み具合
             </summary>
-            {[...subjects, { id: "past", name: "過去問" }].map((s) => {
+            {subjects.map((s) => {
               const rows = stats.rows.filter((r) =>
-                s.id === "past"
-                  ? /^k[0-9]/.test(r.questionId)
-                  : r.questionId.startsWith(s.id + "-"),
+                r.questionId.startsWith(s.id + "-"),
               );
               return (
                 <div key={s.id} className="mt-3 text-sm">
                   <p>
                     {s.name}　{rows.length} /{" "}
-                    {s.id === "past" ? "4,738" : "500"}問　
+                    500問　
                     {rows.length
                       ? Math.round(
                           (rows.filter((r) => r.last === 1).length * 100) /
@@ -142,7 +150,7 @@ export function RecordPanel() {
                     aria-label={s.name}
                     className="h-2 w-full accent-navy"
                     value={rows.length}
-                    max={s.id === "past" ? 4738 : 500}
+                    max={500}
                   />
                 </div>
               );
@@ -193,9 +201,9 @@ export function RecordPanel() {
         <div className="mt-2 grid gap-3 sm:grid-cols-2">
           <Row
             icon="exam"
-            href="/sme/study?year=2026&mock=1"
-            label="模擬試験 2026年度を解く"
-            meta="本試験の順でまとめて採点"
+            href={practice + "&mock=1"}
+            label={"模擬試験：" + choice.name}
+            meta="本試験に近い問題数でまとめて採点"
           />
           <Row
             icon="practice"
@@ -270,20 +278,13 @@ export function RecordPanel() {
     </>
   );
 }
+/** 問題の id（keizai-001 の形）から、科目の名前を返す */
 function subjectName(row: RecordRow) {
-  return (
-    subjects.find((s) => row.questionId.split("-").includes(s.id))?.name ||
-    "過去問"
-  );
+  return subjects.find((s) => s.id === row.questionId.split("-")[0])?.name ?? "";
 }
+/** 問題の id から、その科目の練習の URL を返す */
 function study(row: RecordRow) {
-  const [key, sub] = row.questionId.split("-");
-  return (
-    "/sme/study?" +
-    (/^k[0-9]/.test(key)
-      ? "year=" + key.slice(1) + "&subject=" + sub
-      : "subject=" + key)
-  );
+  return "/sme/study?subject=" + row.questionId.split("-")[0];
 }
 function Row({
   icon,

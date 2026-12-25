@@ -1,0 +1,31 @@
+/*
+  診断士の記事の一覧（sme-articles.ts）と、出題傾向の集計（sme-trend.json）の単体テスト。
+  題名・説明が検索結果で切れない長さか、集計が問題の一覧と食い違っていないかを確かめる。
+*/
+import { describe, expect, it } from "vitest";
+import { BODIES } from "../app/sme/articles/[slug]/bodies";
+import { SME_ARTICLES } from "./sme-articles";
+import { subjects } from "./sme-catalog.json";
+import { subjectTrend, TREND_TOTAL } from "./sme-trend";
+
+describe("診断士の記事", () => {
+  it("どの記事にも本文があり、題名は24字・説明は120字まで", () => {
+    expect(Object.keys(BODIES).sort()).toEqual(SME_ARTICLES.map((a) => a.slug).sort());
+    for (const a of SME_ARTICLES) {
+      expect(a.title.length, a.slug).toBeLessThanOrEqual(24);
+      expect(a.description.length, a.slug).toBeLessThanOrEqual(120);
+    }
+  });
+});
+
+describe("過去問の出題傾向", () => {
+  it("分野ごとの数の合計が、科目と全体の数に合う", () => {
+    let sum = 0;
+    for (const s of subjects) {
+      const t = subjectTrend(s.id);
+      expect(t.fields.reduce((n, f) => n + f.total, 0), s.id).toBe(t.total);
+      sum += t.total;
+    }
+    expect(TREND_TOTAL).toBe(sum);
+  });
+});
