@@ -74,3 +74,15 @@ test("ログイン時の解答を保存し、再訪時に復元する", async ({
   await page.goto("/sme");
   await expect(page.locator("#stats b").nth(1)).toHaveText("1");
 });
+
+test("他試験と共通のトップから年度別の過去問を選べる", async ({ page }) => {
+  await page.goto("/sme");
+  await expect(page.locator(".hero-panel h1")).toContainText("中小企業診断士");
+  await page.getByRole("tab", { name: "年度別の過去問" }).click();
+  await expect(page.getByRole("tabpanel").getByRole("link")).toHaveCount(21);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});

@@ -19,6 +19,10 @@ const nextConfig: NextConfig = {
   */
   async redirects() {
     return [
+      ...["year", "subject"].map((key) => ({
+        source: "/sme", has: [{ type: "query" as const, key }],
+        destination: "/sme/study", permanent: false,
+      })),
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.study-shiken.com" }],
