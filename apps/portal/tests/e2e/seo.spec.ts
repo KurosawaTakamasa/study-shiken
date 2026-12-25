@@ -65,7 +65,7 @@ test("公開ページ：title・description・canonical・OG があり、h1 は1
   test.skip(IS_DEV_SITE, "dev の Worker は、どのページも noindex にしてあるため（ファイル内の IS_DEV_SITE の説明）");
   const paths = await sitemapPaths(page);
   // 載せ忘れの確かめ：入口の公開ページ（トップ・運営者・規約・ポリシー）がすべて載っている
-  expect(paths).toEqual(expect.arrayContaining(["/", "/about", "/legal/terms", "/legal/privacy"]));
+  expect(paths).toEqual(expect.arrayContaining(["/", "/sme", "/about", "/legal/terms", "/legal/privacy"]));
 
   const titles = new Set<string>();
   const descriptions = new Set<string>();
