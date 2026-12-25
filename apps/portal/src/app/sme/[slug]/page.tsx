@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageHeader, Card } from "@study-shiken/ui/Card";
+import { buttonClass } from "@study-shiken/ui/Button";
+import { Icon } from "@study-shiken/ui/icons";
+import { Tile } from "../Tile";
 import { publicPage } from "@/lib/seo";
 import { subjects, years } from "@/lib/sme-catalog.json";
 
@@ -62,8 +66,9 @@ export default async function Guide({ params }: Props) {
   const rows = year
     ? subjects.map((s) => ({ s, y: year }))
     : years.map((y) => ({ s: subjects.find((s) => s.id === slug)!, y }));
+  const total = year ? year.sets.reduce((a, b) => a + b.count, 0) : 0;
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8">
+    <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-10">
       <Breadcrumbs
         items={[
           { name: "トップ", href: "/" },
@@ -71,75 +76,122 @@ export default async function Guide({ params }: Props) {
           { name: label, href: "/sme/" + slug },
         ]}
       />
-      <p className="mt-8 font-bold text-sub">中小企業診断士 第1次試験</p>
-      <h1 className="my-3 text-2xl font-bold text-navy">
-        {label}の過去問{!year && "・練習問題"}
-      </h1>
-      {"sets" in item ? (
-        <p>
-          {item.name}の全7科目、計{item.sets.reduce((a, b) => a + b.count, 0)}
-          問です。科目ごとに主な出題分野を確認し、解きたい科目を選んでください。制度や統計は出題当時のものです。
-        </p>
-      ) : (
-        <>
-          <p>{guides[slug]}</p>
-          <p className="my-4">
-            試験時間の目安は{item.minutes}分。練習第1回では{item.topics}
-            などを扱います。
+      <div className="mt-6">
+        <PageHeader
+          eyebrow="中小企業診断士 第1次試験"
+          title={label + "の過去問" + (year ? "" : "・練習問題")}
+          description={
+            year
+              ? year.name +
+                "の全7科目、計" +
+                total +
+                "問です。科目ごとに主な出題分野を確認し、解きたい科目を選んでください。制度や統計は出題当時のものです。"
+              : guides[slug]
+          }
+        />
+      </div>
+      {!year && "minutes" in item && (
+        <Card className="mb-6">
+          <div className="flex flex-wrap gap-2 text-sm font-bold">
+            <span className="rounded-full bg-brand-accent/15 px-3 py-1 text-brand-accent-ink">
+              本試験 {item.minutes}分
+            </span>
+            <span className="rounded-full bg-brand-accent/15 px-3 py-1 text-brand-accent-ink">
+              練習500問
+            </span>
+            <span className="rounded-full bg-brand-accent/15 px-3 py-1 text-brand-accent-ink">
+              過去問 {years.length}回分
+            </span>
+          </div>
+          <p className="mt-3 leading-7 text-ink">
+            練習第1回では{item.topics}などを扱います。
           </p>
           <a
-            className="inline-block rounded-lg bg-navy px-5 py-3 font-bold text-white"
-            href={"/sme?subject=" + slug}
+            className={buttonClass("primary", "lg", "mt-4")}
+            href={"/sme/study?subject=" + slug}
           >
             {label}の練習を始める
           </a>
-        </>
+        </Card>
       )}
-      <p className="my-5 rounded-lg bg-bg p-4">
+      <p className="rounded-xl border border-l-4 border-line border-l-brand-accent bg-paper p-4 leading-7 text-ink">
         各科目の練習第1回（50問）と2026年度の過去問は登録不要です。全問の利用には
-        <a className="underline" href={"/login?next=/sme/" + slug}>
+        <a className="font-bold underline" href={"/login?next=/sme/" + slug}>
           無料登録・ログイン
         </a>
         が必要です。
       </p>
-      <h2 className="mb-2 text-xl font-bold">
+      <h2 className="section-title mt-10 mb-3">
         {year ? "科目別" : "年度別"}の問題数と出題分野
       </h2>
-      <ul>
-        {rows.map(({ s, y }) => {
+      <ul className="grid gap-3">
+        {rows.map(({ s, y }, i) => {
           const set = y.sets.find((x) => x.id === s.id)!;
           const name = year
             ? s.name
             : y.id.slice(0, 4) + "年度（" + y.name + "）";
+          const free = y.id === "2026";
           return (
-            <li key={s.id + y.id} className="border-b border-line py-4">
+            <li
+              key={s.id + y.id}
+              className="rounded-2xl border border-line bg-paper p-4 shadow-sm"
+            >
+              <div className="flex items-start gap-3">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-accent/15 text-sm font-bold text-brand-accent-ink tabular-nums">
+                  {year ? i + 1 : y.id.slice(2, 4)}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <Link
+                      className="font-bold text-ink underline-offset-4 hover:underline"
+                      href={"/sme/" + (year ? s.id : y.id)}
+                    >
+                      {name}
+                    </Link>
+                    <span className="text-sm text-sub">{set.count}問</span>
+                    <span
+                      className={
+                        "rounded-full px-2 py-0.5 text-xs font-bold " +
+                        (free ? "bg-ok/15 text-ok" : "bg-line/60 text-sub")
+                      }
+                    >
+                      {free ? "登録不要" : "要ログイン"}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm leading-6 text-sub">
+                    {set.topics}
+                  </p>
+                </div>
+              </div>
               <a
-                className="font-bold text-navy underline"
-                href={"/sme/" + (year ? s.id : y.id)}
-              >
-                {name}
-              </a>{" "}
-              · {set.count}問
-              <p className="my-2 text-sm text-sub">{set.topics}</p>
-              <a
-                className="font-bold underline"
-                href={`/sme?year=${y.id}&subject=${s.id}`}
+                className={buttonClass(
+                  "secondary",
+                  "md",
+                  "mt-3 w-full sm:w-auto",
+                )}
+                href={`/sme/study?year=${y.id}&subject=${s.id}`}
               >
                 {name}を解く →
-              </a>{" "}
-              {y.id === "2026" ? "登録不要" : "要ログイン"}
+              </a>
             </li>
           );
         })}
       </ul>
-      {/* /sme は HTML を返す Route Handler のため通常のページ遷移を使う。 */}
-      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-      <a className="my-6 inline-block underline" href="/sme">
-        全科目・年度の一覧に戻る
-      </a>
-      <Link className="text-navy underline" href="/sme/articles">
-        中小企業診断士の勉強法と過去問の復習手順
-      </Link>
+      <div className="mt-10 grid gap-3 sm:grid-cols-2">
+        <Tile
+          plain
+          href="/sme"
+          badge={<Icon name="home" size={20} />}
+          title="全科目・年度の一覧に戻る"
+          meta="中小企業診断士のトップ"
+        />
+        <Tile
+          href="/sme/articles"
+          badge={<Icon name="article" size={20} />}
+          title="勉強法と過去問の復習手順"
+          meta="試験対策記事"
+        />
+      </div>
     </main>
   );
 }
