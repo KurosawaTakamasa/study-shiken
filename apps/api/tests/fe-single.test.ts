@@ -427,12 +427,15 @@ describe("getDailyQuestion：ゲスト", () => {
 describe("submitDailyQuestion：ゲストの採点", () => {
   it("今日の問題なら、正誤と正解・解説が返る。記録は残らない", async () => {
     const questionId = pickPoolQuestion(POOL, today())!;
+    // 日替わりの問題には、先に実行したテストの履歴がある場合もある。
+    const count = async () => api.db.prepare("SELECT COUNT(*) AS n FROM AnswerHistory WHERE questionId = ?").bind(questionId).first<number>("n");
+    const before = await count();
+    expect(before).not.toBeNull();
     const r = await api.call<Graded>("submitDailyQuestion", { questionId, chosen: answerOf(questionId) });
     expect(r.status).toBe(200);
     expect(r.json).toMatchObject({ questionId, correct: true, answer: answerOf(questionId), overcame: false });
     expect(r.json.key.aim).toBeTruthy();
-    const n = await api.db.prepare("SELECT COUNT(*) AS n FROM AnswerHistory WHERE questionId = ?").bind(questionId).first<{ n: number }>();
-    expect(n?.n).toBe(0);
+    expect(await count()).toBe(before);
   });
 
   it("昨日の問題も受け付ける（0 時をまたいで解いた人のため）", async () => {
@@ -464,7 +467,8 @@ describe("submitDailyQuestion：ゲストの採点", () => {
 
   it("選択肢の範囲の外の答え・答えなしは 400", async () => {
     const questionId = pickPoolQuestion(POOL, today())!;
-    const r = await api.call<{ error: string }>("submitDailyQuestion", { questionId, chosen: "コ" });
+    const outside = CHOICES[getBodies([questionId])[0].optionCount] ?? "サ";
+    const r = await api.call<{ error: string }>("submitDailyQuestion", { questionId, chosen: outside });
     expect(r.status).toBe(400);
     expect(JSON.stringify(r.json)).not.toMatch(KEY_FIELDS);
     expect((await api.call("submitDailyQuestion", { questionId, chosen: null })).status).toBe(400);
