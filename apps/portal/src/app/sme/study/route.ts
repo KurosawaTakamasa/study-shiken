@@ -10,7 +10,5 @@ async function studyPage() {
 }
 
 export async function GET() {
-  return new Response(await studyPage(), {
-    headers: { "Content-Type": "text/html; charset=utf-8" },
-  });
+  return new Response(await studyPage(), { headers: { "Content-Type": "text/html; charset=utf-8" } });
 }

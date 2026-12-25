@@ -59,10 +59,11 @@ html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) {
 
 /*
   紺の文字・枠は、暗い背景で読める明るい青に（ヘッダーの中の白いボタンの文字は、紺のまま）。
+  .eyebrow（見出しの上の小さな文字）も紺なので、ここに入れる（入れないと、暗い背景に濃い青の文字になり読みにくい）。
   mob:text-ink などで、スマホの見た目のときに文字の色を付け直した要素（class に text-ink を含むもの）には効かせない
   （この決まりは層の外なので、付け直した色より強くなってしまうため）。
 */
-html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) :is(.text-navy, .section-title):not(.site-header *):not([class*="text-ink"]) {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) :is(.text-navy, .section-title, .eyebrow):not(.site-header *):not([class*="text-ink"]) {
   color: #a9c3f2;
 }
 html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .border-navy:not(.site-header *) {
