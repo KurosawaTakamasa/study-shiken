@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { publicPage } from "@/lib/seo";
@@ -136,6 +137,9 @@ export default async function Guide({ params }: Props) {
       <a className="my-6 inline-block underline" href="/sme">
         全科目・年度の一覧に戻る
       </a>
+      <Link className="text-navy underline" href="/sme/articles">
+        中小企業診断士の勉強法と過去問の復習手順
+      </Link>
     </main>
   );
 }

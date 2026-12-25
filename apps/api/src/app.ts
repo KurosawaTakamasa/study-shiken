@@ -1,3 +1,4 @@
+import { smeRoutes } from "./routes/sme";
 /*
   ================================================================
   API の組み立て（Cloudflare 移行の CF-2・CF-3）
@@ -125,6 +126,7 @@ export function createApp(deps: AppDeps) {
   app.route("/v1", avatarRoutes);
   // 共通テスト（情報Ⅰ・生物）の記録をアカウントに保存する・読み込む（G-6）
   app.route("/v1", kyotsuRoutes);
+  app.route("/v1", smeRoutes);
 
   // 知らない操作の名前は 404
   app.notFound((c) => c.json({ error: "その操作はありません" }, 404));

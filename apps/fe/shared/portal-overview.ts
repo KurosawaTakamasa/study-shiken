@@ -72,6 +72,7 @@ export type PortalExamOverview = {
 
 /** getPortalOverview の返り値 */
 export type PortalOverview = {
+  sme?: { tried: number; correct: number; total: number };
   /** 連続学習日数（試験をまたいで1つ）。記録がなければ null */
   streak: { current: number; longest: number; studiedToday: boolean } | null;
   /** 勉強している試験だけ（並びは exams.ts と同じ：基本情報 → AWS AI → クラウドプラクティショナー → ソリューションアーキテクト アソシエイト） */

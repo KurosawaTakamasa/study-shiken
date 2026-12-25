@@ -84,17 +84,17 @@
 :root{
   color-scheme:light dark;
   --bg:light-dark(#ffffff,#10191e);
-  --ink:light-dark(#121212,#eef2f4);
-  --sub:light-dark(#4b5563,#a9b6bd);
-  --red:light-dark(#e3120b,#ff6b5f);
-  --slate:light-dark(#2e6f8e,#7cc3e3);
-  --panel:light-dark(#e3ecf0,#1b2a32);
-  --line:light-dark(#c9d6dc,#2f4450);
-  --ok:light-dark(#0f7a3a,#5fd38d);
+  --ink:light-dark(#1a1a1a,#eef2f4);
+  --sub:light-dark(#5b6470,#a9b6bd);
+  --red:light-dark(#1f3a68,#ff6b5f);
+  --slate:light-dark(#2c6bd6,#7cc3e3);
+  --panel:light-dark(#f3f5f8,#1b2a32);
+  --line:light-dark(#c9d1dc,#2f4450);
+  --ok:light-dark(#177a42,#5fd38d);
   --okbg:light-dark(#e3f5ea,#123222);
-  --ng:light-dark(#c01810,#ff7a70);
+  --ng:light-dark(#c8312b,#ff7a70);
   --ngbg:light-dark(#fde7e5,#3a1715);
-  --serif:"Noto Serif JP","Hiragino Mincho ProN",serif;
+  --serif:var(--sans);
   --sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
 }
 :root[data-theme=light]{color-scheme:light}
@@ -198,8 +198,8 @@ legend{font-weight:700;padding:0;margin-bottom:8px}
 .fig{background:#fff;color:#1f2937;padding:10px;margin:10px 0;overflow-x:auto;border:1px solid var(--line)}
 .fig svg{display:block;max-width:100%;height:auto;margin:0 auto}
 .fig table{color:#1f2937}
-.fig th{background:#e3ecf0}
-.fig th,.fig td{border-color:#c9d6dc}
+.fig th{background:#f3f5f8}
+.fig th,.fig td{border-color:#c9d1dc}
 /* ---- 問題文の下線部と空欄 ---- */
 .qtext u,.stem u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .blank{display:inline-block;min-width:2.2em;margin:0 .2em;padding:0 .4em;border:2px solid var(--ink);text-align:center;font-weight:700;line-height:1.4}
@@ -265,6 +265,34 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 /* 「現行法での確認」欄は左に赤い線 */
 .box.law{border-left:4px solid light-dark(#c0392b,#ff8a80)}
 .catalog a,#access a,.memberLogin{display:inline-block;padding:8px;color:var(--red);text-decoration:underline}.catalog h2{margin:24px 0 4px;font-size:20px}#access{padding:12px 0;border-block:1px solid currentColor}
+/* 他試験と共通の紺色、白い問題用紙、淡いグレーの背景 */
+body{background:var(--panel)}
+.wrap{max-width:960px}
+header.top{background:var(--bg)}
+header.top h1{font-size:18px}
+.tab{font-size:17px;background:none;color:var(--red);text-decoration:none;padding:0}
+h1,h2,h3,legend,.stats b{color:var(--red)}
+.hero h2,.setup h2,.result h2{font-size:clamp(22px,4vw,30px);line-height:1.45}
+.hero p{max-width:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center}
+.stats div+div{border-left:1px solid var(--line)}
+.stats div b{font-size:clamp(21px,4vw,28px)}
+.stats div span{font-size:13px}
+.hero,.subj,.setup,.quiz,.result,.catalog{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,24px);min-width:0}
+.subj h3{font-size:18px;line-height:1.5}
+.subj:hover,.subj:focus-visible{border-color:var(--slate);box-shadow:0 2px 6px #1f3a6815}
+button,.chip,.badge,select{border-radius:8px}
+.bar,.prog{border-radius:6px;overflow:hidden}
+.choice{background:var(--bg);border-color:var(--line);min-width:0;overflow-wrap:anywhere}
+.choice.sel:not(:disabled),.chip:has(:checked){background:light-dark(#edf4ff,#163254);border-color:var(--slate)}
+.go:enabled:hover{background:#2c4f8a}
+#access{border:none;font-size:14px;color:var(--sub);padding:10px 0}
+[role=status]{font-size:14px;color:var(--sub);margin:0 0 12px}
+.grid{margin:16px 0}
+.catalog{margin-bottom:24px}
+.catalog h2:first-child{margin-top:0}
+main.wrap{padding-bottom:48px}
+@media(max-width:600px){header.top .wrap{gap:6px 12px;padding-block:10px}header.top h1{font-size:15px}.homebtn{font-size:14px;padding:5px 10px}.choice{padding:10px;gap:4px}.stats div span{font-size:12px}}
 </style>
 </head>
 <body>
@@ -286,10 +314,10 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
     <div class="grid" id="subjects"></div>
   <!-- 過去問モードの入口カード（過去問データがあるときだけ中身が入る） -->
   <div class="grid" id="kakomonCard"></div>
-    <nav class="catalog" aria-label="科目と年度の案内"><h2>科目別の学習ガイド</h2><a href="/sme/keizai">経済学・経済政策</a><a href="/sme/zaimu">財務・会計</a><a href="/sme/keiei">企業経営理論</a><a href="/sme/unei">運営管理</a><a href="/sme/houmu">経営法務</a><a href="/sme/joho">経営情報システム</a><a href="/sme/chusho">中小企業経営・中小企業政策</a><h2>年度別の過去問</h2><a href="/sme/2026">2026年度</a><a href="/sme/2025">2025年度</a><a href="/sme/2024">2024年度</a><a href="/sme/2023">2023年度</a><a href="/sme/2023r">2023年度 再試験</a><a href="/sme/2022">2022年度</a><a href="/sme/2021">2021年度</a><a href="/sme/2020">2020年度</a><a href="/sme/2019">2019年度</a><a href="/sme/2018">2018年度</a><a href="/sme/2017">2017年度</a><a href="/sme/2016">2016年度</a><a href="/sme/2015">2015年度</a><a href="/sme/2014">2014年度</a><a href="/sme/2013">2013年度</a><a href="/sme/2012">2012年度</a><a href="/sme/2011">2011年度</a><a href="/sme/2010">2010年度</a><a href="/sme/2009">2009年度</a><a href="/sme/2008">2008年度</a><a href="/sme/2007">2007年度</a></nav>
+    <nav class="catalog" aria-label="科目と年度の案内"><h2>中小企業診断士の試験対策記事</h2><a href="/sme/articles">7科目の勉強法・過去問の使い方・企業経営理論の解き方</a><h2>科目別の学習ガイド</h2><a href="/sme/keizai">経済学・経済政策</a><a href="/sme/zaimu">財務・会計</a><a href="/sme/keiei">企業経営理論</a><a href="/sme/unei">運営管理</a><a href="/sme/houmu">経営法務</a><a href="/sme/joho">経営情報システム</a><a href="/sme/chusho">中小企業経営・中小企業政策</a><h2>年度別の過去問</h2><a href="/sme/2026">2026年度</a><a href="/sme/2025">2025年度</a><a href="/sme/2024">2024年度</a><a href="/sme/2023">2023年度</a><a href="/sme/2023r">2023年度 再試験</a><a href="/sme/2022">2022年度</a><a href="/sme/2021">2021年度</a><a href="/sme/2020">2020年度</a><a href="/sme/2019">2019年度</a><a href="/sme/2018">2018年度</a><a href="/sme/2017">2017年度</a><a href="/sme/2016">2016年度</a><a href="/sme/2015">2015年度</a><a href="/sme/2014">2014年度</a><a href="/sme/2013">2013年度</a><a href="/sme/2012">2012年度</a><a href="/sme/2011">2011年度</a><a href="/sme/2010">2010年度</a><a href="/sme/2009">2009年度</a><a href="/sme/2008">2008年度</a><a href="/sme/2007">2007年度</a></nav>
     <h2>収録科目と復習のしかた</h2>
     <p>経済学・経済政策、財務・会計、企業経営理論、運営管理、経営法務、経営情報システム、中小企業経営・中小企業政策の全7科目を、無料で学習できます（全問の利用にはログインが必要です）。</p>
-    <p>選択肢を選んで採点すると、正誤と解説が表示されます。結果画面では分野別の正答率を確認し、間違えた問題だけを解き直せます。履歴はこの端末のブラウザにだけ保存されます。</p>
+    <p>選択肢を選んで採点すると、正誤と解説が表示されます。結果画面では分野別の正答率を確認し、間違えた問題だけを解き直せます。ログイン中の解答履歴はアカウントに保存されます。登録前の履歴はこのブラウザでゲストとして利用できます。</p>
     <p class="note">過去問は出題当時の制度や統計に基づきます。正答率は配点ではなく、採点対象の回答数を基に計算します。</p>
   </section>
 
@@ -874,13 +902,76 @@ function saveLog() { try { localStorage.setItem(LOG_KEY, JSON.stringify(log)); }
 // 公式に採点対象外とされた設問は過去の保存記録も集計に含めない。
 const excludedIds = new Set(["k2021-chusho-24-1"]);
 function excluded(q) { return excludedIds.has(q.id) || q.points === 0; }
+// ゲストの履歴はこの端末だけ。ログイン時は、本人の未送信分だけを再送する。
+let account = null;
+let pending = [];
+let syncing = false;
+let loaded = false;
+let retry;
+const statusLine = document.createElement("p");
+statusLine.setAttribute("role", "status");
+$("access").after(statusLine);
+const pendingKey = () => "sme-pending-v1:" + account;
+function persist() {
+  try {
+    if (pending.length) localStorage.setItem(pendingKey(),JSON.stringify(pending));
+    else localStorage.removeItem(pendingKey());
+  } catch { /* 保存できないときも、開いている間は再送できる */ }
+}
+async function historyApi(op, body) {
+  const res = await fetch("/api/v1/"+op, {
+    method:"POST", credentials:"same-origin",
+    headers:{"Content-Type":"application/json"}, body:JSON.stringify(body),
+    signal:AbortSignal.timeout(15000)
+  });
+  if (!res.ok) throw Error("sync");
+  return res.json();
+}
+async function syncHistory() {
+  if (!account || syncing) return;
+  syncing = true;
+  clearTimeout(retry);
+  statusLine.textContent = "学習履歴を同期中…";
+  try {
+    do {
+      while (pending.length) {
+        const events = pending.slice(0,200);
+        await historyApi("saveSmeHistory",{account, events});
+        pending.splice(0,events.length);
+        persist();
+      }
+      if (!loaded) {
+        const result = await historyApi("getSmeHistory",{});
+        if (result.account !== account) throw Error("account");
+        if (pending.length) continue;
+        log = Object.fromEntries(result.results.map(({questionId,c,w,last})=>[questionId,{c,w,last}]));
+        loaded = true;
+        if (!$("home").classList.contains("hidden")) renderHome();
+      }
+    } while (pending.length);
+    statusLine.textContent = "アカウントに保存済み";
+  } catch {
+    statusLine.textContent = "履歴を同期できませんでした。接続とログインを確認してください。";
+    const button = document.createElement("button");
+    button.textContent = "再試行";
+    button.onclick = syncHistory;
+    statusLine.append(button);
+    retry = setTimeout(syncHistory,30000);
+  } finally { syncing = false; }
+}
+window.addEventListener("online",syncHistory);
+window.addEventListener("pageshow", e=>{ if(e.persisted) location.reload(); });
+
 function record(id, ok) {
   if (excludedIds.has(id) || ok === null) return;
   const r = log[id] || { c: 0, w: 0, last: null };
   if (ok) r.c++; else r.w++;
   r.last = ok ? 1 : 0;
   log[id] = r;
-  saveLog();
+  if (!account) return saveLog();
+  pending.push({id:crypto.randomUUID(), q:id, ok, at:Date.now()});
+  if (!syncing) statusLine.textContent = "履歴を保存中…";
+  queueMicrotask(() => {persist(); syncHistory();});
 }
 
 /* ============================================================
@@ -970,7 +1061,7 @@ function subjectStats(sub) {
   return { tried, right };
 }
 function renderHome() {
-  const total = MANIFEST.subjects.reduce((s, x) => s + x.count, 0);
+  const total = MANIFEST.subjects.reduce((s, x) => s + x.count, 0) + KAKOMON.sets.reduce((s,x)=>s+x.count,0);
   const scoredIds = Object.keys(log).filter(id => !excludedIds.has(id));
   const tried = scoredIds.length;
   const right = scoredIds.filter(id => log[id].last === 1).length;
@@ -1703,9 +1794,15 @@ async function start(data) {
   $("access").querySelector("a").href = "/login?next=" + encodeURIComponent(location.pathname + location.search);
   try {
     const res = await fetch("/api/auth/get-session", {cache:"no-store",signal:AbortSignal.timeout(5000)});
-    member = res.ok && !!(await res.json())?.user?.id;
+    account = res.ok ? (await res.json())?.user?.id : null;
+    member = !!account;
   } catch { member = false; }
-  if (member) $("access").textContent = "ログイン中 · 全8,238問を利用できます。学習履歴はこのブラウザに保存されます。";
+  if (member) {
+    log = {};
+    $("access").innerHTML = 'ログイン中 · 全8,238問を利用できます。<a href="/mypage">マイページ</a>';
+    try { pending = JSON.parse(localStorage.getItem(pendingKey()) || "[]"); } catch { pending = []; }
+    await syncHistory();
+  }
   renderHome();
   const subject = MANIFEST.subjects.find(x => x.id === selection.get("subject"));
   if (selection.has("year")) return openKakomonSetup();

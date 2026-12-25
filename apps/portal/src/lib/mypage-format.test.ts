@@ -171,6 +171,6 @@ describe("isRecordedExam・notStartedExams・guestOnlyExams", () => {
     // G検定は入口の一覧では "g-kentei"（記録では "gk"。2026-12-13 に公開）。Python 3 実践試験は "pyj"（2026-12-15 に公開）
     // AWS デベロッパー アソシエイト（dva）は 2026-12-21 に公開し、SAA の後ろに並ぶ
     expect(rest).toEqual(["sc", "clf", "saa", "dva", "aib", "g-kentei", "pyj"]);
-    expect(guestOnlyExams().map((e) => e.id)).toEqual(["joho1", "bio", "sme"]);
+    expect(guestOnlyExams().map((e) => e.id)).toEqual(["joho1", "bio"]);
   });
 });

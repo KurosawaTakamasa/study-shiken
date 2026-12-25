@@ -55,6 +55,7 @@ export const USER_TABLES = [
   "CertAnswerHistory",
   // 共通テスト（情報Ⅰ・生物）の記録のうち、本人が「アカウントに保存」したもの（G-6。routes/kyotsu.ts）
   "KyotsuRecord",
+  "SmeHistory",
   // 入口のマイページの、試験ごとの受験日（2026-12-14。routes/exam-dates.ts）
   "ExamDate",
   // 入口のマイページの、自分のアイコンの画像（2026-12-14。routes/avatar.ts）

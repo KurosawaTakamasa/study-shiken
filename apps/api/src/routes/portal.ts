@@ -158,6 +158,8 @@ portalRoutes.post("/getPortalOverview", async (c) => {
   overview.inProgress = mergeInProgress(inProgressLists).map((item) => withOrigin(item, origins));
   overview.homeLayout = homeLayout;
   overview.examDates = examDates;
+  const sme = await db.prepare("SELECT COUNT(DISTINCT questionId) AS tried, SUM(correct) AS correct, COUNT(*) AS total FROM SmeHistory WHERE userId=?").bind(userId).first<{tried:number;correct:number;total:number}>();
+  if (sme?.total) overview.sme = sme;
   return c.json(overview);
 });
 

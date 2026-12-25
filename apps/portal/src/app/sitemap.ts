@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const latest = NEWS[0]?.date ?? "2026-11-28";
   return [
     { url: `${SITE_ORIGIN}/sme`, lastModified: "2026-12-26" },
+    { url: `${SITE_ORIGIN}/sme/articles`, lastModified: "2026-12-26" },
     ...[...subjects, ...years].map(({ id }) => ({ url: `${SITE_ORIGIN}/sme/${id}`, lastModified: "2026-12-26" })),
     { url: `${SITE_ORIGIN}/`, lastModified: latest },
     // 2026-11-29 … 扱っている試験に情報Ⅰ・高校生物が加わり、試験のサイトへのリンクとパンくずを足した

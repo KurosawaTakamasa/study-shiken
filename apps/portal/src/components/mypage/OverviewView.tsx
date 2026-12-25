@@ -148,7 +148,7 @@ export function OverviewView({ overview, now }: { overview: PortalOverview; now:
         <NextSteps steps={roadmap.steps} lead={roadmap.lead} testId="portal-roadmap" />
 
         {rows.length > 0 && notStarted.length > 0 && <NotStarted exams={notStarted} />}
-        <GuestOnlyNote />
+        <GuestOnlyNote sme={overview.sme} />
       </div>
     </>
   );
@@ -362,7 +362,7 @@ function MobileOverview({
           )}
         </>
       )}
-      <GuestOnlyNote />
+      <GuestOnlyNote sme={overview.sme} />
     </div>
   );
 }
@@ -756,11 +756,16 @@ function NoExams({ exams }: { exams: ExamEntry[] }) {
  *   ・連続学習日数の数え方（以前は連続学習日数のカードの中に書いていたが、スマホで最初の画面に試験の行が入るよう、下に移した）
  *   ・登録なしで使う試験（共通テストなど）がここに出ない理由。「解いたのに出ない」と迷わないように、名前を挙げて伝える。
  */
-function GuestOnlyNote() {
+function GuestOnlyNote({sme}: {sme?: PortalOverview["sme"]}) {
   const names = guestOnlyExams().map((e) => e.name);
   return (
     <div className="space-y-1 text-xs text-sub">
-      <p>連続学習日数は、登録して使う試験（基本情報・支援士・AWS 認定）のどれを解いても、1日として数えます。</p>
+      {sme && <section className="mb-4 rounded-xl border border-line bg-paper p-4 text-base text-navy">
+        <h2 className="font-bold">中小企業診断士 第1次試験</h2>
+        <p>解いた問題 {sme.tried}問 · 延べ{sme.total}回中{sme.correct}回正解（{Math.round(100*sme.correct/sme.total)}%）</p>
+        <a className="underline" href={"/sme"}>診断士の演習・復習へ</a>
+      </section>}
+      <p>同じ日に複数の試験を学習しても、連続学習日数は1日として数えます。</p>
       {names.length > 0 && <p>{names.join("・")}の学習履歴はブラウザ内に保存されるため、ここには表示されません。</p>}
     </div>
   );

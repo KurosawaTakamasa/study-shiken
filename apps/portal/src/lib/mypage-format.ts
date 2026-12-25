@@ -332,7 +332,7 @@ export function notStartedExams(studying: PortalExamOverview[], exams: ExamEntry
  * @returns 公開中で、記録がアカウントに残らない試験の情報
  */
 export function guestOnlyExams(exams: ExamEntry[] = EXAMS): ExamEntry[] {
-  return exams.filter((e) => e.status === "open" && !isRecordedExam(examIdOfRoadmap(e.id)));
+  return exams.filter((e) => e.status === "open" && e.id !== "sme" && !isRecordedExam(examIdOfRoadmap(e.id)));
 }
 
 /**

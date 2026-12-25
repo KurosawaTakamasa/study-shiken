@@ -46,3 +46,31 @@ test("再試験の科目選択を引き継ぎ、ログインを案内する", as
   await page.locator("#kLoad").click();
   await expect(page.locator(".memberLogin")).toBeVisible();
 });
+
+test("ログイン時の解答を保存し、再訪時に復元する", async ({ page }) => {
+  const account = "test-user";
+  const results: { questionId: string; c: number; w: number; last: number }[] =
+    [];
+  await page.route("**/api/auth/get-session", (r) =>
+    r.fulfill({ json: { user: { id: account } } }),
+  );
+  await page.route("**/api/sme?*", (r) => r.fulfill({ json: [] }));
+  await page.route("**/api/v1/getSmeHistory", (r) =>
+    r.fulfill({ json: { account, results } }),
+  );
+  await page.route("**/api/v1/saveSmeHistory", (r) => {
+    const body = r.request().postDataJSON();
+    expect(body.account).toBe(account);
+    const { q, ok } = body.events[0];
+    results.push({ questionId: q, c: +ok, w: +!ok, last: +ok });
+    return r.fulfill({ json: { saved: 1 } });
+  });
+  await page.goto("/sme");
+  await page.locator("#subjects .subj").first().click();
+  await page.locator("#startBtn").click();
+  await page.locator("#choices .choice").first().click();
+  await page.locator("#answerBtn").click();
+  await expect.poll(() => results.length).toBe(1);
+  await page.goto("/sme");
+  await expect(page.locator("#stats b").nth(1)).toHaveText("1");
+});
