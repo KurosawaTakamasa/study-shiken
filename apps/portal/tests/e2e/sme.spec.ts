@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 for (const past of [false, true]) {
-  test(`中小企業診断士の${past ? "過去問" : "練習問題"}を解く`, async ({ page }) => {
+  test(`中小企業診断士の${past ? "過去問" : "練習問題"}を解く`, async ({
+    page,
+  }) => {
     await page.goto("/");
     const link = page.getByTestId("exam-sme").getByRole("link");
     await expect(link).toHaveAttribute("href", "/sme");
@@ -17,6 +19,30 @@ for (const past of [false, true]) {
     await page.locator("#choices .choice").first().click();
     await page.locator("#answerBtn").click();
     await expect(page.locator("#explain .verdict")).toBeVisible();
-    await expect(page.getByRole("link", { name: "スタディしけん" })).toHaveAttribute("href", "/");
+    await expect(
+      page.getByRole("link", { name: "スタディしけん" }),
+    ).toHaveAttribute("href", "/");
   });
 }
+
+test("科目ページから第1回を開き、限定ファイルはゲストに返さない", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/sme/zaimu");
+  await page.getByRole("link", { name: "財務・会計の練習を始める" }).click();
+  await expect(page.locator("#setupNote")).toContainText("50問を収録");
+  for (const file of ["zaimu_02.json", "kakomon/2025_zaimu.json"]) {
+    expect((await request.get("/sme/data/" + file)).status()).toBe(404);
+    expect((await request.get("/api/sme?file=" + file)).status()).toBe(401);
+  }
+});
+
+test("再試験の科目選択を引き継ぎ、ログインを案内する", async ({ page }) => {
+  await page.goto("/sme/2023r");
+  await page.getByRole("link", { name: "財務・会計を解く →" }).click();
+  await expect(page.locator("input[name=kyear]:checked")).toHaveValue("2023r");
+  await expect(page.locator("input[name=ksub]:checked")).toHaveValue("zaimu");
+  await page.locator("#kLoad").click();
+  await expect(page.locator(".memberLogin")).toBeVisible();
+});

@@ -761,7 +761,7 @@ function GuestOnlyNote() {
   return (
     <div className="space-y-1 text-xs text-sub">
       <p>連続学習日数は、登録して使う試験（基本情報・支援士・AWS 認定）のどれを解いても、1日として数えます。</p>
-      {names.length > 0 && <p>{names.join("・")}は登録なしで使うサイトなので、記録はその端末の中に残り、ここには出ません。</p>}
+      {names.length > 0 && <p>{names.join("・")}の学習履歴はブラウザ内に保存されるため、ここには表示されません。</p>}
     </div>
   );
 }

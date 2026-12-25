@@ -85,7 +85,7 @@ describe("OverviewView", () => {
   it("まだ解いていない試験と、登録なしで使う試験の一文", () => {
     expect(html).toContain("ほかの試験も始めてみる");
     expect(html).toContain("情報処理安全確保支援士 科目A-2");
-    expect(html).toContain("登録なしで使うサイト");
+    expect(html).toContain("学習履歴はブラウザ内に保存");
   });
 
   it("次のステップ：いちばん最近解いた試験（AWS AI）から先の試験を、PC とスマホの両方の形に出す", () => {

@@ -505,7 +505,7 @@ export const NODES: readonly ExamNode[] = [
     status: "live",
     url: "https://study-shiken.com/sme",
     sub: "第1次試験（7科目）",
-    badges: ["全問登録不要", "解説つき"],
+    badges: ["各科目の練習第1回・2026年度は登録不要", "解説つき"],
     features: [
       "科目・分野・難易度を選んで練習できる3,500問",
       "2007〜2026年度の過去問4,738問を年度別・科目別に出題",
