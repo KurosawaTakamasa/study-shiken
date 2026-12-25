@@ -277,3 +277,11 @@ html.home-member .portal-top > .home-panel-slot {
 html.view-sp .hscroll-hint {
   mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
 }
+
+body:has([data-sme-header]) {
+  --color-brand-accent: var(--color-exam-fe);
+  --color-brand-accent-ink: var(--color-exam-fe-ink);
+}
+html.is-dark body:has([data-sme-header]) {
+  --color-brand-accent-ink: color-mix(in srgb, var(--color-exam-fe) 60%, #fff);
+}

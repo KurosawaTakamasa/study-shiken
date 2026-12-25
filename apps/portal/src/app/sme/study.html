@@ -1028,6 +1028,12 @@ async function openSetup(sub) {
   $("setupBody").addEventListener("change", update);
   $("allOn").addEventListener("click", () => { document.querySelectorAll("input[name=fld]").forEach((c) => c.checked = true); update(); });
   $("allOff").addEventListener("click", () => { document.querySelectorAll("input[name=fld]").forEach((c) => c.checked = false); update(); });
+  if (selection.get("pool")==="wrong") $("pool-wrong").checked=true;
+  if (selection.has("single") && qs.length) {
+    const q=qs.find(item=>item.id===selection.get("single")) || qs[Math.floor(Math.random()*qs.length)];
+    session=newSession(current.id,[q.id],"one");
+    renderQuestion(); show("quiz"); return;
+  }
   $("startBtn").addEventListener("click", () => startSession(qs));
   update();
 }
@@ -1493,6 +1499,8 @@ async function kakomonStep2() {
     $("matchNote").textContent = `条件に合う問題：${n}問`;
     $("startBtn").disabled = n === 0;
   };
+  if(selection.has("mock")) box.querySelector('input[name=smode][value=all]').checked=true;
+  if(selection.get("pool")==="wrong") box.querySelector('input[name=kpool][value=wrong]').checked=true;
   box.addEventListener("change", update);
   $("kAllOn").addEventListener("click", () => { document.querySelectorAll("input[name=kfld]").forEach((c) => c.checked = true); update(); });
   $("kAllOff").addEventListener("click", () => { document.querySelectorAll("input[name=kfld]").forEach((c) => c.checked = false); update(); });

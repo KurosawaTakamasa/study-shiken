@@ -13,6 +13,7 @@ for (const past of [false, true]) {
       await page.locator("#openKakomon").click();
       await page.locator("#kLoad").click();
     } else {
+      await page.getByRole("tab", { name: "練習" }).click();
       await page.locator("#subjects .subj").first().click();
     }
     await page.locator("#startBtn").click();
@@ -66,23 +67,44 @@ test("ログイン時の解答を保存し、再訪時に復元する", async ({
     return r.fulfill({ json: { saved: 1 } });
   });
   await page.goto("/sme");
+  await page.getByRole("tab", { name: "練習" }).click();
   await page.locator("#subjects .subj").first().click();
   await page.locator("#startBtn").click();
   await page.locator("#choices .choice").first().click();
   await page.locator("#answerBtn").click();
   await expect.poll(() => results.length).toBe(1);
   await page.goto("/sme");
+  await expect(page.getByText("おかえりなさい")).toBeVisible();
+  await expect(page.locator("#daily")).toBeVisible();
+  await expect(page.locator(".hero-guest-only").first()).toBeHidden();
+  await expect(page.getByTestId("other-exams")).toBeAttached();
+  expect(
+    await page.evaluate(
+      () =>
+        document.querySelector(".home-panel-slot")!.getBoundingClientRect()
+          .top <
+        document.querySelector(".hero-panel")!.getBoundingClientRect().top,
+    ),
+  ).toBe(true);
   await expect(page.locator("#stats b").nth(1)).toHaveText("1");
 });
 
 test("他試験と共通のトップから年度別の過去問を選べる", async ({ page }) => {
   await page.goto("/sme");
   await expect(page.locator(".hero-panel h1")).toContainText("中小企業診断士");
-  await page.getByRole("tab", { name: "年度別の過去問" }).click();
-  await expect(page.getByRole("tabpanel").getByRole("link")).toHaveCount(21);
+  await expect(page.getByRole("tab")).toHaveCount(3);
+  await expect(page.locator("#years").getByRole("link")).toHaveCount(21);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+});
+test("1問ずつと模擬試験の設定を切り替える", async ({ page }) => {
+  await page.goto("/sme#single");
+  await page.locator("#singles a").first().click({ timeout: 5000 });
+  await expect(page.locator("#choices")).toBeVisible();
+  await page.goto("/sme/study?year=2026&mock=1");
+  await page.locator("#kLoad").click();
+  await expect(page.locator("input[name=smode][value=all]")).toBeChecked();
 });

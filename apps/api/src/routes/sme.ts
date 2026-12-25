@@ -52,7 +52,7 @@ smeRoutes.post("/saveSmeHistory", async (c) => {
 smeRoutes.post("/getSmeHistory", async (c) => {
   const user = userIdOf(c);
   const { results } = await c.env.DB.prepare(
-    `SELECT DISTINCT questionId, SUM(correct) OVER (PARTITION BY questionId) AS c, SUM(1-correct) OVER (PARTITION BY questionId) AS w,
+    `SELECT DISTINCT questionId, MAX(answeredAt) OVER (PARTITION BY questionId) AS answeredAt, SUM(correct) OVER (PARTITION BY questionId) AS c, SUM(1-correct) OVER (PARTITION BY questionId) AS w,
     first_value(correct) OVER (PARTITION BY questionId ORDER BY answeredAt DESC,rowid DESC) AS last
     FROM SmeHistory WHERE userId=?`,
   )

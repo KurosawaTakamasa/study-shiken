@@ -1,9 +1,14 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Card } from "@study-shiken/ui/Card";
 import { subjects } from "@/lib/sme-catalog.json";
-type RecordRow = { questionId: string; last: number };
+import { HomeMemberPanel } from "@study-shiken/ui/HomeWelcome";
+import { Icon, type IconName } from "@study-shiken/ui/icons";
+import { displayStreak, type StreakView } from "../../../../fe/shared/streak";
+import { jstDate } from "../../../../fe/shared/date";
+type RecordRow = { answeredAt?: string; questionId: string; last: number };
 export function RecordPanel() {
+  const [streak, setStreak] = useState<StreakView>();
   const [stats, setStats] = useState<{ member: boolean; rows: RecordRow[] }>();
   useEffect(() => {
     const controller = new AbortController();
@@ -16,6 +21,17 @@ export function RecordPanel() {
       if (!res.ok) return;
       const user = (await res.json())?.user;
       if (user) {
+        void fetch("/api/v1/getMyStreak", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: "{}",
+          signal,
+        })
+          .then(async (r) => {
+            if (r.ok)
+              setStreak(displayStreak(await r.json(), jstDate(new Date())));
+          })
+          .catch(() => {});
         const r = await fetch("/api/v1/getSmeHistory", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -43,9 +59,36 @@ export function RecordPanel() {
     void load().catch(() => {});
     return () => controller.abort();
   }, []);
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle("home-member", !!stats?.member);
+    return () => document.documentElement.classList.remove("home-member");
+  }, [stats?.member]);
   if (!stats) return null;
   const total = stats.rows.length;
-  return (
+  const latest = stats.rows.reduce<RecordRow | undefined>(
+    (a, b) => (!a || (b.answeredAt || "") > (a.answeredAt || "") ? b : a),
+    undefined,
+  );
+  const rates = subjects.map((s) => {
+    const rows = stats.rows.filter((r) => r.questionId.startsWith(s.id + "-"));
+    return {
+      ...s,
+      count: rows.length,
+      wrong: rows.filter((r) => !r.last).length,
+    };
+  });
+  const weak = rates
+    .filter((s) => s.count)
+    .sort((a, b) => b.wrong / b.count - a.wrong / a.count)[0];
+  const choice = weak || rates[0];
+  const wrong = stats.rows.find((r) => !r.last);
+  const practice = "/sme/study?subject=" + choice.id;
+  const date = jstDate(new Date());
+  const daily =
+    choice.id +
+    "-" +
+    String((Number(date.replaceAll("-", "")) % 500) + 1).padStart(3, "0");
+  const panel = (
     <section className="mb-10" aria-label="学習記録">
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -108,5 +151,166 @@ export function RecordPanel() {
         )}
       </Card>
     </section>
+  );
+
+  if (!stats.member) return panel;
+  return (
+    <>
+      <HomeMemberPanel
+        sub={
+          streak && (
+            <>
+              連続学習{" "}
+              <strong className="text-base text-ink">{streak.current}日</strong>
+              {streak.studiedToday ? "（今日は済み）" : "（今日はまだ）"}
+            </>
+          )
+        }
+      >
+        <div className="grid gap-3 sm:grid-cols-2">
+          {latest ? (
+            <Row
+              icon="history"
+              href={study(latest)}
+              label={"最近の結果：" + subjectName(latest)}
+              meta={
+                (latest.answeredAt
+                  ? new Date(latest.answeredAt).toLocaleDateString("ja-JP", {
+                      timeZone: "Asia/Tokyo",
+                      month: "long",
+                      day: "numeric",
+                    }) + "・"
+                  : "") + (latest.last ? "正解" : "不正解")
+              }
+            />
+          ) : (
+            <p className="text-sm text-sub sm:col-span-2">
+              まだ解いた記録がありません。まずは1問解いてみましょう。
+            </p>
+          )}
+        </div>
+        <h3 className="mt-5 text-sm font-bold text-sub">次にやること</h3>
+        <div className="mt-2 grid gap-3 sm:grid-cols-2">
+          <Row
+            icon="exam"
+            href="/sme/study?year=2026&mock=1"
+            label="模擬試験 2026年度を解く"
+            meta="本試験の順でまとめて採点"
+          />
+          <Row
+            icon="practice"
+            href={practice + "&single=1"}
+            label={
+              (weak?.wrong ? "苦手な科目：" : "1問ずつ練習：") + choice.name
+            }
+            meta={
+              weak
+                ? "正答率 " +
+                  Math.round(100 - (weak.wrong * 100) / weak.count) +
+                  "%・1問ずつで練習"
+                : "解説付き"
+            }
+          />
+          {wrong ? (
+            <Row
+              icon="retry"
+              href={study(wrong) + "&pool=wrong"}
+              label="間違えた問題を解き直す"
+              meta={subjectName(wrong)}
+            />
+          ) : (
+            <Row icon="retry" href="#practice" label="科目を選んで練習する" />
+          )}
+          <Row icon="user" href="/mypage" label="マイページで記録を見る" />
+        </div>
+      </HomeMemberPanel>
+      <div className="mb-10 space-y-3">
+        {streak && (
+          <div className="ui-card flex flex-wrap items-center justify-between gap-2 rounded border border-line bg-white p-4 text-sm">
+            <div>
+              🔥 <b className="text-2xl text-navy">{streak.current}</b>{" "}
+              日連続で学習中！
+              <p className="text-sub">
+                {streak.studiedToday
+                  ? "今日の学習は完了しました。"
+                  : "今日1問解くと、" +
+                    streak.ifStudyToday +
+                    "日連続になります。"}
+              </p>
+            </div>
+            <a className="text-navy underline" href="#daily">
+              今日のおすすめ問題を解く
+            </a>
+          </div>
+        )}
+        <div id="daily">
+          <Card>
+            <h2 className="section-title mb-2">今日のおすすめ問題</h2>
+            <p className="font-bold">{choice.name}・練習問題</p>
+            <p className="my-2 text-sm text-sub">
+              {weak?.wrong
+                ? "正答率の低い科目から選びました。"
+                : "今日の1問で知識を確認しましょう。"}
+            </p>
+            <a
+              className="font-bold text-navy underline"
+              href={practice + "&single=" + daily}
+            >
+              今日の1問を解く
+            </a>
+          </Card>
+        </div>
+        <details>
+          <summary className="cursor-pointer font-bold text-navy">
+            学習記録の詳細
+          </summary>
+          {panel}
+        </details>
+      </div>
+    </>
+  );
+}
+function subjectName(row: RecordRow) {
+  return (
+    subjects.find((s) => row.questionId.split("-").includes(s.id))?.name ||
+    "過去問"
+  );
+}
+function study(row: RecordRow) {
+  const [key, sub] = row.questionId.split("-");
+  return (
+    "/sme/study?" +
+    (/^k[0-9]/.test(key)
+      ? "year=" + key.slice(1) + "&subject=" + sub
+      : "subject=" + key)
+  );
+}
+function Row({
+  icon,
+  label,
+  meta,
+  href,
+}: {
+  icon: IconName;
+  label: string;
+  meta?: string;
+  href: string;
+}) {
+  return (
+    <a
+      href={href}
+      className="flex min-h-12 items-center gap-3 rounded-xl border border-line px-3 py-2 font-bold text-ink hover:bg-bg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
+    >
+      <Icon name={icon} size={20} className="shrink-0 text-brand-accent-ink" />
+      <span className="min-w-0 flex-1">
+        <span className="block leading-snug">{label}</span>
+        {meta && (
+          <span className="mt-0.5 block text-xs font-normal text-sub">
+            {meta}
+          </span>
+        )}
+      </span>
+      <Icon name="chevron" size={18} className="shrink-0 text-sub" />
+    </a>
   );
 }

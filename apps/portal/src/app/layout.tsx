@@ -15,6 +15,9 @@
 */
 
 import type { Metadata, Viewport } from "next";
+import {Suspense} from "react";
+import {ExamFrame} from "@/components/ExamFrame";
+import {SmeHeader,SmeFooter} from "@/components/SmeFrame";
 import Link from "next/link";
 
 import { PWA_THEME_COLOR } from "@study-shiken/ui/pwa";
@@ -121,7 +124,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           site-header ＝ 紺から少し深い紺へ変わる帯（packages/ui/src/brand.css）。中の部品の見た目は packages/ui/src/header-styles.ts で、
           すべてのサイトとそろえている（2026-12-05 docs/design/brand.md）。
         */}
-        <header className="site-header safe-x relative">
+        <Suspense fallback={null}><ExamFrame exam={<SmeHeader/>}><header className="site-header safe-x relative">
           <div className={`${HEADER_INNER} max-w-5xl justify-between`}>
             {/* ロゴ（シンボル＋「スタディしけん」。packages/ui/src/Logo.tsx）。入口のサイトなので、試験の名前は添えない */}
             <Link href="/" className={HEADER_BRAND_LINK}>
@@ -140,13 +143,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {/* スマホ・タブレットの見た目だけのメニューボタンとメニュー。「ホーム画面に追加」のボタンもこの中 */}
             <MobileMenu nav={NAV} />
           </div>
-        </header>
+        </header></ExamFrame></Suspense>
         {children}
         {/*
           下の浮いたタブバー（スマホ・タブレットの見た目のときだけ。packages/ui/src/BottomTabBar.tsx。2026-12-06）。
           ハンバーガーメニューは残す（ログイン・ログアウト・ホーム画面に追加など、タブに入りきらない項目があるため）。
         */}
-        <BottomTabBar items={TAB_ITEMS} />
+        <Suspense fallback={null}><ExamFrame exam={<SmeFooter/>}><BottomTabBar items={TAB_ITEMS} />
         {/*
           フッター（packages/ui/src/SiteFooter.tsx。すべてのサイトで同じ形）。入口のサイト自身なので「トップ（ほかの試験を選ぶ）」のリンクは出さない。
           safe-bottom ＝ ホーム画面から開いたときに、iPhone の画面の下の帯（ホームバー）と重ならないようにする（globals.css）
@@ -157,6 +160,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           links={[{ href: "/about", label: "運営者について" }, ...LEGAL_LINKS.map((l) => ({ ...l, external: true }))]}
           disclaimer={DISCLAIMER}
         />
+      </ExamFrame></Suspense>
       </body>
     </html>
   );

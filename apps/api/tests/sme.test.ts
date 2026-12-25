@@ -37,7 +37,7 @@ it("再送と別端末からの遅延を扱い、他人の記録を返さない"
   );
   expect((await api.call("getSmeHistory", {}, "A")).json).toEqual({
     account: "A",
-    results: [{ questionId: a.q, c: 1, w: 2, last: 1 }],
+    results: [{ questionId: a.q, answeredAt: new Date(a.at + 100).toISOString(), c: 1, w: 2, last: 1 }],
   });
   expect((await api.call("getSmeHistory", { userId: "A" }, "B")).json).toEqual({
     account: "B",
