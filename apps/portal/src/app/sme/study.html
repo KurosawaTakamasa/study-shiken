@@ -46,13 +46,15 @@
    ------------------------------------------------------------ */
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#ffffff,#10191e);
-  --ink:light-dark(#1a1a1a,#eef2f4);
-  --sub:light-dark(#5b6470,#a9b6bd);
-  --red:light-dark(#1f3a68,#ff6b5f);
-  --slate:light-dark(#2c6bd6,#7cc3e3);
-  --panel:light-dark(#f3f5f8,#1b2a32);
-  --line:light-dark(#c9d1dc,#2f4450);
+  --bg:light-dark(#ffffff,#191d25);
+  --ink:light-dark(#1a1a1a,#e8eaed);
+  --sub:light-dark(#5b6470,#a7b0bd);
+  --red:light-dark(#1f3a68,#a9c3f2);   /* 見出し・文字の紺（暗い表示では明るい青） */
+  --navy:light-dark(#1f3a68,#2f5aa8);  /* ボタンなど、白い文字をのせる面の紺 */
+  --accent:#26a69a;                    /* 診断士のアクセントの色（見出しの左の線など） */
+  --slate:light-dark(#2c6bd6,#7cb0ff);
+  --panel:light-dark(#f3f5f8,#0f1218);
+  --line:light-dark(#c9d1dc,#343b47);
   --ok:light-dark(#177a42,#5fd38d);
   --okbg:light-dark(#e3f5ea,#123222);
   --ng:light-dark(#c8312b,#ff7a70);
@@ -91,7 +93,7 @@ legend{font-weight:700;padding:0;margin-bottom:8px}
 .chip input{width:18px;height:18px;accent-color:var(--slate)}
 .chip small{color:var(--sub)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.go{background:var(--red);color:#fff;border:0;padding:12px 26px;font-weight:700;min-height:48px;cursor:pointer;font-size:17px}
+.go{background:var(--navy);color:#fff;border:0;padding:12px 26px;font-weight:700;min-height:48px;cursor:pointer;font-size:17px}
 .go:disabled{opacity:.45;cursor:not-allowed}
 .ghost{background:none;border:1px solid var(--line);padding:10px 16px;min-height:44px;cursor:pointer}
 .note{color:var(--sub);font-size:14px}
@@ -100,7 +102,7 @@ legend{font-weight:700;padding:0;margin-bottom:8px}
 .quiz{padding:20px 0 60px}
 .qhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--sub)}
 .badge{border:1px solid var(--line);padding:1px 8px;font-size:13px}
-.badge.new{background:var(--red);color:#fff;border-color:var(--red)}
+.badge.new{background:var(--navy);color:#fff;border-color:var(--navy)}
 .prog{height:6px;background:var(--line);margin:10px 0 18px}
 .prog i{display:block;height:100%;background:var(--red)}
 .qtext{font-size:17px;white-space:pre-wrap;margin:0 0 14px}
@@ -228,13 +230,59 @@ h1,h2,h3,legend{color:var(--red)}
 button,.chip,.badge,select{border-radius:8px}
 .bar,.prog{border-radius:6px;overflow:hidden}
 .choice{background:var(--bg);border-color:var(--line);min-width:0;overflow-wrap:anywhere}
-.choice.sel:not(:disabled),.chip:has(:checked){background:light-dark(#edf4ff,#163254);border-color:var(--slate)}
+.choice.sel:not(:disabled),.chip:has(input:checked){background:light-dark(#edf4ff,#1f2f4d);border-color:var(--slate)}
 .go:enabled:hover{background:#2c4f8a}
 #access{border:none;font-size:14px;color:var(--sub);padding:10px 0}
 [role=status]{font-size:14px;color:var(--sub);margin:0 0 12px}
 main.wrap{padding-bottom:48px}
 @media(max-width:600px){header.top .wrap{gap:6px 12px;padding-block:10px}header.top h1{font-size:15px}.homebtn{font-size:14px;padding:5px 10px}.choice{padding:10px;gap:4px}.stats div span{font-size:12px}}
+/* ---- 上の帯：ほかの試験のヘッダーと同じ紺の面 ---- */
+header.top{background:linear-gradient(180deg,light-dark(#1f3a68,#1b2130),light-dark(#172d52,#121822));border-bottom:3px solid var(--accent);color:#fff}
+header.top h1,.tab{color:#fff}
+.homebtn{border-color:rgb(255 255 255/.45)}
+/* ---- 設定画面：見出し → 選択肢 のまとまりを、余白と左の線で区切る ----
+   fieldset の上の線は、legend（見出し）の文字と重なって見えるので使わない */
+.setup fieldset{border:0;margin:32px 0 0;padding:0}
+.setup legend{display:block;font-size:18px;line-height:1.4;padding-left:12px;border-left:4px solid var(--accent);margin-bottom:12px}
+.setup .row{margin-top:0}
+/* 選択肢は幅をそろえて縦横に並べる（長さがばらばらだと、目で追いにくいため） */
+.setup .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.setup .chips.short{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.setup .chip em{display:block;font-style:normal;font-size:12px;color:var(--sub)}
+.setup .chips.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.setup #kLoad{margin-top:20px}
+.setup .chip{gap:10px;padding:10px 14px;min-height:48px;line-height:1.45}
+.setup .chip input{flex:none;margin:0}
+.setup .chip small{margin-left:auto;flex:none;font-size:13px}
+.setup .chip:hover{border-color:var(--slate)}
+/* 選んだあとの操作（順番・問題数）は、押す選択肢と区別して、ラベルの下に選択欄を置く */
+.pick{display:grid;gap:6px;flex:1 1 220px;max-width:320px;font-size:14px;font-weight:700;color:var(--sub)}
+.pick select{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;font-weight:400;cursor:pointer}
+/* 小分類タグ：押すと開くことが分かるよう、枠と「＋／－」を付ける */
+.tags{border:1px solid var(--line);border-radius:8px}
+.tags summary{padding:10px 14px;gap:10px;list-style:none;font-weight:400;min-height:48px}
+.tags summary::-webkit-details-marker{display:none}
+.tags summary::after{content:"＋";margin-left:auto;color:var(--slate);font-weight:700}
+.tags[open] summary::after{content:"－"}
+.tags .chips{padding:4px 14px 14px;max-height:360px;overflow-y:auto}
+/* 問題数と開始ボタンは画面の下に付けて、条件を変えるとすぐ数が分かるようにする */
+.startbar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:32px;padding:14px 0;border-top:1px solid var(--line);background:var(--bg)}
+.startbar .note{margin:0;font-size:16px;font-weight:700;color:var(--ink)}
+.startbar .go{flex:none}
+@media(max-width:600px){.startbar .note{font-size:14px}.startbar .go{padding-inline:20px}}
 </style>
+<script>
+/* 表示の設定（明るい・暗い）を、ほかのページと同じ決まりで読む（packages/ui/src/display-prefs.ts と同じ）。
+   選んでいないときは、スマホ・タブレットの幅だけ端末の設定に合わせ、PC は明るい表示にする。
+   画面が描かれる前に決めたいので、head の中で実行する。 */
+(function () {
+  let theme = null, view = null;
+  try { theme = localStorage.getItem("ss-theme"); view = localStorage.getItem("ss-view"); } catch (e) { /* 使えないブラウザでは、選んでいないものとして扱う */ }
+  const mobile = view === "sp" || (view !== "pc" && innerWidth < 1024);
+  const dark = theme === "dark" || (theme !== "light" && mobile && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+})();
+</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -1006,7 +1054,7 @@ async function openSetup(sub) {
       <div class="row"><button class="ghost" type="button" id="allOn">すべて選ぶ</button><button class="ghost" type="button" id="allOff">すべて外す</button></div>
       <div class="chips" style="margin-top:10px">${fieldChips}</div>
     </fieldset>
-    <fieldset><legend>難易度</legend><div class="chips">
+    <fieldset><legend>難易度</legend><div class="chips short">
       ${["基本", "標準", "応用"].map((d) => `<label class="chip"><input type="checkbox" name="dif" value="${d}" id="dif-${d}" checked>${d}</label>`).join("")}
     </div></fieldset>
     <fieldset><legend>どの問題から出すか</legend><div class="chips">
@@ -1014,15 +1062,14 @@ async function openSetup(sub) {
         .map(([v, t], i) => `<label class="chip"><input type="radio" name="pool" value="${v}" id="pool-${v}" ${i ? "" : "checked"}>${t}</label>`).join("")}
     </div></fieldset>
     <fieldset><legend>出題順と問題数</legend><div class="row">
-      <label class="chip">順番 <select id="order"><option value="rand">ランダム</option><option value="seq">番号順</option></select></label>
-      <label class="chip">問題数 <select id="num"><option>10</option><option selected>20</option><option>30</option><option>50</option><option value="0">条件に合う全問</option></select></label>
+      <label class="pick">順番 <select id="order"><option value="rand">ランダム</option><option value="seq">番号順</option></select></label>
+      <label class="pick">問題数 <select id="num"><option>10</option><option selected>20</option><option>30</option><option>50</option><option value="0">条件に合う全問</option></select></label>
     </div></fieldset>
     ${modeFieldset()}
-    <p class="note" id="matchNote"></p>
-    <div class="row"><button class="go" type="button" id="startBtn">解きはじめる</button></div>`;
+    <div class="startbar"><p class="note" id="matchNote" role="status"></p><button class="go" type="button" id="startBtn">解きはじめる</button></div>`;
   const update = () => {
     const n = filterQuestions(qs).length;
-    $("matchNote").textContent = `条件に合う問題：${n}問`;
+    $("matchNote").textContent = `条件に合う問題 ${n}問`;
     $("startBtn").disabled = n === 0;
   };
   $("setupBody").addEventListener("change", update);
@@ -1042,7 +1089,7 @@ async function openSetup(sub) {
    one … 1問ずつ：選んで「回答する」を押すと、その場で採点して解説が出る
    all … まとめて：全部（または途中まで）選んでから「採点する」。そのあと解説を1問ずつ見返せる */
 function modeFieldset() {
-  return `<fieldset><legend>解き方</legend><div class="chips">
+  return `<fieldset><legend>解き方</legend><div class="chips wide">
     <label class="chip"><input type="radio" name="smode" value="one" checked>1問ずつ採点（回答するたびに解説）</label>
     <label class="chip"><input type="radio" name="smode" value="all">まとめて解いて最後に採点（本試験形式）</label>
   </div></fieldset>`;
@@ -1431,8 +1478,8 @@ async function openKakomonSetup() {
   const years = [...new Map(KAKOMON.sets.map((s) => [s.ykey, s.era || s.year + "年"]))];   // ykey は "2026" や "2023r"（再試験）
   const subs = [...new Map(KAKOMON.sets.map((s) => [s.subject, s.name]))];
   $("setupBody").innerHTML = `
-    <fieldset><legend>年度</legend><div class="chips">
-      ${years.map(([y, t], i) => `<label class="chip"><input type="checkbox" name="kyear" value="${y}" ${y === (selection.get("year") || "2026") ? "checked" : ""}>${esc(t)}${!member && y !== "2026" ? "（要ログイン）" : ""}</label>`).join("")}
+    <fieldset><legend>年度</legend><div class="chips short">
+      ${years.map(([y, t], i) => `<label class="chip"><input type="checkbox" name="kyear" value="${y}" ${y === (selection.get("year") || "2026") ? "checked" : ""}><span>${esc(t)}${!member && y !== "2026" ? "<em>要ログイン</em>" : ""}</span></label>`).join("")}
     </div></fieldset>
     <fieldset><legend>科目</legend><div class="chips">
       ${subs.map(([id, t], i) => `<label class="chip"><input type="checkbox" name="ksub" value="${id}" ${selection.has("subject") ? selection.get("subject") === id ? "checked" : "" : i ? "" : "checked"}>${esc(t)}</label>`).join("")}
@@ -1477,26 +1524,25 @@ async function kakomonStep2() {
       <div class="row"><button class="ghost" type="button" id="kAllOn">すべて選ぶ</button><button class="ghost" type="button" id="kAllOff">すべて外す</button></div>
       <div class="chips" style="margin-top:10px">${[...fields].map(([f, n], i) => chip("kfld", f, n, i)).join("")}</div>
     </fieldset>
-    ${tags.size ? `<fieldset><legend>小分類タグ</legend>
+    ${tags.size ? `<fieldset><legend>小分類タグ（選ばなくても解けます）</legend>
       <!-- タグは数百個になるので、ふだんは畳んでおく（details を開くと一覧が出る） -->
-      <details><summary>タグで絞る（${tags.size}種類。1つでも選ぶと、そのタグの問題だけ）</summary><div class="chips">
+      <details class="tags"><summary>タグで絞る（${tags.size}種類）</summary><div class="chips">
       ${[...tags].sort((a, b) => b[1] - a[1]).map(([t, n]) =>
         `<label class="chip"><input type="checkbox" name="ktag" value="${esc(t)}">${esc(t)} <small>${n}</small></label>`).join("")}
     </div></details></fieldset>` : ""}
     <fieldset><legend>どの問題から出すか</legend><div class="chips">
-      ${[["all", "すべて"], ["untried", "まだ解いていない問題"], ["wrong", "前回まちがえた問題"], ["law", `法改正で今の扱いが変わった問題（${lawN}）`]]
+      ${[["all", "すべて"], ["untried", "まだ解いていない問題"], ["wrong", "前回まちがえた問題"], ...(lawN ? [["law", `法改正で扱いが変わった問題（${lawN}）`]] : [])]
         .map(([v, t], i) => `<label class="chip"><input type="radio" name="kpool" value="${v}" ${i ? "" : "checked"}>${t}</label>`).join("")}
     </div></fieldset>
     <fieldset><legend>出題順と問題数</legend><div class="row">
-      <label class="chip">順番 <select id="order"><option value="seq">本試験の順</option><option value="rand">ランダム</option></select></label>
-      <label class="chip">問題数 <select id="num"><option value="0" selected>条件に合う全問</option><option>10</option><option>20</option><option>30</option></select></label>
+      <label class="pick">順番 <select id="order"><option value="seq">本試験の順</option><option value="rand">ランダム</option></select></label>
+      <label class="pick">問題数 <select id="num"><option value="0" selected>条件に合う全問</option><option>10</option><option>20</option><option>30</option></select></label>
     </div></fieldset>
     ${modeFieldset()}
-    <p class="note" id="matchNote"></p>
-    <div class="row"><button class="go" type="button" id="startBtn">解きはじめる</button></div>`;
+    <div class="startbar"><p class="note" id="matchNote" role="status"></p><button class="go" type="button" id="startBtn">解きはじめる</button></div>`;
   const update = () => {
     const n = filterKakomon(qs).length;
-    $("matchNote").textContent = `条件に合う問題：${n}問`;
+    $("matchNote").textContent = `条件に合う問題 ${n}問`;
     $("startBtn").disabled = n === 0;
   };
   if(selection.has("mock")) box.querySelector('input[name=smode][value=all]').checked=true;
