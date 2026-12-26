@@ -120,3 +120,26 @@ test("1問ずつと模擬試験の設定を切り替える", async ({ page }) =>
   await expect(page.locator("#num")).toHaveValue("40");
   await expect(page.locator("input[name=smode][value=all]")).toBeChecked();
 });
+
+test("履歴を待たずに会員分を1回で取得し、500問を表示する", async ({ page }) => {
+  const { readFileSync } = await import("node:fs");
+  const parts = Array.from({ length: 9 }, (_, i) =>
+    JSON.parse(readFileSync("content/sme/zaimu_" + String(i + 2).padStart(2, "0") + ".json", "utf8")),
+  );
+  const urls: string[] = [];
+  let release!: () => void;
+  const questionsRequested = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/api/auth/get-session", r => r.fulfill({ json: { user: { id: "test" } } }));
+  await page.route("**/api/v1/getSmeHistory", async r => {
+    await questionsRequested;
+    await r.fulfill({ json: { account: "test", results: [] } });
+  });
+  await page.route("**/api/sme?*", r => {
+    urls.push(new URL(r.request().url()).search);
+    release();
+    return r.fulfill({ json: parts });
+  });
+  await page.goto("/sme/study?subject=zaimu");
+  await expect(page.locator("#setupNote")).toContainText("500問を収録");
+  expect(urls).toEqual(["?subject=zaimu"]);
+});

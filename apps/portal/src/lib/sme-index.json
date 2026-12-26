@@ -1,257 +1,287 @@
 {
-  "key": "sme/1ee9972be95bc59314121a34cbb0eb4e482a83fa5bc8a5738300cee15a3f4ca9",
+  "key": "sme/2577e870d9cb61f95c30662962cc59bc665770ba75c992007e67a6491e8adcde",
   "files": {
     "chusho_02.json": {
-      "offset": 0,
+      "offset": 1,
       "length": 421779
     },
     "chusho_03.json": {
-      "offset": 421779,
+      "offset": 421781,
       "length": 405242
     },
     "chusho_04.json": {
-      "offset": 827021,
+      "offset": 827024,
       "length": 458336
     },
     "chusho_05.json": {
-      "offset": 1285357,
+      "offset": 1285361,
       "length": 438598
     },
     "chusho_06.json": {
-      "offset": 1723955,
+      "offset": 1723960,
       "length": 448929
     },
     "chusho_07.json": {
-      "offset": 2172884,
+      "offset": 2172890,
       "length": 429597
     },
     "chusho_08.json": {
-      "offset": 2602481,
+      "offset": 2602488,
       "length": 410410
     },
     "chusho_09.json": {
-      "offset": 3012891,
+      "offset": 3012899,
       "length": 440687
     },
     "chusho_10.json": {
-      "offset": 3453578,
+      "offset": 3453587,
       "length": 432976
     },
     "houmu_02.json": {
-      "offset": 3886554,
+      "offset": 3886565,
       "length": 448620
     },
     "houmu_03.json": {
-      "offset": 4335174,
+      "offset": 4335186,
       "length": 494891
     },
     "houmu_04.json": {
-      "offset": 4830065,
+      "offset": 4830078,
       "length": 521070
     },
     "houmu_05.json": {
-      "offset": 5351135,
+      "offset": 5351149,
       "length": 485996
     },
     "houmu_06.json": {
-      "offset": 5837131,
+      "offset": 5837146,
       "length": 415655
     },
     "houmu_07.json": {
-      "offset": 6252786,
+      "offset": 6252802,
       "length": 456340
     },
     "houmu_08.json": {
-      "offset": 6709126,
+      "offset": 6709143,
       "length": 467429
     },
     "houmu_09.json": {
-      "offset": 7176555,
+      "offset": 7176573,
       "length": 533742
     },
     "houmu_10.json": {
-      "offset": 7710297,
+      "offset": 7710316,
       "length": 488370
     },
     "joho_02.json": {
-      "offset": 8198667,
+      "offset": 8198688,
       "length": 458188
     },
     "joho_03.json": {
-      "offset": 8656855,
+      "offset": 8656877,
       "length": 519181
     },
     "joho_04.json": {
-      "offset": 9176036,
+      "offset": 9176059,
       "length": 567257
     },
     "joho_05.json": {
-      "offset": 9743293,
+      "offset": 9743317,
       "length": 564103
     },
     "joho_06.json": {
-      "offset": 10307396,
+      "offset": 10307421,
       "length": 555161
     },
     "joho_07.json": {
-      "offset": 10862557,
+      "offset": 10862583,
       "length": 547205
     },
     "joho_08.json": {
-      "offset": 11409762,
+      "offset": 11409789,
       "length": 507286
     },
     "joho_09.json": {
-      "offset": 11917048,
+      "offset": 11917076,
       "length": 570095
     },
     "joho_10.json": {
-      "offset": 12487143,
+      "offset": 12487172,
       "length": 531268
     },
     "keiei_02.json": {
-      "offset": 13018411,
+      "offset": 13018442,
       "length": 516182
     },
     "keiei_03.json": {
-      "offset": 13534593,
+      "offset": 13534625,
       "length": 501642
     },
     "keiei_04.json": {
-      "offset": 14036235,
+      "offset": 14036268,
       "length": 551066
     },
     "keiei_05.json": {
-      "offset": 14587301,
+      "offset": 14587335,
       "length": 611681
     },
     "keiei_06.json": {
-      "offset": 15198982,
+      "offset": 15199017,
       "length": 535611
     },
     "keiei_07.json": {
-      "offset": 15734593,
+      "offset": 15734629,
       "length": 600183
     },
     "keiei_08.json": {
-      "offset": 16334776,
+      "offset": 16334813,
       "length": 608360
     },
     "keiei_09.json": {
-      "offset": 16943136,
+      "offset": 16943174,
       "length": 630957
     },
     "keiei_10.json": {
-      "offset": 17574093,
+      "offset": 17574132,
       "length": 613901
     },
     "keizai_02.json": {
-      "offset": 18187994,
+      "offset": 18188035,
       "length": 558300
     },
     "keizai_03.json": {
-      "offset": 18746294,
+      "offset": 18746336,
       "length": 558418
     },
     "keizai_04.json": {
-      "offset": 19304712,
+      "offset": 19304755,
       "length": 549778
     },
     "keizai_05.json": {
-      "offset": 19854490,
+      "offset": 19854534,
       "length": 508335
     },
     "keizai_06.json": {
-      "offset": 20362825,
+      "offset": 20362870,
       "length": 550961
     },
     "keizai_07.json": {
-      "offset": 20913786,
+      "offset": 20913832,
       "length": 464713
     },
     "keizai_08.json": {
-      "offset": 21378499,
+      "offset": 21378546,
       "length": 547175
     },
     "keizai_09.json": {
-      "offset": 21925674,
+      "offset": 21925722,
       "length": 508349
     },
     "keizai_10.json": {
-      "offset": 22434023,
+      "offset": 22434072,
       "length": 456036
     },
     "unei_02.json": {
-      "offset": 22890059,
+      "offset": 22890110,
       "length": 525485
     },
     "unei_03.json": {
-      "offset": 23415544,
+      "offset": 23415596,
       "length": 532869
     },
     "unei_04.json": {
-      "offset": 23948413,
+      "offset": 23948466,
       "length": 473091
     },
     "unei_05.json": {
-      "offset": 24421504,
+      "offset": 24421558,
       "length": 462436
     },
     "unei_06.json": {
-      "offset": 24883940,
+      "offset": 24883995,
       "length": 556541
     },
     "unei_07.json": {
-      "offset": 25440481,
+      "offset": 25440537,
       "length": 481297
     },
     "unei_08.json": {
-      "offset": 25921778,
+      "offset": 25921835,
       "length": 447173
     },
     "unei_09.json": {
-      "offset": 26368951,
+      "offset": 26369009,
       "length": 454327
     },
     "unei_10.json": {
-      "offset": 26823278,
+      "offset": 26823337,
       "length": 475590
     },
     "zaimu_02.json": {
-      "offset": 27298868,
+      "offset": 27298929,
       "length": 496258
     },
     "zaimu_03.json": {
-      "offset": 27795126,
+      "offset": 27795188,
       "length": 430174
     },
     "zaimu_04.json": {
-      "offset": 28225300,
+      "offset": 28225363,
       "length": 482121
     },
     "zaimu_05.json": {
-      "offset": 28707421,
+      "offset": 28707485,
       "length": 506764
     },
     "zaimu_06.json": {
-      "offset": 29214185,
+      "offset": 29214250,
       "length": 527286
     },
     "zaimu_07.json": {
-      "offset": 29741471,
+      "offset": 29741537,
       "length": 502892
     },
     "zaimu_08.json": {
-      "offset": 30244363,
+      "offset": 30244430,
       "length": 450972
     },
     "zaimu_09.json": {
-      "offset": 30695335,
+      "offset": 30695403,
       "length": 506338
     },
     "zaimu_10.json": {
-      "offset": 31201673,
+      "offset": 31201742,
       "length": 509131
+    }
+  },
+  "subjects": {
+    "chusho": {
+      "offset": 0,
+      "length": 3886564
+    },
+    "houmu": {
+      "offset": 3886564,
+      "length": 4312123
+    },
+    "joho": {
+      "offset": 8198687,
+      "length": 4819754
+    },
+    "keiei": {
+      "offset": 13018441,
+      "length": 5169593
+    },
+    "keizai": {
+      "offset": 18188034,
+      "length": 4702075
+    },
+    "unei": {
+      "offset": 22890109,
+      "length": 4408819
+    },
+    "zaimu": {
+      "offset": 27298928,
+      "length": 4411946
     }
   }
 }

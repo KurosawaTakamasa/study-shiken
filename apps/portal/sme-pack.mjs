@@ -9,16 +9,32 @@ import { unlinkSync } from "node:fs";
 const files = {};
 const chunks = [];
 let offset = 0;
-for (const file of readdirSync("content/sme", { recursive: true }).sort()) {
-  if (!file.endsWith(".json")) continue;
-  const data = readFileSync(join("content/sme", file));
-  files[file.replaceAll("\\", "/")] = { offset, length: data.length };
-  offset += data.length;
-  chunks.push(data);
+// 科目単位でも、従来のファイル単位でも、そのままJSONとして配信できるようにする。
+const subjects = {};
+function append(bytes) {
+  chunks.push(bytes);
+  offset += bytes.length;
+}
+const names = readdirSync("content/sme")
+  .filter((name) => name.endsWith(".json"))
+  .sort();
+for (const [subject, group] of Object.entries(
+  Object.groupBy(names, (name) => name.split("_")[0]),
+)) {
+  const start = offset;
+  append(Buffer.from("["));
+  for (const [i, file] of group.entries()) {
+    if (i) append(Buffer.from(","));
+    const data = readFileSync(join("content/sme", file));
+    files[file] = { offset, length: data.length };
+    append(data);
+  }
+  append(Buffer.from("]"));
+  subjects[subject] = { offset: start, length: offset - start };
 }
 const pack = Buffer.concat(chunks);
 const key = "sme/" + createHash("sha256").update(pack).digest("hex");
-const index = JSON.stringify({ key, files }, null, 2) + "\n";
+const index = JSON.stringify({ key, files, subjects }, null, 2) + "\n";
 const path = "src/lib/sme-index.json";
 const mode = process.argv[2];
 if (!mode) writeFileSync(path, index);

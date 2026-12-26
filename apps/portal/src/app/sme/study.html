@@ -968,32 +968,27 @@ function clean(html) {
 /* ============================================================
    4. データの読み込み（科目を選んだときだけ）
    ------------------------------------------------------------
-   1科目は10個のファイルに分かれている。Promise.all で並行して読み込み、
-   読み込めたファイル数を「○/10」と表示して待ち時間を見せる。
+   公開分は認証と並行して読み込み、会員分は科目ごとに一括取得する。
    ============================================================ */
 let member = false;
 const selection = new URLSearchParams(location.search);
-async function questionFile(file) {
-  const guest = file.endsWith("_01.json");
-  const res = await fetch(guest ? "/sme/data/" + file : "/api/sme?file=" + encodeURIComponent(file), {cache:"no-store"});
+async function questions(url) {
+  const res = await fetch(url, {cache:"no-store"});
   if (res.status === 401) {
     member = false;
     $("access").innerHTML = 'ログインの有効期限が切れました。<a href="/login?next=/sme">ログイン</a>';
     throw new Error("再度ログインしてください");
   }
-  return res;
+  if (!res.ok) throw new Error("問題を読み込めませんでした");
+  return res.json();
 }
-async function loadSubject(sub, onProgress) {
+async function loadSubject(sub, ready = Promise.resolve()) {
   if (cache[sub.id]) return cache[sub.id];
-  let done = 0;
-  const parts = await Promise.all((member ? sub.files : sub.files.slice(0, 1)).map(async (f) => {
-    const res = await questionFile(f);
-    if (!res.ok) throw new Error(f + " を読み込めませんでした");
-    const arr = await res.json();
-    done++; onProgress(done, member ? sub.files.length : 1);
-    return arr;
-  }));
-  const qs = parts.flat().sort((a, b) => a.id.localeCompare(b.id));   // id 順に並べる
+  const [first, rest] = await Promise.all([
+    questions("/sme/data/" + sub.files[0]),
+    ready.then(() => member ? questions("/api/sme?subject=" + encodeURIComponent(sub.id)) : []),
+  ]);
+  const qs = first.concat(rest.flat()).sort((a, b) => a.id.localeCompare(b.id));
   cache[sub.id] = qs;
   return qs;
 }
@@ -1016,7 +1011,7 @@ $("homeBtn").addEventListener("click", () => location.assign("/sme"));
    7. 設定画面：分野・難易度・出題数・絞り込み
    ============================================================ */
 let current = null;        // 選んでいる科目
-async function openSetup(sub) {
+async function openSetup(sub, ready) {
   current = sub;
   show("setup");
   $("setupTitle").textContent = sub.name;
@@ -1024,7 +1019,7 @@ async function openSetup(sub) {
   $("setupBody").innerHTML = `<p class="loading" id="ld">問題を読み込んでいます…</p>`;
   let qs;
   try {
-    qs = await loadSubject(sub, (d, n) => { const el = $("ld"); if (el) el.textContent = `問題を読み込んでいます… ${d}/${n}`; });
+    [qs] = await Promise.all([loadSubject(sub, ready), ready?.then(() => member && syncHistory())]);
   } catch (err) {
     $("setupBody").innerHTML = `<p class="loading">${esc(err.message)}。通信の状態を確かめて、もう一度選んでください。</p>`;
     return;
@@ -1412,7 +1407,7 @@ function isRight(q, k) { return k === q.answer; }
    （claude.hot はこのページを表示するアプリが用意している仕組み。無い環境では何もしない）
    ============================================================ */
 function snapshot() { window.claude?.hot?.snapshot?.(() => ({ session })); }
-async function start(data) {
+async function checkAccount() {
   $("access").querySelector("a").href = "/login?next=" + encodeURIComponent(location.pathname + location.search);
   try {
     const res = await fetch("/api/auth/get-session", {cache:"no-store",signal:AbortSignal.timeout(5000)});
@@ -1423,17 +1418,20 @@ async function start(data) {
     log = {};
     $("access").innerHTML = 'ログイン中 · 全3,500問を利用できます。<a href="/mypage">マイページ</a>';
     try { pending = JSON.parse(localStorage.getItem(pendingKey()) || "[]"); } catch { pending = []; }
-    await syncHistory();
   }
-
+}
+async function start(data) {
+  const ready = checkAccount();
   const subject = MANIFEST.subjects.find(x => x.id === selection.get("subject"));
-  if (subject) return openSetup(subject);
+  if (subject) return openSetup(subject, ready);
+  await ready;
+  if (member) await syncHistory();
   const s = data?.session;
   if (s && s.sub) {
     const sub = MANIFEST.subjects.find((x) => x.id === s.sub);
     if (sub) {
       try {
-        await loadSubject(sub, () => {});
+        await loadSubject(sub);
         current = sub; session = fixSession(s);
         if (session.ids.every((id) => qById(id))) { renderQuestion(); show("quiz"); return; }
       } catch (e) { /* 戻せなければホームから始める */ }

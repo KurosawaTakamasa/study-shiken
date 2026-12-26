@@ -11,8 +11,12 @@ type Bucket = {
 const headers = { "Cache-Control": "private, no-store", Vary: "Cookie" };
 
 export async function GET(request: Request) {
-  const file = new URL(request.url).searchParams.get("file");
-  if (!file || !Object.hasOwn(index.files, file))
+  const params = new URL(request.url).searchParams;
+  const subject = params.get("subject");
+  const file = params.get("file");
+  const ranges: Record<string, Range> = subject ? index.subjects : index.files;
+  const name = subject || file;
+  if (!name || !Object.hasOwn(ranges, name))
     return new Response(null, { status: 404, headers });
   const cookie = request.headers.get("cookie");
   if (cookie) {
@@ -22,14 +26,26 @@ export async function GET(request: Request) {
       }),
     );
     if (response.ok && (await response.json())?.user?.id) {
-      const range = index.files[file as keyof typeof index.files];
+      const range = ranges[name];
       const json = {
         ...headers,
         "Content-Type": "application/json; charset=utf-8",
       };
       if (process.env.NODE_ENV === "development") {
         const { readFile } = await import("node:fs/promises");
-        return new Response(await readFile("content/sme/" + file, "utf8"), {
+        const read = (path: string) => readFile("content/sme/" + path, "utf8");
+        const body = subject
+          ? "[" +
+            (
+              await Promise.all(
+                Object.keys(index.files)
+                  .filter((path) => path.startsWith(subject + "_"))
+                  .map(read),
+              )
+            ).join(",") +
+            "]"
+          : await read(name);
+        return new Response(body, {
           headers: json,
         });
       }

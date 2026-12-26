@@ -33,3 +33,22 @@ it("ログイン後は指定範囲だけを返し、共有キャッシュに残�
   expect(response.headers.get("cache-control")).toContain("no-store");
   expect(await response.text()).toBe(body.toString());
 });
+
+it("科目単位でも認証し、1回の読み出しで会員分を取得する", async () => {
+  const batch = (subject: string) =>
+    new Request("https://study-shiken.com/api/sme?subject=" + subject, {
+      headers: { cookie: "session=test" },
+    });
+  vi.clearAllMocks();
+  expect((await GET(batch("__proto__"))).status).toBe(404);
+  session.mockResolvedValueOnce(Response.json(null));
+  expect((await GET(batch("zaimu"))).status).toBe(401);
+  expect(get).not.toHaveBeenCalled();
+  session.mockResolvedValueOnce(Response.json({ user: { id: "member" } }));
+  get.mockResolvedValueOnce({ body: "[[]]" });
+  const response = await GET(batch("zaimu"));
+  expect(response.status).toBe(200);
+  expect(response.headers.get("cache-control")).toContain("no-store");
+  expect(get).toHaveBeenCalledTimes(1);
+  expect(get).toHaveBeenCalledWith(index.key, { range: index.subjects.zaimu });
+});
