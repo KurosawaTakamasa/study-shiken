@@ -21,7 +21,7 @@
     途中の解答は残しません（画面を閉じると消える）。続きから再開する機能は、あとの段階で足します。
 */
 
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
 
@@ -98,12 +98,25 @@ export function ExamRunner({
     "途中の解答は保存していません。読み込み直すと、マークした答えがすべて消えて、最初からになります。",
   );
 
-  /** 開始ボタン：サーバーアクションで、その回の問題文を受け取る */
+  // 開始の操作が近づいたら問題文だけ先に取得する。タイマーはクリック後に開始する。
+  const prepared = useRef<{ id: string; request: ReturnType<typeof startExam> } | null>(null);
+  function prepare() {
+    if (phase !== "ready" || prepared.current?.id === setId) return;
+    const request = startExam(setId);
+    prepared.current = { id: setId, request };
+    // 先読みの通信が失敗しても、開始時にもう一度取得できるようにする。
+    void request.catch(() => {
+      if (prepared.current?.request === request) prepared.current = null;
+    });
+  }
+
   async function begin() {
     setPhase("loading");
     setError("");
     try {
-      const r = await startExam(setId);
+      const cached = prepared.current;
+      prepared.current = null;
+      const r = await (cached?.id === setId ? cached.request : startExam(setId));
       if (!r.ok) {
         setError(r.message);
         setPhase("ready");
@@ -200,7 +213,15 @@ export function ExamRunner({
             <p>{error}</p>
           </Notice>
         )}
-        <Button size="lg" onClick={() => void begin()} disabled={phase === "loading"} className="w-full sm:w-auto">
+        <Button
+          size="lg"
+          onPointerEnter={prepare}
+          onFocus={prepare}
+          onPointerDown={prepare}
+          onClick={() => void begin()}
+          disabled={phase === "loading"}
+          className="w-full sm:w-auto"
+        >
           {phase === "loading" ? "準備しています…" : startLabel}
         </Button>
         <p className="mt-3 text-sm text-sub">登録は要りません。結果は、この端末のブラウザの中だけに残ります。</p>

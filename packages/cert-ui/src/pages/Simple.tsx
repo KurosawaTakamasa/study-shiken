@@ -8,6 +8,9 @@
   API はログインの印（cookie）から本人を決めて、本人の分だけを返します（CLAUDE.md のルール2）。
 */
 
+import type { PoolFile } from "@study-shiken/cert-core/build-files";
+import { getExamSpec } from "@study-shiken/cert-core/exam-spec";
+import { countByDomain } from "@study-shiken/cert-core/single";
 import type { SetRef } from "@study-shiken/cert-core/next-set";
 import type { CertSet } from "@study-shiken/cert-core/sets";
 import { OfflineNotice } from "@study-shiken/ui/OfflineNotice";
@@ -67,7 +70,10 @@ export function MyPageBody({ site, sets }: { site: CertSite; sets: readonly Cert
  *
  * @param props.site サイトの設定
  */
-export function SinglePageBody({ site }: { site: CertSite }) {
+export function SinglePageBody({ site, pool }: { site: CertSite; pool: PoolFile }) {
+  // 問題データはサーバー内で集計し、ブラウザには件数だけを渡す。
+  const spec = getExamSpec(site.exam);
+  const questions = Object.values(pool.questions);
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <PageHeader
@@ -75,7 +81,11 @@ export function SinglePageBody({ site }: { site: CertSite }) {
         description="出題範囲と出し方を選んで「開始する」を押すと、問題が1問ずつ出ます。1問解くごとに、正解と解説を確かめられます。「終了する」を押すと、解いた数と正答率、解いた問題の一覧が出ます。"
       />
       <Suspense fallback={LOADING}>
-        <SingleView exam={site.exam} />
+        <SingleView
+          exam={site.exam}
+          allCounts={countByDomain(spec, questions)}
+          appliedCounts={countByDomain(spec, questions.filter((q) => q.applied === true))}
+        />
       </Suspense>
     </main>
   );

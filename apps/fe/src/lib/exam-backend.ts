@@ -16,7 +16,6 @@ import { elapsedSec, type ExamSession } from "../../shared/exam-session";
 import {
   fetchSet,
   getUserSession,
-  isSignedIn,
   saveUserSession,
   submitGuest,
   submitUserAttempt,
@@ -128,12 +127,11 @@ export async function loadExam(sessionId: string, onSaveError: (message: string)
     return { status: "ok", session: local, set, backend: guestBackend() };
   }
 
-  if (!(await isSignedIn())) return { status: "not-found" };
   const server = await getUserSession(sessionId);
   if (!server) return { status: "not-found" };
   if (server.status === "submitted") return { status: "submitted" };
 
-  const set = await fetchSet(server.setId);
+  const set = server.set ?? (await fetchSet(server.setId));
   // サーバーの形（日時は文字列）を、解答画面の形（日時はミリ秒の数）に直す
   const session: ExamSession = {
     version: 1,

@@ -5,11 +5,12 @@
 
 import { SinglePageBody } from "@study-shiken/cert-ui/pages/Simple";
 
+import { POOL } from "@/lib/pool.server";
 import { SITE } from "@/lib/site";
 
 export const metadata = { title: "1問ずつ", robots: { index: false, follow: true } };
 
 /** 1問ずつのモードのページ */
 export default function SinglePage() {
-  return <SinglePageBody site={SITE} />;
+  return <SinglePageBody site={SITE} pool={POOL} />;
 }

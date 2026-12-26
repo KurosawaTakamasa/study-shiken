@@ -30,6 +30,7 @@
 */
 
 import "server-only";
+import { countByDomain } from "@study-shiken/aif-core/single";
 
 import type { AifSet } from "@study-shiken/aif-core/sets";
 import type { QuestionBody, QuestionKey } from "@study-shiken/aif-core/types";
@@ -51,6 +52,10 @@ export type KeyView = Pick<QuestionKey, "answer" | "explanation" | "expl" | "cho
 type PoolFile = { sets: AifSet[]; questions: Record<string, BodyView & KeyView> };
 
 const POOL = poolJson as unknown as PoolFile;
+
+export function singleDomainCounts() {
+  return countByDomain(Object.values(POOL.questions));
+}
 
 /**
  * 回の一覧を読む（模擬試験の番号の順 → 練習の分野・番号の順）。

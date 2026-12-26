@@ -8,6 +8,7 @@ import { GlossaryLinksProvider } from "@study-shiken/cert-ui/components/Glossary
 import { SinglePageBody } from "@study-shiken/cert-ui/pages/Simple";
 
 import { GLOSSARY_LINKS } from "@/lib/glossary-links";
+import { POOL } from "@/lib/pool.server";
 import { SITE } from "@/lib/site";
 
 export const metadata = { title: "1問ずつ", robots: { index: false, follow: true } };
@@ -17,7 +18,7 @@ export default function SinglePage() {
   return (
     // 解説の中の用語を用語集へのリンクにする。答えた結果はこの画面の中にだけあるので、新しいタブで開く（sets/[setId]/page.tsx と同じ理由）
     <GlossaryLinksProvider links={GLOSSARY_LINKS} newTab>
-      <SinglePageBody site={SITE} />
+      <SinglePageBody site={SITE} pool={POOL} />
     </GlossaryLinksProvider>
   );
 }

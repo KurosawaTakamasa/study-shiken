@@ -11,6 +11,7 @@
 
 import { Suspense } from "react";
 
+import { singleDomainCounts } from "@/lib/questions.server";
 import { SingleView } from "@/components/single/SingleView";
 import { PageHeader } from "@/components/ui/Card";
 
@@ -30,7 +31,7 @@ export default function SinglePage() {
         分からないので、<Suspense> で囲み、ブラウザで読めるまでは fallback（読み込み中の文）を出す（基本情報の /single と同じ）
       */}
       <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
-        <SingleView />
+        <SingleView domainCounts={singleDomainCounts()} />
       </Suspense>
     </main>
   );

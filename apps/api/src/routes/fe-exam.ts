@@ -200,7 +200,7 @@ feExamRoutes.post("/startSession", async (c) => {
     answers: session.answers,
     flags: session.flags,
     current: 0,
-    bodies: getBodies(set.questionIds),
+    bodies: body.includeBodies === false ? undefined : getBodies(set.questionIds),
   });
 });
 
@@ -482,7 +482,16 @@ feExamRoutes.post("/getUserSession", async (c) => {
   const body = await readBody(c);
   const s = await getOwnSession(c.env.DB, body.sessionId, userId);
   if (!s) return c.json(null);
+  // 本人の未提出セッションだけ、再開に必要な本文を一緒に返す。
+  const set = body.includeSet === true && s.status === "in_progress" ? requireSet(s.setId) : null;
   return c.json({
+    set: set ? {
+      id: set.id,
+      title: set.title,
+      minutes: set.minutes,
+      mode: set.mode,
+      bodies: getBodies(set.questionIds),
+    } : undefined,
     id: s.id,
     setId: s.setId,
     startedAt: s.startedAt,

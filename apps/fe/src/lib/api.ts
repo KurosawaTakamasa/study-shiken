@@ -153,11 +153,12 @@ export type StartedSession = {
 
 /** ログインユーザーの解答セッションを始める（終了時刻はサーバーが決める） */
 export async function startUserSession(setId: string, minutes: number | null): Promise<StartedSession> {
-  return callApi<StartedSession>("startSession", { setId, minutes });
+  return callApi<StartedSession>("startSession", { setId, minutes, includeBodies: false });
 }
 
 /** 解答中のセッション（サーバーに保存されているもの） */
 export type ServerSession = {
+  set?: ExamSetForClient;
   id: string;
   setId: string;
   startedAt: string;
@@ -174,7 +175,7 @@ export type ServerSession = {
  * （そのときも「ない」と同じ null が返る）。
  */
 export async function getUserSession(sessionId: string): Promise<ServerSession | null> {
-  return callApi<ServerSession | null>("getUserSession", { sessionId });
+  return orIfGuest(() => callApi<ServerSession | null>("getUserSession", { sessionId, includeSet: true }), null);
 }
 
 /** このセットで解答中の、本人のセッションを探す（開始画面の「続きから再開」に使う）。なければ null */

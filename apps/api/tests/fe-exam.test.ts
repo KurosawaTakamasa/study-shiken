@@ -731,3 +731,16 @@ describe("submitGuestAttempt", () => {
     expect((await api.call("submitGuestAttempt", { setId: "mock-99", answers: [] })).status).toBe(404);
   });
 });
+
+it("開始時の本文を省略し、本人のセッションと問題本文をまとめて返せる", async () => {
+  const started = await api.call<Started>("startSession", {
+    setId: FIRST_SET, minutes: 100, includeBodies: false,
+  }, "user-fast");
+  expect(started.status).toBe(200);
+  expect(started.json).not.toHaveProperty("bodies");
+  const params = { sessionId: started.json.sessionId, includeSet: true };
+  expect((await api.call("getUserSession", params)).status).toBe(401);
+  expect((await api.call("getUserSession", params, "other-fast")).json).toBeNull();
+  const res = await api.call<{ set: unknown }>("getUserSession", params, "user-fast");
+  expect(res.json.set).toEqual((await api.call("getSet", { setId: FIRST_SET }, "user-fast")).json);
+});

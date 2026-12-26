@@ -11,8 +11,7 @@
     1. はじめ（setup）
          出題範囲（分野1〜4。チェックの枠でいくつでも選べる。2026-12-01）と、出し方（おすすめ順・ランダム・未解答だけ・
          間違えた問題だけ）を選び、「開始する」を押す。問題を読み込むのは「開始する」を押してから。
-         ただし、各分野の問題数をチェックの枠の横に出すため、ログインしていれば、開いたときに一度だけ数を受け取る
-         （getCertSingle が返す domainCounts。分野ごとの数だけで、正解・解説は含まない）。
+         分野別の件数はページ生成時に集計し、画面を開いたときに出題APIを呼ばずに表示する。
          どの分野も選んでいないときは開始できない（理由を文で出す）。
          URL のクエリ ?order=wrong・?order=unanswered などで、最初に選んでおく出し方を指定できる（2026-11-30。
          マイページの「1問ずつの記録」のボタンから来たとき。../../lib/single-ui.ts の parseOrderQuery）。
@@ -45,7 +44,7 @@ import { CheckTiles } from "@study-shiken/ui/CheckTiles";
 import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
 import { UnansweredOrderChoice } from "@study-shiken/ui/UnansweredOrderChoice";
 import { useSearchParams } from "next/navigation";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 
 import { fetchSingle, submitSingle, type SingleBatch } from "../../lib/backend";
 import { parseAppliedQuery, parseOrderQuery, parseShuffleQuery, type SingleLogItem } from "../../lib/single-ui";
@@ -99,7 +98,11 @@ function orderText(order: SingleOrder, shuffle: boolean): string {
  *
  * @param props.exam 試験の ID（API に渡す。分野の一覧は試験の設定から出す）
  */
-export function SingleView({ exam }: { exam: ExamId }) {
+export function SingleView({ exam, allCounts, appliedCounts }: {
+  exam: ExamId;
+  allCounts: Record<DomainId, number>;
+  appliedCounts: Record<DomainId, number>;
+}) {
   const status = useAuthStatus();
   // 解説の中の用語を用語集へのリンクにする設定（SC の /single だけが GlossaryLinksProvider で囲む。ほかの試験では null でリンクなし）
   const glossary = useGlossaryLinks();
@@ -107,8 +110,6 @@ export function SingleView({ exam }: { exam: ExamId }) {
   const [phase, setPhase] = useState<Phase>("setup");
   // 絞り込む分野の一覧（2026-12-01。チェックの枠でいくつでも選べる。はじめは全部）
   const [domains, setDomains] = useState<DomainId[]>(() => spec.domains.map((d) => d.id));
-  // 分野ごとの問題の数（チェックの枠の横に出す。読めるまでは null で、数を出さない）
-  const [domainCounts, setDomainCounts] = useState<Record<DomainId, number> | null>(null);
   /*
     出し方の最初の値は、URL のクエリ（?order=wrong など）から決める（2026-11-30）。
     useSearchParams ＝ 今の URL のクエリを読む Next.js のフック。ビルドで HTML を作るときはクエリが分からないので、
@@ -126,6 +127,7 @@ export function SingleView({ exam }: { exam: ExamId }) {
   */
   const hasApplied = spec.applied !== undefined;
   const [appliedOnly, setAppliedOnly] = useState(() => hasApplied && parseAppliedQuery(searchParams.toString()));
+  const domainCounts = appliedOnly ? appliedCounts : allCounts;
   const [batch, setBatch] = useState<SingleBatch | null>(null); // サーバーから受け取った、今のまとまり（最大10問）
   const [index, setIndex] = useState(0); // まとまりの中の、今の問題の位置
   const [selected, setSelected] = useState<Label[]>([]);
@@ -149,27 +151,6 @@ export function SingleView({ exam }: { exam: ExamId }) {
     そのときに古い結果で画面を書き換えないよう、読み込むたびに番号を1つ進め、最新の番号の結果だけを使います。
   */
   const loadSeq = useRef(0);
-
-  /*
-    分野ごとの問題の数を、ログインしていれば一度だけ受け取る（2026-12-01）。
-    getCertSingle を「すべての分野」で呼び、返り値のうち domainCounts（分野ごとの数）だけを使う
-    （一緒に届く問題文は使わない。正解・解説はもともと入っていない）。
-    数が読めなくても分野は選べるので、失敗したときは数を出さないだけにする。
-    cancelled ＝ 読み込みの途中でページを離れたときに、離れたあとの画面を書き換えないための印
-  */
-  useEffect(() => {
-    if (status !== "authenticated") return;
-    let cancelled = false;
-    // 応用問題だけを選んでいるときは、応用問題だけの数を受け取る（選び直すたびに、この処理がもう一度動く）
-    fetchSingle(exam, null, "recommended", false, appliedOnly)
-      .then((b) => {
-        if (!cancelled && b.domainCounts) setDomainCounts(b.domainCounts);
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [status, exam, appliedOnly]);
 
   /**
    * サーバーから、問題のまとまりを受け取って画面に出す（開始したとき・まとまりを解き終えたとき）。
@@ -273,7 +254,7 @@ export function SingleView({ exam }: { exam: ExamId }) {
               label: d.name,
               note: `分野${d.id}・本番の出題の割合 ${d.weight}%`,
               // 数がまだ読めていないときは出さない（0問と出すと、問題がないように見えるため）
-              count: domainCounts ? domainCounts[d.id] : undefined,
+              count: domainCounts[d.id],
             }))}
             selected={domains}
             onChange={setDomains}

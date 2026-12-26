@@ -26,7 +26,7 @@ import { markNumbers, MOCK_MINUTE_OPTIONS, setQuestionIds } from "@study-shiken/
 import { choiceSymbol } from "@study-shiken/bio-core/symbols";
 import { markKey, type AnswerMap, type Part, type PublicQuestion } from "@study-shiken/bio-core/types";
 import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { startExam, submitExam, type SetView } from "@/app/actions";
 import { BlockView } from "@/components/BlockView";
@@ -174,12 +174,25 @@ export function ExamRunner({
     "途中の解答は保存していません。読み込み直すと、選んだ答えがすべて消えて、最初からになります。",
   );
 
-  /** 開始ボタン：サーバーアクションで、その回の問題文を受け取る */
+  // 開始の操作が近づいたら問題文だけ先に取得する。タイマーはクリック後に開始する。
+  const prepared = useRef<{ id: string; request: ReturnType<typeof startExam> } | null>(null);
+  function prepare() {
+    if (phase !== "ready" || prepared.current?.id === setId) return;
+    const request = startExam(setId);
+    prepared.current = { id: setId, request };
+    // 先読みの通信が失敗しても、開始時にもう一度取得できるようにする。
+    void request.catch(() => {
+      if (prepared.current?.request === request) prepared.current = null;
+    });
+  }
+
   async function begin() {
     setPhase("loading");
     setError("");
     try {
-      const r = await startExam(setId);
+      const cached = prepared.current;
+      prepared.current = null;
+      const r = await (cached?.id === setId ? cached.request : startExam(setId));
       if (!r.ok) {
         setError(r.message);
         setPhase("ready");
@@ -284,7 +297,15 @@ export function ExamRunner({
             </div>
           </fieldset>
         )}
-        <Button size="lg" onClick={() => void begin()} disabled={phase === "loading"} className="w-full sm:w-auto">
+        <Button
+          size="lg"
+          onPointerEnter={prepare}
+          onFocus={prepare}
+          onPointerDown={prepare}
+          onClick={() => void begin()}
+          disabled={phase === "loading"}
+          className="w-full sm:w-auto"
+        >
           {phase === "loading" ? "準備しています…" : startLabel}
         </Button>
         <p className="mt-3 text-sm text-sub" data-testid="record-note">
