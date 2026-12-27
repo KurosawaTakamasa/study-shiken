@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Route 53 の加重ルーティング（新しい版に1割だけ流して試す）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Web サイトの新しい版を作った。まず利用者の約1割だけを新しい版に，残りの約9割を今の版に向けて，問題がないか確かめたい。Amazon Route 53 のルーティングポリシーで最も適したものはどれか。",
   "choices": [
     "シンプルルーティング",

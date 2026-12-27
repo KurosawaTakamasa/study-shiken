@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "RDS のリードレプリカ（BI ツールの分析を本番の DB から切り離す）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，会員サイトの DB に Amazon RDS for PostgreSQL を使っている。分析チームが BI ツールを本番の DB に直接つないで重い分析を流すと，会員の画面が遅くなる。分析は数分前のデータで足りる。会員サイトへの影響を最も小さくする方法はどれか。",
   "choices": [
     "本番の DB インスタンスを別のリージョンへ移す",

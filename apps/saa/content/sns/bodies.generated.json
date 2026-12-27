@@ -5,7 +5,7 @@
     "domain": 1,
     "topic": "SCP と IAM ポリシーの両方が許可する操作だけができる（許可の重なりをその場で求める）",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "AWS Organizations のメンバーアカウントに，許可する操作を Amazon EC2 と AWS Lambda だけに絞る SCP が適用されている。このアカウントの IAM ユーザーには，AWS Lambda と Amazon SQS のすべての操作を許可する IAM ポリシーだけが付いている。このユーザーが実行できる操作はどれか。",
     "choices": [
       "AWS Lambda の操作だけ",
@@ -21,7 +21,7 @@
     "domain": 1,
     "topic": "/24 の VPC を4つの /26 に分けたとき，1つのサブネットで使える IP アドレスの数（AWS が予約する5個）",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，VPC の 10.0.0.0/24 を，同じ大きさの4つのサブネット（/26）に分けた。1つのサブネットで，EC2 インスタンスなどのリソースに割り当てられる IPv4 アドレスはいくつか。",
     "choices": [
       "59個",
@@ -37,7 +37,7 @@
     "domain": 1,
     "topic": "ネットワーク ACL のルールは番号の小さい順に評価し，最初に一致したルールで決まる",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "あるサブネットのネットワーク ACL のインバウンドルールは次の2つだけである。ルール番号90：0.0.0.0/0 からの TCP 443 を許可。ルール番号100：198.51.100.0/24 からのすべての通信を拒否。198.51.100.20 からこのサブネットへの TCP 443 の通信は，インバウンドの評価でどうなるか。",
     "choices": [
       "ルール番号100の拒否が優先され，通信は拒否される",
@@ -53,7 +53,7 @@
     "domain": 2,
     "topic": "SQS のデッドレターキュー：maxReceiveCount の回数だけ受信されたあとに移される",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，Amazon SQS の標準キューにデッドレターキューを設定し，maxReceiveCount を3にした。あるメッセージは，受信した処理が毎回失敗して削除されない。このメッセージがデッドレターキューへ移されるまでに，処理する側がこのメッセージを受信できる回数は何回か。",
     "choices": [
       "1回",
@@ -69,7 +69,7 @@
     "domain": 2,
     "topic": "Lambda の同時実行数の計算（1秒あたりのリクエスト数×処理時間）と，予約された同時実行数を超えたときのスロットリング",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社の AWS Lambda 関数は，1件の処理に平均2秒かかる。この関数には，予約された同時実行数を500に設定している。ピーク時に1秒あたり300件のリクエストが続けて届くとき，どうなるか。",
     "choices": [
       "必要な同時実行数は150なので，すべて処理できる",
@@ -85,7 +85,7 @@
     "domain": 3,
     "topic": "S3 のプレフィックスあたりの PUT の性能から，必要なプレフィックスの数を見積もる",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，センサーのデータを Amazon S3 の1つのバケットに書き込む。ピーク時には1秒あたり12,000件の PUT が必要である。S3 はプレフィックスごとに1秒あたり少なくとも3,500件の PUT に対応する。この値で見積もるとき，書き込みを最低いくつのプレフィックスに分散させればよいか。",
     "choices": [
       "1つ",
@@ -101,7 +101,7 @@
     "domain": 4,
     "topic": "S3 Standard-IA の最低保存期間（30日）：早く消しても30日分の料金がかかる",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，大きさ1 MB のログのオブジェクトを S3 Standard-IA に保存し，10日後に削除した。このオブジェクトのストレージの料金は，何日分かかるか。",
     "choices": [
       "10日分",
@@ -117,7 +117,7 @@
     "domain": 2,
     "topic": "バックアップの間隔と復元の時間から，最悪の RPO と RTO を読み取る",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，業務 DB のバックアップを毎日 6:00 と 18:00 の2回だけ取っている。障害のときは最新のバックアップから復元し，復元を始めてから再開までは最大2時間かかる（障害の検知にかかる時間は考えない）。障害がいつ起きるか分からないとき，この運用で見込む最悪の RPO と RTO の組み合わせとして最も適切なものはどれか。",
     "choices": [
       "RPO は2時間，RTO は12時間である。",
@@ -133,7 +133,7 @@
     "domain": 2,
     "topic": "計算：SQS のキューの滞留と許容できる待ち時間から，必要な EC2 の台数を求める（1台あたりの許容滞留数）",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，Amazon SQS のキューにたまる画像の変換の依頼を，Auto Scaling グループの EC2 インスタンスで処理している。1台は1件ずつ処理し，1件に平均4秒かかる。依頼の待ちは最大60秒までにしたい。キューに900件たまっているとき，この目標を守るのに必要な最も少ない台数はどれか。",
     "choices": [
       "15台",
@@ -149,7 +149,7 @@
     "domain": 2,
     "topic": "RDS のマルチ AZ のフェイルオーバーでは DNS のレコードが切り替わる（IP アドレスではなくエンドポイントで接続する）",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社の業務アプリは，Amazon RDS for MySQL のマルチ AZ DB インスタンスに接続している。接続先には，構築のときに調べた DB の IP アドレスを設定ファイルに直接書いている。フェイルオーバーの試験で DB は数分で使える状態に戻ったが，アプリは接続できないままだった。構成を大きく変えずに直す方法として最も適切なものはどれか。",
     "choices": [
       "接続先を DB インスタンスのエンドポイント（DNS 名）にし，切り替えのあとに接続を張り直すようにする。",
@@ -165,7 +165,7 @@
     "domain": 2,
     "topic": "Lambda の予約された同時実行で，同時に動く数の上限を決めて下流の API を守る（プロビジョニングされた同時実行との違い）",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，Amazon S3 に置かれた請求データを AWS Lambda 関数で処理し，結果を取引先の API に送っている。取引先の API は同時に20件までしか受け付けず，月末にファイルが一度に数百件届くとエラーになる。コードを変えずに，関数が同時に動く数を最大20に抑える設定として最も適切なものはどれか。",
     "choices": [
       "関数のプロビジョニングされた同時実行を20にし，20の実行環境を前もって用意しておく。",
@@ -181,7 +181,7 @@
     "domain": 2,
     "topic": "スロットリングのエラーには，指数バックオフとジッターで再試行する",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社のバッチ処理は，数百のプロセスから同時に AWS の API を呼んでいる。ときどき ThrottlingException が返るので，失敗したらすぐに再試行するようにしたところ，エラーがかえって増えた。サービスクォータを変えずに，エラーを最も効果的に減らす方法はどれか。",
     "choices": [
       "再試行の回数の上限をなくし，成功するまで間を空けずに繰り返す。",
@@ -197,7 +197,7 @@
     "domain": 2,
     "topic": "Amazon S3 の強い整合性（上書きの PUT が成功した直後の GET）",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，複数のサーバーが読む設定ファイルを，Amazon S3 の同じキーに上書きで PUT して更新している。PUT が成功の応答を返した直後に，別のサーバーが同じキーを GET した。このとき返る内容として最も適切なものはどれか。",
     "choices": [
       "しばらくは古い内容が返ることがあり，数秒から数分たつと新しい内容になる。",
@@ -213,7 +213,7 @@
     "domain": 2,
     "topic": "AZ の障害でサービス全体が止まる単一障害点を見つける（シングル AZ の RDS）",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社の Web アプリは，Amazon Route 53，2つの AZ にまたがる Application Load Balancer と Auto Scaling グループの EC2 インスタンス，シングル AZ の Amazon RDS for PostgreSQL で動いている。1つの AZ が止まったとき，サービス全体が止まる原因になりうるものはどれか。",
     "choices": [
       "Amazon RDS for PostgreSQL の DB インスタンス",
@@ -229,7 +229,7 @@
     "domain": 3,
     "topic": "計算：DynamoDB の書き込みキャパシティユニット（項目の大きさを 1 KB 単位に切り上げる）",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，センサーの測定値を Amazon DynamoDB のプロビジョンドモードのテーブルに保存する。1件の項目の大きさは 3.5 KB で，1秒に40件を通常の書き込み（PutItem）で保存する。このテーブルに必要な書き込みキャパシティユニット（WCU）はいくつか。",
     "choices": [
       "40",
@@ -245,7 +245,7 @@
     "domain": 3,
     "topic": "ゲームのランキングをすぐに反映して速く返す（ElastiCache のソート済みセット）",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社のオンラインゲームは，プレイヤーのスコアを Amazon RDS for MySQL に保存し，ランキング画面を開くたびにスコアの大きい順に並べ替える SQL を実行している。同時に遊ぶ人が増え，DB の負荷が高くなった。スコアの更新をすぐに順位に反映したまま，上位の取得を最も速くしたい。最も適切な方法はどれか。",
     "choices": [
       "RDS for MySQL のリードレプリカを作り，ランキングの SQL をリードレプリカで実行する。",
@@ -261,7 +261,7 @@
     "domain": 3,
     "topic": "月初めだけ同時の問い合わせが集中して Redshift のクエリが待たされる（同時実行スケーリング）",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，Amazon Redshift のプロビジョニングされたクラスターで売上を分析している。毎月の初めの数日だけ，数百人がダッシュボードから同時に問い合わせ，クエリがキューで待たされる。ほかの日の性能は今のままでよい。最もコスト効率よく待ち時間を減らす方法はどれか。",
     "choices": [
       "WLM のキューで同時実行スケーリング（Concurrency Scaling）を有効にする。",
@@ -277,7 +277,7 @@
     "domain": 3,
     "topic": "キャッシュのデータが古くなる（遅延読み込みとライトスルーの違い）",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社の Web アプリは，Amazon RDS にある商品の在庫数を，Amazon ElastiCache に遅延読み込みでキャッシュしている。在庫数を更新しても，しばらく古い数が表示されることが問題になった。キャッシュのデータを常に最新に保つ方法として，最も適切なものはどれか。",
     "choices": [
       "キャッシュの TTL を24時間に延ばし，キャッシュヒット率を上げる。",
@@ -293,7 +293,7 @@
     "domain": 3,
     "topic": "複数のリージョンのうち，遅延が最も小さいリージョンへ振り分ける（Route 53 のレイテンシーに基づくルーティング）",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，同じ Web アプリを東京リージョンとフランクフルトリージョンで動かしている。世界中の利用者を，それぞれ応答の遅延が最も小さいリージョンへ自動で振り分けたい。Amazon Route 53 のルーティングポリシーとして，最も適切なものはどれか。",
     "choices": [
       "加重ルーティング",
@@ -309,7 +309,7 @@
     "domain": 3,
     "topic": "重い集計を注文の処理と別の DB で動かす（RDS のリードレプリカ。マルチ AZ のスタンバイは読めない）",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，Amazon RDS for MySQL（シングル AZ）で注文を処理している。夜間の重い集計のクエリが同じ DB で動き，その間の注文の処理が遅くなる。アプリの変更を最小にして，集計が注文の処理に影響しないようにしたい。最も適切な方法はどれか。",
     "choices": [
       "マルチ AZ の DB インスタンスのデプロイにし，集計はスタンバイに接続して行う。",
@@ -325,7 +325,7 @@
     "domain": 3,
     "topic": "計算：回線の帯域から転送にかかる時間を見積もる（バイトとビットの換算）",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，オンプレミスの NAS にある 10 TB のデータを，AWS DataSync で 1 Gbps の AWS Direct Connect を通して Amazon S3 へ移す。回線の帯域をすべて使えるとすると，転送にかかる時間はおよそどれくらいか。1 TB は 10¹² バイトとする。",
     "choices": [
       "約3時間",
@@ -341,7 +341,7 @@
     "domain": 3,
     "topic": "Route 53 の加重ルーティングで，異常になったレコードを除いた残りの重みで割合を求める",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，同じ Web アプリケーションを環境 A・B・C で動かし，Amazon Route 53 の加重ルーティングで振り分けている。重みは A が3，B が2，C が1で，3つのレコードすべてにヘルスチェックを関連付けている。A のヘルスチェックが異常になったとき，C に振り分けられる DNS の問い合わせの割合はおよそどれだけか。",
     "choices": [
       "約17%（6回に1回）",
@@ -357,7 +357,7 @@
     "domain": 3,
     "topic": "計算：Amazon Data Firehose のバッファサイズとバッファ間隔の，先に満たされた条件で S3 に書かれる",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，Amazon Data Firehose の Firehose ストリーム（ソースは Direct PUT，圧縮なし）でログを Amazon S3 に保存している。バッファサイズは 64 MiB，バッファ間隔は 300秒にしている。ログは一定の速さで毎秒 0.1 MiB 届く。S3 にオブジェクトが書かれる間隔と，1つのオブジェクトの大きさの組み合わせとして，最も近いものはどれか。",
     "choices": [
       "約300秒ごとに，約64 MiB",
@@ -373,7 +373,7 @@
     "domain": 3,
     "topic": "計算：ターゲット追跡スケーリングで ALBRequestCountPerTarget の目標値から台数を見積もる",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，Application Load Balancer（ALB）の後ろの EC2 Auto Scaling グループ（最小1台・最大30台）で API を動かしている。ターゲット追跡スケーリングポリシーで，指標を ALBRequestCountPerTarget，目標値を 500 にした。ALB が受けるリクエストは1分あたり 6,000件で一定である。インスタンスは何台前後に落ち着くと考えられるか。",
     "choices": [
       "3台",
@@ -389,7 +389,7 @@
     "domain": 4,
     "topic": "EBS スナップショットは増分：2回目に保存されるのは変わったブロックだけ（料金は保存したデータ量）",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，Amazon EBS スナップショットの料金を見積もっている。データが 100 GiB 書き込まれた EBS ボリュームのスナップショットを取得し，その後ボリュームのうち 5 GiB 分のブロックが書き換えられてから，2回目のスナップショットを取得した。2回目のスナップショットで新たに保存されるデータの量はおよそどれだけか。",
     "choices": [
       "5 GiB",
@@ -405,7 +405,7 @@
     "domain": 4,
     "topic": "CloudWatch Logs のロググループは既定で無期限に保存される（保持期間を設定して古いログを自動で消す）",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，開発用のアカウントで多数の AWS Lambda 関数を動かしている。ログは Amazon CloudWatch Logs のロググループに送られ，作成時の設定のまま使っている。ログの保存量と料金が毎月増え続けているが，調査に使うのは直近 30日分だけである。運用の手間を最も少なくして費用を抑えるには，どうすればよいか。",
     "choices": [
       "毎月，担当者が30日より古いログストリームを手作業で削除する。",
@@ -421,7 +421,7 @@
     "domain": 4,
     "topic": "計算：Lambda の実行時間の料金（GB 秒）は，メモリ×実行時間で決まる（メモリを増やして速くなると安くなることもある）",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社の AWS Lambda 関数は，メモリ 512 MB で1回の実行に平均 2.0秒かかる。メモリを 1,024 MB に増やすと，CPU の割り当ても増え，平均 0.8秒で終わるようになった。アーキテクチャと呼び出しの回数は変わらない。実行時間にかかる料金（GB 秒で計算）は，変更前と比べてどうなるか。",
     "choices": [
       "約2割減る",
@@ -437,7 +437,7 @@
     "domain": 4,
     "topic": "Savings Plans の1時間ごとの約束：余りは次の時間に繰り越せず，超えた分はオンデマンドの料金になる",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "ある会社は，1時間あたり 10 USD を約束する Compute Savings Plans を購入した。ある日の1時間目の使用量は，Savings Plans の料金で計算すると 7 USD 分だった。続く2時間目は 13 USD 分だった。2時間目の請求について正しいものはどれか。",
     "choices": [
       "1時間目に余った3 USD 分が繰り越され，2時間目の使用量はすべて Savings Plans の料金になる。",

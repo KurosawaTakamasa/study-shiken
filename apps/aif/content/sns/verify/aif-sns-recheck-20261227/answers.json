@@ -1,0 +1,102 @@
+[
+  {
+    "id": "aif-sns-0003",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "常時起動は200×24×30=144,000円。バッチ変換は200×1×30=6,000円。差は138,000円でC。Aは切り替え後の費用、Dは切り替え前の費用で、差ではない。Bは144,000から6,000を2回引いた値で誤り。料金はどちらもインスタンスの使用時間で決まる。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html",
+      "https://aws.amazon.com/sagemaker/ai/pricing/"
+    ]
+  },
+  {
+    "id": "aif-sns-0004",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Aの正解率は9,800÷10,000=98%だが再現率は0%。Bは(160+9,340)÷10,000=95%で再現率は160÷200=80%。予兆を見つける目的に合うのはB。選択肢Aは目的を果たさないモデルを選ぶので誤り。Cは再現率の差を無視していて誤り。Dは再現率などでも比べられるので誤り。",
+    "concerns": [],
+    "sources": []
+  },
+  {
+    "id": "aif-sns-0005",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Xは3×0.5+0.2×2=1.9円、Yは0.2×0.5+3×2=6.1円。差4.2円×1,000回=4,200円でC。Aは入力と出力の単価の差を無視した値、Dは Y だけの費用(6,100円)、Bは計算に合わない。",
+    "concerns": [],
+    "sources": []
+  },
+  {
+    "id": "aif-sns-0007",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Aは存在しない情報をもっともらしく作っており、ハルシネーション。Bはプロンプトインジェクション、Cは偏り(バイアス)、Dは入力できる量(コンテキストウィンドウ)の上限の問題。",
+    "concerns": [],
+    "sources": []
+  },
+  {
+    "id": "aif-sns-0021",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "条件ごとに正解率を分け、学習データの撮影条件と比べれば、暗い照明が学習データに足りないという原因を確かめられるのでB。Aは全体の値では一部の店の低下が見えない。CとDは原因を確かめる前の対処で、最初に行うことではない。",
+    "concerns": [],
+    "sources": []
+  },
+  {
+    "id": "aif-sns-0022",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "検証データの損失は0.42→0.30→0.29→0.38で、15回目が最小。20回目は学習の損失だけが下がり検証の損失が上がるので過学習。よってB。Aは学習データの損失だけを見ていて誤り。Cは差が0.02で最小なのは事実だが、損失そのものが大きく学習が足りない。Dは過学習を過少学習と取り違えている。",
+    "concerns": [],
+    "sources": []
+  },
+  {
+    "id": "aif-sns-0025",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "スコープ3は既存の基盤モデルを変えずに API で自社のアプリに組み込む使い方なのでC。Aはスコープ1(コンシューマーアプリ)、Bはスコープ2(エンタープライズアプリ)、Dはスコープ4(ファインチューニングしたモデル)。",
+    "concerns": [],
+    "sources": [
+      "https://aws.amazon.com/ai/generative-ai/security/scoping-matrix/"
+    ]
+  },
+  {
+    "id": "aif-sns-0027",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "モデル呼び出しのログには要求と応答の本文が入る。必要な担当者だけに権限を絞り、暗号化して保存するBが適切(SSE-KMS も設定できる)。Aは監査や調査の手段を失う。Cは個人情報が漏れる。Dの Trusted Advisor は推奨事項を示すサービスで、ログの個人情報を消す機能はない。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+    ]
+  },
+  {
+    "id": "aif-sns-0028",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "間接プロンプトインジェクションで乗っ取られても、実行前に人の承認が要れば振込を止められるのでB。Aはプロンプトだけの防御で、破られうる。Cは記録であり、事前には防げない。Dは攻撃メールへの対策にならない。AWS も、状態を変える操作では実行前の利用者の確認を勧めている。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-userconfirmation.html",
+      "https://aws.amazon.com/blogs/machine-learning/securing-amazon-bedrock-agents-a-guide-to-safeguarding-against-indirect-prompt-injections/"
+    ]
+  }
+]

@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "GuardDuty（EC2 の不審な通信をログから見つける）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社の EC2 インスタンスが，暗号通貨のマイニングに関係するドメインに問い合わせをしていた。このような不審な動きを，ログをもとに自動で見つけて知らせるサービスはどれか。",
   "choices": [
     "AWS WAF",

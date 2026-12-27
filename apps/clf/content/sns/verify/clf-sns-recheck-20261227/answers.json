@@ -1,0 +1,62 @@
+[
+  {
+    "id": "clf-sns-0002",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "複数AZへの配置と障害時の自動復旧は信頼性の柱（REL10）。Aはコスト最適化，Bは運用上の優秀性，Cはパフォーマンス効率。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/use-fault-isolation-to-protect-your-workload.html"
+    ]
+  },
+  {
+    "id": "clf-sns-0008",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Configルールはリソースの設定が規則に合うかを評価する。S3の公開設定はマネージドルールs3-bucket-public-read-prohibitedなどで評価できる。AはCloudWatch，BはCloudTrail，DはInspector。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-public-read-prohibited.html"
+    ]
+  },
+  {
+    "id": "clf-sns-0010",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS自身のISO認証などの文書はArtifactからダウンロードできる。A・C・Dは自社のリソースやアカウントの評価結果で，事業者の認証の証明にならない。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+    ]
+  },
+  {
+    "id": "clf-sns-0014",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "セキュリティグループはステートフルで，インスタンスから始めた通信の応答は受信ルールに関係なく届く。既定のネットワークACLは全許可。A・B・Dは受信の許可が要るとしており誤り。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+    ]
+  },
+  {
+    "id": "clf-sns-0016",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "リードレプリカは非同期複製で，本番の代わりに分析・レポートの問い合わせを受けられる。数分の遅れは許容される。Aは負荷が残る，Cはサイトが止まる，Dは通知だけで負荷は減らない。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+    ]
+  }
+]

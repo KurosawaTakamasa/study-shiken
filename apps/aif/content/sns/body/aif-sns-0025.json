@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "Generative AI Security Scoping Matrix（4つの使い方からスコープ3を選ぶ）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社の生成AIの使い方のうち、Generative AI Security Scoping Matrix のスコープ3（事前学習済みモデル）に当たるものはどれか。",
   "choices": [
     "社員が、一般向けに公開されている生成AIのチャットサービスを使って文章を直す。",

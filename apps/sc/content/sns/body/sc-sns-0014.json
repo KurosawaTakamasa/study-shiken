@@ -5,7 +5,7 @@
   "domain": 4,
   "topic": "共有キャッシュに個人のページを保存させない",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "A 社の通販サイトは，CDN（共有キャッシュ）を経由して配信している。ある日，利用者 X のマイページ（氏名と住所を表示）が，CDN のキャッシュから別の利用者 Y にそのまま返される事故が起きた。マイページの応答に付けるヘッダとして，最も適切なものはどれか。",
   "choices": [
     "Cache-Control: public, max-age=60",

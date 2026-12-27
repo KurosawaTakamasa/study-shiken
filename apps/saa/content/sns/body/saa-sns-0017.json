@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "月初めだけ同時の問い合わせが集中して Redshift のクエリが待たされる（同時実行スケーリング）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon Redshift のプロビジョニングされたクラスターで売上を分析している。毎月の初めの数日だけ，数百人がダッシュボードから同時に問い合わせ，クエリがキューで待たされる。ほかの日の性能は今のままでよい。最もコスト効率よく待ち時間を減らす方法はどれか。",
   "choices": [
     "WLM のキューで同時実行スケーリング（Concurrency Scaling）を有効にする。",

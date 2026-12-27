@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "責任共有モデル：ゲスト OS のパッチが利用者の責任になるサービスを比べる",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，AWS でアプリケーションとデータベースを動かす方法を比べている。責任共有モデルで，OS の管理（セキュリティパッチの適用を含む）が利用者の責任になるものはどれか。",
   "choices": [
     "Amazon EC2 上の自前の MySQL",

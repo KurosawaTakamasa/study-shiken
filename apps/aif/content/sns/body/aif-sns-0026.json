@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "責任共有モデル（Amazon Bedrock で利用者が受け持つこと）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は、Amazon Bedrock を使って社内向けの生成AIアプリを動かしている。AWS の責任共有モデルにもとづくと、次のうち、この会社（利用者）が責任を持つものはどれか。",
   "choices": [
     "モデルを呼び出せる人を決める IAM の権限の設定",

@@ -5,7 +5,7 @@
   "domain": 1,
   "topic": "証明書チェーンでサーバ証明書の署名を検証する鍵",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "Web サーバの証明書は，ルート CA の下の中間 CA が発行している。ブラウザが，このサーバ証明書に付いている署名を検証するときに使う鍵はどれか。",
   "choices": [
     "サーバ証明書に含まれる，Web サーバの公開鍵",

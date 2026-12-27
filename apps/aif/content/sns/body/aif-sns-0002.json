@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "回帰と分類・クラスタリングの見分け",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "機械学習で解く問題のうち、「回帰」にあたるものはどれか。",
   "choices": [
     "受け取ったメールが迷惑メールかどうかを判定する。",

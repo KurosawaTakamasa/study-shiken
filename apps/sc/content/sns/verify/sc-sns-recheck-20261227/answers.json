@@ -1,0 +1,26 @@
+[
+  {
+    "id": "sc-sns-0003",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "コードTを受け付けるのは，サーバの現在の刻みがT-1，T，T+1のとき。3刻み×30秒＝90秒。60は2刻み，120は4刻み，150は前後2つずつの場合で誤り。",
+    "concerns": [],
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc6238.txt"
+    ]
+  },
+  {
+    "id": "sc-sns-0019",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "秘密であることと守る義務を理解させ「知らなかった」という正当化を防ぐので，犯罪の弁明をさせない（言い訳させない）。ガイドラインの付録でも誓約書へのサインは「良心に警告する」としてこの原則に載る。Aは技術的・物理的な制限，Bは監視やログ，Cは処遇や職場環境の改善などで，いずれも主なねらいと違う。",
+    "concerns": [],
+    "sources": [
+      "https://www.ipa.go.jp/security/guide/hjuojm00000055l0-att/ps6vr7000000jvcb.pdf"
+    ]
+  }
+]

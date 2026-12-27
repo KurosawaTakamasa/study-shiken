@@ -5,7 +5,7 @@
   "domain": 7,
   "topic": "フェールセーフの考え方に基づく設計",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "システムの信頼性設計のうち，フェールセーフの考え方に基づくものはどれか。",
   "choices": [
     "制御装置が故障を検知したら，踏切の遮断機を下ろしたままにする。",

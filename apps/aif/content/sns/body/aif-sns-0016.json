@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "プロンプトのバージョン（Amazon Bedrock Prompt Management）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は Amazon Bedrock Prompt Management で、返信文を作るプロンプトを管理している。昨日プロンプトを書き換えて本番に出したところ、回答の質が下がった。すぐに前の状態に戻し、どの変更で質が下がったかも確かめたい。最も適切な方法はどれか。",
   "choices": [
     "temperature を上げて、回答のばらつきを増やす",

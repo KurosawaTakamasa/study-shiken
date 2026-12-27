@@ -5,7 +5,7 @@
   "domain": 5,
   "topic": "時刻の基準が違うログの突き合わせ",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "インシデントの調査で2つのログを突き合わせた。Web サーバは UTC で，認証サーバは日本時間（UTC+9）で時刻を記録している。2つの出来事の関係の説明として，適切なものはどれか。",
   "blocks": [
     {

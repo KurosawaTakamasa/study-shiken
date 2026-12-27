@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "コスト配分タグの有効化（タグを付けたのに部門ごとに費用を分けて見られない）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，部門ごとの AWS の費用を分けて見るために，リソースに「部門」というタグを付けた。しかし，Cost Explorer でこのタグごとに費用を分けて表示できない。まず行うべきことはどれか。",
   "choices": [
     "Budgets で部門ごとの予算を作成する",

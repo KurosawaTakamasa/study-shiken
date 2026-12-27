@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "CloudFront のキャッシュ（S3 の画像を差し替えても古い画像が出る理由）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon S3 に置いた商品画像を Amazon CloudFront で配信している。S3 の画像を新しいものに差し替えたが，しばらくの間，利用者には古い画像が表示された。最も考えられる原因はどれか。",
   "choices": [
     "S3 のバージョニングで古い画像が優先されている",

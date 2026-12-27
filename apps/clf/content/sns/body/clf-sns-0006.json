@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "保管中の暗号化と転送中の暗号化を見分ける",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，顧客の個人情報を守る対策を整理している。次のうち，保管中のデータの暗号化に当たるものはどれか。",
   "choices": [
     "Web サイトを HTTPS（TLS）で公開する。",

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "aib-sns-0004",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "モデルを変えずに3月から下がり，同じ月に新プランが始まった。A：下がる前の外れで，低下の原因は分からない。B：件数の変化は当たる割合が下がる直接の理由にならない。C：学習時の計算機は3月からの低下を説明しない。D：実際の入力が学習時のデータからずれたか（ドリフト）を直接確かめられる。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-data-quality.html"
+    ]
+  },
+  {
+    "id": "aib-sns-0007",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "A：月1回の学習では，その後に毎日変わる在庫・納期を反映できない。AWS の文書も，頻繁に変わる文書にはファインチューニングが向かないとする。B：口調や形式の調整はむしろ得意なので誤り。C：教師ありのファインチューニングはラベル付きデータを使うので誤り。D：Bedrock はモデルのカスタマイズに対応しており誤り。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/prescriptive-guidance/latest/retrieval-augmented-generation-options/rag-vs-fine-tuning.html",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+    ]
+  },
+  {
+    "id": "aib-sns-0011",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "P＝5×2＋2＋4＝16，Q＝3×2＋5＋4＝15，R＝4×2＋3＋3＝14。高い順に P，Q，R で D。A は重みなし（P11，Q12，R10）の順。B と C は計算に合わない。",
+    "concerns": [],
+    "sources": []
+  },
+  {
+    "id": "aib-sns-0012",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "A：急ぎで一般的な用途なので買う。B：独自のデータ，差別化の必要，社内の人材がそろい，自社で作るのが合う。C：知見も人材もないので外部と組む。D：多くの会社と同じ用途なので買う。",
+    "concerns": [],
+    "sources": []
+  },
+  {
+    "id": "aib-sns-0013",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "汎用モデルは競合も使えるので，強みは自社だけの記録にある。A：それを競合に公開すると強みがなくなる。B：結果の記録が加わり強みが増す。C：独自のデータが増える。D：試して確かめるだけで，強みを弱めない。",
+    "concerns": [],
+    "sources": []
+  },
+  {
+    "id": "aib-sns-0017",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "A，B は表示の変更，C は指摘する項目の小さな追加で，どれも担当者の確認が残る。D：人の確認がなくなり，AI が入居の可否という人に大きく影響する決定を単独で行うので，リスクが上がる。",
+    "concerns": [],
+    "sources": []
+  },
+  {
+    "id": "aib-sns-0024",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "うわさと非協力の原因は，自分の仕事がどうなるか分からない不安である。B がこれに当たる。A の技術の詳細，C の他社名，D の費用は，この不安に答えない。",
+    "concerns": [],
+    "sources": []
+  },
+  {
+    "id": "aib-sns-0025",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "A：けがにつながる誤訳を見逃す。B：AI の効果を捨てる。C：影響の大きい部分はすべて確かめ，ほかは抜き取りにするので，安全と時間の短縮を両立できる。D：手間が減らず費用が増える。",
+    "concerns": [],
+    "sources": []
+  }
+]

@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "Well-Architected の柱（取り組みから信頼性の柱を選ぶ）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，AWS Well-Architected フレームワークでワークロードを見直している。次の取り組みのうち，信頼性の柱に最も関係が深いものはどれか。",
   "choices": [
     "使われていない EBS ボリュームを見つけて削除する。",

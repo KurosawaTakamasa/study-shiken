@@ -1,0 +1,51 @@
+[
+  {
+    "id": "saa-sns-0001",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "有効な権限はSCP{EC2,Lambda}とIAMポリシー{Lambda,SQS}の共通部分でLambdaだけ。SCPは権限を与えないのでEC2は不可，SQSはSCPで許可されず不可。よってB・C・Dは誤り。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+    ]
+  },
+  {
+    "id": "saa-sns-0014",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "シングルAZのRDSは，そのAZが止まるとDBが使えず全体が止まりうる。ALBとAuto Scalingグループは2つのAZにまたがり，Route 53はAZに依存しないグローバルなサービス。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+    ]
+  },
+  {
+    "id": "saa-sns-0016",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ソート済みセットはスコア順をメモリ上で保ち，更新がすぐ順位に反映され上位の取得も速い。Aは複製遅延と並べ替えが残る，Bは最大5分古い，Cは対話的な低遅延の用途に向かない。",
+    "concerns": [],
+    "sources": [
+      "https://valkey.io/topics/sorted-sets/",
+      "https://aws.amazon.com/blogs/database/building-a-real-time-gaming-leaderboard-with-amazon-elasticache-for-redis"
+    ]
+  },
+  {
+    "id": "saa-sns-0017",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "WLMキューで有効にすると，待たされるクエリを自動追加のクラスターへ送り，課金は実行中の時間だけ。BとDは常時の費用が増える。Cは同時実行の待ちの解消にならず，表の移行も要る。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/redshift/latest/dg/concurrency-scaling.html"
+    ]
+  }
+]

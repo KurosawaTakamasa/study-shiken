@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "SCP は管理者の IAM ポリシーより優先して操作の上限を決める",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "AWS Organizations のあるメンバーアカウントに，Amazon EC2 の操作をすべて拒否する SCP が付いている。このアカウントで AdministratorAccess ポリシーを付けた IAM ユーザーが，EC2 インスタンスを起動しようとしたときの結果はどれか。",
   "choices": [
     "SCP で拒否されているので，起動できない。",

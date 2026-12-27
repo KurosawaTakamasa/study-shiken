@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "ゲームのランキングをすぐに反映して速く返す（ElastiCache のソート済みセット）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社のオンラインゲームは，プレイヤーのスコアを Amazon RDS for MySQL に保存し，ランキング画面を開くたびにスコアの大きい順に並べ替える SQL を実行している。同時に遊ぶ人が増え，DB の負荷が高くなった。スコアの更新をすぐに順位に反映したまま，上位の取得を最も速くしたい。最も適切な方法はどれか。",
   "choices": [
     "RDS for MySQL のリードレプリカを作り，ランキングの SQL をリードレプリカで実行する。",
