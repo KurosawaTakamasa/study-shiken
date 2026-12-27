@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "S3 の IAM ポリシー：ListBucket はバケットの ARN，GetObject はオブジェクトの ARN に許可する",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある IAM ロールには，次の IAM ポリシーだけが付いている。同じアカウントの Amazon S3 バケット app-data に対して，このロールができる操作はどれか。バケットポリシーは設定していない。",
   "code": {
     "lang": "json",

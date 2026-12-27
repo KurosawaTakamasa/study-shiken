@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "CloudWatch の Metric Math：エラー率の式でしきい値を超えた期間の数を読み取る",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "AWS Lambda 関数のエラー率を，Amazon CloudWatch の Metric Math の式 100*errors/invocations で計算し，「2より大きい」をしきい値にした。5分ごとの値が次のとき，しきい値を超えた期間はいくつか。",
   "blocks": [
     {

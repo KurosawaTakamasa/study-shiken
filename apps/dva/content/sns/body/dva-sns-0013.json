@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Parameter Store の SecureString：WithDecryption を付けずに GetParameter を呼び出した結果",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "AWS Systems Manager Parameter Store に，API の接続用の文字列を SecureString で保存した。必要な権限はすべてあるアプリが，WithDecryption を指定せずに GetParameter を呼び出した。返ってくる値はどれか。",
   "choices": [
     "元の文字列（平文）",

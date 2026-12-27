@@ -4,7 +4,7 @@
   "domain": 8,
   "topic": "長さの大きい順と文字の順を組み合わせた並べかえ",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードを実行したときの出力はどれですか。",
   "code": {
     "lang": "python",

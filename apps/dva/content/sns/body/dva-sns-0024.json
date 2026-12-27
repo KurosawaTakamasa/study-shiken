@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "EC2 のメモリ使用率は標準のメトリクスにない：CloudWatch エージェントで集める",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "Amazon EC2 で動くアプリがときどき止まり，開発者はメモリ不足を疑っている。しかし Amazon CloudWatch の EC2 の標準のメトリクスには，OS のメモリ使用率が見当たらない。メモリ使用率を CloudWatch で見るための方法はどれか。",
   "choices": [
     "EC2 の詳細モニタリングを有効にする。",

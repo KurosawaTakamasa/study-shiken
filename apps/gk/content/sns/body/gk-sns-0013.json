@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "文の長さと Self-Attention の重みの個数",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "Transformer のエンコーダで，入力を10トークンから20トークンに増やした。1つの層の1つのヘッドで計算する，トークンどうしの Attention の重みの個数として，最も適切なものはどれですか。",
   "choices": [
     "変わらない",

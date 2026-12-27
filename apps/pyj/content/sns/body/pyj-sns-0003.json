@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "__getattr__ が呼ばれるとき",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードを実行したときの出力はどれですか。",
   "code": {
     "lang": "python",

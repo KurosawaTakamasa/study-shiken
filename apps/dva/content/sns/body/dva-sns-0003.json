@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "Step Functions の Retry：IntervalSeconds と BackoffRate から待ち時間の合計を求める",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "AWS Step Functions のタスクに次の Retry を設定した。タスクは実行するたびにすぐ失敗する。最初の失敗から，最後の再試行が始まるまでの待ち時間の合計はどれか。タスクの実行時間は無視する。",
   "code": {
     "lang": "json",

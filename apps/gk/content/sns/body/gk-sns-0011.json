@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "CutMix の正解ラベルの割合",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "縦100，横100の犬の画像に，猫の画像から切り取った縦40，横50の領域を貼り付けた。CutMix で，貼り付けた面積の割合に合わせて混ぜた正解ラベルとして，最も適切なものはどれですか。",
   "choices": [
     "犬 1.0，猫 0",

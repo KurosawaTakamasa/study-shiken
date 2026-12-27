@@ -4,7 +4,7 @@
   "domain": 7,
   "topic": "replace と timedelta で前の月の最後の日を求める",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードを実行したときの出力はどれですか。",
   "code": {
     "lang": "python",

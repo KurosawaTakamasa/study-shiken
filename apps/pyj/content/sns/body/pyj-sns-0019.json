@@ -4,7 +4,7 @@
   "domain": 9,
   "topic": "parse_known_args で残りの引数を受け取る",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードを実行したときの出力はどれですか。",
   "code": {
     "lang": "python",

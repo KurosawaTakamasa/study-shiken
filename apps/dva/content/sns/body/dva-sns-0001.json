@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "DynamoDB の UpdateItem と if_not_exists：項目がないところから3回足したときの値",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会員サイトは，Amazon DynamoDB の UpdateItem でポイントを加える。まだ項目がない新しい会員に対して，次の更新式を同じ値のまま3回続けて実行し，すべて成功した。最後の points の値はどれか。",
   "code": {
     "lang": "text",

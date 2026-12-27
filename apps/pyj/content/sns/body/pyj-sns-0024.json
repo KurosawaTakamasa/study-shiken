@@ -4,7 +4,7 @@
   "domain": 6,
   "topic": "見つからなかった find の結果を添字に使う",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードを実行したときの出力はどれですか。",
   "code": {
     "lang": "python",

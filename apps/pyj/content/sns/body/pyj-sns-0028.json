@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "except の as で受けた名前のその後",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードを実行したときの結果はどれですか。",
   "code": {
     "lang": "python",

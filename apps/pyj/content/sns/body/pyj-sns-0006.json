@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "return のあとの finally での代入",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードを実行したときの出力はどれですか。",
   "code": {
     "lang": "python",

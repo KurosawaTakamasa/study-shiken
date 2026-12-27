@@ -4,7 +4,7 @@
   "domain": 12,
   "topic": "parse_qsl と空の値",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードを実行したときの出力はどれですか。",
   "code": {
     "lang": "python",

@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "あとで定義するクラスを注釈に書いたとき",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "Python 3.14 で次のコードを実行したときの結果はどれですか。",
   "code": {
     "lang": "python",

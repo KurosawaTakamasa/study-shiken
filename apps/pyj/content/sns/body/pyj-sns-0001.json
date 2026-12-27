@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "戻り値を返さないデコレーター",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードを実行したときの出力はどれですか。",
   "code": {
     "lang": "python",

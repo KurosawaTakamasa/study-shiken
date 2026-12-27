@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "CodeBuild の buildspec：コマンドが失敗すると残りは飛ばされ，finally は実行される",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "AWS CodeBuild の buildspec の build フェーズが次のとおりである。npm test が失敗したとき，このフェーズの echo でログに出る文字はどれか。",
   "code": {
     "lang": "yaml",

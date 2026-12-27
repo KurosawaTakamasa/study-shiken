@@ -4,7 +4,7 @@
   "domain": 13,
   "topic": "side_effect の関数と return_value の優先",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードを実行したときの出力はどれですか。",
   "code": {
     "lang": "python",

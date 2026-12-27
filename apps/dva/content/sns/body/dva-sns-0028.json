@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "CloudWatch メトリクスの保存期間：1分間隔のデータは15日を過ぎると5分間隔でしか見られない",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるアプリは，Amazon CloudWatch に1分間隔でカスタムメトリクスを送り続けている。開発者は，20日前に起きた遅延を調べるため，そのときのデータを見ようとした。取得できる最も細かい間隔はどれか。",
   "choices": [
     "データは消えていて，取得できない。",

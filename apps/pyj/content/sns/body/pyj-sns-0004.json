@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "版の指定子の組み合わせと != による除外",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "pip に example-pkg>=1.4,<2,!=1.5.0 と指定しました。この条件を満たす版はどれですか。",
   "choices": [
     "1.5.0",

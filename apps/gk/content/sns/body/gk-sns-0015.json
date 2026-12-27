@@ -4,7 +4,7 @@
   "domain": 6,
   "topic": "CTC の出力のまとめ方",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "CTC を使う音声認識で，フレームごとの出力が「こ，こ，空白，こ，ろ，ろ」となった。ここで空白は，CTC の空白記号である。最後に得られる文字列として，最も適切なものはどれですか。",
   "choices": [
     "ころ",

@@ -4,195 +4,195 @@
     "questionId": "dva-sns-0001",
     "xText": "【今日の1問】同じ更新式を3回実行。ポイントはいくつになる？🎯\nAWS のサービスによる開発（標準）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。ある会員サイトは，Amazon DynamoDB の UpdateItem でポイントを加える。まだ項目がない新しい会員に対して，次の更新式を同じ値のまま3回続けて実行し，すべて成功した。最後の points の値はどれか。\nSET points = if_not_exists(points, :base) + :add\n\n:base = 100\n:add  = 10\n A 30 B 110 C 130 D 330",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-01-13",
     "questionId": "dva-sns-0006",
     "xText": "【今日の1問】最新の1件だけを、むだなく読みたい。Queryの指定はどれ？🔍\nAWS のサービスによる開発（標準）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。Amazon DynamoDB のテーブルは，パーティションキーが deviceId，ソートキーが測定日時（2026-12-27T09:00:00Z の形の文字列）である。ある機器の最新の1件だけを，読み込む量が最も少なくなるように取得したい。Query に付ける指定はどれか。 A ScanIndexForward を true，Limit を1にする。 B ScanIndexForward を false，Limit を1にする。 C ScanIndexForward を false にし，Limit は付けない。 D ConsistentRead を true，Limit を1にする。",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-01-20",
     "questionId": "dva-sns-0011",
     "xText": "【今日の1問】この条件で許可されるのはどの組み合わせ？ IAMポリシーを読んでみよう🔐\nセキュリティ（標準）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。IAM ポリシーの，AWS Lambda 関数の呼び出しを許可するステートメントに，次の Condition がある。ほかに許可も拒否もないとき，呼び出しが許可されるプリンシパルとリージョンの組み合わせはどれか。\n{\n  \"Condition\": {\n    \"StringEquals\": {\n      \"aws:PrincipalTag/team\": [\"web\", \"api\"],\n      \"aws:RequestedRegion\": \"ap-northeast-1\"\n    }\n  }\n}\n A team タグが web で，us-east-1 の関数を呼び出す。 B team タグが data で，ap-northeast-1 の関数を呼び出す。 C team タグが api で，ap-northeast-1 の関数を呼び出す。 D team タグがなく，ap-northeast-1 の関数を呼び出す。",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-01-27",
     "questionId": "dva-sns-0016",
     "xText": "【今日の1問】ログインの総当たりが、毎回違うIPから届く。どのルールで止める？🚧\nセキュリティ（基礎）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。公開しているログイン API に，毎回違う IP アドレスのグループから，1つの IP アドレスあたり数百回の試行が短い時間に届く。アプリのコードを変えずに，回数が多すぎる IP アドレスを自動で止めたい。AWS WAF で使うルールはどれか。 A SQL インジェクションの一致ルール B レートベースのルール C IP セットの一致ルール D リクエストのサイズ制約のルール",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-02-03",
     "questionId": "dva-sns-0021",
     "xText": "【今日の1問】prodと関数名だけの呼び出し。返ってくるのは朝・昼・夜のどれ？🌙\nテストとデプロイ（標準）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。AWS Lambda 関数に，次の順に操作をした。このあと，エイリアス prod を付けた呼び出しと，何も付けない関数名だけの呼び出しが返す文字は，それぞれどれか。\n1. 「朝」を返すコードを保存し，バージョン1を発行する\n2. エイリアス prod をバージョン1に向ける\n3. 「昼」を返すコードに変え，バージョン2を発行する\n4. 「夜」を返すコードに変える（発行はしない）\n A prod は「朝」，関数名だけは「夜」 B prod は「昼」，関数名だけは「夜」 C prod は「夜」，関数名だけは「夜」 D prod は「朝」，関数名だけは「昼」",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-02-10",
     "questionId": "dva-sns-0026",
     "xText": "【今日の1問】ファイルを消した人を調べたいのに、履歴に出てこない。なぜ？🕵️\nトラブルシューティングと最適化（基礎）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。昨日，Amazon S3 のオブジェクトが1つ，だれかの DeleteObject で消された。開発者が AWS CloudTrail のイベント履歴を調べたが，この操作は見つからない。CloudTrail の設定は何も変えていない。見つからない理由はどれか。 A オブジェクトの操作はデータイベントで，イベント履歴には出ないため。 B イベント履歴には，1時間以内の操作しか残らないため。 C CloudTrail は，削除の操作を記録の対象にしていないため。 D CloudTrail は，Amazon S3 の操作の記録に対応していないため。",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-02-17",
     "questionId": "dva-sns-0003",
     "xText": "【今日の1問】3倍ずつ延びる再試行。待ち時間は合計で何秒？⏳\nAWS のサービスによる開発（標準）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。AWS Step Functions のタスクに次の Retry を設定した。タスクは実行するたびにすぐ失敗する。最初の失敗から，最後の再試行が始まるまでの待ち時間の合計はどれか。タスクの実行時間は無視する。\n{\n  \"Retry\": [\n    {\n      \"ErrorEquals\": [\"States.TaskFailed\"],\n      \"IntervalSeconds\": 2,\n      \"BackoffRate\": 3,\n      \"MaxAttempts\": 3\n    }\n  ]\n}\n A 6秒 B 8秒 C 18秒 D 26秒",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-02-24",
     "questionId": "dva-sns-0008",
     "xText": "【今日の1問】3週間後の14時に1回だけ関数を動かしたい。どのサービスを使う？📅\nAWS のサービスによる開発（基礎）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。ある美容室の予約アプリは，予約ごとに決まる日時（数週間先のこともある）に，AWS Lambda 関数を1回だけ動かしてお知らせを送りたい。日時は日本時間で指定したい。最も適切な方法はどれか。 A Amazon EventBridge Scheduler で1回限りのスケジュールを作る。 B Amazon SQS の遅延キューに，予約の日時までの遅延を設定して送る。 C Amazon DynamoDB の TTL で項目が消えたときに，関数を動かす。 D Amazon SNS のトピックに，予約の日時を属性に付けて発行する。",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-03-03",
     "questionId": "dva-sns-0013",
     "xText": "【今日の1問】権限はあるのに接続できない。GetParameterは何を返した？🗝️\nセキュリティ（基礎）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。AWS Systems Manager Parameter Store に，API の接続用の文字列を SecureString で保存した。必要な権限はすべてあるアプリが，WithDecryption を指定せずに GetParameter を呼び出した。返ってくる値はどれか。 A 元の文字列（平文） B 空の文字列 C アスタリスクで隠された文字列 D 暗号化されたままの文字列",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-03-10",
     "questionId": "dva-sns-0018",
     "xText": "【今日の1問】prodを指定してデプロイ。Lambdaのメモリは何MBになる？📖\nテストとデプロイ（基礎）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。次は AWS CloudFormation のテンプレートの一部である。パラメータ Env に prod を指定してスタックを作ったとき，AWS Lambda 関数のメモリは何 MB になるか。\nParameters:\n  Env:\n    Type: String\n    Default: dev\nMappings:\n  EnvMap:\n    dev:  { Memory: 256 }\n    stg:  { Memory: 512 }\n    prod: { Memory: 1024 }\n\n# 関数のプロパティ\nMemorySize: !FindInMap [EnvMap, !Ref Env, Memory]\n A 128 MB B 256 MB C 512 MB D 1024 MB",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-03-17",
     "questionId": "dva-sns-0023",
     "xText": "【今日の1問】100件のうち3件だけ5.1秒。平均とp50はいくつになる？📊\nトラブルシューティングと最適化（標準）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。ある API の1分間のリクエスト100件のうち，97件の応答は100ミリ秒，3件は5,100ミリ秒だった。この1分間のレイテンシーを Amazon CloudWatch で見たときの平均と p50 の組み合わせはどれか。 A 平均 100ミリ秒，p50 250ミリ秒 B 平均 250ミリ秒，p50 100ミリ秒 C 平均 250ミリ秒，p50 250ミリ秒 D 平均 2,600ミリ秒，p50 100ミリ秒",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-03-24",
     "questionId": "dva-sns-0028",
     "xText": "【今日の1問】20日前の遅延を調べたい。メトリクスはどこまで細かく見られる？🗓️\nトラブルシューティングと最適化（標準）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。あるアプリは，Amazon CloudWatch に1分間隔でカスタムメトリクスを送り続けている。開発者は，20日前に起きた遅延を調べるため，そのときのデータを見ようとした。取得できる最も細かい間隔はどれか。 A データは消えていて，取得できない。 B 1分間隔 C 1時間間隔 D 5分間隔",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-03-31",
     "questionId": "dva-sns-0005",
     "xText": "【今日の1問】0.4KBのデータが毎秒4,500件。シャードはいくつ必要？🧮\nAWS のサービスによる開発（標準）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。プロビジョンドモードの Amazon Kinesis Data Streams に，1件0.4KB のセンサーデータを毎秒4,500件書き込む。パーティションキーは均等に分かれている。書き込みに必要な最小のシャード数はどれか。1MB＝1,000KB とする。 A 2 B 4 C 5 D 7",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-04-07",
     "questionId": "dva-sns-0010",
     "xText": "【今日の1問】このIAMポリシーで、S3の何ができる？🔎\nセキュリティ（標準）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。ある IAM ロールには，次の IAM ポリシーだけが付いている。同じアカウントの Amazon S3 バケット app-data に対して，このロールができる操作はどれか。バケットポリシーは設定していない。\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": [\"s3:GetObject\", \"s3:ListBucket\"],\n    \"Resource\": \"arn:aws:s3:::app-data/*\"\n  }]\n}\n A オブジェクトの取得だけができる。 B オブジェクトの一覧の取得だけができる。 C オブジェクトの取得と一覧の取得の両方ができる。 D どちらの操作もできない。",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-04-14",
     "questionId": "dva-sns-0015",
     "xText": "【今日の1問】NotActionに書いた操作は、別のAllowがあると実行できる？🧐\nセキュリティ（標準）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。ある IAM ユーザーには，次の2つのステートメントを持つ IAM ポリシーだけが付いている。このユーザーが s3:ListAllMyBuckets と iam:ListUsers を実行したときの結果はどれか。\n{\n  \"Statement\": [\n    { \"Effect\": \"Allow\",\n      \"NotAction\": \"iam:*\",\n      \"Resource\": \"*\" },\n    { \"Effect\": \"Allow\",\n      \"Action\": \"iam:ListUsers\",\n      \"Resource\": \"*\" }\n  ]\n}\n A どちらも拒否される。 B s3:ListAllMyBuckets だけが許可される。 C iam:ListUsers だけが許可される。 D どちらも許可される。",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-04-21",
     "questionId": "dva-sns-0020",
     "xText": "【今日の1問】テストが失敗したビルド。ログに出る文字はどれ？🧪\nテストとデプロイ（標準）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。AWS CodeBuild の buildspec の build フェーズが次のとおりである。npm test が失敗したとき，このフェーズの echo でログに出る文字はどれか。\nphases:\n  build:\n    commands:\n      - echo start\n      - npm test\n      - echo packed\n    finally:\n      - echo cleanup\n A start だけ B start と packed C start と packed と cleanup D start と cleanup",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-04-28",
     "questionId": "dva-sns-0025",
     "xText": "【今日の1問】Lambdaのエラー率。2%を超えたのは何回？📈\nトラブルシューティングと最適化（標準）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。AWS Lambda 関数のエラー率を，Amazon CloudWatch の Metric Math の式 100*errors/invocations で計算し，「2より大きい」をしきい値にした。5分ごとの値が次のとき，しきい値を超えた期間はいくつか。表：時刻，invocations，errors／09:00，1200，30／09:05，4000，60／09:10，400，10／09:15，100，2／09:20，250，6。 A 1つ B 2つ C 3つ D 4つ",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-05-05",
     "questionId": "dva-sns-0002",
     "xText": "【今日の1問】画像12枚、1枚10秒、同時に4枚まで。何秒で終わる？⏱️\nAWS のサービスによる開発（標準）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。AWS Step Functions のインラインの Map ステートで，12枚の画像を1枚ずつ処理する。1枚の処理には10秒かかり，MaxConcurrency は4に設定している。起動などの待ち時間を無視すると，12枚すべての処理が終わるまでの時間はどれか。 A 10秒 B 30秒 C 40秒 D 120秒",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-05-12",
     "questionId": "dva-sns-0007",
     "xText": "【今日の1問】bytes=0-499 で返ってくるのは何バイト？📏\nAWS のサービスによる開発（基礎）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。Amazon S3 に置いた1MB のファイルの先頭部分だけを読むため，GetObject に「Range: bytes=0-499」を付けて呼び出した。返ってくるデータはどれか。 A 先頭の499バイト B 先頭の500バイト C 先頭の501バイト D 1MB のファイル全体",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-05-19",
     "questionId": "dva-sns-0012",
     "xText": "【今日の1問】消してはいけない暗号キーの削除を予約してしまった。翌日ならどうなる？🔑\nセキュリティ（基礎）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。開発者が，使っていないと思った AWS KMS のカスタマーマネージドキーの削除を，待機期間7日で予約した。翌日，このキーで暗号化したデータがまだ必要だと分かった。このときの状態として正しいものはどれか。 A 待機期間中もキーは使え，期間が終わると使えなくなる。 B 復号だけはできるが，新しい暗号化はできない。 C キーは使えないが，待機期間中なら削除を取り消せる。 D キーは使えず，削除の予約も取り消せない。",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-05-26",
     "questionId": "dva-sns-0017",
     "xText": "【今日の1問】このスタックを削除したら、何が残る？🗑️\nテストとデプロイ（基礎）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。次のテンプレートから AWS CloudFormation のスタックを作った。その後スタックを削除し，削除は成功した。削除のあとも残っているリソースはどれか。\nResources:\n  Photos:\n    Type: AWS::S3::Bucket\n    DeletionPolicy: Retain\n  Tags:\n    Type: AWS::DynamoDB::Table\n    Properties:\n      # キーなどの設定は省略\n A 何も残らない。 B Photos バケットだけが残る。 C Tags テーブルだけが残る。 D 両方とも残る。",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-06-02",
     "questionId": "dva-sns-0022",
     "xText": "【今日の1問】保存するたびにAWSの開発環境へ反映したい。SAMのコマンドはどれ？💻\nテストとデプロイ（基礎）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。開発者は AWS SAM でアプリを作っている。手元のコードを保存するたびに，AWS 上の自分専用の開発環境へ自動ですばやく反映し，実際のサービスとつないで試したい。使うコマンドはどれか。 A sam validate B sam sync C sam local start-api D sam build",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-06-09",
     "questionId": "dva-sns-0027",
     "xText": "【今日の1問】ヒット率が80%から95%に。データベースの読み込みはどれだけ減る？📉\nトラブルシューティングと最適化（標準）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。あるアプリは，Amazon ElastiCache を遅延読み込みで使い，毎秒10,000件を読み込む。TTL を見直して，ヒット率が80%から95%に上がった。読み込みの総数が変わらないとき，データベースへの読み込みは見直しの前と比べてどうなるか。 A 約4分の1になる。 B 約半分になる。 C 約15%減る。 D 約20分の1になる。",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-06-16",
     "questionId": "dva-sns-0004",
     "xText": "【今日の1問】3つの書き込みのうち1つだけ条件に合わない。残り2つはどうなる？🤔\nAWS のサービスによる開発（基礎）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。あるアプリは，Amazon DynamoDB の TransactWriteItems で「注文の追加」「在庫を1減らす」「ポイントの加算」を1回にまとめて実行する。在庫の更新に付けた条件式だけが満たされなかったとき，3つの書き込みの結果はどれか。 A 3つとも書き込まれない。 B 注文の追加だけが書き込まれる。 C 注文の追加とポイントの加算が書き込まれる。 D 3つとも書き込まれ，在庫の失敗だけが通知される。",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-06-23",
     "questionId": "dva-sns-0009",
     "xText": "【今日の1問】同じ名前のファイルに2回目の保存。このヘッダーを付けるとどうなる？📄\nAWS のサービスによる開発（標準）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。バージョニングが無効の Amazon S3 バケットに，処理 X が report.csv を PutObject で保存し，成功した。その後，処理 Y が同じキーに「If-None-Match: *」を付けて PutObject を実行した。Y の結果はどれか。 A 成功し，X のデータは Y のデータで上書きされる。 B 成功し，Y のデータは別の名前で保存される。 C 304 が返り，X のデータがそのまま返される。 D 412 のエラーになり，X のデータはそのまま残る。",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-06-30",
     "questionId": "dva-sns-0014",
     "xText": "【今日の1問】ブラウザだけで動くアプリのサインイン。認可コードをどう守る？🛡️\nセキュリティ（標準）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。ブラウザだけで動くシングルページアプリに，Amazon Cognito のマネージドログインでサインインを付ける。途中で盗まれた認可コードを，ほかの人がトークンに交換できないようにしたい。最も適切な方法はどれか。 A シークレットなしのアプリクライアントで，認可コードと PKCE を使う。 B シークレットを JavaScript に書き，認可コードと一緒に送る。 C 暗黙的な許可を使い，トークンを URL で直接受け取る。 D クライアント認証情報の許可を使い，アプリとしてトークンを受け取る。",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-07-07",
     "questionId": "dva-sns-0019",
     "xText": "【今日の1問】4つのアクションが全部終わるのは何分後？⏰\nテストとデプロイ（標準）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。AWS CodePipeline の1つのステージに，次の4つのアクションがある。すべて成功し，アクションの間の待ち時間はないとすると，このステージが終わるまでの時間はどれか。表：アクション，runOrder，時間／構文チェック，1，2分／単体テスト，2，6分／イメージ作成，2，9分／レポート作成，3，1分。 A 9分 B 11分 C 12分 D 18分",
-    "approved": false
+    "approved": true
   },
   {
     "date": "2027-07-14",
     "questionId": "dva-sns-0024",
     "xText": "【今日の1問】EC2のメモリ使用率がCloudWatchに見当たらない。どうすれば見られる？👀\nトラブルシューティングと最適化（基礎）\n#AWS認定 #デベロッパーアソシエイト\n答えと解説はこちら👇",
     "altText": "AWS 認定 デベロッパー アソシエイトの問題。Amazon EC2 で動くアプリがときどき止まり，開発者はメモリ不足を疑っている。しかし Amazon CloudWatch の EC2 の標準のメトリクスには，OS のメモリ使用率が見当たらない。メモリ使用率を CloudWatch で見るための方法はどれか。 A EC2 の詳細モニタリングを有効にする。 B AWS X-Ray でアプリのトレースを取る。 C CloudWatch エージェントを導入する。 D AWS CloudTrail で証跡を作る。",
-    "approved": false
+    "approved": true
   }
 ]

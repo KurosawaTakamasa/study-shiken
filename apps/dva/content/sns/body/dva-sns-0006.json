@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "DynamoDB の Query：ScanIndexForward と Limit で最新の1件だけを読む",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "Amazon DynamoDB のテーブルは，パーティションキーが deviceId，ソートキーが測定日時（2026-12-27T09:00:00Z の形の文字列）である。ある機器の最新の1件だけを，読み込む量が最も少なくなるように取得したい。Query に付ける指定はどれか。",
   "choices": [
     "ScanIndexForward を true，Limit を1にする。",

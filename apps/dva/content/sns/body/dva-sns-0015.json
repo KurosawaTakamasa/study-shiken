@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "IAM の NotAction と Allow：書かれた操作は「拒否」ではなく「許可されていない」だけ",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある IAM ユーザーには，次の2つのステートメントを持つ IAM ポリシーだけが付いている。このユーザーが s3:ListAllMyBuckets と iam:ListUsers を実行したときの結果はどれか。",
   "code": {
     "lang": "json",

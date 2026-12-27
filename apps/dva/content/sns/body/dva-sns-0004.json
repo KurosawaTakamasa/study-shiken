@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "DynamoDB の TransactWriteItems：1つの条件が満たされないと，全体が書き込まれない",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるアプリは，Amazon DynamoDB の TransactWriteItems で「注文の追加」「在庫を1減らす」「ポイントの加算」を1回にまとめて実行する。在庫の更新に付けた条件式だけが満たされなかったとき，3つの書き込みの結果はどれか。",
   "choices": [
     "3つとも書き込まれない。",

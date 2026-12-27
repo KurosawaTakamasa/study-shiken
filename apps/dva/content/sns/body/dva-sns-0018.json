@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "CloudFormation の Mappings と FindInMap：パラメータの値から設定値を読み取る",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次は AWS CloudFormation のテンプレートの一部である。パラメータ Env に prod を指定してスタックを作ったとき，AWS Lambda 関数のメモリは何 MB になるか。",
   "code": {
     "lang": "yaml",

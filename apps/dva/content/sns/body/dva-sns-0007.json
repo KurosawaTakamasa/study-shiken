@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "S3 の GetObject で Range ヘッダーを使い，オブジェクトの一部だけを取り出す",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "Amazon S3 に置いた1MB のファイルの先頭部分だけを読むため，GetObject に「Range: bytes=0-499」を付けて呼び出した。返ってくるデータはどれか。",
   "choices": [
     "先頭の499バイト",

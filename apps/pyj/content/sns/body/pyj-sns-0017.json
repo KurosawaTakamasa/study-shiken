@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "末尾の文字列の調べ方（PEP 8）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "path が .csv で終わるかを調べます。PEP 8 の勧めに合う【1】はどれですか。",
   "code": {
     "lang": "python",

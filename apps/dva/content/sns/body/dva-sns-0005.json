@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "Kinesis Data Streams のシャード数：件数の上限とデータ量の上限の両方から求める",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "プロビジョンドモードの Amazon Kinesis Data Streams に，1件0.4KB のセンサーデータを毎秒4,500件書き込む。パーティションキーは均等に分かれている。書き込みに必要な最小のシャード数はどれか。1MB＝1,000KB とする。",
   "choices": [
     "2",

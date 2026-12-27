@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "except* による例外グループの処理",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードを実行したときの出力はどれですか。",
   "code": {
     "lang": "python",

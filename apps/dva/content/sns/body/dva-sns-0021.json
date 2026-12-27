@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Lambda のバージョンとエイリアス：発行したバージョンは変わらず，修飾なしの呼び出しは $LATEST に届く",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "AWS Lambda 関数に，次の順に操作をした。このあと，エイリアス prod を付けた呼び出しと，何も付けない関数名だけの呼び出しが返す文字は，それぞれどれか。",
   "code": {
     "lang": "text",

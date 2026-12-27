@@ -4,7 +4,7 @@
   "domain": 8,
   "topic": "1人を除いたときの平均",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "5人のテストの平均点は60点だった。1人を除くと，残りの4人の平均点は65点になった。除いた人の点数として，最も適切なものはどれですか。",
   "choices": [
     "35点",

@@ -4,7 +4,7 @@
   "domain": 10,
   "topic": "PurePath の parents の番号",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードを実行したときの出力はどれですか。",
   "code": {
     "lang": "python",

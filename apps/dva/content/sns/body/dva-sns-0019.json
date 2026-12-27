@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "CodePipeline の runOrder：同じ番号のアクションは並行に進む（所要時間の計算）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "AWS CodePipeline の1つのステージに，次の4つのアクションがある。すべて成功し，アクションの間の待ち時間はないとすると，このステージが終わるまでの時間はどれか。",
   "blocks": [
     {

@@ -5,7 +5,7 @@
     "domain": 3,
     "topic": "戻り値を返さないデコレーター",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -25,7 +25,7 @@
     "domain": 8,
     "topic": "dropwhile が捨てるのをやめるとき",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -45,7 +45,7 @@
     "domain": 4,
     "topic": "__getattr__ が呼ばれるとき",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -65,7 +65,7 @@
     "domain": 1,
     "topic": "版の指定子の組み合わせと != による除外",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "pip に example-pkg>=1.4,<2,!=1.5.0 と指定しました。この条件を満たす版はどれですか。",
     "choices": [
       "1.5.0",
@@ -81,7 +81,7 @@
     "domain": 6,
     "topic": "re.sub に関数を渡した置きかえ",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -101,7 +101,7 @@
     "domain": 3,
     "topic": "return のあとの finally での代入",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -121,7 +121,7 @@
     "domain": 13,
     "topic": "side_effect の関数と return_value の優先",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -141,7 +141,7 @@
     "domain": 7,
     "topic": "replace と timedelta で前の月の最後の日を求める",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -161,7 +161,7 @@
     "domain": 5,
     "topic": "あとで定義するクラスを注釈に書いたとき",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "Python 3.14 で次のコードを実行したときの結果はどれですか。",
     "code": {
       "lang": "python",
@@ -181,7 +181,7 @@
     "domain": 8,
     "topic": "長さの大きい順と文字の順を組み合わせた並べかえ",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -201,7 +201,7 @@
     "domain": 3,
     "topic": "except* による例外グループの処理",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -221,7 +221,7 @@
     "domain": 11,
     "topic": "TOML のテーブルの配列",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -241,7 +241,7 @@
     "domain": 6,
     "topic": "f-string の !r",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -261,7 +261,7 @@
     "domain": 4,
     "topic": "インスタンスの属性を del したあとの値",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -281,7 +281,7 @@
     "domain": 12,
     "topic": "parse_qsl と空の値",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -301,7 +301,7 @@
     "domain": 8,
     "topic": "浅いコピーのあとの変更と代入の違い",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -321,7 +321,7 @@
     "domain": 2,
     "topic": "末尾の文字列の調べ方（PEP 8）",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "path が .csv で終わるかを調べます。PEP 8 の勧めに合う【1】はどれですか。",
     "code": {
       "lang": "python",
@@ -341,7 +341,7 @@
     "domain": 3,
     "topic": "ジェネレーター式が外側の変数を読むとき",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -361,7 +361,7 @@
     "domain": 9,
     "topic": "parse_known_args で残りの引数を受け取る",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -381,7 +381,7 @@
     "domain": 4,
     "topic": "dataclass の order=True による比べ方",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -401,7 +401,7 @@
     "domain": 14,
     "topic": "同じ名前で getLogger を呼んだとき",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -421,7 +421,7 @@
     "domain": 8,
     "topic": "Counter の update",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -441,7 +441,7 @@
     "domain": 15,
     "topic": "ソルトとパスワードのハッシュ値",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -461,7 +461,7 @@
     "domain": 6,
     "topic": "見つからなかった find の結果を添字に使う",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -481,7 +481,7 @@
     "domain": 13,
     "topic": "assertCountEqual で順番を気にせず比べる",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "【1】に入れたとき，テストが成功するものはどれですか。",
     "code": {
       "lang": "python",
@@ -501,7 +501,7 @@
     "domain": 7,
     "topic": "協定世界時に直したときの日付",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -521,7 +521,7 @@
     "domain": 10,
     "topic": "PurePath の parents の番号",
     "level": "basic",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの出力はどれですか。",
     "code": {
       "lang": "python",
@@ -541,7 +541,7 @@
     "domain": 3,
     "topic": "except の as で受けた名前のその後",
     "level": "advanced",
-    "status": "draft",
+    "status": "reviewed",
     "question": "次のコードを実行したときの結果はどれですか。",
     "code": {
       "lang": "python",

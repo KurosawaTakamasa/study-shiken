@@ -4,7 +4,7 @@
   "domain": 8,
   "topic": "浅いコピーのあとの変更と代入の違い",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードを実行したときの出力はどれですか。",
   "code": {
     "lang": "python",

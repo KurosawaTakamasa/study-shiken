@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "IAM ポリシーの Condition：キーどうしは AND，1つのキーの複数の値は OR",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "IAM ポリシーの，AWS Lambda 関数の呼び出しを許可するステートメントに，次の Condition がある。ほかに許可も拒否もないとき，呼び出しが許可されるプリンシパルとリージョンの組み合わせはどれか。",
   "code": {
     "lang": "json",

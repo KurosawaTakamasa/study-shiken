@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "CloudFormation の DeletionPolicy：Retain を付けたリソースだけがスタックの削除後に残る",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のテンプレートから AWS CloudFormation のスタックを作った。その後スタックを削除し，削除は成功した。削除のあとも残っているリソースはどれか。",
   "code": {
     "lang": "yaml",

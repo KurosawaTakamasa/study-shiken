@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "平均と p50 の違い：一部だけ極端に遅いリクエストがあるときの値を計算する",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある API の1分間のリクエスト100件のうち，97件の応答は100ミリ秒，3件は5,100ミリ秒だった。この1分間のレイテンシーを Amazon CloudWatch で見たときの平均と p50 の組み合わせはどれか。",
   "choices": [
     "平均 100ミリ秒，p50 250ミリ秒",

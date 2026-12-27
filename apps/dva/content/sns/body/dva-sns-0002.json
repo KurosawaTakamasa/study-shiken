@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "Step Functions の Map ステートと MaxConcurrency：全部終わるまでの時間の計算",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "AWS Step Functions のインラインの Map ステートで，12枚の画像を1枚ずつ処理する。1枚の処理には10秒かかり，MaxConcurrency は4に設定している。起動などの待ち時間を無視すると，12枚すべての処理が終わるまでの時間はどれか。",
   "choices": [
     "10秒",

@@ -4,7 +4,7 @@
   "domain": 11,
   "topic": "TOML のテーブルの配列",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードを実行したときの出力はどれですか。",
   "code": {
     "lang": "python",

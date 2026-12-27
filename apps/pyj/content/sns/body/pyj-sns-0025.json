@@ -4,7 +4,7 @@
   "domain": 13,
   "topic": "assertCountEqual で順番を気にせず比べる",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "【1】に入れたとき，テストが成功するものはどれですか。",
   "code": {
     "lang": "python",
