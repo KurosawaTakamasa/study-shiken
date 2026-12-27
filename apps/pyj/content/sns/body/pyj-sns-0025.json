@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0025",
+  "exam": "pyj",
+  "domain": 13,
+  "topic": "assertCountEqual で順番を気にせず比べる",
+  "level": "basic",
+  "status": "draft",
+  "question": "【1】に入れたとき，テストが成功するものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import unittest\n\nclass T(unittest.TestCase):\n    def test_x(self):\n        a = [3, 1, 3]\n        b = [1, 3, 3]\n        self.【1】(a, b)"
+  },
+  "choices": [
+    "assertEqual",
+    "assertListEqual",
+    "assertCountEqual",
+    "assertIs"
+  ],
+  "answerCount": 1
+}

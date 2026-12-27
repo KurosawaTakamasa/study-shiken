@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0010",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "長さの大きい順と文字の順を組み合わせた並べかえ",
+  "level": "basic",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "words = [\"fox\", \"rabbit\", \"wolf\", \"tiger\", \"bear\"]\nprint(sorted(words, key=lambda w: (-len(w), w)))"
+  },
+  "choices": [
+    "['rabbit', 'tiger', 'wolf', 'bear', 'fox']",
+    "['rabbit', 'tiger', 'bear', 'wolf', 'fox']",
+    "['fox', 'bear', 'wolf', 'tiger', 'rabbit']",
+    "['bear', 'fox', 'rabbit', 'tiger', 'wolf']"
+  ],
+  "answerCount": 1
+}

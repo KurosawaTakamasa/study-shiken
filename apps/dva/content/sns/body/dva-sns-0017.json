@@ -1,0 +1,20 @@
+{
+  "id": "dva-sns-0017",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "CloudFormation の DeletionPolicy：Retain を付けたリソースだけがスタックの削除後に残る",
+  "level": "basic",
+  "status": "draft",
+  "question": "次のテンプレートから AWS CloudFormation のスタックを作った。その後スタックを削除し，削除は成功した。削除のあとも残っているリソースはどれか。",
+  "code": {
+    "lang": "yaml",
+    "text": "Resources:\n  Photos:\n    Type: AWS::S3::Bucket\n    DeletionPolicy: Retain\n  Tags:\n    Type: AWS::DynamoDB::Table\n    Properties:\n      # キーなどの設定は省略"
+  },
+  "choices": [
+    "何も残らない。",
+    "Photos バケットだけが残る。",
+    "Tags テーブルだけが残る。",
+    "両方とも残る。"
+  ],
+  "answerCount": 1
+}

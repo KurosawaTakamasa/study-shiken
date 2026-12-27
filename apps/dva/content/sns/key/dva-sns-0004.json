@@ -1,0 +1,72 @@
+{
+  "id": "dva-sns-0004",
+  "answer": [
+    "A"
+  ],
+  "explanation": "TransactWriteItems は，まとめた操作が すべて成功するか，すべて取り消されるか のどちらかになります。1つの条件式が満たされなければ，ほかの書き込みも反映されません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "TransactWriteItems は，まとめた操作が **すべて成功するか，すべて取り消されるか** のどちらかになります。1つの条件式が満たされなければ，ほかの書き込みも反映されません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（3つとも書き込まれない）",
+          "◯",
+          "1つでも条件が満たされなければ全体が取り消されるので正しい。"
+        ],
+        [
+          "B（注文の追加だけ）",
+          "×",
+          "並べた順に1つずつ確定するしくみではない。"
+        ],
+        [
+          "C（注文とポイント）",
+          "×",
+          "成功した分だけが残ることはない。一部だけ成功することがあるのは BatchWriteItem。"
+        ],
+        [
+          "D（3つとも書き込む）",
+          "×",
+          "条件が満たされない操作があると，書き込みは1つも反映されない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「全部かゼロか」→ TransactWriteItems。「まとめて送れればよく，一部の失敗はあとで送り直す」→ BatchWriteItem。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "1つでも条件が満たされなければ全体が取り消されるので正しい。"
+    ],
+    [
+      "B",
+      "並べた順に1つずつ確定するしくみではない。"
+    ],
+    [
+      "C",
+      "成功した分だけが残ることはない。一部だけ成功することがあるのは BatchWriteItem。"
+    ],
+    [
+      "D",
+      "条件が満たされない操作があると，書き込みは1つも反映されない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TransactWriteItems.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html"
+    ]
+  }
+}

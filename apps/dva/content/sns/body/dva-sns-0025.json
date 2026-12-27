@@ -1,0 +1,53 @@
+{
+  "id": "dva-sns-0025",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "CloudWatch の Metric Math：エラー率の式でしきい値を超えた期間の数を読み取る",
+  "level": "advanced",
+  "status": "draft",
+  "question": "AWS Lambda 関数のエラー率を，Amazon CloudWatch の Metric Math の式 100*errors/invocations で計算し，「2より大きい」をしきい値にした。5分ごとの値が次のとき，しきい値を超えた期間はいくつか。",
+  "blocks": [
+    {
+      "t": "table",
+      "head": [
+        "時刻",
+        "invocations",
+        "errors"
+      ],
+      "rows": [
+        [
+          "09:00",
+          "1200",
+          "30"
+        ],
+        [
+          "09:05",
+          "4000",
+          "60"
+        ],
+        [
+          "09:10",
+          "400",
+          "10"
+        ],
+        [
+          "09:15",
+          "100",
+          "2"
+        ],
+        [
+          "09:20",
+          "250",
+          "6"
+        ]
+      ]
+    }
+  ],
+  "choices": [
+    "1つ",
+    "2つ",
+    "3つ",
+    "4つ"
+  ],
+  "answerCount": 1
+}

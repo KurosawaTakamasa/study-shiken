@@ -1,0 +1,80 @@
+{
+  "id": "pyj-sns-0001",
+  "answer": [
+    "B"
+  ],
+  "explanation": "`@log` を付けると，`add` という名前は `inner` を指します。`inner` は `func(a, b)` を呼んでいますが，その結果を return していません。return 文のない関数の戻り値は None なので，`None` が出力されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`@log` を付けると，`add` という名前は `inner` を指します。`inner` は `func(a, b)` を呼んでいますが，その結果を **return していません**。return 文のない関数の戻り値は **None** なので，`None` が出力されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "func(a, b) の結果の 5 は，inner の中で捨てられていて，外には返らない。"
+        ],
+        [
+          "B",
+          "◯",
+          "inner に return 文がないので，add(2, 3) の戻り値は None になる。"
+        ],
+        [
+          "C",
+          "×",
+          "inner は引数の組を返していない。"
+        ],
+        [
+          "D",
+          "×",
+          "inner は引数を2つ受け取るので，呼び出しはエラーにならない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "デコレーターの内側の関数では，`return func(a, b)` のように結果を返す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "func(a, b) の結果の 5 は，inner の中で捨てられていて，外には返らない。"
+    ],
+    [
+      "B",
+      "inner に return 文がないので，add(2, 3) の戻り値は None になる。"
+    ],
+    [
+      "C",
+      "inner は引数の組を返していない。"
+    ],
+    [
+      "D",
+      "inner は引数を2つ受け取るので，呼び出しはエラーにならない。"
+    ]
+  ],
+  "syllabus": "pyj-3.8",
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.python.org/3.14/glossary.html#term-decorator",
+      "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+      "https://docs.python.org/3.14/reference/simple_stmts.html#the-return-statement"
+    ]
+  },
+  "run": [
+    {
+      "code": "def log(func):\n    def inner(a, b):\n        func(a, b)\n    return inner\n\n@log\ndef add(a, b):\n    return a + b\n\nprint(add(2, 3))",
+      "stdout": "None"
+    }
+  ]
+}

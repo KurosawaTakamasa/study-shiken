@@ -91,7 +91,8 @@ jobs:
           #                   .github/（このワークフロー自身）、packages/（共通の部品。どのアプリも使う）、
           #                   apps/api/src/content/（問題のまとめのファイル。API と画面の両方が読む）
           #   API          … apps/api/、apps/fe/（API は基本情報の shared/ と content/ を読みこんでいるため）、
-          #                   apps/joho1/src/lib/・apps/bio/src/lib/（API は共通テストの記録の扱い方 backup-spec.ts とその読み先を読みこんでいるため。G-6）
+          #                   apps/joho1/src/lib/・apps/bio/src/lib/（API は共通テストの記録の扱い方 backup-spec.ts とその読み先を読みこんでいるため。G-6）、
+          #                   apps/<アプリ>/content/sns/（API が X に投稿する予定と問題の状態を読みこんでいるため）
           #   各画面       … apps/<アプリ>/
           #   転送用の Worker … apps/redirect/（古いサブドメインから新しい住所へ 301 で送る。docs/spec/23-path-migration.md）
           #   scripts/hoist-assets-headers.mjs は画面を組み立てるときに使うので、全部のアプリを流す
@@ -137,6 +138,9 @@ jobs:
                 API=true; REDIRECT=true; for a in portal fe aif joho1 bio clf saa aib sc gk pyj dva; do add "$a"; done ;;
               apps/api/*) API=true ;;
               apps/fe/*) API=true; add fe ;;
+              # X の「今日の1問」の予定と問題（content/sns/）は、投稿する API にも組みこまれる。画面だけを出すと、API は古い予定のままで
+              # 投稿されないので、API も流す（2026-12-27。予定だけを変えた push で API が飛ばされて気づいた）。apps/aif/* などより先に書く
+              apps/*/content/sns/*) API=true; APP="${f#apps/}"; add "${APP%%/*}" ;;
               apps/portal/*) add portal ;;
               apps/aif/*) add aif ;;
               # 共通テストの記録の扱い方（backup-spec.ts など）は API も読むので、API も流す（G-6）。上から順に見るので、apps/joho1/* より先に書く

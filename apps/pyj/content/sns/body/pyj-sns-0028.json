@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0028",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "except の as で受けた名前のその後",
+  "level": "advanced",
+  "status": "draft",
+  "question": "次のコードを実行したときの結果はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "e = \"start\"\ntry:\n    int(\"x\")\nexcept ValueError as e:\n    pass\nprint(e)"
+  },
+  "choices": [
+    "start と表示される",
+    "NameError になる",
+    "None と表示される",
+    "ValueError になる"
+  ],
+  "answerCount": 1
+}

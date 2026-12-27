@@ -1,0 +1,73 @@
+{
+  "id": "dva-sns-0024",
+  "answer": [
+    "C"
+  ],
+  "explanation": "EC2 の標準のメトリクスは CPU 使用率・ネットワークなどで，OS のメモリの使用率は含まれません。CloudWatch エージェント をインスタンスに入れると，OS の中のメモリやディスクの使用率（mem_used_percent など）を CloudWatch に送れます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "EC2 の標準のメトリクスは CPU 使用率・ネットワークなどで，OS のメモリの使用率は含まれません。**CloudWatch エージェント** をインスタンスに入れると，OS の中のメモリやディスクの使用率（mem_used_percent など）を CloudWatch に送れます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（詳細モニタリング）",
+          "×",
+          "標準のメトリクスを1分間隔にする機能で，OS のメモリ使用率は増えない。"
+        ],
+        [
+          "B（X-Ray）",
+          "×",
+          "リクエストの流れと時間を調べるもので，OS のメモリの使用率は集めない。"
+        ],
+        [
+          "C（CloudWatch エージェント）",
+          "◯",
+          "OS の中からメモリの使用率を集めて送れるので正しい。"
+        ],
+        [
+          "D（CloudTrail）",
+          "×",
+          "だれがどの API を呼び出したかの記録で，メモリの使用率は分からない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "外から見える CPU やネットワーク → 標準のメトリクス。OS の中のメモリやディスクの空き → CloudWatch エージェント。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "標準のメトリクスを1分間隔にする機能で，OS のメモリ使用率は増えない。"
+    ],
+    [
+      "B",
+      "リクエストの流れと時間を調べるもので，OS のメモリの使用率は集めない。"
+    ],
+    [
+      "C",
+      "OS の中からメモリの使用率を集めて送れるので正しい。"
+    ],
+    [
+      "D",
+      "だれがどの API を呼び出したかの記録で，メモリの使用率は分からない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-collected-by-CloudWatch-agent.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-detailed-monitoring.html"
+    ]
+  }
+}

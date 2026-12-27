@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0020",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "dataclass の order=True による比べ方",
+  "level": "basic",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from dataclasses import dataclass\n\n@dataclass(order=True)\nclass Room:\n    floor: int\n    name: str\n\nrooms = [Room(2, \"A\"), Room(1, \"C\"), Room(1, \"B\")]\nprint(min(rooms).name)"
+  },
+  "choices": [
+    "A",
+    "C",
+    "B",
+    "TypeError になる"
+  ],
+  "answerCount": 1
+}

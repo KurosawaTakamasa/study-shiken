@@ -1,0 +1,16 @@
+{
+  "id": "dva-sns-0026",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "CloudTrail のデータイベント：S3 のオブジェクトの操作は既定では記録されない",
+  "level": "basic",
+  "status": "draft",
+  "question": "昨日，Amazon S3 のオブジェクトが1つ，だれかの DeleteObject で消された。開発者が AWS CloudTrail のイベント履歴を調べたが，この操作は見つからない。CloudTrail の設定は何も変えていない。見つからない理由はどれか。",
+  "choices": [
+    "オブジェクトの操作はデータイベントで，イベント履歴には出ないため。",
+    "イベント履歴には，1時間以内の操作しか残らないため。",
+    "CloudTrail は，削除の操作を記録の対象にしていないため。",
+    "CloudTrail は，Amazon S3 の操作の記録に対応していないため。"
+  ],
+  "answerCount": 1
+}

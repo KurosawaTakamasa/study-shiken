@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0008",
+  "exam": "pyj",
+  "domain": 7,
+  "topic": "replace と timedelta で前の月の最後の日を求める",
+  "level": "basic",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from datetime import date, timedelta\n\nd = date(2028, 3, 15)\nprint(d.replace(day=1) - timedelta(days=1))"
+  },
+  "choices": [
+    "2028-02-28",
+    "2028-02-29",
+    "2028-03-14",
+    "2028-02-01"
+  ],
+  "answerCount": 1
+}

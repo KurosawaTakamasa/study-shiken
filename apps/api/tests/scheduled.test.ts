@@ -11,9 +11,9 @@
     - 期限を過ぎたシェアのカードだけを消す。知らない時刻の定期実行はエラー
 */
 
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-import { cleanupShareCards, CRON_SHARE_CARD_CLEANUP, CRON_SNS_EVENING_POST, runScheduled } from "../src/scheduled";
+import { cleanupShareCards, CRON_SHARE_CARD_CLEANUP, CRON_SNS_EVENING_POST, CRON_SNS_NOON_POST, runScheduled } from "../src/scheduled";
 import { snsDailyPost, snsEveningPost, type SnsPostDeps } from "../src/scheduled/sns-daily-post";
 import type { SnsQueueItem } from "@study-shiken/cert-core/sns";
 import type { Mail } from "../src/lib/mail";
@@ -136,12 +136,32 @@ const scItem = (extra: Partial<SnsQueueItem> = {}): SnsQueueItem => ({
 const scStatus = (id: string) => ({ "sc-sns-0001": "reviewed", "sc-sns-0002": "draft" })[id];
 
 describe("X の夜 21:00 の枠（ほかの試験）", () => {
-  it("土日は投稿しない", async () => {
+  it("昼の枠は、水曜（DVA）でない日は投稿しない", async () => {
     const f = fakeDeps();
-    const saturday = new Date("2026-12-12T12:00:00Z");
-    const r = await snsEveningPost(envWith("true"), f.deps, { now: saturday, queue: [scItem({ date: "2026-12-12" })], statusOf: scStatus });
+    const saturdayNoon = new Date("2026-12-12T03:00:00Z");
+    const r = await snsEveningPost(envWith("true"), f.deps, { now: saturdayNoon, slot: "noon", queue: [scItem({ date: "2026-12-12" })], statusOf: scStatus });
     expect(r).toEqual({ outcome: "no-slot" });
     expect(f.posts).toHaveLength(0);
+  });
+
+  it.each([
+    { name: "土曜の夜は G検定", now: "2026-12-12T12:00:00Z", slot: "evening" as const, exam: "gk" as const },
+    { name: "日曜の夜は Python 実践試験", now: "2026-12-13T12:00:00Z", slot: "evening" as const, exam: "pyj" as const },
+    { name: "水曜の昼は DVA", now: "2026-12-09T03:00:00Z", slot: "noon" as const, exam: "dva" as const },
+  ])("$name の予定を、そのサイトの画像とリンクで投稿する", async ({ now, slot, exam }) => {
+    const f = fakeDeps();
+    const origins: string[] = [];
+    f.deps.fetchImage = async (origin) => {
+      origins.push(origin);
+      return new Uint8Array([137, 80, 78, 71]);
+    };
+    const questionId = `${exam}-sns-0001`;
+    const queue = [scItem({ date: now.slice(0, 10), questionId })];
+    const r = await snsEveningPost(envWith("true"), f.deps, { now: new Date(now), slot, queue, statusOf: () => "reviewed" });
+    expect(r).toEqual({ outcome: "posted", exam, questionId, postId: "post-1" });
+    const origin = { gk: api.env.GK_ORIGIN, pyj: api.env.PYJ_ORIGIN, dva: api.env.DVA_ORIGIN }[exam];
+    expect(origins).toEqual([origin]);
+    expect(f.posts[0]).toContain(`${origin}/q/${questionId}`);
   });
 
   it("SNS_POST_ENABLED が true でなければ、force なしでは投稿しない", async () => {
@@ -173,7 +193,7 @@ describe("X の夜 21:00 の枠（ほかの試験）", () => {
     expect(f.mails).toHaveLength(0);
   });
 
-  it("火曜は CLF の予定を見る（本物の CLF の予定は今は空なので、投稿しない）", async () => {
+  it("火曜は CLF の予定を見る（本物の CLF の予定は 2027-01-05 からなので、その前の日付では投稿しない）", async () => {
     const f = fakeDeps();
     const r = await snsEveningPost(envWith("true"), f.deps, { now: new Date("2026-12-08T12:00:00Z") });
     expect(r).toEqual({ outcome: "no-item", exam: "clf" });
@@ -206,11 +226,20 @@ describe("X の夜 21:00 の枠（ほかの試験）", () => {
     expect(f.mails).toHaveLength(0);
   });
 
-  it("本物の予定（今は5つとも空）で定期実行の時刻から動かしても、投稿もメールもしない", async () => {
-    const f = fakeDeps();
-    await expect(runScheduled(CRON_SNS_EVENING_POST, envWith("true"), f.deps)).resolves.toBeUndefined();
-    expect(f.posts).toHaveLength(0);
-    expect(f.mails).toHaveLength(0);
+  it.each([CRON_SNS_EVENING_POST, CRON_SNS_NOON_POST])("定期実行の時刻（%s）から動かしても、本物の予定が始まる前の日なら、投稿もメールもしない", async (cron) => {
+    /*
+      本物の予定は 2027-01-04 から。今の時刻のまま動かすと、その日を過ぎてからテストの結果が変わってしまうので、
+      時計（Date）だけを 2026-12-30（水曜。夜 AIF・昼 DVA）に止めて確かめる
+    */
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-30T03:00:00Z") });
+    try {
+      const f = fakeDeps();
+      await expect(runScheduled(cron, envWith("true"), f.deps)).resolves.toBeUndefined();
+      expect(f.posts).toHaveLength(0);
+      expect(f.mails).toHaveLength(0);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

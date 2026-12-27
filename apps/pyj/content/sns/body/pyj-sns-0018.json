@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0018",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "ジェネレーター式が外側の変数を読むとき",
+  "level": "advanced",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "rate = 2\nprices = [1, 2, 3]\ng = (p * rate for p in prices)\nprices = [50]\nrate = 10\nprint(list(g))"
+  },
+  "choices": [
+    "[2, 4, 6]",
+    "[10, 20, 30]",
+    "[500]",
+    "[100]"
+  ],
+  "answerCount": 1
+}

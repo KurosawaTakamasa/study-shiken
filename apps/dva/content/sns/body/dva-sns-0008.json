@@ -1,0 +1,16 @@
+{
+  "id": "dva-sns-0008",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "EventBridge Scheduler の1回限りのスケジュール（予約ごとに違う日時に1回だけ実行する）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある美容室の予約アプリは，予約ごとに決まる日時（数週間先のこともある）に，AWS Lambda 関数を1回だけ動かしてお知らせを送りたい。日時は日本時間で指定したい。最も適切な方法はどれか。",
+  "choices": [
+    "Amazon EventBridge Scheduler で1回限りのスケジュールを作る。",
+    "Amazon SQS の遅延キューに，予約の日時までの遅延を設定して送る。",
+    "Amazon DynamoDB の TTL で項目が消えたときに，関数を動かす。",
+    "Amazon SNS のトピックに，予約の日時を属性に付けて発行する。"
+  ],
+  "answerCount": 1
+}

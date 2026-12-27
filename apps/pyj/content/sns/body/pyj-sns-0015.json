@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0015",
+  "exam": "pyj",
+  "domain": 12,
+  "topic": "parse_qsl と空の値",
+  "level": "advanced",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from urllib.parse import parse_qsl\n\nprint(parse_qsl(\"a=1&b=&a=2\"))"
+  },
+  "choices": [
+    "[('a', '1'), ('b', ''), ('a', '2')]",
+    "[('a', '1'), ('a', '2')]",
+    "[('a', '2')]",
+    "[('a', ['1', '2'])]"
+  ],
+  "answerCount": 1
+}

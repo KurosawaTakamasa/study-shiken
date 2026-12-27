@@ -1,0 +1,78 @@
+{
+  "id": "pyj-sns-0027",
+  "answer": [
+    "C"
+  ],
+  "explanation": "`parents` は，上のフォルダを近い順に並べたものです。番号は 0 から始まり，`p.parents[0]` は `p.parent` と同じ `data/2027/05` です。`p.parents[1]` はさらに1つ上の `data/2027` になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`parents` は，上のフォルダを**近い順**に並べたものです。番号は 0 から始まり，`p.parents[0]` は `p.parent` と同じ `data/2027/05` です。`p.parents[1]` はさらに1つ上の `data/2027` になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "1つ上のフォルダは，番号が 0 の p.parents[0] である。"
+        ],
+        [
+          "B",
+          "×",
+          "data は，番号が 2 の p.parents[2] である。"
+        ],
+        [
+          "C",
+          "◯",
+          "番号 0 が1つ上の data/2027/05 なので，番号 1 はその上の data/2027 になる。"
+        ],
+        [
+          "D",
+          "×",
+          "parents の要素は，フォルダの名前だけではなく，そこまでのパスである。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "parents[0] が1つ上，parents[1] が2つ上。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "1つ上のフォルダは，番号が 0 の p.parents[0] である。"
+    ],
+    [
+      "B",
+      "data は，番号が 2 の p.parents[2] である。"
+    ],
+    [
+      "C",
+      "番号 0 が1つ上の data/2027/05 なので，番号 1 はその上の data/2027 になる。"
+    ],
+    [
+      "D",
+      "parents の要素は，フォルダの名前だけではなく，そこまでのパスである。"
+    ]
+  ],
+  "syllabus": "pyj-11.1",
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.PurePath.parents"
+    ]
+  },
+  "run": [
+    {
+      "code": "from pathlib import PurePosixPath\n\np = PurePosixPath(\"data/2027/05/log.txt\")\nprint(p.parents[1])",
+      "stdout": "data/2027"
+    }
+  ]
+}

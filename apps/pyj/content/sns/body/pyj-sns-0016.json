@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0016",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "浅いコピーのあとの変更と代入の違い",
+  "level": "advanced",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import copy\n\na = {\"x\": [1], \"y\": [2]}\nb = copy.copy(a)\nb[\"x\"].append(5)\nb[\"y\"] = [9]\nprint(a)"
+  },
+  "choices": [
+    "{'x': [1], 'y': [2]}",
+    "{'x': [1, 5], 'y': [9]}",
+    "{'x': [1, 5], 'y': [2]}",
+    "{'x': [1], 'y': [9]}"
+  ],
+  "answerCount": 1
+}

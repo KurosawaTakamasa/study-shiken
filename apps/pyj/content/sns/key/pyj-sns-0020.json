@@ -1,0 +1,78 @@
+{
+  "id": "pyj-sns-0020",
+  "answer": [
+    "C"
+  ],
+  "explanation": "`order=True` を付けると，フィールドを書いた順に並べたタプルのように大小を比べます。まず `floor` を比べ，同じなら `name` を比べます。`(1, \"B\")` がいちばん小さいので，B が出力されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`order=True` を付けると，**フィールドを書いた順に並べたタプル**のように大小を比べます。まず `floor` を比べ，同じなら `name` を比べます。`(1, \"B\")` がいちばん小さいので，B が出力されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "先に比べるのは name ではなく，先に書いた floor である。A の部屋は floor が 2 なので最小ではない。"
+        ],
+        [
+          "B",
+          "×",
+          "floor が 1 の部屋は2つあり，次の name を比べると B のほうが小さい。"
+        ],
+        [
+          "C",
+          "◯",
+          "floor が 1 の部屋どうしで name を比べ，B が最小になるので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "order=True を付けると大小を比べるメソッドが作られるので，min() が使える。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "order=True の比べ方は，フィールドを書いた順で決まる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "先に比べるのは name ではなく，先に書いた floor である。A の部屋は floor が 2 なので最小ではない。"
+    ],
+    [
+      "B",
+      "floor が 1 の部屋は2つあり，次の name を比べると B のほうが小さい。"
+    ],
+    [
+      "C",
+      "floor が 1 の部屋どうしで name を比べ，B が最小になるので正しい。"
+    ],
+    [
+      "D",
+      "order=True を付けると大小を比べるメソッドが作られるので，min() が使える。"
+    ]
+  ],
+  "syllabus": "pyj-4.4",
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.python.org/3.14/library/dataclasses.html#dataclasses.dataclass"
+    ]
+  },
+  "run": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass(order=True)\nclass Room:\n    floor: int\n    name: str\n\nrooms = [Room(2, \"A\"), Room(1, \"C\"), Room(1, \"B\")]\nprint(min(rooms).name)",
+      "stdout": "B"
+    }
+  ]
+}

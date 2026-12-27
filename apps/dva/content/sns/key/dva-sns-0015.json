@@ -1,0 +1,71 @@
+{
+  "id": "dva-sns-0015",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Allow と NotAction の組み合わせは，書いた操作以外を許可する という意味です。iam の操作はこのステートメントでは許可されませんが，明示的な拒否ではない ので，2つ目のステートメントの Allow で iam:ListUsers は許可されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Allow と NotAction の組み合わせは，**書いた操作以外を許可する** という意味です。iam の操作はこのステートメントでは許可されませんが，**明示的な拒否ではない** ので，2つ目のステートメントの Allow で iam:ListUsers は許可されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（どちらも拒否）",
+          "×",
+          "S3 の操作は，1つ目のステートメントで許可される。"
+        ],
+        [
+          "B（S3 だけ）",
+          "×",
+          "NotAction に書いた操作は拒否されるわけではなく，別の Allow があれば許可される。"
+        ],
+        [
+          "C（IAM だけ）",
+          "×",
+          "s3:ListAllMyBuckets は iam の操作ではないので，1つ目で許可される。"
+        ],
+        [
+          "D（どちらも許可）",
+          "◯",
+          "S3 は1つ目，iam:ListUsers は2つ目で許可されるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "確実に止めたい操作は，Effect を Deny にして書く。Allow と NotAction は，新しく増えたサービスの操作まで許可が広がるので注意する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "S3 の操作は，1つ目のステートメントで許可される。"
+    ],
+    [
+      "B",
+      "NotAction に書いた操作は拒否されるわけではなく，別の Allow があれば許可される。"
+    ],
+    [
+      "C",
+      "s3:ListAllMyBuckets は iam の操作ではないので，1つ目で許可される。"
+    ],
+    [
+      "D",
+      "S3 は1つ目，iam:ListUsers は2つ目で許可されるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html"
+    ]
+  }
+}

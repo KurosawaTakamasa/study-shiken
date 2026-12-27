@@ -1,0 +1,558 @@
+[
+  {
+    "id": "pyj-sns-0001",
+    "exam": "pyj",
+    "domain": 3,
+    "topic": "戻り値を返さないデコレーター",
+    "level": "basic",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "def log(func):\n    def inner(a, b):\n        func(a, b)\n    return inner\n\n@log\ndef add(a, b):\n    return a + b\n\nprint(add(2, 3))"
+    },
+    "choices": [
+      "5",
+      "None",
+      "(2, 3)",
+      "TypeError になる"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0002",
+    "exam": "pyj",
+    "domain": 8,
+    "topic": "dropwhile が捨てるのをやめるとき",
+    "level": "basic",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "from itertools import dropwhile\n\ndata = [2, 4, 9, 3, 8, 1]\nprint(list(dropwhile(lambda x: x < 5, data)))"
+    },
+    "choices": [
+      "[9, 8]",
+      "[2, 4]",
+      "[2, 4, 3, 1]",
+      "[9, 3, 8, 1]"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0003",
+    "exam": "pyj",
+    "domain": 4,
+    "topic": "__getattr__ が呼ばれるとき",
+    "level": "advanced",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "class Box:\n    def __init__(self):\n        self.a = 1\n\n    def __getattr__(self, name):\n        return name * 2\n\nb = Box()\nprint(b.a, b.hi)"
+    },
+    "choices": [
+      "1 hihi",
+      "aa hihi",
+      "1 hi",
+      "AttributeError になる"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0004",
+    "exam": "pyj",
+    "domain": 1,
+    "topic": "版の指定子の組み合わせと != による除外",
+    "level": "basic",
+    "status": "draft",
+    "question": "pip に example-pkg>=1.4,<2,!=1.5.0 と指定しました。この条件を満たす版はどれですか。",
+    "choices": [
+      "1.5.0",
+      "1.3.9",
+      "1.12.1",
+      "2.0"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0005",
+    "exam": "pyj",
+    "domain": 6,
+    "topic": "re.sub に関数を渡した置きかえ",
+    "level": "advanced",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "import re\n\ns = \"a9b19\"\nprint(re.sub(r\"\\d+\", lambda m: str(int(m[0]) + 1), s))"
+    },
+    "choices": [
+      "a10b210",
+      "a10b19",
+      "a10b20",
+      "a91b191"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0006",
+    "exam": "pyj",
+    "domain": 3,
+    "topic": "return のあとの finally での代入",
+    "level": "basic",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "def f():\n    n = 1\n    try:\n        return n\n    finally:\n        n = 5\n\nprint(f())"
+    },
+    "choices": [
+      "1",
+      "5",
+      "6",
+      "None"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0007",
+    "exam": "pyj",
+    "domain": 13,
+    "topic": "side_effect の関数と return_value の優先",
+    "level": "advanced",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "from unittest.mock import Mock\n\nm = Mock(return_value=1, side_effect=lambda x: x * 3)\nprint(m(2))"
+    },
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "6"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0008",
+    "exam": "pyj",
+    "domain": 7,
+    "topic": "replace と timedelta で前の月の最後の日を求める",
+    "level": "basic",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "from datetime import date, timedelta\n\nd = date(2028, 3, 15)\nprint(d.replace(day=1) - timedelta(days=1))"
+    },
+    "choices": [
+      "2028-02-28",
+      "2028-02-29",
+      "2028-03-14",
+      "2028-02-01"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0009",
+    "exam": "pyj",
+    "domain": 5,
+    "topic": "あとで定義するクラスを注釈に書いたとき",
+    "level": "advanced",
+    "status": "draft",
+    "question": "Python 3.14 で次のコードを実行したときの結果はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "def area(r: Rect) -> int:\n    return r.w * r.h\n\nclass Rect:\n    w = 3\n    h = 4\n\nprint(area(Rect()))"
+    },
+    "choices": [
+      "def の行で NameError になる",
+      "print の行で NameError になる",
+      "12 と表示される",
+      "print の行で TypeError になる"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0010",
+    "exam": "pyj",
+    "domain": 8,
+    "topic": "長さの大きい順と文字の順を組み合わせた並べかえ",
+    "level": "basic",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "words = [\"fox\", \"rabbit\", \"wolf\", \"tiger\", \"bear\"]\nprint(sorted(words, key=lambda w: (-len(w), w)))"
+    },
+    "choices": [
+      "['rabbit', 'tiger', 'wolf', 'bear', 'fox']",
+      "['rabbit', 'tiger', 'bear', 'wolf', 'fox']",
+      "['fox', 'bear', 'wolf', 'tiger', 'rabbit']",
+      "['bear', 'fox', 'rabbit', 'tiger', 'wolf']"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0011",
+    "exam": "pyj",
+    "domain": 3,
+    "topic": "except* による例外グループの処理",
+    "level": "advanced",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "log = []\nerrs = [KeyError(), ValueError(), KeyError()]\ntry:\n    raise ExceptionGroup(\"errors\", errs)\nexcept* KeyError as g:\n    log.append(len(g.exceptions))\nexcept* ValueError as g:\n    log.append(len(g.exceptions))\nprint(log)"
+    },
+    "choices": [
+      "[2]",
+      "[3]",
+      "[1, 1, 1]",
+      "[2, 1]"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0012",
+    "exam": "pyj",
+    "domain": 11,
+    "topic": "TOML のテーブルの配列",
+    "level": "advanced",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "import tomllib\n\ntext = \"\"\"\n[[job]]\nid = 1\n[[job]]\nid = 2\n\"\"\"\nprint(tomllib.loads(text))"
+    },
+    "choices": [
+      "{'job': [{'id': 1}, {'id': 2}]}",
+      "{'job': {'id': 2}}",
+      "{'job': {'id': [1, 2]}}",
+      "TOMLDecodeError になる"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0013",
+    "exam": "pyj",
+    "domain": 6,
+    "topic": "f-string の !r",
+    "level": "basic",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "s = \"7\"\nn = 7\nprint(f\"{s} {s!r} {n!r}\")"
+    },
+    "choices": [
+      "7 '7' 7",
+      "7 7 7",
+      "'7' '7' 7",
+      "7 '7' '7'"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0014",
+    "exam": "pyj",
+    "domain": 4,
+    "topic": "インスタンスの属性を del したあとの値",
+    "level": "basic",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "class Cup:\n    size = 1\n\nc = Cup()\nc.size = 5\ndel c.size\nprint(c.size, Cup.size)"
+    },
+    "choices": [
+      "5 1",
+      "5 5",
+      "AttributeError になる",
+      "1 1"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0015",
+    "exam": "pyj",
+    "domain": 12,
+    "topic": "parse_qsl と空の値",
+    "level": "advanced",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "from urllib.parse import parse_qsl\n\nprint(parse_qsl(\"a=1&b=&a=2\"))"
+    },
+    "choices": [
+      "[('a', '1'), ('b', ''), ('a', '2')]",
+      "[('a', '1'), ('a', '2')]",
+      "[('a', '2')]",
+      "[('a', ['1', '2'])]"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0016",
+    "exam": "pyj",
+    "domain": 8,
+    "topic": "浅いコピーのあとの変更と代入の違い",
+    "level": "advanced",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "import copy\n\na = {\"x\": [1], \"y\": [2]}\nb = copy.copy(a)\nb[\"x\"].append(5)\nb[\"y\"] = [9]\nprint(a)"
+    },
+    "choices": [
+      "{'x': [1], 'y': [2]}",
+      "{'x': [1, 5], 'y': [9]}",
+      "{'x': [1, 5], 'y': [2]}",
+      "{'x': [1], 'y': [9]}"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0017",
+    "exam": "pyj",
+    "domain": 2,
+    "topic": "末尾の文字列の調べ方（PEP 8）",
+    "level": "basic",
+    "status": "draft",
+    "question": "path が .csv で終わるかを調べます。PEP 8 の勧めに合う【1】はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "path = \"sales.csv\"\nif 【1】:\n    print(\"CSV\")"
+    },
+    "choices": [
+      "path[-4:] == \".csv\"",
+      "path[-4:] is \".csv\"",
+      "\".csv\" in path",
+      "path.endswith(\".csv\")"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0018",
+    "exam": "pyj",
+    "domain": 3,
+    "topic": "ジェネレーター式が外側の変数を読むとき",
+    "level": "advanced",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "rate = 2\nprices = [1, 2, 3]\ng = (p * rate for p in prices)\nprices = [50]\nrate = 10\nprint(list(g))"
+    },
+    "choices": [
+      "[2, 4, 6]",
+      "[10, 20, 30]",
+      "[500]",
+      "[100]"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0019",
+    "exam": "pyj",
+    "domain": 9,
+    "topic": "parse_known_args で残りの引数を受け取る",
+    "level": "basic",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "import argparse\n\np = argparse.ArgumentParser()\np.add_argument(\"--n\", type=int)\na, rest = p.parse_known_args([\"--n\", \"3\", \"--x\", \"5\"])\nprint(a.n, rest)"
+    },
+    "choices": [
+      "3 ['--x', '5']",
+      "3 {'x': '5'}",
+      "3 ['--x', 5]",
+      "エラーを表示して終わる"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0020",
+    "exam": "pyj",
+    "domain": 4,
+    "topic": "dataclass の order=True による比べ方",
+    "level": "basic",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "from dataclasses import dataclass\n\n@dataclass(order=True)\nclass Room:\n    floor: int\n    name: str\n\nrooms = [Room(2, \"A\"), Room(1, \"C\"), Room(1, \"B\")]\nprint(min(rooms).name)"
+    },
+    "choices": [
+      "A",
+      "C",
+      "B",
+      "TypeError になる"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0021",
+    "exam": "pyj",
+    "domain": 14,
+    "topic": "同じ名前で getLogger を呼んだとき",
+    "level": "basic",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "import logging\n\na = logging.getLogger(\"shop\")\nb = logging.getLogger(\"shop\")\na.setLevel(logging.ERROR)\nprint(a is b, b.level == logging.ERROR)"
+    },
+    "choices": [
+      "True False",
+      "True True",
+      "False True",
+      "False False"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0022",
+    "exam": "pyj",
+    "domain": 8,
+    "topic": "Counter の update",
+    "level": "basic",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "from collections import Counter\n\nc = Counter(\"pop\")\nc.update(\"op\")\nprint(c[\"p\"], c[\"o\"], c[\"x\"])"
+    },
+    "choices": [
+      "1 1 0",
+      "2 1 0",
+      "3 2 None",
+      "3 2 0"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0023",
+    "exam": "pyj",
+    "domain": 15,
+    "topic": "ソルトとパスワードのハッシュ値",
+    "level": "advanced",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "from hashlib import pbkdf2_hmac\n\ndef h(salt):\n    return pbkdf2_hmac(\"sha256\", b\"pw\", salt, 1000)\n\na, b, c = h(b\"s1\"), h(b\"s1\"), h(b\"s2\")\nprint(a == b, a == c)"
+    },
+    "choices": [
+      "True False",
+      "True True",
+      "False True",
+      "False False"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0024",
+    "exam": "pyj",
+    "domain": 6,
+    "topic": "見つからなかった find の結果を添字に使う",
+    "level": "advanced",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "s = \"abcde\"\ni = s.find(\"z\")\nprint(i, s[i])"
+    },
+    "choices": [
+      "0 a",
+      "ValueError になる",
+      "IndexError になる",
+      "-1 e"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0025",
+    "exam": "pyj",
+    "domain": 13,
+    "topic": "assertCountEqual で順番を気にせず比べる",
+    "level": "basic",
+    "status": "draft",
+    "question": "【1】に入れたとき，テストが成功するものはどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "import unittest\n\nclass T(unittest.TestCase):\n    def test_x(self):\n        a = [3, 1, 3]\n        b = [1, 3, 3]\n        self.【1】(a, b)"
+    },
+    "choices": [
+      "assertEqual",
+      "assertListEqual",
+      "assertCountEqual",
+      "assertIs"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0026",
+    "exam": "pyj",
+    "domain": 7,
+    "topic": "協定世界時に直したときの日付",
+    "level": "advanced",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "from datetime import datetime, timezone\n\na = datetime.fromisoformat(\"2027-05-01T08:30+09:00\")\nu = a.astimezone(timezone.utc)\nprint(u.day, u.hour)"
+    },
+    "choices": [
+      "30 23",
+      "1 17",
+      "1 8",
+      "1 23"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0027",
+    "exam": "pyj",
+    "domain": 10,
+    "topic": "PurePath の parents の番号",
+    "level": "basic",
+    "status": "draft",
+    "question": "次のコードを実行したときの出力はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "from pathlib import PurePosixPath\n\np = PurePosixPath(\"data/2027/05/log.txt\")\nprint(p.parents[1])"
+    },
+    "choices": [
+      "data/2027/05",
+      "data",
+      "data/2027",
+      "2027"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "pyj-sns-0028",
+    "exam": "pyj",
+    "domain": 3,
+    "topic": "except の as で受けた名前のその後",
+    "level": "advanced",
+    "status": "draft",
+    "question": "次のコードを実行したときの結果はどれですか。",
+    "code": {
+      "lang": "python",
+      "text": "e = \"start\"\ntry:\n    int(\"x\")\nexcept ValueError as e:\n    pass\nprint(e)"
+    },
+    "choices": [
+      "start と表示される",
+      "NameError になる",
+      "None と表示される",
+      "ValueError になる"
+    ],
+    "answerCount": 1
+  }
+]

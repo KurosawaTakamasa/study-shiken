@@ -1,0 +1,78 @@
+{
+  "id": "pyj-sns-0015",
+  "answer": [
+    "B"
+  ],
+  "explanation": "`parse_qsl` は，クエリ文字列を（名前，値）の組のリストにします。同じ名前が2回出てきても両方残ります。既定では `keep_blank_values=False` なので，`b=` のような空の値は除かれます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`parse_qsl` は，クエリ文字列を**（名前，値）の組のリスト**にします。同じ名前が2回出てきても両方残ります。既定では `keep_blank_values=False` なので，`b=` のような**空の値は除かれます**。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "空の値も残るのは，keep_blank_values=True を渡したとき。"
+        ],
+        [
+          "B",
+          "◯",
+          "値が空の b は除かれ，同じ名前の a は2つとも順に残るので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "辞書ではなく組のリストなので，同じ名前の a は上書きされない。"
+        ],
+        [
+          "D",
+          "×",
+          "parse_qsl は，同じ名前の値を1つのリストにまとめない。まとめるのは parse_qs の働き。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "空の値も残したいときは，keep_blank_values=True を渡す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "空の値も残るのは，keep_blank_values=True を渡したとき。"
+    ],
+    [
+      "B",
+      "値が空の b は除かれ，同じ名前の a は2つとも順に残るので正しい。"
+    ],
+    [
+      "C",
+      "辞書ではなく組のリストなので，同じ名前の a は上書きされない。"
+    ],
+    [
+      "D",
+      "parse_qsl は，同じ名前の値を1つのリストにまとめない。まとめるのは parse_qs の働き。"
+    ]
+  ],
+  "syllabus": "pyj-14.1",
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.python.org/3.14/library/urllib.parse.html#urllib.parse.parse_qsl"
+    ]
+  },
+  "run": [
+    {
+      "code": "from urllib.parse import parse_qsl\n\nprint(parse_qsl(\"a=1&b=&a=2\"))",
+      "stdout": "[('a', '1'), ('a', '2')]"
+    }
+  ]
+}

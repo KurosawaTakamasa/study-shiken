@@ -1,0 +1,16 @@
+{
+  "id": "dva-sns-0009",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "S3 の条件付き書き込み：If-None-Match を付けた2回目の PutObject は 412 になる",
+  "level": "advanced",
+  "status": "draft",
+  "question": "バージョニングが無効の Amazon S3 バケットに，処理 X が report.csv を PutObject で保存し，成功した。その後，処理 Y が同じキーに「If-None-Match: *」を付けて PutObject を実行した。Y の結果はどれか。",
+  "choices": [
+    "成功し，X のデータは Y のデータで上書きされる。",
+    "成功し，Y のデータは別の名前で保存される。",
+    "304 が返り，X のデータがそのまま返される。",
+    "412 のエラーになり，X のデータはそのまま残る。"
+  ],
+  "answerCount": 1
+}

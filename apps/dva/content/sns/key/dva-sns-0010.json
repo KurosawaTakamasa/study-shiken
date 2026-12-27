@@ -1,0 +1,72 @@
+{
+  "id": "dva-sns-0010",
+  "answer": [
+    "A"
+  ],
+  "explanation": "s3:GetObject はオブジェクトへの操作で，対象は arn:aws:s3:::app-data/* の形で書きます。一方 s3:ListBucket はバケットへの操作なので，末尾に /* の付かない arn:aws:s3:::app-data を対象にしなければ許可されません。このポリシーで許可されるのは，オブジェクトの取得だけです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "s3:GetObject は **オブジェクト** への操作で，ARN は `arn:aws:s3:::app-data/*` の形です。一方 s3:ListBucket は **バケット** への操作で，ARN は `arn:aws:s3:::app-data`（/* なし）で許可する必要があります。このポリシーではオブジェクトの取得だけが許可されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（取得だけ）",
+          "◯",
+          "GetObject の対象の形と合っているので正しい。"
+        ],
+        [
+          "B（一覧だけ）",
+          "×",
+          "ListBucket の対象はバケットの ARN なので，/* の付いた ARN では許可されない。"
+        ],
+        [
+          "C（両方）",
+          "×",
+          "Action に書いてあっても，Resource が合わない ListBucket は許可されない。"
+        ],
+        [
+          "D（どちらもできない）",
+          "×",
+          "GetObject は Action と Resource の両方が合うので許可される。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "一覧も許可するには，Resource に arn:aws:s3:::app-data を足す。「書いたのに AccessDenied」のときは，操作の対象と ARN の形を見比べる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "GetObject の対象の形と合っているので正しい。"
+    ],
+    [
+      "B",
+      "ListBucket の対象はバケットの ARN なので，/* の付いた ARN では許可されない。"
+    ],
+    [
+      "C",
+      "Action に書いてあっても，Resource が合わない ListBucket は許可されない。"
+    ],
+    [
+      "D",
+      "GetObject は Action と Resource の両方が合うので許可される。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html"
+    ]
+  }
+}

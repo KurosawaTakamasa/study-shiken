@@ -1,0 +1,71 @@
+{
+  "id": "dva-sns-0020",
+  "answer": [
+    "D"
+  ],
+  "explanation": "commands は上から1つずつ実行され，途中で失敗すると 残りのコマンドは飛ばされます。一方，finally のコマンドは，commands が失敗しても実行されます。そのため start と cleanup が出ます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "commands は上から1つずつ実行され，途中で失敗すると **残りのコマンドは飛ばされます**。一方，finally のコマンドは，commands が失敗しても実行されます。そのため start と cleanup が出ます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（start だけ）",
+          "×",
+          "finally は失敗したときにも実行されるので，cleanup も出る。"
+        ],
+        [
+          "B（start と packed）",
+          "×",
+          "npm test の失敗で，後ろの echo packed は飛ばされる。"
+        ],
+        [
+          "C（3つとも）",
+          "×",
+          "全部が出るのは，npm test が成功したとき。"
+        ],
+        [
+          "D（start と cleanup）",
+          "◯",
+          "失敗の前の start と，finally の cleanup が出るので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "成功しても失敗してもやりたい後片付けは finally に書く。finally が成功しても，テストが失敗したフェーズは失敗のまま。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "finally は失敗したときにも実行されるので，cleanup も出る。"
+    ],
+    [
+      "B",
+      "npm test の失敗で，後ろの echo packed は飛ばされる。"
+    ],
+    [
+      "C",
+      "全部が出るのは，npm test が成功したとき。"
+    ],
+    [
+      "D",
+      "失敗の前の start と，finally の cleanup が出るので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html"
+    ]
+  }
+}

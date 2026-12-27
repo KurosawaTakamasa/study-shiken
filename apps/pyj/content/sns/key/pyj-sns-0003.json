@@ -1,0 +1,78 @@
+{
+  "id": "pyj-sns-0003",
+  "answer": [
+    "A"
+  ],
+  "explanation": "`__getattr__` は，属性がふつうの方法で見つからなかったときだけ呼ばれます。`b.a` は `__init__` で作った属性なので 1 です。`b.hi` は見つからないので `__getattr__` に名前の `\"hi\"` が渡り，`\"hi\" * 2` の `hihi` が返ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`__getattr__` は，属性が**ふつうの方法で見つからなかったときだけ**呼ばれます。`b.a` は `__init__` で作った属性なので 1 です。`b.hi` は見つからないので `__getattr__` に名前の `\"hi\"` が渡り，`\"hi\" * 2` の `hihi` が返ります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "a はある属性なので 1，hi はない属性なので __getattr__ の戻り値の hihi になる。"
+        ],
+        [
+          "B",
+          "×",
+          "属性 a はふつうに見つかるので，__getattr__ は呼ばれず 1 になる。"
+        ],
+        [
+          "C",
+          "×",
+          "__getattr__ は，名前の文字列を2回くり返した値を返している。"
+        ],
+        [
+          "D",
+          "×",
+          "ない属性 hi を読むと __getattr__ が呼ばれ，その戻り値が使われるのでエラーにならない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "__getattr__ が受け持つのは，見つからない属性だけ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "a はある属性なので 1，hi はない属性なので __getattr__ の戻り値の hihi になる。"
+    ],
+    [
+      "B",
+      "属性 a はふつうに見つかるので，__getattr__ は呼ばれず 1 になる。"
+    ],
+    [
+      "C",
+      "__getattr__ は，名前の文字列を2回くり返した値を返している。"
+    ],
+    [
+      "D",
+      "ない属性 hi を読むと __getattr__ が呼ばれ，その戻り値が使われるのでエラーにならない。"
+    ]
+  ],
+  "syllabus": "pyj-4.2",
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.python.org/3.14/reference/datamodel.html#object.__getattr__"
+    ]
+  },
+  "run": [
+    {
+      "code": "class Box:\n    def __init__(self):\n        self.a = 1\n\n    def __getattr__(self, name):\n        return name * 2\n\nb = Box()\nprint(b.a, b.hi)",
+      "stdout": "1 hihi"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "pyj-sns-0022",
+  "answer": [
+    "D"
+  ],
+  "explanation": "`Counter(\"pop\")` は p が2つ，o が1つです。Counter の `update` は，辞書の `update` のように置きかえるのではなく，数を足します。ないキーの `x` を読んでもエラーにならず，0 が返ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`Counter(\"pop\")` は p が2つ，o が1つです。Counter の `update` は，辞書の `update` のように**置きかえるのではなく，数を足します**。ないキーの `x` を読んでもエラーにならず，**0** が返ります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "Counter の update は，辞書の update と違って，数を置きかえずに足す。"
+        ],
+        [
+          "B",
+          "×",
+          "update はもとの Counter を変えるので，足したあとの数になる。"
+        ],
+        [
+          "C",
+          "×",
+          "Counter にないキーを読むと，None ではなく 0 が返る。"
+        ],
+        [
+          "D",
+          "◯",
+          "p は 2 に 1 を足して 3，o は 1 に 1 を足して 2，ない x は 0 になるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "辞書の update は置きかえ，Counter の update は足し算。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Counter の update は，辞書の update と違って，数を置きかえずに足す。"
+    ],
+    [
+      "B",
+      "update はもとの Counter を変えるので，足したあとの数になる。"
+    ],
+    [
+      "C",
+      "Counter にないキーを読むと，None ではなく 0 が返る。"
+    ],
+    [
+      "D",
+      "p は 2 に 1 を足して 3，o は 1 に 1 を足して 2，ない x は 0 になるので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-9.2",
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.python.org/3.14/library/collections.html#collections.Counter.update",
+      "https://docs.python.org/3.14/library/collections.html#collections.Counter"
+    ]
+  },
+  "run": [
+    {
+      "code": "from collections import Counter\n\nc = Counter(\"pop\")\nc.update(\"op\")\nprint(c[\"p\"], c[\"o\"], c[\"x\"])",
+      "stdout": "3 2 0"
+    }
+  ]
+}

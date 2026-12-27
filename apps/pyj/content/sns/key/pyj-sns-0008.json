@@ -1,0 +1,79 @@
+{
+  "id": "pyj-sns-0008",
+  "answer": [
+    "B"
+  ],
+  "explanation": "`d.replace(day=1)` は，日だけを変えた新しい date の 2028-03-01 を返します。そこから1日を引くと前の月の最後の日です。2028 は4で割り切れて100で割り切れないうるう年なので，2月29日になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`d.replace(day=1)` は，日だけを変えた**新しい date** の 2028-03-01 を返します。そこから1日を引くと前の月の最後の日です。2028 は4で割り切れて100で割り切れない**うるう年**なので，2月29日になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "2028年はうるう年なので，2月は29日まである。"
+        ],
+        [
+          "B",
+          "◯",
+          "3月1日の1日前なので，うるう年の2月の最後の日，2月29日になる。"
+        ],
+        [
+          "C",
+          "×",
+          "引く前に replace(day=1) で，日を1日に変えている。"
+        ],
+        [
+          "D",
+          "×",
+          "引くのは1か月ではなく，1日である。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "月の1日から1日を引くと，前の月の最後の日が求まる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "2028年はうるう年なので，2月は29日まである。"
+    ],
+    [
+      "B",
+      "3月1日の1日前なので，うるう年の2月の最後の日，2月29日になる。"
+    ],
+    [
+      "C",
+      "引く前に replace(day=1) で，日を1日に変えている。"
+    ],
+    [
+      "D",
+      "引くのは1か月ではなく，1日である。"
+    ]
+  ],
+  "syllabus": "pyj-8.1",
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.python.org/3.14/library/datetime.html#datetime.date.replace",
+      "https://docs.python.org/3.14/library/datetime.html#timedelta-objects"
+    ]
+  },
+  "run": [
+    {
+      "code": "from datetime import date, timedelta\n\nd = date(2028, 3, 15)\nprint(d.replace(day=1) - timedelta(days=1))",
+      "stdout": "2028-02-29"
+    }
+  ]
+}

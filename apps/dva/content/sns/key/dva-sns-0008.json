@@ -1,0 +1,73 @@
+{
+  "id": "dva-sns-0008",
+  "answer": [
+    "A"
+  ],
+  "explanation": "EventBridge Scheduler の 1回限りのスケジュール は，日付・時刻・タイムゾーンを指定して，Lambda などを1回だけ呼び出せます。SQS の遅延は最大15分で，DynamoDB の TTL は期限のあとの数日以内に消えるしくみなので，決まった時刻には使えません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "EventBridge Scheduler の **1回限りのスケジュール** は，日付・時刻・タイムゾーンを指定して，Lambda などを1回だけ呼び出せます。SQS の遅延は最大15分で，DynamoDB の TTL は期限のあとの数日以内に消えるしくみなので，決まった時刻には使えません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（EventBridge Scheduler）",
+          "◯",
+          "日時とタイムゾーンを指定して1回だけ呼び出せるので正しい。"
+        ],
+        [
+          "B（SQS の遅延キュー）",
+          "×",
+          "遅らせられるのは最大15分で，数週間先には使えない。"
+        ],
+        [
+          "C（DynamoDB の TTL）",
+          "×",
+          "削除は期限から数日以内で，決まった時刻に動くとは限らない。"
+        ],
+        [
+          "D（SNS の属性）",
+          "×",
+          "SNS は発行するとすぐに配信し，属性に書いた日時まで待つことはない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "先の日時に1回だけ → EventBridge Scheduler。15分までの短い遅れ → SQS の遅延キュー。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "日時とタイムゾーンを指定して1回だけ呼び出せるので正しい。"
+    ],
+    [
+      "B",
+      "遅らせられるのは最大15分で，数週間先には使えない。"
+    ],
+    [
+      "C",
+      "削除は期限から数日以内で，決まった時刻に動くとは限らない。"
+    ],
+    [
+      "D",
+      "SNS は発行するとすぐに配信し，属性に書いた日時まで待つことはない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html",
+      "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html"
+    ]
+  }
+}

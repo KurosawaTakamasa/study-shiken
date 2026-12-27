@@ -1,0 +1,555 @@
+[
+  {
+    "id": "dva-sns-0001",
+    "exam": "dva",
+    "domain": 1,
+    "topic": "DynamoDB の UpdateItem と if_not_exists：項目がないところから3回足したときの値",
+    "level": "advanced",
+    "status": "draft",
+    "question": "ある会員サイトは，Amazon DynamoDB の UpdateItem でポイントを加える。まだ項目がない新しい会員に対して，次の更新式を同じ値のまま3回続けて実行し，すべて成功した。最後の points の値はどれか。",
+    "code": {
+      "lang": "text",
+      "text": "SET points = if_not_exists(points, :base) + :add\n\n:base = 100\n:add  = 10"
+    },
+    "choices": [
+      "30",
+      "110",
+      "130",
+      "330"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0002",
+    "exam": "dva",
+    "domain": 1,
+    "topic": "Step Functions の Map ステートと MaxConcurrency：全部終わるまでの時間の計算",
+    "level": "advanced",
+    "status": "draft",
+    "question": "AWS Step Functions のインラインの Map ステートで，12枚の画像を1枚ずつ処理する。1枚の処理には10秒かかり，MaxConcurrency は4に設定している。起動などの待ち時間を無視すると，12枚すべての処理が終わるまでの時間はどれか。",
+    "choices": [
+      "10秒",
+      "30秒",
+      "40秒",
+      "120秒"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0003",
+    "exam": "dva",
+    "domain": 1,
+    "topic": "Step Functions の Retry：IntervalSeconds と BackoffRate から待ち時間の合計を求める",
+    "level": "advanced",
+    "status": "draft",
+    "question": "AWS Step Functions のタスクに次の Retry を設定した。タスクは実行するたびにすぐ失敗する。最初の失敗から，最後の再試行が始まるまでの待ち時間の合計はどれか。タスクの実行時間は無視する。",
+    "code": {
+      "lang": "json",
+      "text": "{\n  \"Retry\": [\n    {\n      \"ErrorEquals\": [\"States.TaskFailed\"],\n      \"IntervalSeconds\": 2,\n      \"BackoffRate\": 3,\n      \"MaxAttempts\": 3\n    }\n  ]\n}"
+    },
+    "choices": [
+      "6秒",
+      "8秒",
+      "18秒",
+      "26秒"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0004",
+    "exam": "dva",
+    "domain": 1,
+    "topic": "DynamoDB の TransactWriteItems：1つの条件が満たされないと，全体が書き込まれない",
+    "level": "basic",
+    "status": "draft",
+    "question": "あるアプリは，Amazon DynamoDB の TransactWriteItems で「注文の追加」「在庫を1減らす」「ポイントの加算」を1回にまとめて実行する。在庫の更新に付けた条件式だけが満たされなかったとき，3つの書き込みの結果はどれか。",
+    "choices": [
+      "3つとも書き込まれない。",
+      "注文の追加だけが書き込まれる。",
+      "注文の追加とポイントの加算が書き込まれる。",
+      "3つとも書き込まれ，在庫の失敗だけが通知される。"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0005",
+    "exam": "dva",
+    "domain": 1,
+    "topic": "Kinesis Data Streams のシャード数：件数の上限とデータ量の上限の両方から求める",
+    "level": "advanced",
+    "status": "draft",
+    "question": "プロビジョンドモードの Amazon Kinesis Data Streams に，1件0.4KB のセンサーデータを毎秒4,500件書き込む。パーティションキーは均等に分かれている。書き込みに必要な最小のシャード数はどれか。1MB＝1,000KB とする。",
+    "choices": [
+      "2",
+      "4",
+      "5",
+      "7"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0006",
+    "exam": "dva",
+    "domain": 1,
+    "topic": "DynamoDB の Query：ScanIndexForward と Limit で最新の1件だけを読む",
+    "level": "advanced",
+    "status": "draft",
+    "question": "Amazon DynamoDB のテーブルは，パーティションキーが deviceId，ソートキーが測定日時（2026-12-27T09:00:00Z の形の文字列）である。ある機器の最新の1件だけを，読み込む量が最も少なくなるように取得したい。Query に付ける指定はどれか。",
+    "choices": [
+      "ScanIndexForward を true，Limit を1にする。",
+      "ScanIndexForward を false，Limit を1にする。",
+      "ScanIndexForward を false にし，Limit は付けない。",
+      "ConsistentRead を true，Limit を1にする。"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0007",
+    "exam": "dva",
+    "domain": 1,
+    "topic": "S3 の GetObject で Range ヘッダーを使い，オブジェクトの一部だけを取り出す",
+    "level": "basic",
+    "status": "draft",
+    "question": "Amazon S3 に置いた1MB のファイルの先頭部分だけを読むため，GetObject に「Range: bytes=0-499」を付けて呼び出した。返ってくるデータはどれか。",
+    "choices": [
+      "先頭の499バイト",
+      "先頭の500バイト",
+      "先頭の501バイト",
+      "1MB のファイル全体"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0008",
+    "exam": "dva",
+    "domain": 1,
+    "topic": "EventBridge Scheduler の1回限りのスケジュール（予約ごとに違う日時に1回だけ実行する）",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある美容室の予約アプリは，予約ごとに決まる日時（数週間先のこともある）に，AWS Lambda 関数を1回だけ動かしてお知らせを送りたい。日時は日本時間で指定したい。最も適切な方法はどれか。",
+    "choices": [
+      "Amazon EventBridge Scheduler で1回限りのスケジュールを作る。",
+      "Amazon SQS の遅延キューに，予約の日時までの遅延を設定して送る。",
+      "Amazon DynamoDB の TTL で項目が消えたときに，関数を動かす。",
+      "Amazon SNS のトピックに，予約の日時を属性に付けて発行する。"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0009",
+    "exam": "dva",
+    "domain": 1,
+    "topic": "S3 の条件付き書き込み：If-None-Match を付けた2回目の PutObject は 412 になる",
+    "level": "advanced",
+    "status": "draft",
+    "question": "バージョニングが無効の Amazon S3 バケットに，処理 X が report.csv を PutObject で保存し，成功した。その後，処理 Y が同じキーに「If-None-Match: *」を付けて PutObject を実行した。Y の結果はどれか。",
+    "choices": [
+      "成功し，X のデータは Y のデータで上書きされる。",
+      "成功し，Y のデータは別の名前で保存される。",
+      "304 が返り，X のデータがそのまま返される。",
+      "412 のエラーになり，X のデータはそのまま残る。"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0010",
+    "exam": "dva",
+    "domain": 2,
+    "topic": "S3 の IAM ポリシー：ListBucket はバケットの ARN，GetObject はオブジェクトの ARN に許可する",
+    "level": "advanced",
+    "status": "draft",
+    "question": "ある IAM ロールには，次の IAM ポリシーだけが付いている。同じアカウントの Amazon S3 バケット app-data に対して，このロールができる操作はどれか。バケットポリシーは設定していない。",
+    "code": {
+      "lang": "json",
+      "text": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": [\"s3:GetObject\", \"s3:ListBucket\"],\n    \"Resource\": \"arn:aws:s3:::app-data/*\"\n  }]\n}"
+    },
+    "choices": [
+      "オブジェクトの取得だけができる。",
+      "オブジェクトの一覧の取得だけができる。",
+      "オブジェクトの取得と一覧の取得の両方ができる。",
+      "どちらの操作もできない。"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0011",
+    "exam": "dva",
+    "domain": 2,
+    "topic": "IAM ポリシーの Condition：キーどうしは AND，1つのキーの複数の値は OR",
+    "level": "advanced",
+    "status": "draft",
+    "question": "IAM ポリシーの，AWS Lambda 関数の呼び出しを許可するステートメントに，次の Condition がある。ほかに許可も拒否もないとき，呼び出しが許可されるプリンシパルとリージョンの組み合わせはどれか。",
+    "code": {
+      "lang": "json",
+      "text": "{\n  \"Condition\": {\n    \"StringEquals\": {\n      \"aws:PrincipalTag/team\": [\"web\", \"api\"],\n      \"aws:RequestedRegion\": \"ap-northeast-1\"\n    }\n  }\n}"
+    },
+    "choices": [
+      "team タグが web で，us-east-1 の関数を呼び出す。",
+      "team タグが data で，ap-northeast-1 の関数を呼び出す。",
+      "team タグが api で，ap-northeast-1 の関数を呼び出す。",
+      "team タグがなく，ap-northeast-1 の関数を呼び出す。"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0012",
+    "exam": "dva",
+    "domain": 2,
+    "topic": "KMS キーの削除の待機期間：期間中は使えないが，取り消せる",
+    "level": "basic",
+    "status": "draft",
+    "question": "開発者が，使っていないと思った AWS KMS のカスタマーマネージドキーの削除を，待機期間7日で予約した。翌日，このキーで暗号化したデータがまだ必要だと分かった。このときの状態として正しいものはどれか。",
+    "choices": [
+      "待機期間中もキーは使え，期間が終わると使えなくなる。",
+      "復号だけはできるが，新しい暗号化はできない。",
+      "キーは使えないが，待機期間中なら削除を取り消せる。",
+      "キーは使えず，削除の予約も取り消せない。"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0013",
+    "exam": "dva",
+    "domain": 2,
+    "topic": "Parameter Store の SecureString：WithDecryption を付けずに GetParameter を呼び出した結果",
+    "level": "basic",
+    "status": "draft",
+    "question": "AWS Systems Manager Parameter Store に，API の接続用の文字列を SecureString で保存した。必要な権限はすべてあるアプリが，WithDecryption を指定せずに GetParameter を呼び出した。返ってくる値はどれか。",
+    "choices": [
+      "元の文字列（平文）",
+      "空の文字列",
+      "アスタリスクで隠された文字列",
+      "暗号化されたままの文字列"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0014",
+    "exam": "dva",
+    "domain": 2,
+    "topic": "Cognito とブラウザのアプリ：シークレットを持たず，認可コード＋PKCE でトークンを受け取る",
+    "level": "advanced",
+    "status": "draft",
+    "question": "ブラウザだけで動くシングルページアプリに，Amazon Cognito のマネージドログインでサインインを付ける。途中で盗まれた認可コードを，ほかの人がトークンに交換できないようにしたい。最も適切な方法はどれか。",
+    "choices": [
+      "シークレットなしのアプリクライアントで，認可コードと PKCE を使う。",
+      "シークレットを JavaScript に書き，認可コードと一緒に送る。",
+      "暗黙的な許可を使い，トークンを URL で直接受け取る。",
+      "クライアント認証情報の許可を使い，アプリとしてトークンを受け取る。"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0015",
+    "exam": "dva",
+    "domain": 2,
+    "topic": "IAM の NotAction と Allow：書かれた操作は「拒否」ではなく「許可されていない」だけ",
+    "level": "advanced",
+    "status": "draft",
+    "question": "ある IAM ユーザーには，次の2つのステートメントを持つ IAM ポリシーだけが付いている。このユーザーが s3:ListAllMyBuckets と iam:ListUsers を実行したときの結果はどれか。",
+    "code": {
+      "lang": "json",
+      "text": "{\n  \"Statement\": [\n    { \"Effect\": \"Allow\",\n      \"NotAction\": \"iam:*\",\n      \"Resource\": \"*\" },\n    { \"Effect\": \"Allow\",\n      \"Action\": \"iam:ListUsers\",\n      \"Resource\": \"*\" }\n  ]\n}"
+    },
+    "choices": [
+      "どちらも拒否される。",
+      "s3:ListAllMyBuckets だけが許可される。",
+      "iam:ListUsers だけが許可される。",
+      "どちらも許可される。"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0016",
+    "exam": "dva",
+    "domain": 2,
+    "topic": "AWS WAF のレートベースのルール：同じ IP アドレスからの短時間の大量アクセスを止める",
+    "level": "basic",
+    "status": "draft",
+    "question": "公開しているログイン API に，毎回違う IP アドレスのグループから，1つの IP アドレスあたり数百回の試行が短い時間に届く。アプリのコードを変えずに，回数が多すぎる IP アドレスを自動で止めたい。AWS WAF で使うルールはどれか。",
+    "choices": [
+      "SQL インジェクションの一致ルール",
+      "レートベースのルール",
+      "IP セットの一致ルール",
+      "リクエストのサイズ制約のルール"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0017",
+    "exam": "dva",
+    "domain": 3,
+    "topic": "CloudFormation の DeletionPolicy：Retain を付けたリソースだけがスタックの削除後に残る",
+    "level": "basic",
+    "status": "draft",
+    "question": "次のテンプレートから AWS CloudFormation のスタックを作った。その後スタックを削除し，削除は成功した。削除のあとも残っているリソースはどれか。",
+    "code": {
+      "lang": "yaml",
+      "text": "Resources:\n  Photos:\n    Type: AWS::S3::Bucket\n    DeletionPolicy: Retain\n  Tags:\n    Type: AWS::DynamoDB::Table\n    Properties:\n      # キーなどの設定は省略"
+    },
+    "choices": [
+      "何も残らない。",
+      "Photos バケットだけが残る。",
+      "Tags テーブルだけが残る。",
+      "両方とも残る。"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0018",
+    "exam": "dva",
+    "domain": 3,
+    "topic": "CloudFormation の Mappings と FindInMap：パラメータの値から設定値を読み取る",
+    "level": "basic",
+    "status": "draft",
+    "question": "次は AWS CloudFormation のテンプレートの一部である。パラメータ Env に prod を指定してスタックを作ったとき，AWS Lambda 関数のメモリは何 MB になるか。",
+    "code": {
+      "lang": "yaml",
+      "text": "Parameters:\n  Env:\n    Type: String\n    Default: dev\nMappings:\n  EnvMap:\n    dev:  { Memory: 256 }\n    stg:  { Memory: 512 }\n    prod: { Memory: 1024 }\n\n# 関数のプロパティ\nMemorySize: !FindInMap [EnvMap, !Ref Env, Memory]"
+    },
+    "choices": [
+      "128 MB",
+      "256 MB",
+      "512 MB",
+      "1024 MB"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0019",
+    "exam": "dva",
+    "domain": 3,
+    "topic": "CodePipeline の runOrder：同じ番号のアクションは並行に進む（所要時間の計算）",
+    "level": "advanced",
+    "status": "draft",
+    "question": "AWS CodePipeline の1つのステージに，次の4つのアクションがある。すべて成功し，アクションの間の待ち時間はないとすると，このステージが終わるまでの時間はどれか。",
+    "blocks": [
+      {
+        "t": "table",
+        "head": [
+          "アクション",
+          "runOrder",
+          "時間"
+        ],
+        "rows": [
+          [
+            "構文チェック",
+            "1",
+            "2分"
+          ],
+          [
+            "単体テスト",
+            "2",
+            "6分"
+          ],
+          [
+            "イメージ作成",
+            "2",
+            "9分"
+          ],
+          [
+            "レポート作成",
+            "3",
+            "1分"
+          ]
+        ]
+      }
+    ],
+    "choices": [
+      "9分",
+      "11分",
+      "12分",
+      "18分"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0020",
+    "exam": "dva",
+    "domain": 3,
+    "topic": "CodeBuild の buildspec：コマンドが失敗すると残りは飛ばされ，finally は実行される",
+    "level": "advanced",
+    "status": "draft",
+    "question": "AWS CodeBuild の buildspec の build フェーズが次のとおりである。npm test が失敗したとき，このフェーズの echo でログに出る文字はどれか。",
+    "code": {
+      "lang": "yaml",
+      "text": "phases:\n  build:\n    commands:\n      - echo start\n      - npm test\n      - echo packed\n    finally:\n      - echo cleanup"
+    },
+    "choices": [
+      "start だけ",
+      "start と packed",
+      "start と packed と cleanup",
+      "start と cleanup"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0021",
+    "exam": "dva",
+    "domain": 3,
+    "topic": "Lambda のバージョンとエイリアス：発行したバージョンは変わらず，修飾なしの呼び出しは $LATEST に届く",
+    "level": "advanced",
+    "status": "draft",
+    "question": "AWS Lambda 関数に，次の順に操作をした。このあと，エイリアス prod を付けた呼び出しと，何も付けない関数名だけの呼び出しが返す文字は，それぞれどれか。",
+    "code": {
+      "lang": "text",
+      "text": "1. 「朝」を返すコードを保存し，バージョン1を発行する\n2. エイリアス prod をバージョン1に向ける\n3. 「昼」を返すコードに変え，バージョン2を発行する\n4. 「夜」を返すコードに変える（発行はしない）"
+    },
+    "choices": [
+      "prod は「朝」，関数名だけは「夜」",
+      "prod は「昼」，関数名だけは「夜」",
+      "prod は「夜」，関数名だけは「夜」",
+      "prod は「朝」，関数名だけは「昼」"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0022",
+    "exam": "dva",
+    "domain": 3,
+    "topic": "AWS SAM の sam sync：手元の変更を見張って，開発用のクラウドの環境へすばやく反映する",
+    "level": "basic",
+    "status": "draft",
+    "question": "開発者は AWS SAM でアプリを作っている。手元のコードを保存するたびに，AWS 上の自分専用の開発環境へ自動ですばやく反映し，実際のサービスとつないで試したい。使うコマンドはどれか。",
+    "choices": [
+      "sam validate",
+      "sam sync",
+      "sam local start-api",
+      "sam build"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0023",
+    "exam": "dva",
+    "domain": 4,
+    "topic": "平均と p50 の違い：一部だけ極端に遅いリクエストがあるときの値を計算する",
+    "level": "advanced",
+    "status": "draft",
+    "question": "ある API の1分間のリクエスト100件のうち，97件の応答は100ミリ秒，3件は5,100ミリ秒だった。この1分間のレイテンシーを Amazon CloudWatch で見たときの平均と p50 の組み合わせはどれか。",
+    "choices": [
+      "平均 100ミリ秒，p50 250ミリ秒",
+      "平均 250ミリ秒，p50 100ミリ秒",
+      "平均 250ミリ秒，p50 250ミリ秒",
+      "平均 2,600ミリ秒，p50 100ミリ秒"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0024",
+    "exam": "dva",
+    "domain": 4,
+    "topic": "EC2 のメモリ使用率は標準のメトリクスにない：CloudWatch エージェントで集める",
+    "level": "basic",
+    "status": "draft",
+    "question": "Amazon EC2 で動くアプリがときどき止まり，開発者はメモリ不足を疑っている。しかし Amazon CloudWatch の EC2 の標準のメトリクスには，OS のメモリ使用率が見当たらない。メモリ使用率を CloudWatch で見るための方法はどれか。",
+    "choices": [
+      "EC2 の詳細モニタリングを有効にする。",
+      "AWS X-Ray でアプリのトレースを取る。",
+      "CloudWatch エージェントを導入する。",
+      "AWS CloudTrail で証跡を作る。"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0025",
+    "exam": "dva",
+    "domain": 4,
+    "topic": "CloudWatch の Metric Math：エラー率の式でしきい値を超えた期間の数を読み取る",
+    "level": "advanced",
+    "status": "draft",
+    "question": "AWS Lambda 関数のエラー率を，Amazon CloudWatch の Metric Math の式 100*errors/invocations で計算し，「2より大きい」をしきい値にした。5分ごとの値が次のとき，しきい値を超えた期間はいくつか。",
+    "blocks": [
+      {
+        "t": "table",
+        "head": [
+          "時刻",
+          "invocations",
+          "errors"
+        ],
+        "rows": [
+          [
+            "09:00",
+            "1200",
+            "30"
+          ],
+          [
+            "09:05",
+            "4000",
+            "60"
+          ],
+          [
+            "09:10",
+            "400",
+            "10"
+          ],
+          [
+            "09:15",
+            "100",
+            "2"
+          ],
+          [
+            "09:20",
+            "250",
+            "6"
+          ]
+        ]
+      }
+    ],
+    "choices": [
+      "1つ",
+      "2つ",
+      "3つ",
+      "4つ"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0026",
+    "exam": "dva",
+    "domain": 4,
+    "topic": "CloudTrail のデータイベント：S3 のオブジェクトの操作は既定では記録されない",
+    "level": "basic",
+    "status": "draft",
+    "question": "昨日，Amazon S3 のオブジェクトが1つ，だれかの DeleteObject で消された。開発者が AWS CloudTrail のイベント履歴を調べたが，この操作は見つからない。CloudTrail の設定は何も変えていない。見つからない理由はどれか。",
+    "choices": [
+      "オブジェクトの操作はデータイベントで，イベント履歴には出ないため。",
+      "イベント履歴には，1時間以内の操作しか残らないため。",
+      "CloudTrail は，削除の操作を記録の対象にしていないため。",
+      "CloudTrail は，Amazon S3 の操作の記録に対応していないため。"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0027",
+    "exam": "dva",
+    "domain": 4,
+    "topic": "キャッシュのヒット率が上がると，データベースへの読み込みはどれだけ減るか（計算）",
+    "level": "advanced",
+    "status": "draft",
+    "question": "あるアプリは，Amazon ElastiCache を遅延読み込みで使い，毎秒10,000件を読み込む。TTL を見直して，ヒット率が80%から95%に上がった。読み込みの総数が変わらないとき，データベースへの読み込みは見直しの前と比べてどうなるか。",
+    "choices": [
+      "約4分の1になる。",
+      "約半分になる。",
+      "約15%減る。",
+      "約20分の1になる。"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "dva-sns-0028",
+    "exam": "dva",
+    "domain": 4,
+    "topic": "CloudWatch メトリクスの保存期間：1分間隔のデータは15日を過ぎると5分間隔でしか見られない",
+    "level": "advanced",
+    "status": "draft",
+    "question": "あるアプリは，Amazon CloudWatch に1分間隔でカスタムメトリクスを送り続けている。開発者は，20日前に起きた遅延を調べるため，そのときのデータを見ようとした。取得できる最も細かい間隔はどれか。",
+    "choices": [
+      "データは消えていて，取得できない。",
+      "1分間隔",
+      "1時間間隔",
+      "5分間隔"
+    ],
+    "answerCount": 1
+  }
+]

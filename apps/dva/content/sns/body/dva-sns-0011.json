@@ -1,0 +1,20 @@
+{
+  "id": "dva-sns-0011",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "IAM ポリシーの Condition：キーどうしは AND，1つのキーの複数の値は OR",
+  "level": "advanced",
+  "status": "draft",
+  "question": "IAM ポリシーの，AWS Lambda 関数の呼び出しを許可するステートメントに，次の Condition がある。ほかに許可も拒否もないとき，呼び出しが許可されるプリンシパルとリージョンの組み合わせはどれか。",
+  "code": {
+    "lang": "json",
+    "text": "{\n  \"Condition\": {\n    \"StringEquals\": {\n      \"aws:PrincipalTag/team\": [\"web\", \"api\"],\n      \"aws:RequestedRegion\": \"ap-northeast-1\"\n    }\n  }\n}"
+  },
+  "choices": [
+    "team タグが web で，us-east-1 の関数を呼び出す。",
+    "team タグが data で，ap-northeast-1 の関数を呼び出す。",
+    "team タグが api で，ap-northeast-1 の関数を呼び出す。",
+    "team タグがなく，ap-northeast-1 の関数を呼び出す。"
+  ],
+  "answerCount": 1
+}

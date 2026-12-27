@@ -1,0 +1,78 @@
+{
+  "id": "pyj-sns-0019",
+  "answer": [
+    "A"
+  ],
+  "explanation": "`parse_known_args()` は，解析した結果と，知らない引数のリストの2つを返します。`--x` は登録していないので，あとに続く `5` と一緒に，文字列のまま残りのリストに入ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`parse_known_args()` は，解析した結果と，**知らない引数のリスト**の2つを返します。`--x` は登録していないので，あとに続く `5` と一緒に，**文字列のまま**残りのリストに入ります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "--n は整数の 3 になり，知らない引数は文字列のままリストで返るので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "残りの引数は辞書ではなく，文字列のリストで返る。"
+        ],
+        [
+          "C",
+          "×",
+          "type=int は --n だけの設定なので，残りの 5 は文字列のままになる。"
+        ],
+        [
+          "D",
+          "×",
+          "知らない引数でエラーになるのは parse_args()。parse_known_args() は残りとして返す。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "知らない引数でエラーにしたいときは parse_args()，残りを受け取りたいときは parse_known_args()。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "--n は整数の 3 になり，知らない引数は文字列のままリストで返るので正しい。"
+    ],
+    [
+      "B",
+      "残りの引数は辞書ではなく，文字列のリストで返る。"
+    ],
+    [
+      "C",
+      "type=int は --n だけの設定なので，残りの 5 は文字列のままになる。"
+    ],
+    [
+      "D",
+      "知らない引数でエラーになるのは parse_args()。parse_known_args() は残りとして返す。"
+    ]
+  ],
+  "syllabus": "pyj-10.4",
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.python.org/3.14/library/argparse.html#partial-parsing"
+    ]
+  },
+  "run": [
+    {
+      "code": "import argparse\n\np = argparse.ArgumentParser()\np.add_argument(\"--n\", type=int)\na, rest = p.parse_known_args([\"--n\", \"3\", \"--x\", \"5\"])\nprint(a.n, rest)",
+      "stdout": "3 ['--x', '5']"
+    }
+  ]
+}

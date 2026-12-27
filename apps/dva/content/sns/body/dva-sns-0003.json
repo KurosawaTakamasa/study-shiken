@@ -1,0 +1,20 @@
+{
+  "id": "dva-sns-0003",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "Step Functions の Retry：IntervalSeconds と BackoffRate から待ち時間の合計を求める",
+  "level": "advanced",
+  "status": "draft",
+  "question": "AWS Step Functions のタスクに次の Retry を設定した。タスクは実行するたびにすぐ失敗する。最初の失敗から，最後の再試行が始まるまでの待ち時間の合計はどれか。タスクの実行時間は無視する。",
+  "code": {
+    "lang": "json",
+    "text": "{\n  \"Retry\": [\n    {\n      \"ErrorEquals\": [\"States.TaskFailed\"],\n      \"IntervalSeconds\": 2,\n      \"BackoffRate\": 3,\n      \"MaxAttempts\": 3\n    }\n  ]\n}"
+  },
+  "choices": [
+    "6秒",
+    "8秒",
+    "18秒",
+    "26秒"
+  ],
+  "answerCount": 1
+}

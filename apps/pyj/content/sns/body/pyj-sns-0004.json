@@ -1,0 +1,16 @@
+{
+  "id": "pyj-sns-0004",
+  "exam": "pyj",
+  "domain": 1,
+  "topic": "版の指定子の組み合わせと != による除外",
+  "level": "basic",
+  "status": "draft",
+  "question": "pip に example-pkg>=1.4,<2,!=1.5.0 と指定しました。この条件を満たす版はどれですか。",
+  "choices": [
+    "1.5.0",
+    "1.3.9",
+    "1.12.1",
+    "2.0"
+  ],
+  "answerCount": 1
+}

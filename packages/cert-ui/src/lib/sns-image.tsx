@@ -1,6 +1,6 @@
 /*
   ================================================================
-  X の「今日の1問」（夜 21:00 の枠）の画像を作る（S-2。支援士・CLF・SAA・AWS AI・AIB の5つのサイトで共通）
+  X の「今日の1問」（夜 21:00 の枠）の画像を作る（S-2。支援士・CLF・SAA・AWS AI・AIB の8つのサイトで共通）
   ================================================================
   配信の問題の本文から、X に投稿する画像（1200×900 の PNG）を作ります。各アプリの src/app/q/[questionId]/x-image/route.ts
   （画像の URL）から使い、API の Worker の定期実行（apps/api/src/scheduled/sns-daily-post.ts）が、その URL から画像を取ってきます。
@@ -66,6 +66,27 @@ function lineCount(text: string, fontSize: number, width: number): number {
   return Math.max(1, Math.ceil((units * fontSize) / width));
 }
 
+/** 選択肢を2列に並べたときの、1つの枠の幅（px。間の 10px を引いて半分にする） */
+const HALF_WIDTH = (BODY_WIDTH - 10) / 2;
+
+/**
+ * 選択肢を2列（A B ／ C D）に並べるか。
+ *
+ * コードのある問題は、縦に「問題文・コード・4つの選択肢」が並ぶので、文字がとても小さくなり、スマホで読めません（2026-12-27 に見つけた）。
+ * 選択肢がどれも短ければ（枠の半分の幅に1行で入れば）2列に並べて、空いた高さの分だけ文字を大きくします。
+ * コードのない問題は、今のままでも読める大きさなので変えません。
+ *
+ * @param body 問題の本文
+ */
+export function usesTwoColumns(body: SnsBody): boolean {
+  return body.code !== undefined && choicesFitHalf(body, 20);
+}
+
+/** 文字の大きさが size のとき、すべての選択肢が枠の半分の幅に1行で入るか */
+function choicesFitHalf(body: SnsBody, size: number): boolean {
+  return body.choices.every((choice) => lineCount(choice, size, HALF_WIDTH - 56 - 40) === 1);
+}
+
 /**
  * 1枚に収まる、いちばん大きな文字の大きさを決める（30px から 1px ずつ小さくして、収まった大きさ。いちばん小さくて 16px）。
  *
@@ -73,7 +94,12 @@ function lineCount(text: string, fontSize: number, width: number): number {
  * @returns 文字の大きさ（px）
  */
 export function fitFontSize(body: SnsBody): number {
-  for (let size = 30; size > 16; size--) if (estimateHeight(body, size) <= BODY_HEIGHT) return size;
+  const twoColumns = usesTwoColumns(body);
+  for (let size = twoColumns ? 24 : 30; size > 16; size--) {
+    // 2列のときは、選択肢が枠の中で折り返さない大きさまで小さくする
+    if (twoColumns && !choicesFitHalf(body, size)) continue;
+    if (estimateHeight(body, size) <= BODY_HEIGHT) return size;
+  }
   return 16;
 }
 
@@ -87,9 +113,10 @@ function estimateHeight(body: SnsBody, size: number): number {
   const line = size * 1.5;
   let height = lineCount(body.question, size, BODY_WIDTH) * line + 12;
   for (const block of body.blocks ?? []) height += blockLines(block, size) * line + 12;
-  if (body.code) height += body.code.text.split("\n").length * Math.min(size, 22) * 1.5 + 40;
+  if (body.code) height += body.code.text.split("\n").length * Math.min(size, 24) * 1.5 + 40;
   // 選択肢：記号の分（56px）だけ幅が狭い。1つごとに枠の余白（上下 10＋10）と間（10）
-  for (const choice of body.choices) height += lineCount(choice, size, BODY_WIDTH - 56 - 40) * line + 30;
+  if (usesTwoColumns(body)) height += Math.ceil(body.choices.length / 2) * (line + 34);
+  else for (const choice of body.choices) height += lineCount(choice, size, BODY_WIDTH - 56 - 40) * line + 30;
   return height + 40; // 解答群の下の案内
 }
 
@@ -160,7 +187,7 @@ function BlockView({ block, size }: { block: QuestionBlock; size: number }) {
       </div>
     );
   }
-  if (block.t === "code") return <CodeLines text={block.text} size={Math.min(size, 22)} />;
+  if (block.t === "code") return <CodeLines text={block.text} size={Math.min(size, 24)} />;
   // 残りは表だけ（TypeScript に「ここから先は表」と分かるように書く）
   if (block.t !== "table") return null;
   // 表：見出しの行を紺の薄い色に、ほかの行を白にして、列を同じ幅で並べる
@@ -205,6 +232,7 @@ export async function renderSnsImage(body: SnsBody, siteHost: string): Promise<I
   const color = SNS_EXAM_COLORS[body.exam];
   const labels = snsLabels(body.exam);
   const size = fitFontSize(body);
+  const twoColumns = usesTwoColumns(body);
   return new ImageResponse(
     (
       <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", background: COLOR.paper, fontFamily: "Noto Sans JP", color: COLOR.ink }}>
@@ -230,17 +258,18 @@ export async function renderSnsImage(body: SnsBody, siteHost: string): Promise<I
           {(body.blocks ?? []).map((block, i) => (
             <BlockView key={i} block={block} size={size} />
           ))}
-          {body.code && <CodeLines text={body.code.text} size={Math.min(size, 22)} />}
+          {body.code && <CodeLines text={body.code.text} size={Math.min(size, 24)} />}
           {body.answerCount > 1 && (
             <div style={{ display: "flex", marginBottom: 8, fontSize: size, fontWeight: 700, color: COLOR.navy }}>{`（${body.answerCount}つ選択）`}</div>
           )}
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <div style={{ display: "flex", flexDirection: twoColumns ? "row" : "column", flexWrap: twoColumns ? "wrap" : "nowrap", gap: 10 }}>
             {body.choices.map((choice, i) => (
               <div
                 key={i}
                 style={{
                   display: "flex",
                   alignItems: "center",
+                  ...(twoColumns ? { width: HALF_WIDTH } : {}),
                   padding: "10px 18px",
                   borderRadius: 12,
                   border: `2px solid ${COLOR.line}`,

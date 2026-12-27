@@ -1,0 +1,20 @@
+{
+  "id": "dva-sns-0020",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "CodeBuild の buildspec：コマンドが失敗すると残りは飛ばされ，finally は実行される",
+  "level": "advanced",
+  "status": "draft",
+  "question": "AWS CodeBuild の buildspec の build フェーズが次のとおりである。npm test が失敗したとき，このフェーズの echo でログに出る文字はどれか。",
+  "code": {
+    "lang": "yaml",
+    "text": "phases:\n  build:\n    commands:\n      - echo start\n      - npm test\n      - echo packed\n    finally:\n      - echo cleanup"
+  },
+  "choices": [
+    "start だけ",
+    "start と packed",
+    "start と packed と cleanup",
+    "start と cleanup"
+  ],
+  "answerCount": 1
+}

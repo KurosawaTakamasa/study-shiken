@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0009",
+  "exam": "pyj",
+  "domain": 5,
+  "topic": "あとで定義するクラスを注釈に書いたとき",
+  "level": "advanced",
+  "status": "draft",
+  "question": "Python 3.14 で次のコードを実行したときの結果はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def area(r: Rect) -> int:\n    return r.w * r.h\n\nclass Rect:\n    w = 3\n    h = 4\n\nprint(area(Rect()))"
+  },
+  "choices": [
+    "def の行で NameError になる",
+    "print の行で NameError になる",
+    "12 と表示される",
+    "print の行で TypeError になる"
+  ],
+  "answerCount": 1
+}

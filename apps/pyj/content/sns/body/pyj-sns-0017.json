@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0017",
+  "exam": "pyj",
+  "domain": 2,
+  "topic": "末尾の文字列の調べ方（PEP 8）",
+  "level": "basic",
+  "status": "draft",
+  "question": "path が .csv で終わるかを調べます。PEP 8 の勧めに合う【1】はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "path = \"sales.csv\"\nif 【1】:\n    print(\"CSV\")"
+  },
+  "choices": [
+    "path[-4:] == \".csv\"",
+    "path[-4:] is \".csv\"",
+    "\".csv\" in path",
+    "path.endswith(\".csv\")"
+  ],
+  "answerCount": 1
+}

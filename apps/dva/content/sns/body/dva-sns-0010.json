@@ -1,0 +1,20 @@
+{
+  "id": "dva-sns-0010",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "S3 の IAM ポリシー：ListBucket はバケットの ARN，GetObject はオブジェクトの ARN に許可する",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある IAM ロールには，次の IAM ポリシーだけが付いている。同じアカウントの Amazon S3 バケット app-data に対して，このロールができる操作はどれか。バケットポリシーは設定していない。",
+  "code": {
+    "lang": "json",
+    "text": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": [\"s3:GetObject\", \"s3:ListBucket\"],\n    \"Resource\": \"arn:aws:s3:::app-data/*\"\n  }]\n}"
+  },
+  "choices": [
+    "オブジェクトの取得だけができる。",
+    "オブジェクトの一覧の取得だけができる。",
+    "オブジェクトの取得と一覧の取得の両方ができる。",
+    "どちらの操作もできない。"
+  ],
+  "answerCount": 1
+}

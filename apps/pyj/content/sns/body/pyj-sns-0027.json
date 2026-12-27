@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0027",
+  "exam": "pyj",
+  "domain": 10,
+  "topic": "PurePath の parents の番号",
+  "level": "basic",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from pathlib import PurePosixPath\n\np = PurePosixPath(\"data/2027/05/log.txt\")\nprint(p.parents[1])"
+  },
+  "choices": [
+    "data/2027/05",
+    "data",
+    "data/2027",
+    "2027"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,297 @@
+[
+ {
+  "id": "gk-sns-0001",
+  "answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "reasoning": "環境は働きかけを受ける外側の世界＝部屋と空気。Aはセンサー、Cはアクチュエータ、Dはエージェントの方策で、環境ではない。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0002",
+  "answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "reasoning": "対訳文がないので、Aの統計的翻訳、Bのニューラル翻訳、Cの用例ベースは作れない。文法書と辞書だけで作れるのは規則ベース。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0003",
+  "answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "reasoning": "5候補に正解があるのは70+22=92枚。ないのは8枚で8%。Bは2〜5番目の割合、Cはトップ1エラー率、Dは誤り。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0004",
+  "answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "reasoning": "マスは10^6個。1件は1マスにしか入らないので、最大1万マス=1%。A・B・Cは次元を足し算などで数えた値。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0005",
+  "answer": [
+   "C"
+  ],
+  "confidence": "high",
+  "reasoning": "MAEはP=2、Q=1.5でQが小さい。RMSEはP=2、Q=√(36/4)=3でPが小さい。ほかの組み合わせは計算と合わない。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0006",
+  "answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "reasoning": "しきい値を上げると陽性判定は減るか同じ。真陽性も増えず、実際の陽性数は一定なので再現率は同じか低い。適合率・正解率は下がる場合もあり、偽陽性は増えない。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0007",
+  "answer": [
+   "C"
+  ],
+  "confidence": "high",
+  "reasoning": "アは80。イは100×0.9^2=81でイが大きい。Aは0.9を3回、Bは1回かけた値、Dは割引の数え方が誤り。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0008",
+  "answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "reasoning": "5回目の0.37が最小で、6・7・8回目に更新なし。8回目で止めて5回目のモデルを使う。3回目の後は4回目だけ更新がなく5回目で更新されるので、C・Dは誤り。Bは最小誤差でない。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0009",
+  "answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "reasoning": "e^10が分子と分母で約分され、出力は同じ（計算でも約0.090、0.245、0.665で一致）。A・Cは誤り。合計は常に1なのでDも誤り。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0010",
+  "answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "reasoning": "L1はP=4、Q=5でPが小さい。L2はP=16、Q=13でQが小さい。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0011",
+  "answer": [
+   "C"
+  ],
+  "confidence": "high",
+  "reasoning": "貼った面積は2000/10000=0.2。犬0.8、猫0.2。Bは辺の長さの平均などの誤り、A・Dは面積比に合わない。",
+  "concerns": [],
+  "sources": [
+   "https://arxiv.org/abs/1905.04899"
+  ]
+ },
+ {
+  "id": "gk-sns-0012",
+  "answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "reasoning": "RNNは時刻間で重みを共有するので、系列長が変わっても重みの数は変わらない。B・C・Dは共有していない前提で誤り。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0013",
+  "answer": [
+   "C"
+  ],
+  "confidence": "high",
+  "reasoning": "重みはトークン数の2乗個。100から400で4倍。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0014",
+  "answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "reasoning": "平均は30。差は-20、-10、+30で、負、負、正。標準偏差は正なので符号は変わらない。Bは中央値を引いた場合。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0015",
+  "answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "reasoning": "連続する同じ文字をまとめて「こ、空白、こ、ろ」、次に空白を除いて「こころ」。Aは空白をはさむ「こ」までまとめた誤り、Cはまとめていない、Dは空白記号を文字の空白と扱った誤り。",
+  "concerns": [],
+  "sources": [
+   "https://distill.pub/2017/ctc/"
+  ]
+ },
+ {
+  "id": "gk-sns-0016",
+  "answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "reasoning": "異なるワンホットベクトルは直交し、内積もコサイン類似度も0。意味の近さは表れない。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0017",
+  "answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "reasoning": "8+3-2+x=10 より x=1。プラス1万円。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0018",
+  "answer": [
+   "C"
+  ],
+  "confidence": "high",
+  "reasoning": "往復の合計を0にすれば、かせぎ続けられない。Aは往復の得を増やし、Bも往復の得を増やす。Dは往復の報酬に影響しない。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0019",
+  "answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "reasoning": "誤りのクラスに付く確率の差（0.28と0.02）が、クラスどうしの似かたを伝える。位置、学習枚数、層の重みは出力の確率からはわからない。",
+  "concerns": [],
+  "sources": [
+   "https://arxiv.org/abs/1503.02531"
+  ]
+ },
+ {
+  "id": "gk-sns-0020",
+  "answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "reasoning": "同じ患者の画像が両方に入るデータリークが原因。患者単位で分ける。A・C・Dは同じ患者が両方に入ることを防げない。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0021",
+  "answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "reasoning": "実際の環境のデータで性能を確かめるのが次の手順。Aは未確認のまま導入、B・Cは撮影室の写真だけのままで、環境の違いに対応しない。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0022",
+  "answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "reasoning": "60×5-65×4=300-260=40点。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0023",
+  "answer": [
+   "C"
+  ],
+  "confidence": "high",
+  "reasoning": "3/10×2/9+7/10×3/9=3/10。Aは2人とも当たり、Bは1人目が当たりのとき、Dは1人目がはずれのときの確率。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0024",
+  "answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "reasoning": "特許法30条2項・3項。自らの行為による公開でも、1年以内の出願で、書面を出願と同時、証明書を30日以内に出せば新規性を失わない扱い。Bは手続が必要なので誤り。Cは例外があるので誤り。Dは期間が1年なので誤り。",
+  "concerns": [],
+  "sources": [
+   "https://laws.e-gov.go.jp/api/2/law_data/334AC0000000121?response_format=xml"
+  ]
+ },
+ {
+  "id": "gk-sns-0025",
+  "answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "reasoning": "考え方は、作風などのアイデアが類似するにとどまり、既存の著作物との類似性がない生成物は侵害とならないとする。Aは作風を著作物とする誤り。CはAI生成でも類似性・依拠性があれば侵害となり得るので誤り。Dは名前の表示の有無で著作権侵害は決まらないので誤り。",
+  "concerns": [],
+  "sources": [
+   "https://www.bunka.go.jp/seisaku/bunkashingikai/chosakuken/pdf/94037901_01.pdf"
+  ]
+ },
+ {
+  "id": "gk-sns-0026",
+  "answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "reasoning": "施行規則7条は、要配慮個人情報（1人でも）、財産的被害のおそれ、不正の目的のおそれ（人数によらない）、1000人超を報告対象とする。A・B・Cは正しく、Dだけが誤り。2026年7月公布の改正法は、漏えい等の部分が未施行。公表された案でも病歴1人分などの報告対象は残り、答えは変わらない。",
+  "concerns": [],
+  "sources": [
+   "https://laws.e-gov.go.jp/api/2/law_data/428M60020000003?response_format=xml",
+   "https://www.ppc.go.jp/personalinfo/legal/leakAction/",
+   "https://www.ppc.go.jp/personalinfo/legal/r8kaiseihogohou",
+   "https://www.ppc.go.jp/files/pdf/260717_kaiseihounitsuite.pdf"
+  ]
+ },
+ {
+  "id": "gk-sns-0027",
+  "answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "reasoning": "全体の正解950人、Aの正解882人、Bの正解68人/100人=68%。",
+  "concerns": [],
+  "sources": []
+ },
+ {
+  "id": "gk-sns-0028",
+  "answer": [
+   "C"
+  ],
+  "confidence": "high",
+  "reasoning": "15日目の終わりで30万kWhと同じ、16日目に32万kWhとなり上回る。1日では2万、1年では730万kWhなのでA・Bは誤り。推論で増えるのでDも誤り。",
+  "concerns": [],
+  "sources": []
+ }
+]

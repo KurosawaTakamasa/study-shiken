@@ -1,0 +1,314 @@
+[
+ {
+  "id": "pyj-sns-0001",
+  "answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "reasoning": "inner は func の結果を return しないので None（B）。A は return func(a,b) の場合。C は引数の組で、出力されない。D は引数の数が合うので起きない。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0002",
+  "answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "reasoning": "dropwhile は条件が真の間だけ捨て、初めて偽になった 9 からあとをすべて返す（D）。A は filterfalse、B は takewhile、C は filter の結果。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0003",
+  "answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "reasoning": "__getattr__ は通常の探索で見つからないときだけ呼ばれる。a は見つかるので 1、hi は \"hihi\"（A）。B は a にも呼ばれるとした誤り、C は 2 倍を忘れた誤り、D は __getattr__ が値を返すので起きない。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0004",
+  "answer": [
+   "C"
+  ],
+  "confidence": "high",
+  "reasoning": "カンマは AND。1.12.1 は 12>4 で 1.4 以上かつ 2 未満（C）。A は != で除外、B は 1.4 未満、D は <2 で除外。pip 同梱の packaging でも確認。",
+  "concerns": [],
+  "sources": [
+   "https://packaging.python.org/en/latest/specifications/version-specifiers/"
+  ],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0005",
+  "answer": [
+   "C"
+  ],
+  "confidence": "high",
+  "reasoning": "\\d+ は 9 と 19 に一致し、それぞれ 10 と 20 になる（C）。A は1桁ずつの置換、B は最初の1回だけの置換、D は文字列 \"1\" の連結の結果。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0006",
+  "answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "reasoning": "return n の時点で値 1 が決まり、finally での n の再代入は戻り値に影響しない（A）。B は finally で return 5 とした場合。C は 1+5 で、足し算はない。D は return がない場合。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0007",
+  "answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "reasoning": "side_effect が関数で DEFAULT 以外を返すと、その値が return_value より優先され 2*3=6（D）。A は return_value、B は引数そのまま、C は倍率。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0008",
+  "answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "reasoning": "3月1日の前日は2月末日。2028年はうるう年なので 2028-02-29（B）。A は平年、C は replace を忘れた場合、D は月初で違う。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0009",
+  "answer": [
+   "C"
+  ],
+  "confidence": "high",
+  "reasoning": "3.14 は注釈を遅延評価する（PEP 649/749）ため def で Rect を評価せず、3*4=12 を表示（C）。A は 3.13 以前の動作。B は呼び出し時に注釈を評価しないので誤り。D はクラス属性がインスタンスから読めるので起きない。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0010",
+  "answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "reasoning": "長さの降順、同じ長さは辞書順。6,5,4(bear,wolf),3（B）。A は同じ長さで元の順、C は長さの昇順、D は辞書順のみ。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0011",
+  "answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "reasoning": "except* は一致する例外をまとめて渡し、両方の節が動く。KeyError 2件、ValueError 1件（D）。A は最初の節だけ、B は全件、C は1件ずつ動くとした誤り。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0012",
+  "answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "reasoning": "[[job]] はテーブルの配列で、辞書のリストになる（A）。B は上書き、C は値がまとまるとした誤り、D は [job] を2回書いた場合の動作。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0013",
+  "answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "reasoning": "変換なしは str、!r は repr。s は 7、s!r は '7'、整数の repr は 7（A）。B は !r を無視、C は最初にも引用符、D は整数にも引用符を付けた誤り。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0014",
+  "answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "reasoning": "del はインスタンス属性だけを消し、c.size はクラス属性の 1 に戻る（D）。A は del の前の値、B はクラス属性は変わっていないので誤り、C はクラス属性が見つかるので起きない。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0015",
+  "answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "reasoning": "keep_blank_values の既定は False なので b は除かれ、同じ名前は順に残る（B）。A は keep_blank_values=True、C は同名が残るので誤り、D は parse_qs のようにまとめた形で誤り。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0016",
+  "answer": [
+   "C"
+  ],
+  "confidence": "high",
+  "reasoning": "浅いコピーなので x のリストは共有、y の代入は b だけに効く（C）。A は深いコピー、B は同じ辞書の場合、D は効き方が逆。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0017",
+  "answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "reasoning": "PEP 8 は接頭辞・接尾辞の確認にスライスでなく startswith/endswith を勧める（D）。A は動くがスライス。B は同一性の比較で SyntaxWarning、結果も False。C は途中に含む場合も真になる。",
+  "concerns": [],
+  "sources": [
+   "https://peps.python.org/pep-0008/"
+  ],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0018",
+  "answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "reasoning": "最も外側の prices は式の作成時に評価され [1,2,3]、rate は消費時に評価され 10（B）。A は rate も作成時、C は両方とも消費時、D は prices だけ消費時とした誤り。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0019",
+  "answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "reasoning": "未知の引数は文字列のリストのまま残り、n は int の 3（A）。B は辞書にならない、C は型変換されない、D は parse_args の動作。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0020",
+  "answer": [
+   "C"
+  ],
+  "confidence": "high",
+  "reasoning": "order=True はフィールド順の組で比較し、最小は (1,\"B\")（C）。A は floor が 2、B は name が大きい、D は order=True がない場合。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0021",
+  "answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "reasoning": "同じ名前の getLogger は同じオブジェクトを返し、level も共有（B）。A は level が別、C・D は別オブジェクトとした誤り。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0022",
+  "answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "reasoning": "pop で p2・o1、update で加算され p3・o2、無いキーは 0（D）。A は update の分だけ、B は update を無視、C は None ではなく 0 なので誤り。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0023",
+  "answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "reasoning": "同じパスワード・ソルト・回数なら同じ値、ソルトが違えば別の値（A）。B はソルトを無視、C・D は同じ入力で値が変わるとした誤り。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0024",
+  "answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "reasoning": "find は無いと -1 を返し、s[-1] は末尾の e（D）。A は 0 を返すとした誤り、B は index の動作、C は -1 が有効な添字なので起きない。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0025",
+  "answer": [
+   "C"
+  ],
+  "confidence": "high",
+  "reasoning": "assertCountEqual は順序を無視し、要素と個数を比べる（C）。A・B は順序も見るので失敗、D は別のオブジェクトなので失敗。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0026",
+  "answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "reasoning": "JST 8:30 から 9 時間引いて前日 4月30日 23:30（A）。B は 9 時間足した場合、C は変換なし、D は日付を戻し忘れ。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0027",
+  "answer": [
+   "C"
+  ],
+  "confidence": "high",
+  "reasoning": "parents[0] は data/2027/05、parents[1] は data/2027（C）。A は parents[0]、B は parents[2]、D は最後の名前だけで誤り。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ },
+ {
+  "id": "pyj-sns-0028",
+  "answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "reasoning": "except ... as e の e は節の終わりで削除されるため、print(e) は NameError（B）。A は元の値が戻るとした誤り、C は None にはならない、D は捕捉済み。",
+  "concerns": [],
+  "sources": [],
+  "ran": true
+ }
+]

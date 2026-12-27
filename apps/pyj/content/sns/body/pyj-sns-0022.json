@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0022",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "Counter の update",
+  "level": "basic",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from collections import Counter\n\nc = Counter(\"pop\")\nc.update(\"op\")\nprint(c[\"p\"], c[\"o\"], c[\"x\"])"
+  },
+  "choices": [
+    "1 1 0",
+    "2 1 0",
+    "3 2 None",
+    "3 2 0"
+  ],
+  "answerCount": 1
+}

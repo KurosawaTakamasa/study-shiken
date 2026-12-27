@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0024",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "見つからなかった find の結果を添字に使う",
+  "level": "advanced",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "s = \"abcde\"\ni = s.find(\"z\")\nprint(i, s[i])"
+  },
+  "choices": [
+    "0 a",
+    "ValueError になる",
+    "IndexError になる",
+    "-1 e"
+  ],
+  "answerCount": 1
+}

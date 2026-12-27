@@ -1,0 +1,20 @@
+{
+  "id": "dva-sns-0015",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "IAM の NotAction と Allow：書かれた操作は「拒否」ではなく「許可されていない」だけ",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある IAM ユーザーには，次の2つのステートメントを持つ IAM ポリシーだけが付いている。このユーザーが s3:ListAllMyBuckets と iam:ListUsers を実行したときの結果はどれか。",
+  "code": {
+    "lang": "json",
+    "text": "{\n  \"Statement\": [\n    { \"Effect\": \"Allow\",\n      \"NotAction\": \"iam:*\",\n      \"Resource\": \"*\" },\n    { \"Effect\": \"Allow\",\n      \"Action\": \"iam:ListUsers\",\n      \"Resource\": \"*\" }\n  ]\n}"
+  },
+  "choices": [
+    "どちらも拒否される。",
+    "s3:ListAllMyBuckets だけが許可される。",
+    "iam:ListUsers だけが許可される。",
+    "どちらも許可される。"
+  ],
+  "answerCount": 1
+}

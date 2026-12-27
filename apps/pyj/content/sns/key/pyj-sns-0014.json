@@ -1,0 +1,80 @@
+{
+  "id": "pyj-sns-0014",
+  "answer": [
+    "D"
+  ],
+  "explanation": "`c.size = 5` はインスタンスに属性を作り，`del c.size` はその属性だけを消します。そのあと `c.size` を読むと，インスタンスにはないのでクラスの属性の 1 が見つかります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`c.size = 5` は**インスタンス**に属性を作り，`del c.size` はその属性だけを消します。そのあと `c.size` を読むと，インスタンスにはないので**クラスの属性**の 1 が見つかります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "del c.size で，インスタンスに付けた 5 はなくなっている。"
+        ],
+        [
+          "B",
+          "×",
+          "c.size = 5 はインスタンスの属性を作るだけで，クラスの size は変わらない。"
+        ],
+        [
+          "C",
+          "×",
+          "インスタンスに size がなくても，クラスの size が見つかるのでエラーにならない。"
+        ],
+        [
+          "D",
+          "◯",
+          "del で消えるのはインスタンスの size だけなので，c.size はクラスの 1 を読む。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "属性は，ふつうインスタンス，クラスの順に探す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "del c.size で，インスタンスに付けた 5 はなくなっている。"
+    ],
+    [
+      "B",
+      "c.size = 5 はインスタンスの属性を作るだけで，クラスの size は変わらない。"
+    ],
+    [
+      "C",
+      "インスタンスに size がなくても，クラスの size が見つかるのでエラーにならない。"
+    ],
+    [
+      "D",
+      "del で消えるのはインスタンスの size だけなので，c.size はクラスの 1 を読む。"
+    ]
+  ],
+  "syllabus": "pyj-4.2",
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/classes.html#class-and-instance-variables",
+      "https://docs.python.org/3.14/reference/simple_stmts.html#the-del-statement",
+      "https://docs.python.org/3.14/reference/datamodel.html#custom-classes"
+    ]
+  },
+  "run": [
+    {
+      "code": "class Cup:\n    size = 1\n\nc = Cup()\nc.size = 5\ndel c.size\nprint(c.size, Cup.size)",
+      "stdout": "1 1"
+    }
+  ]
+}

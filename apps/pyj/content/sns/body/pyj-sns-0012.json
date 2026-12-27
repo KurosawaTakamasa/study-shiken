@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0012",
+  "exam": "pyj",
+  "domain": 11,
+  "topic": "TOML のテーブルの配列",
+  "level": "advanced",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import tomllib\n\ntext = \"\"\"\n[[job]]\nid = 1\n[[job]]\nid = 2\n\"\"\"\nprint(tomllib.loads(text))"
+  },
+  "choices": [
+    "{'job': [{'id': 1}, {'id': 2}]}",
+    "{'job': {'id': 2}}",
+    "{'job': {'id': [1, 2]}}",
+    "TOMLDecodeError になる"
+  ],
+  "answerCount": 1
+}

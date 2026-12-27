@@ -1,0 +1,16 @@
+{
+  "id": "dva-sns-0022",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "AWS SAM の sam sync：手元の変更を見張って，開発用のクラウドの環境へすばやく反映する",
+  "level": "basic",
+  "status": "draft",
+  "question": "開発者は AWS SAM でアプリを作っている。手元のコードを保存するたびに，AWS 上の自分専用の開発環境へ自動ですばやく反映し，実際のサービスとつないで試したい。使うコマンドはどれか。",
+  "choices": [
+    "sam validate",
+    "sam sync",
+    "sam local start-api",
+    "sam build"
+  ],
+  "answerCount": 1
+}

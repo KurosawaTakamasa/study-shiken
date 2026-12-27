@@ -1,0 +1,72 @@
+{
+  "id": "dva-sns-0018",
+  "answer": [
+    "D"
+  ],
+  "explanation": "!FindInMap [対応表, 1つ目のキー, 2つ目のキー] は，Mappings の表から値を取り出します。1つ目のキーは !Ref Env で prod になるので，EnvMap の prod の Memory の値，1024 が使われます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`!FindInMap [対応表, 1つ目のキー, 2つ目のキー]` は，Mappings の表から値を取り出します。1つ目のキーは `!Ref Env` で **prod** になるので，EnvMap の prod の Memory の値，1024 が使われます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（128 MB）",
+          "×",
+          "MemorySize を書かなかったときの Lambda の既定値。"
+        ],
+        [
+          "B（256 MB）",
+          "×",
+          "Env の既定値の dev を使った場合の値。ここでは prod を指定している。"
+        ],
+        [
+          "C（512 MB）",
+          "×",
+          "Env に stg を指定した場合の値。"
+        ],
+        [
+          "D（1024 MB）",
+          "◯",
+          "prod の行の Memory の値なので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "環境ごとに違う値を Mappings にまとめておくと，1つのテンプレートを dev・stg・prod で使い回せる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "MemorySize を書かなかったときの Lambda の既定値。"
+    ],
+    [
+      "B",
+      "Env の既定値の dev を使った場合の値。ここでは prod を指定している。"
+    ],
+    [
+      "C",
+      "Env に stg を指定した場合の値。"
+    ],
+    [
+      "D",
+      "prod の行の Memory の値なので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-findinmap.html",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-lambda-function.html"
+    ]
+  }
+}

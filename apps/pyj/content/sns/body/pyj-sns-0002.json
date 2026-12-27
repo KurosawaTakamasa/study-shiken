@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0002",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "dropwhile が捨てるのをやめるとき",
+  "level": "basic",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from itertools import dropwhile\n\ndata = [2, 4, 9, 3, 8, 1]\nprint(list(dropwhile(lambda x: x < 5, data)))"
+  },
+  "choices": [
+    "[9, 8]",
+    "[2, 4]",
+    "[2, 4, 3, 1]",
+    "[9, 3, 8, 1]"
+  ],
+  "answerCount": 1
+}

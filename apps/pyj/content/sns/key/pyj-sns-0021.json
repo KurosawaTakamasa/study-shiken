@@ -1,0 +1,78 @@
+{
+  "id": "pyj-sns-0021",
+  "answer": [
+    "B"
+  ],
+  "explanation": "`logging.getLogger()` は，同じ名前なら何回呼んでも同じロガーを返します。`a` と `b` は1つのロガーを指しているので，`a` のレベルを変えると `b` から見たレベルも変わります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`logging.getLogger()` は，**同じ名前なら何回呼んでも同じロガー**を返します。`a` と `b` は1つのロガーを指しているので，`a` のレベルを変えると `b` から見たレベルも変わります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "a と b は同じロガーなので，a に決めたレベルは b から見ても同じになる。"
+        ],
+        [
+          "B",
+          "◯",
+          "同じ名前なので a と b は同じロガーで，a に決めたレベルが b にもそのまま見える。"
+        ],
+        [
+          "C",
+          "×",
+          "同じ名前で呼ぶと，新しく作らずに同じロガーを返すので，a is b は True になる。"
+        ],
+        [
+          "D",
+          "×",
+          "別々のロガーが2つできるのではなく，同じ1つのロガーを指している。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ロガーは名前で決まる。ほかのモジュールでも，同じ名前で呼べば同じロガーが使える。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "a と b は同じロガーなので，a に決めたレベルは b から見ても同じになる。"
+    ],
+    [
+      "B",
+      "同じ名前なので a と b は同じロガーで，a に決めたレベルが b にもそのまま見える。"
+    ],
+    [
+      "C",
+      "同じ名前で呼ぶと，新しく作らずに同じロガーを返すので，a is b は True になる。"
+    ],
+    [
+      "D",
+      "別々のロガーが2つできるのではなく，同じ1つのロガーを指している。"
+    ]
+  ],
+  "syllabus": "pyj-17.4",
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.python.org/3.14/library/logging.html#logging.getLogger"
+    ]
+  },
+  "run": [
+    {
+      "code": "import logging\n\na = logging.getLogger(\"shop\")\nb = logging.getLogger(\"shop\")\na.setLevel(logging.ERROR)\nprint(a is b, b.level == logging.ERROR)",
+      "stdout": "True True"
+    }
+  ]
+}

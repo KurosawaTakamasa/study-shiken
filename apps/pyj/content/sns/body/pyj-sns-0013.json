@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0013",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "f-string の !r",
+  "level": "basic",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "s = \"7\"\nn = 7\nprint(f\"{s} {s!r} {n!r}\")"
+  },
+  "choices": [
+    "7 '7' 7",
+    "7 7 7",
+    "'7' '7' 7",
+    "7 '7' '7'"
+  ],
+  "answerCount": 1
+}

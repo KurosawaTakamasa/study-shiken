@@ -14,9 +14,7 @@
     そこで、回の一覧にない ID は、ページを作らせる前にここで止め、どのページにも当たらない URL の中身（404 の画面）を返します。
     回の一覧にある ID は、ビルドのときに作ったページがそのまま返るので、何もしません。
 
-  ■ AIB との違い
-    AIB の proxy.ts は、X の「今日の1問」の答えのページ（/q/<ID>）も受け持ちます。G検定の配信は GK-8 で作るので、
-    今は /sets/<ID> だけです（配信を作るときに、AIB と同じく snsProxyResponse を足します）。
+  ■ X の「今日の1問」の答えのページ（/q/<ID>）も受け持つ（2026-12-27 に追加。AIB と同じく snsProxyResponse を使う）
 
   ■ 速さと動く場所
     - matcher で /sets/<ID> だけに絞っています。ほかのページ・画像・JavaScript のファイルでは、Proxy は動きません。
@@ -28,12 +26,19 @@
 
 import { NextResponse, type NextRequest } from "next/server";
 
+import { snsProxyResponse } from "@study-shiken/cert-ui/sns-proxy";
+
 /*
   回の一覧（src/lib/sets.ts が content/sets/sets.json を取り込んだもの）。fs で読まずに import で取り込むのは、
   Workers にはディスクがなく、動いている最中にファイルを読めないため。
   ここでは問題文・正解の入ったファイルではなく、回の一覧だけのファイルを使います（Proxy のプログラムに、要らない正解を入れないため）。
 */
 import { SETS } from "./lib/sets";
+/*
+  X の「今日の1問」の配信の問題（本文と予定だけ。正解・解説は入っていない。2026-12-27 に追加）。
+  答えのページ（/q/<ID>）で、出せない ID を 404 にし、配信の当日までは noindex を付けるのに使う（packages/cert-ui/src/lib/sns-proxy.ts）。
+*/
+import { SNS } from "./lib/sns";
 
 /** 回の ID の集まり（Set ＝ 「中にあるか」をすばやく調べられる入れ物） */
 const SET_IDS = new Set(SETS.map((s) => s.id));
@@ -55,6 +60,12 @@ const NOT_FOUND_PATH = "/__unknown-set";
  */
 export function proxy(request: NextRequest): NextResponse {
   /*
+    答えのページ（/q/<ID>。2026-12-27 に追加）は、配信の問題の決まりで見る。練習・模擬試験の問題の ID・ない ID は 404 の画面、
+    配信の当日までは「X-Robots-Tag: noindex, follow」（packages/cert-ui/src/lib/sns-proxy.ts）。/q でなければ null が返るので、下の回の決まりへ進む
+  */
+  const sns = snsProxyResponse(request, SNS, NOT_FOUND_PATH);
+  if (sns) return sns;
+  /*
     "/sets/gk-mock-01" を "/" で分けると ["", "sets", "gk-mock-01"]。3つ目が回の ID。
     回の ID は英数字とハイフンだけなので、%XX の形（URL の中の特別な字の書き方）を元に戻さずに、そのまま比べます
     （戻すと、壊れた %XX でエラーになるため）。
@@ -64,9 +75,10 @@ export function proxy(request: NextRequest): NextResponse {
   return NextResponse.rewrite(notFoundUrl(request));
 }
 
-/** Proxy を動かす URL（/sets/<ID> だけ。値は、ビルドのときに読めるよう、決まった文字で書く） */
+/** Proxy を動かす URL（/sets/<ID> と /q/<ID> だけ。値は、ビルドのときに読めるよう、決まった文字で書く） */
 export const config = {
-  matcher: ["/sets/:setId"],
+  // /q/<ID> は答えのページ。画像の /q/<ID>/x-image には合わない（:questionId は「/ を含まない1つの区切り」に合うため）
+  matcher: ["/sets/:setId", "/q/:questionId"],
 };
 
 /**

@@ -1,0 +1,79 @@
+{
+  "id": "pyj-sns-0010",
+  "answer": [
+    "B"
+  ],
+  "explanation": "key が返すタプルは，前の値から順に比べます。1つめの `-len(w)` は長い語ほど小さいので，長い順に並びます。長さが同じ `bear` と `wolf` は，2つめの `w` を比べて文字の順になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "key が返す**タプル**は，前の値から順に比べます。1つめの `-len(w)` は長い語ほど小さいので，**長い順**に並びます。長さが同じ `bear` と `wolf` は，2つめの `w` を比べて**文字の順**になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "長さが同じ wolf と bear は，2つめの値の w を小さい順に比べるので bear が先になる。"
+        ],
+        [
+          "B",
+          "◯",
+          "長い順に並び，長さが同じ bear と wolf は文字の順になるので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "長さにマイナスを付けているので，短い順ではなく長い順になる。"
+        ],
+        [
+          "D",
+          "×",
+          "文字の順だけで並べた結果。先に比べるのは1つめの値の -len(w) である。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "数にマイナスを付けると，その項目だけを大きい順にできる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "長さが同じ wolf と bear は，2つめの値の w を小さい順に比べるので bear が先になる。"
+    ],
+    [
+      "B",
+      "長い順に並び，長さが同じ bear と wolf は文字の順になるので正しい。"
+    ],
+    [
+      "C",
+      "長さにマイナスを付けているので，短い順ではなく長い順になる。"
+    ],
+    [
+      "D",
+      "文字の順だけで並べた結果。先に比べるのは1つめの値の -len(w) である。"
+    ]
+  ],
+  "syllabus": "pyj-9.1",
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.python.org/3.14/howto/sorting.html#key-functions",
+      "https://docs.python.org/3.14/reference/expressions.html#value-comparisons"
+    ]
+  },
+  "run": [
+    {
+      "code": "words = [\"fox\", \"rabbit\", \"wolf\", \"tiger\", \"bear\"]\nprint(sorted(words, key=lambda w: (-len(w), w)))",
+      "stdout": "['rabbit', 'tiger', 'bear', 'wolf', 'fox']"
+    }
+  ]
+}

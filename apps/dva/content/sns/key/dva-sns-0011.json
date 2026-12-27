@@ -1,0 +1,72 @@
+{
+  "id": "dva-sns-0011",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Condition では，別々のキーは AND（全部を満たす），1つのキーに並べた値は OR（どれか1つに合えばよい）で評価します。team が web か api で，しかもリージョンが ap-northeast-1 のときだけ許可されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Condition では，**別々のキーは AND**（全部を満たす），**1つのキーに並べた値は OR**（どれか1つに合えばよい）で評価します。team が web か api で，しかもリージョンが ap-northeast-1 のときだけ許可されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（web・us-east-1）",
+          "×",
+          "タグは合うが，リージョンの条件を満たさない。"
+        ],
+        [
+          "B（data・ap-northeast-1）",
+          "×",
+          "リージョンは合うが，data は並べた値のどちらにも合わない。"
+        ],
+        [
+          "C（api・ap-northeast-1）",
+          "◯",
+          "タグは値の1つに合い，リージョンも合うので正しい。"
+        ],
+        [
+          "D（タグなし・ap-northeast-1）",
+          "×",
+          "比べるタグがないので，StringEquals の条件を満たさない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "縦に並ぶキーは「かつ」，[ ] の中の値は「または」と読む。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "タグは合うが，リージョンの条件を満たさない。"
+    ],
+    [
+      "B",
+      "リージョンは合うが，data は並べた値のどちらにも合わない。"
+    ],
+    [
+      "C",
+      "タグは値の1つに合い，リージョンも合うので正しい。"
+    ],
+    [
+      "D",
+      "比べるタグがないので，StringEquals の条件を満たさない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-logic-multiple-context-keys-or-values.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
+    ]
+  }
+}

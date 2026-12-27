@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0005",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "re.sub に関数を渡した置きかえ",
+  "level": "advanced",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import re\n\ns = \"a9b19\"\nprint(re.sub(r\"\\d+\", lambda m: str(int(m[0]) + 1), s))"
+  },
+  "choices": [
+    "a10b210",
+    "a10b19",
+    "a10b20",
+    "a91b191"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,79 @@
+{
+  "id": "pyj-sns-0006",
+  "answer": [
+    "A"
+  ],
+  "explanation": "`return n` では，まず `n` の値が決まり，そのあと関数を抜ける前に finally 節が動きます。finally 節で `n` に 5 を代入しても，決まっていた戻り値の 1 は変わりません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`return n` では，まず `n` の**値が決まり**，そのあと関数を抜ける前に **finally 節**が動きます。finally 節で `n` に 5 を代入しても，決まっていた戻り値の 1 は変わりません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "return n で値の 1 が決まったあとに finally 節が動くので，1 が返る。"
+        ],
+        [
+          "B",
+          "×",
+          "返す値は finally 節の前に 1 に決まっている。あとで n に代入しても変わらない。"
+        ],
+        [
+          "C",
+          "×",
+          "1 と 5 を足す処理はない。"
+        ],
+        [
+          "D",
+          "×",
+          "finally 節に return 文はないので，try 節の return の値がそのまま返る。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "finally 節は必ず動くが，そこでの代入は，もう決まった戻り値を変えない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "return n で値の 1 が決まったあとに finally 節が動くので，1 が返る。"
+    ],
+    [
+      "B",
+      "返す値は finally 節の前に 1 に決まっている。あとで n に代入しても変わらない。"
+    ],
+    [
+      "C",
+      "1 と 5 を足す処理はない。"
+    ],
+    [
+      "D",
+      "finally 節に return 文はないので，try 節の return の値がそのまま返る。"
+    ]
+  ],
+  "syllabus": "pyj-3.1",
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.python.org/3.14/reference/simple_stmts.html#the-return-statement",
+      "https://docs.python.org/3.14/reference/compound_stmts.html#finally-clause"
+    ]
+  },
+  "run": [
+    {
+      "code": "def f():\n    n = 1\n    try:\n        return n\n    finally:\n        n = 5\n\nprint(f())",
+      "stdout": "1"
+    }
+  ]
+}

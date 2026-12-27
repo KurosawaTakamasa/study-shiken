@@ -1,0 +1,341 @@
+[
+  {
+    "id": "dva-sns-0001",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "1回目は項目がないので 100+10=110，2回目 120，3回目 130。A(30)は初期値の100を忘れた値，B(110)は1回分だけの値，D(330)は毎回110を足した値。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0002",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "同時に4枚ずつなので 12÷4=3回，3×10秒=30秒。A は12枚すべて同時，D は1枚ずつの場合の値。C(40秒)は同時実行数と処理時間を掛けただけで誤り。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/step-functions/latest/dg/state-map-inline.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0003",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "待ち時間は 2秒，6秒，18秒で，合計26秒。A は2回目だけ，B は2回目まで，C は3回目だけの値。MaxDelaySeconds の指定はなく，ジッターの既定は NONE。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0004",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "TransactWriteItems はすべて成功かすべて失敗。条件が1つでも満たされないと全体が取り消される。B・C・D は一部または全部が書き込まれるとしており誤り。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TransactWriteItems.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0005",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "データ量は 4,500×0.4KB=1.8MB/秒で2シャード，件数は 4,500÷1,000=4.5 で5シャード。大きいほうの5。A はデータ量だけで見た値，B は件数が不足，D は余分。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0006",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ソートキーの降順(ScanIndexForward=false)で Limit 1 なら最新の1件だけを読む。A と D は昇順なので最古の1件。C は最大1MBまで読むので読み込み量が多い。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0007",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "HTTP の Range は両端を含むので，0〜499 は500バイト。A は端を含めない数え方，C は数えすぎ，D は Range を無視した場合。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0008",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "EventBridge Scheduler は1回限りのスケジュールとタイムゾーンの指定に対応する。B の遅延は最大15分，C の TTL は削除まで数日かかることがあり時刻が不正確，D の属性は配信日時を指定するものではない。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html",
+      "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0009",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "If-None-Match: * は同じキーがあると 412 Precondition Failed で失敗し，X のデータは残る。A は条件なしの動き，B のような別名保存はしない，C の304は GET/HEAD の動き。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0010",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "s3:GetObject はオブジェクトの ARN(app-data/*)に合うので許可。s3:ListBucket はバケットの ARN(app-data)が必要で，この Resource には合わないため許可されない。B・C・D は誤り。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0011",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "1つのキーの複数の値は OR，複数のキーは AND。team が web か api で，かつ ap-northeast-1 のときだけ許可。A はリージョン，B は値が不一致，D はキーがなく StringEquals を満たさない。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-logic-multiple-context-keys-or-values.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0012",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "削除待ち(Pending deletion)のキーは暗号化の操作に使えないが，待機期間中なら削除を取り消せる。A・B は使えるとする点，D は取り消せないとする点が誤り。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0013",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "WithDecryption は復号した値を返す指定で，既定は復号なし。SecureString は暗号文のまま返る。A は指定したときの動き，B・C のような返し方はしない。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_GetParameter.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0014",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "公開クライアントはシークレットを持たせず，PKCE で code_verifier を持つ本人だけが認可コードを交換できるようにする。B はシークレットが見える，C はトークンが URL に出る，D は利用者のサインインではない。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/cognito/latest/developerguide/using-pkce-in-authorization-code.html",
+      "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0015",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "NotAction iam:* の Allow は IAM 以外を許可するもので，IAM を拒否するものではない。s3:ListAllMyBuckets は1つめ，iam:ListUsers は2つめで許可される。A・B・C は誤り。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0016",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "レートベースのルールは IP アドレスごとに要求数を数え，多すぎるものを自動で制限する。A は攻撃文字列，C は既知の IP の一覧，D は大きさを見るもので，回数は見ない。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0017",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "DeletionPolicy: Retain の Photos は残り，指定のない DynamoDB テーブルは既定で削除される。A・C・D は誤り。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0018",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "!Ref Env が prod になるので EnvMap の prod の Memory=1024。A は Lambda の既定値，B は dev，C は stg の値。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-findinmap.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0019",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "runOrder が同じアクションは並列に動くので 2+max(6,9)+1=12分。A は最長の1つだけ，B は前か後の時間の足し忘れ，D は全部を直列にした値。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html",
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-requirements.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0020",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "commands の途中で失敗すると残りの commands は飛ばされ，finally は実行される。start と cleanup が出る。A は finally を無視，B・C は飛ばされる packed を含む。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0021",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "prod はバージョン1のままなので「朝」。修飾なしの呼び出しは $LATEST で「夜」。B・C はエイリアスが自動で動くとする誤り，D は $LATEST をバージョン2とする誤り。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0022",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "sam sync(--watch)は手元の変更を検知して AWS へすばやく反映する開発用のコマンド。A はテンプレートの検証，C は手元での API の起動，D はビルドだけ。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-sync.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0023",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "平均は (97×100+3×5,100)÷100=250ミリ秒。p50 は中央の値で100ミリ秒。A は逆，C は p50 が誤り，D は2つの値の単純平均。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Statistics-definitions.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0024",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "OS のメモリ使用率は CloudWatch エージェントの mem_used_percent で集める。A は間隔が短くなるだけ，B はリクエストの追跡，D は API 操作の記録。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-collected-by-CloudWatch-agent.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0025",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "順に 2.5，1.5，2.5，2.0，2.4%。2より大きいのは 09:00，09:10，09:20 の3つ。2.0ちょうどは含まない。A・B・D は数え違い。",
+    "concerns": [],
+    "sources": []
+  },
+  {
+    "id": "dva-sns-0026",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "DeleteObject はデータイベントで，イベント履歴は過去90日の管理イベントだけを表示する。B は期間が誤り，C・D は証跡などでデータイベントを有効にすれば記録できるので誤り。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0027",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "遅延読み込みではミスの分だけ DB を読む。毎秒2,000件(20%)から500件(5%)になり4分の1。B は計算違い，C はヒット率の差，D は見直し後の全体に対するミスの割合。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+    ]
+  },
+  {
+    "id": "dva-sns-0028",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "1分間隔のデータは15日まで，その後は5分間隔に集約され63日まで取得できる。20日前なら5分間隔。A は消えていない，B は15日まで，C は63日を過ぎたあと。",
+    "concerns": [],
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html"
+    ]
+  }
+]

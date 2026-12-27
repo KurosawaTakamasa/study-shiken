@@ -1,0 +1,16 @@
+{
+  "id": "gk-sns-0005",
+  "exam": "gk",
+  "domain": 3,
+  "topic": "MAE と RMSE で変わるモデルの順位",
+  "level": "advanced",
+  "status": "draft",
+  "question": "4件の予測の誤差の大きさは，モデルPが 2，2，2，2，モデルQが 0，0，0，6 だった。平均絶対誤差（MAE）と二乗平均平方根誤差（RMSE）について，値が小さいモデルの組み合わせとして，最も適切なものはどれですか。",
+  "choices": [
+    "MAEもRMSEもP",
+    "MAEはP，RMSEはQ",
+    "MAEはQ，RMSEはP",
+    "MAEもRMSEもQ"
+  ],
+  "answerCount": 1
+}

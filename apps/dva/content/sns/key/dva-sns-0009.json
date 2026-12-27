@@ -1,0 +1,72 @@
+{
+  "id": "dva-sns-0009",
+  "answer": [
+    "D"
+  ],
+  "explanation": "PutObject に If-None-Match: * を付けると，同じキーのオブジェクトがまだないときだけ 書き込みます。すでに report.csv があるので 412 Precondition Failed になり，X のデータは上書きされません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "PutObject に `If-None-Match: *` を付けると，**同じキーのオブジェクトがまだないときだけ** 書き込みます。すでに report.csv があるので 412 Precondition Failed になり，X のデータは上書きされません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（上書き）",
+          "×",
+          "ヘッダーを付けない PutObject なら上書きされるが，ここでは条件を満たさず失敗する。"
+        ],
+        [
+          "B（別の名前）",
+          "×",
+          "S3 が自動で名前を変えて保存することはない。"
+        ],
+        [
+          "C（304）",
+          "×",
+          "変更がないときに 304 を返すのは，読み込みの条件付きリクエスト。"
+        ],
+        [
+          "D（412 で残る）",
+          "◯",
+          "同じキーがあるので条件を満たさず，書き込みが失敗するので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「まだないときだけ書く」→ If-None-Match。「読んだときから変わっていなければ書く」→ If-Match に ETag を付ける。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ヘッダーを付けない PutObject なら上書きされるが，ここでは条件を満たさず失敗する。"
+    ],
+    [
+      "B",
+      "S3 が自動で名前を変えて保存することはない。"
+    ],
+    [
+      "C",
+      "変更がないときに 304 を返すのは，読み込みの条件付きリクエスト。"
+    ],
+    [
+      "D",
+      "同じキーがあるので条件を満たさず，書き込みが失敗するので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html"
+    ]
+  }
+}

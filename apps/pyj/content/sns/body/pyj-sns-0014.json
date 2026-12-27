@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0014",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "インスタンスの属性を del したあとの値",
+  "level": "basic",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "class Cup:\n    size = 1\n\nc = Cup()\nc.size = 5\ndel c.size\nprint(c.size, Cup.size)"
+  },
+  "choices": [
+    "5 1",
+    "5 5",
+    "AttributeError になる",
+    "1 1"
+  ],
+  "answerCount": 1
+}

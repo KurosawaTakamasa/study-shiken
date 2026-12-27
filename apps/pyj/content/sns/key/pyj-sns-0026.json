@@ -1,0 +1,79 @@
+{
+  "id": "pyj-sns-0026",
+  "answer": [
+    "A"
+  ],
+  "explanation": "`+09:00` は UTC より9時間進んでいるという意味です。`astimezone(timezone.utc)` は同じ瞬間を UTC で表すので，9時間を引きます。5月1日 8時30分は，前の日の4月30日 23時30分になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`+09:00` は **UTC より9時間進んでいる**という意味です。`astimezone(timezone.utc)` は同じ瞬間を UTC で表すので，**9時間を引きます**。5月1日 8時30分は，前の日の4月30日 23時30分になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "5月1日 8時30分から9時間を引くと，4月30日 23時30分になるので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "9時間を足した結果。+09:00 は UTC より9時間進んでいるので，UTC に直すときは引く。"
+        ],
+        [
+          "C",
+          "×",
+          "astimezone は，タイムゾーンの印だけでなく，日付と時刻も直す。"
+        ],
+        [
+          "D",
+          "×",
+          "9時間を引くと午前0時をこえて戻るので，日付も前の日になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "タイムゾーンを直すと，時刻だけでなく日付や月も変わることがある。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "5月1日 8時30分から9時間を引くと，4月30日 23時30分になるので正しい。"
+    ],
+    [
+      "B",
+      "9時間を足した結果。+09:00 は UTC より9時間進んでいるので，UTC に直すときは引く。"
+    ],
+    [
+      "C",
+      "astimezone は，タイムゾーンの印だけでなく，日付と時刻も直す。"
+    ],
+    [
+      "D",
+      "9時間を引くと午前0時をこえて戻るので，日付も前の日になる。"
+    ]
+  ],
+  "syllabus": "pyj-8.1",
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.python.org/3.14/library/datetime.html#datetime.datetime.fromisoformat",
+      "https://docs.python.org/3.14/library/datetime.html#datetime.datetime.astimezone"
+    ]
+  },
+  "run": [
+    {
+      "code": "from datetime import datetime, timezone\n\na = datetime.fromisoformat(\"2027-05-01T08:30+09:00\")\nu = a.astimezone(timezone.utc)\nprint(u.day, u.hour)",
+      "stdout": "30 23"
+    }
+  ]
+}

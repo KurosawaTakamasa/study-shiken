@@ -1,0 +1,78 @@
+{
+  "id": "pyj-sns-0007",
+  "answer": [
+    "D"
+  ],
+  "explanation": "`side_effect` に関数を渡すと，モックを呼ぶたびに同じ引数でその関数が呼ばれます。関数が `DEFAULT` 以外の値を返せば，その値がモックの戻り値になり，`return_value` は使われません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`side_effect` に**関数**を渡すと，モックを呼ぶたびに**同じ引数で**その関数が呼ばれます。関数が `DEFAULT` 以外の値を返せば，**その値がモックの戻り値**になり，`return_value` は使われません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "side_effect の関数が DEFAULT 以外の値を返すと，return_value は使われない。"
+        ],
+        [
+          "B",
+          "×",
+          "引数の値をそのまま返す設定はない。"
+        ],
+        [
+          "C",
+          "×",
+          "side_effect の関数に渡るのは，return_value の 1 ではなく，呼び出しの引数の 2 である。"
+        ],
+        [
+          "D",
+          "◯",
+          "side_effect の関数に引数の 2 が渡り，その戻り値の 6 が m(2) の結果になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "side_effect の関数の戻り値は，return_value より優先される。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "side_effect の関数が DEFAULT 以外の値を返すと，return_value は使われない。"
+    ],
+    [
+      "B",
+      "引数の値をそのまま返す設定はない。"
+    ],
+    [
+      "C",
+      "side_effect の関数に渡るのは，return_value の 1 ではなく，呼び出しの引数の 2 である。"
+    ],
+    [
+      "D",
+      "side_effect の関数に引数の 2 が渡り，その戻り値の 6 が m(2) の結果になる。"
+    ]
+  ],
+  "syllabus": "pyj-16.3",
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.python.org/3.14/library/unittest.mock.html#unittest.mock.Mock"
+    ]
+  },
+  "run": [
+    {
+      "code": "from unittest.mock import Mock\n\nm = Mock(return_value=1, side_effect=lambda x: x * 3)\nprint(m(2))",
+      "stdout": "6"
+    }
+  ]
+}

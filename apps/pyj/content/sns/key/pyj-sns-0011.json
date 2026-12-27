@@ -1,0 +1,78 @@
+{
+  "id": "pyj-sns-0011",
+  "answer": [
+    "D"
+  ],
+  "explanation": "`except*` は，例外グループの中から型に合うものだけをまとめて受け取ります。ふつうの except と違い，残りの例外は次の節でも調べるので，複数の節が動くことがあります。KeyError が2つ，ValueError が1つなので `[2, 1]` です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`except*` は，例外グループの中から**型に合うものだけ**をまとめて受け取ります。ふつうの except と違い，残りの例外は次の節でも調べるので，**複数の節が動く**ことがあります。KeyError が2つ，ValueError が1つなので `[2, 1]` です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "`except*` では，合う節が複数あれば順に動くので，ValueError の節も実行される。"
+        ],
+        [
+          "B",
+          "×",
+          "g に入るのは，グループの全部ではなく，その節の型に合った例外だけである。"
+        ],
+        [
+          "C",
+          "×",
+          "例外1つごとに節が動くのではなく，同じ型の例外はまとめて1回で受け取る。"
+        ],
+        [
+          "D",
+          "◯",
+          "KeyError の節が2つ，ValueError の節が1つの例外を受け取り，どちらの節も動くので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "`except*` の1つの節は，グループごとに1回だけ動き，合う例外をまとめて受け取る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "`except*` では，合う節が複数あれば順に動くので，ValueError の節も実行される。"
+    ],
+    [
+      "B",
+      "g に入るのは，グループの全部ではなく，その節の型に合った例外だけである。"
+    ],
+    [
+      "C",
+      "例外1つごとに節が動くのではなく，同じ型の例外はまとめて1回で受け取る。"
+    ],
+    [
+      "D",
+      "KeyError の節が2つ，ValueError の節が1つの例外を受け取り，どちらの節も動くので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-3.1",
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.python.org/3.14/reference/compound_stmts.html#except-star"
+    ]
+  },
+  "run": [
+    {
+      "code": "log = []\nerrs = [KeyError(), ValueError(), KeyError()]\ntry:\n    raise ExceptionGroup(\"errors\", errs)\nexcept* KeyError as g:\n    log.append(len(g.exceptions))\nexcept* ValueError as g:\n    log.append(len(g.exceptions))\nprint(log)",
+      "stdout": "[2, 1]"
+    }
+  ]
+}

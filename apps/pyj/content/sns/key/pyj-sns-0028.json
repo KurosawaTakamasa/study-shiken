@@ -1,0 +1,78 @@
+{
+  "id": "pyj-sns-0028",
+  "answer": [
+    "B"
+  ],
+  "explanation": "`except … as e` の `e` は，except 節の終わりに自動で消されます（`del e` と同じ働き）。初めに代入した `\"start\"` も上書きされているので戻りません。そのため `print(e)` は NameError になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`except … as e` の `e` は，**except 節の終わりに自動で消されます**（`del e` と同じ働き）。初めに代入した `\"start\"` も上書きされているので戻りません。そのため `print(e)` は **NameError** になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "as e で同じ名前に例外が代入されるので，初めの start は残らない。"
+        ],
+        [
+          "B",
+          "◯",
+          "as で受けた e は except 節の終わりに消されるので，print(e) で名前が見つからない。"
+        ],
+        [
+          "C",
+          "×",
+          "節の終わりに None が入るのではなく，名前そのものが消される。"
+        ],
+        [
+          "D",
+          "×",
+          "int の ValueError は except 節で受け取っているので，外には出ない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "例外をあとで使うときは，except 節の中で別の名前に代入しておく。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "as e で同じ名前に例外が代入されるので，初めの start は残らない。"
+    ],
+    [
+      "B",
+      "as で受けた e は except 節の終わりに消されるので，print(e) で名前が見つからない。"
+    ],
+    [
+      "C",
+      "節の終わりに None が入るのではなく，名前そのものが消される。"
+    ],
+    [
+      "D",
+      "int の ValueError は except 節で受け取っているので，外には出ない。"
+    ]
+  ],
+  "syllabus": "pyj-3.1",
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.python.org/3.14/reference/compound_stmts.html#except-clause"
+    ]
+  },
+  "run": [
+    {
+      "code": "e = \"start\"\ntry:\n    int(\"x\")\nexcept ValueError as e:\n    pass\nprint(e)",
+      "error": "NameError"
+    }
+  ]
+}

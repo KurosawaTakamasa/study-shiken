@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0026",
+  "exam": "pyj",
+  "domain": 7,
+  "topic": "協定世界時に直したときの日付",
+  "level": "advanced",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from datetime import datetime, timezone\n\na = datetime.fromisoformat(\"2027-05-01T08:30+09:00\")\nu = a.astimezone(timezone.utc)\nprint(u.day, u.hour)"
+  },
+  "choices": [
+    "30 23",
+    "1 17",
+    "1 8",
+    "1 23"
+  ],
+  "answerCount": 1
+}

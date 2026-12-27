@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0019",
+  "exam": "pyj",
+  "domain": 9,
+  "topic": "parse_known_args で残りの引数を受け取る",
+  "level": "basic",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import argparse\n\np = argparse.ArgumentParser()\np.add_argument(\"--n\", type=int)\na, rest = p.parse_known_args([\"--n\", \"3\", \"--x\", \"5\"])\nprint(a.n, rest)"
+  },
+  "choices": [
+    "3 ['--x', '5']",
+    "3 {'x': '5'}",
+    "3 ['--x', 5]",
+    "エラーを表示して終わる"
+  ],
+  "answerCount": 1
+}

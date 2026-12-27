@@ -1,0 +1,72 @@
+{
+  "id": "dva-sns-0022",
+  "answer": [
+    "B"
+  ],
+  "explanation": "sam sync は，手元の変更を見張り，AWS 上の環境へ自動で反映するコマンドです（--watch の動き）。コードだけの変更なら CloudFormation のデプロイを待たずにすばやく更新できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**sam sync** は，手元の変更を見張り，AWS 上の環境へ自動で反映するコマンドです（--watch の動き）。コードだけの変更なら CloudFormation のデプロイを待たずにすばやく更新できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（sam validate）",
+          "×",
+          "テンプレートの書き方を確かめるだけで，AWS の環境は変わらない。"
+        ],
+        [
+          "B（sam sync）",
+          "◯",
+          "手元の変更を見張って，クラウドの開発環境へ反映するので正しい。"
+        ],
+        [
+          "C（sam local start-api）",
+          "×",
+          "手元のパソコンで API を動かすもので，AWS 上の環境には反映されない。"
+        ],
+        [
+          "D（sam build）",
+          "×",
+          "デプロイの準備をするコマンドで，AWS への反映はしない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "sam sync は開発環境用。本番環境には sam deploy や CI/CD のパイプラインを使うことがすすめられている。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "テンプレートの書き方を確かめるだけで，AWS の環境は変わらない。"
+    ],
+    [
+      "B",
+      "手元の変更を見張って，クラウドの開発環境へ反映するので正しい。"
+    ],
+    [
+      "C",
+      "手元のパソコンで API を動かすもので，AWS 上の環境には反映されない。"
+    ],
+    [
+      "D",
+      "デプロイの準備をするコマンドで，AWS への反映はしない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-sync.html",
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-local-start-api.html"
+    ]
+  }
+}

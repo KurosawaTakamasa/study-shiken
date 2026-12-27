@@ -44,36 +44,50 @@ import {
 // ---------------------------------------------------------------
 
 /** 夜の枠で配信する試験（計画書 1章の決定6。情報Ⅰ・生物は入れない） */
-export const SNS_EXAMS = ["sc", "clf", "aif", "saa", "aib"] as const;
+export const SNS_EXAMS = ["sc", "clf", "aif", "saa", "aib", "gk", "pyj", "dva"] as const;
 /** 夜の枠で配信する試験の ID の型 */
 export type SnsExamId = (typeof SNS_EXAMS)[number];
 
 /**
- * 曜日ごとの、夜 21:00 の試験（計画書 3章。0 ＝ 日曜 … 6 ＝ 土曜。null の日は投稿しない）。
- * 土日は「後で、反応を見て決める」ことになっているので、今は投稿しません。
+ * 投稿の枠（1日のうちの、投稿する時刻）。基本情報の朝 7:30 は別のしくみ（apps/fe/shared/sns.ts）なので、ここには入れない。
+ *   evening … 夜 21:00（毎日。曜日で試験を回す）
+ *   noon    … 昼 12:00（水曜だけ。DVA。2026-12-27 に追加）
  */
-export const EVENING_EXAM_BY_WEEKDAY: readonly (SnsExamId | null)[] = [
-  null, //  日
-  "sc", //  月：情報処理安全確保支援士
-  "clf", // 火：AWS クラウドプラクティショナー
-  "aif", // 水：AWS AI プラクティショナー
-  "saa", // 木：AWS ソリューションアーキテクト アソシエイト
-  "aib", // 金：AWS AI Business Strategist
-  null, //  土
-];
+export type SnsSlot = "evening" | "noon";
 
 /**
- * 日本の日付（"2026-12-07"）から、その日の夜 21:00 に配信する試験を返す。
+ * 枠と曜日ごとの試験（計画書 18 の 3章。0 ＝ 日曜 … 6 ＝ 土曜。null の日は投稿しない）。
+ *
+ * ■ DVA を昼に置いた理由
+ *   夜は7つの曜日が7つの試験で埋まっています。夜の試験を1週おきにすると、ほかの試験の投稿が減ってしまいます。
+ *   また、AWS の試験（火・木）と同じ夜に2つ続けて流すと読まれにくいので、間の水曜の昼休みにしました。
+ */
+export const SNS_EXAM_BY_WEEKDAY: Record<SnsSlot, readonly (SnsExamId | null)[]> = {
+  evening: [
+    "pyj", // 日：Python 3 エンジニア認定実践試験（2026-12-27 に追加）
+    "sc", //  月：情報処理安全確保支援士
+    "clf", // 火：AWS クラウドプラクティショナー
+    "aif", // 水：AWS AI プラクティショナー
+    "saa", // 木：AWS ソリューションアーキテクト アソシエイト
+    "aib", // 金：AWS AI Business Strategist
+    "gk", //  土：G検定（2026-12-27 に追加）
+  ],
+  noon: [null, null, null, "dva", null, null, null], // 水：AWS デベロッパー アソシエイト
+};
+
+/**
+ * 日本の日付（"2026-12-07"）から、その日のその枠に配信する試験を返す。
  *
  * "YYYY-MM-DD" を UTC の 0時として Date にすると、getUTCDay() がその日付の曜日になります
  * （日本の日付の文字列から直接曜日を出すので、動いている機械の時刻の設定〈タイムゾーン〉に左右されない）。
  *
+ * @param slot 枠（夜 か 昼）
  * @param jstDay 日本の日付（apps/fe/shared/date.ts の jstDate で作ったもの）
  * @returns 試験の ID。投稿しない曜日なら null
  */
-export function eveningExamOn(jstDay: string): SnsExamId | null {
+export function snsExamOn(slot: SnsSlot, jstDay: string): SnsExamId | null {
   const weekday = new Date(`${jstDay}T00:00:00Z`).getUTCDay();
-  return EVENING_EXAM_BY_WEEKDAY[weekday] ?? null;
+  return SNS_EXAM_BY_WEEKDAY[slot][weekday] ?? null;
 }
 
 /** 画面・画像に出す試験の名前（長い名前は、画像の帯に収まる長さにしている） */
@@ -83,6 +97,9 @@ export const SNS_EXAM_LABELS: Record<SnsExamId, string> = {
   aif: "AWS 認定 AI プラクティショナー",
   saa: "AWS 認定 ソリューションアーキテクト アソシエイト",
   aib: "AWS 認定 AI Business Strategist",
+  gk: "G検定（ジェネラリスト検定）",
+  pyj: "Python 3 エンジニア認定実践試験",
+  dva: "AWS 認定 デベロッパー アソシエイト",
 };
 
 /**
@@ -97,6 +114,9 @@ export const SNS_EXAM_COLORS: Record<SnsExamId, { line: string; ink: string }> =
   aif: { line: "#c4479b", ink: "#a3337f" },
   saa: { line: "#4a62d8", ink: "#3249b8" },
   aib: { line: "#7fa11c", ink: "#546c0b" },
+  gk: { line: "#d4a017", ink: "#7d5c00" },
+  pyj: { line: "#b5762f", ink: "#8a5418" },
+  dva: { line: "#6b7f95", ink: "#4c5d6e" },
 };
 
 /**
@@ -110,6 +130,9 @@ export const SNS_HASHTAGS: Record<SnsExamId, readonly string[]> = {
   aif: ["#AWS認定", "#AIプラクティショナー"],
   saa: ["#AWS認定", "#ソリューションアーキテクト"],
   aib: ["#AWS認定", "#AIBusinessStrategist"],
+  gk: ["#G検定", "#ディープラーニング"],
+  pyj: ["#Python", "#Python3エンジニア認定実践試験"],
+  dva: ["#AWS認定", "#デベロッパーアソシエイト"],
 };
 
 /**
@@ -135,7 +158,7 @@ export function isSnsQuestionId(exam: SnsExamId, id: unknown): id is string {
 }
 
 /**
- * 選択肢の記号（支援士は ア〜エ、AWS の4つの試験は A〜E）。
+ * 選択肢の記号（支援士は ア〜エ、ほかの試験は A〜E）。
  *
  * @param exam 試験の ID
  */
@@ -420,8 +443,8 @@ export function checkSnsQueue(queue: readonly SnsQueueItem[], exam: SnsExamId, s
     const label = `${item.date}（${item.questionId}）`;
     const parsed = new Date(`${item.date}T00:00:00Z`);
     if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== item.date) errors.push(`${label}：日付が正しくありません`);
-    // 夜の枠は、その試験の曜日にしか動かない。違う曜日の予定は、いつまでも投稿されないので気づけるようにする
-    if (eveningExamOn(item.date) !== exam) errors.push(`${label}：${exam} を配信する曜日ではありません（計画書 18 の 3章）`);
+    // どの枠も、その試験の曜日にしか動かない。違う曜日の予定は、いつまでも投稿されないので気づけるようにする
+    if (snsExamOn("evening", item.date) !== exam && snsExamOn("noon", item.date) !== exam) errors.push(`${label}：${exam} を配信する曜日ではありません（計画書 18 の 3章）`);
     if (dates.has(item.date)) errors.push(`${label}：同じ日の予定が2件あります`);
     dates.add(item.date);
     // 投稿の記録（SnsPostLog）は「問題ごとに1件」なので、同じ問題の2回めは投稿されない

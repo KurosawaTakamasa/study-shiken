@@ -1,0 +1,16 @@
+{
+  "id": "dva-sns-0004",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "DynamoDB の TransactWriteItems：1つの条件が満たされないと，全体が書き込まれない",
+  "level": "basic",
+  "status": "draft",
+  "question": "あるアプリは，Amazon DynamoDB の TransactWriteItems で「注文の追加」「在庫を1減らす」「ポイントの加算」を1回にまとめて実行する。在庫の更新に付けた条件式だけが満たされなかったとき，3つの書き込みの結果はどれか。",
+  "choices": [
+    "3つとも書き込まれない。",
+    "注文の追加だけが書き込まれる。",
+    "注文の追加とポイントの加算が書き込まれる。",
+    "3つとも書き込まれ，在庫の失敗だけが通知される。"
+  ],
+  "answerCount": 1
+}

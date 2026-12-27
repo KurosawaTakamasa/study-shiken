@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0003",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "__getattr__ が呼ばれるとき",
+  "level": "advanced",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "class Box:\n    def __init__(self):\n        self.a = 1\n\n    def __getattr__(self, name):\n        return name * 2\n\nb = Box()\nprint(b.a, b.hi)"
+  },
+  "choices": [
+    "1 hihi",
+    "aa hihi",
+    "1 hi",
+    "AttributeError になる"
+  ],
+  "answerCount": 1
+}

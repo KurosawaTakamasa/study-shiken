@@ -1,0 +1,71 @@
+{
+  "id": "dva-sns-0017",
+  "answer": [
+    "B"
+  ],
+  "explanation": "スタックを削除すると，中のリソースも既定では削除されます。DeletionPolicy: Retain を付けたリソースは，スタックを消しても残ります。このテンプレートで付いているのは Photos だけです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "スタックを削除すると，中のリソースも既定では削除されます。`DeletionPolicy: Retain` を付けたリソースは，**スタックを消しても残ります**。このテンプレートで付いているのは Photos だけです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（何も残らない）",
+          "×",
+          "Retain を付けた Photos は削除されない。"
+        ],
+        [
+          "B（Photos だけ）",
+          "◯",
+          "Retain が付いているのは Photos だけなので正しい。"
+        ],
+        [
+          "C（Tags だけ）",
+          "×",
+          "Tags には DeletionPolicy がなく，既定の動きで削除される。"
+        ],
+        [
+          "D（両方）",
+          "×",
+          "Tags には Retain がないので残らない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "消えると困るデータの入れ物には Retain を付ける。既定の動きはリソースの種類で違うことがあり，Amazon RDS の DB クラスターなどはスナップショットを残す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Retain を付けた Photos は削除されない。"
+    ],
+    [
+      "B",
+      "Retain が付いているのは Photos だけなので正しい。"
+    ],
+    [
+      "C",
+      "Tags には DeletionPolicy がなく，既定の動きで削除される。"
+    ],
+    [
+      "D",
+      "Tags には Retain がないので残らない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html"
+    ]
+  }
+}

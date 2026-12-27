@@ -1,7 +1,7 @@
 /*
   X の「今日の1問」をほかの試験に広げる決まり（sns.ts）の単体テスト（S-2。docs/spec/18-sns-multi-exam.md）。
   確かめること：
-    - 曜日の割りふり（月 sc・火 clf・水 aif・木 saa・金 aib・土日なし）
+    - 曜日の割りふり（夜：月 sc・火 clf・水 aif・木 saa・金 aib・土 gk・日 pyj。昼：水 dva だけ）
     - 配信の問題の ID だけを受け付ける（練習・模擬試験の問題の ID は false）
     - 問題のファイルを本文・正解に分けるとき、知らない項目（正解のメモなど）を本文に写さない
     - 予定の形と中身の確かめ（ハッシュタグ・曜日・承認と状態）
@@ -12,13 +12,13 @@ import { describe, expect, it } from "vitest";
 import {
   buildSnsFiles,
   checkSnsQueue,
-  eveningExamOn,
   gradeSnsChoice,
   isSnsExplanationPublic,
   isSnsQuestionId,
   parseSnsQueue,
   SNS_HASHTAGS,
   snsDomainName,
+  snsExamOn,
   snsLabels,
   type SnsQueueItem,
 } from "./sns";
@@ -27,7 +27,8 @@ describe("曜日の割りふり", () => {
   it("2026-12-07（月）から1週間", () => {
     // 2026-12-07 は月曜日
     const week = ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13"];
-    expect(week.map(eveningExamOn)).toEqual(["sc", "clf", "aif", "saa", "aib", null, null]);
+    expect(week.map((day) => snsExamOn("evening", day))).toEqual(["sc", "clf", "aif", "saa", "aib", "gk", "pyj"]);
+    expect(week.map((day) => snsExamOn("noon", day))).toEqual([null, null, "dva", null, null, null, null]);
   });
 });
 

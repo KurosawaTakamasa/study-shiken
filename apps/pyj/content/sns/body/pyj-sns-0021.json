@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0021",
+  "exam": "pyj",
+  "domain": 14,
+  "topic": "同じ名前で getLogger を呼んだとき",
+  "level": "basic",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import logging\n\na = logging.getLogger(\"shop\")\nb = logging.getLogger(\"shop\")\na.setLevel(logging.ERROR)\nprint(a is b, b.level == logging.ERROR)"
+  },
+  "choices": [
+    "True False",
+    "True True",
+    "False True",
+    "False False"
+  ],
+  "answerCount": 1
+}

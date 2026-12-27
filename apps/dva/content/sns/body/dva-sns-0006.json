@@ -1,0 +1,16 @@
+{
+  "id": "dva-sns-0006",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "DynamoDB の Query：ScanIndexForward と Limit で最新の1件だけを読む",
+  "level": "advanced",
+  "status": "draft",
+  "question": "Amazon DynamoDB のテーブルは，パーティションキーが deviceId，ソートキーが測定日時（2026-12-27T09:00:00Z の形の文字列）である。ある機器の最新の1件だけを，読み込む量が最も少なくなるように取得したい。Query に付ける指定はどれか。",
+  "choices": [
+    "ScanIndexForward を true，Limit を1にする。",
+    "ScanIndexForward を false，Limit を1にする。",
+    "ScanIndexForward を false にし，Limit は付けない。",
+    "ConsistentRead を true，Limit を1にする。"
+  ],
+  "answerCount": 1
+}

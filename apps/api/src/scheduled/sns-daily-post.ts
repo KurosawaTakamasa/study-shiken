@@ -26,12 +26,13 @@
     X の鍵と署名（x-client.ts）、メールアドレス。
 
   ■ 夜 21:00 の枠（ほかの試験。2026-12-06 の S-2。docs/spec/18-sns-multi-exam.md）
-    snsEveningPost が、曜日で決まった試験（月 支援士・火 CLF・水 AWS AI・木 SAA・金 AIB。土日は投稿しない。
-    packages/cert-core/src/sns.ts の EVENING_EXAM_BY_WEEKDAY）の予定（apps/<試験>/content/sns/queue.json）から、
+    snsEveningPost が、曜日で決まった試験（月 支援士・火 CLF・水 AWS AI・木 SAA・金 AIB・土 G検定・日 Python 実践試験。
+    packages/cert-core/src/sns.ts の SNS_EXAM_BY_WEEKDAY）の予定（apps/<試験>/content/sns/queue.json）から、
     今日の分を探して投稿します。流れ（runDailyPost）・2回投稿しないための記録・X の部品は、朝の枠と同じものを使います。
     - 投稿の記録の ID は「x#<問題の ID>」です。配信の問題の ID は試験の名前から始まる（sc-sns-0001・clf-sns-0001 など。
       基本情報は sns-0001）ので、試験をまたいで重なることはありません（2回投稿しないための記録がぶつからない）。
     - 画像は、その試験のサイト（SC_ORIGIN など）の /q/<問題の ID>/x-image から取ってきます。
+    - 昼 12:00 の枠（水曜の DVA）も、同じ snsEveningPost に slot: "noon" を渡して動かします。違うのは、時刻と曜日の割りふりだけです。
     - 予定がない日は、開発者にメールを送りません（朝の枠とは違う）。理由は noticeForEvening の説明。
 */
 
@@ -40,7 +41,7 @@ import { SITE_NAME } from "../../../fe/shared/brand";
 import { jstDate } from "../../../fe/shared/date";
 import { runDailyPost, snsQueueSchema, type DailyPostDeps, type DailyPostResult, type SnsQueueItem } from "../../../fe/shared/sns";
 import { snsStatusOf } from "../../../fe/shared/sns-bodies";
-import { eveningExamOn, isSnsQuestionId, parseSnsQueue, SNS_EXAM_LABELS, type SnsExamId } from "@study-shiken/cert-core/sns";
+import { isSnsQuestionId, parseSnsQueue, SNS_EXAM_LABELS, snsExamOn, type SnsExamId, type SnsSlot } from "@study-shiken/cert-core/sns";
 
 import aibBodies from "../../../aib/content/sns/bodies.generated.json";
 import aibQueue from "../../../aib/content/sns/queue.json";
@@ -48,6 +49,12 @@ import aifBodies from "../../../aif/content/sns/bodies.generated.json";
 import aifQueue from "../../../aif/content/sns/queue.json";
 import clfBodies from "../../../clf/content/sns/bodies.generated.json";
 import clfQueue from "../../../clf/content/sns/queue.json";
+import dvaBodies from "../../../dva/content/sns/bodies.generated.json";
+import dvaQueue from "../../../dva/content/sns/queue.json";
+import gkBodies from "../../../gk/content/sns/bodies.generated.json";
+import gkQueue from "../../../gk/content/sns/queue.json";
+import pyjBodies from "../../../pyj/content/sns/bodies.generated.json";
+import pyjQueue from "../../../pyj/content/sns/queue.json";
 import saaBodies from "../../../saa/content/sns/bodies.generated.json";
 import saaQueue from "../../../saa/content/sns/queue.json";
 import scBodies from "../../../sc/content/sns/bodies.generated.json";
@@ -226,11 +233,11 @@ export async function snsDailyPost(
 }
 
 // ---------------------------------------------------------------
-// 夜 21:00 の枠（ほかの試験。S-2）
+// 夜 21:00・昼 12:00 の枠（ほかの試験。S-2。昼の枠は 2026-12-27 に追加）
 // ---------------------------------------------------------------
 
 /** 試験ごとの配信の予定（queue.json）。ビルドのときに取り込む（Workers にはディスクがないため。朝の枠と同じ） */
-const EVENING_QUEUES: Record<SnsExamId, unknown> = { sc: scQueue, clf: clfQueue, aif: aifQueue, saa: saaQueue, aib: aibQueue };
+const EVENING_QUEUES: Record<SnsExamId, unknown> = { sc: scQueue, clf: clfQueue, aif: aifQueue, saa: saaQueue, aib: aibQueue, gk: gkQueue, pyj: pyjQueue, dva: dvaQueue };
 
 /**
  * 試験ごとの、配信の問題の本文（packages/cert-core/scripts/build-sns.ts が作る bodies.generated.json）。
@@ -242,6 +249,9 @@ const EVENING_BODIES: Record<SnsExamId, readonly { id: string; status: string }[
   aif: aifBodies,
   saa: saaBodies,
   aib: aibBodies,
+  gk: gkBodies,
+  pyj: pyjBodies,
+  dva: dvaBodies,
 };
 
 /**
@@ -257,6 +267,9 @@ function eveningOrigin(env: Bindings, exam: SnsExamId): string {
     aif: env.AIF_ORIGIN,
     saa: env.SAA_ORIGIN,
     aib: env.AIB_ORIGIN,
+    gk: env.GK_ORIGIN,
+    pyj: env.PYJ_ORIGIN,
+    dva: env.DVA_ORIGIN,
   };
   return origins[exam];
 }
@@ -273,15 +286,19 @@ function eveningStatusOf(exam: SnsExamId, id: string): string | undefined {
   return EVENING_BODIES[exam].find((b) => b.id === id)?.status;
 }
 
-/** 夜の枠を手で動かすときの指定（テスト用に、予定と問題の状態を差しかえられる） */
+/** 枠の名前（ログと、開発者へのメールに出す） */
+const SLOT_LABELS: Record<SnsSlot, string> = { evening: "夜", noon: "昼" };
+
+/** 枠の指定（slot。省略は夜）と、手で動かすときの指定（テスト用に、予定と問題の状態を差しかえられる） */
 export type SnsEveningOptions = SnsPostOptions & {
+  slot?: SnsSlot;
   queue?: SnsQueueItem[];
   statusOf?: (questionId: string) => string | undefined;
 };
 
 /**
  * 夜の枠の結果。
- *   no-slot  … 投稿しない曜日（土日）
+ *   no-slot  … その枠では投稿しない曜日（昼の枠の、水曜でない日）
  *   disabled … この環境では自動で投稿しない
  *   それ以外 … 朝の枠と同じ結果に、試験の ID を付けたもの
  */
@@ -299,19 +316,20 @@ export type EveningPostResult = { outcome: "no-slot" } | { outcome: "disabled" }
  * @param result 投稿の流れの結果
  * @param exam 試験の ID
  * @param today 今日の日付
+ * @param slotLabel 枠の名前（夜・昼）
  */
-function noticeForEvening(result: DailyPostResult, exam: SnsExamId, today: string): { subject: string; body: string } | null {
+function noticeForEvening(result: DailyPostResult, exam: SnsExamId, today: string, slotLabel: string): { subject: string; body: string } | null {
   const name = SNS_EXAM_LABELS[exam];
   const queuePath = `apps/${exam}/content/sns/queue.json`;
   switch (result.outcome) {
     case "not-approved":
       return {
-        subject: `X の夜の1問（${name}）：${today} の予定が承認されていません`,
+        subject: `X の${slotLabel}の1問（${name}）：${today} の予定が承認されていません`,
         body: `${today} の予定（${result.questionId}）は approved が false のため、投稿しませんでした。\n${queuePath} を確かめて、approved を true にしてから push してください。`,
       };
     case "not-reviewed":
       return {
-        subject: `X の夜の1問（${name}）：${result.questionId} が確認済みではありません`,
+        subject: `X の${slotLabel}の1問（${name}）：${result.questionId} が確認済みではありません`,
         body: `${today} の予定（${result.questionId}）は、問題の status が reviewed ではないため、投稿しませんでした。\n問題を確かめて reviewed にし、npm run sns:build -w @study-shiken/cert-core で生成ファイルを作り直してから push してください。`,
       };
     default:
@@ -320,7 +338,7 @@ function noticeForEvening(result: DailyPostResult, exam: SnsExamId, today: strin
 }
 
 /**
- * 夜 21:00 の1問を投稿する（その日の曜日の試験）。
+ * 夜 21:00（options.slot が "noon" なら昼 12:00）の1問を投稿する（その枠・その日の曜日の試験）。
  *
  * @param env Worker の env
  * @param deps メール・X・画像の部品
@@ -331,9 +349,11 @@ function noticeForEvening(result: DailyPostResult, exam: SnsExamId, today: strin
 export async function snsEveningPost(env: Bindings, deps: SnsPostDeps, options: SnsEveningOptions = {}): Promise<EveningPostResult> {
   const now = options.now ?? new Date();
   const today = jstDate(now);
-  const exam = eveningExamOn(today);
+  const slot = options.slot ?? "evening";
+  const slotLabel = SLOT_LABELS[slot];
+  const exam = snsExamOn(slot, today);
   if (!exam) {
-    console.log(`${today} は夜の枠で投稿しない曜日です（土日。計画書 18 の 3章）`);
+    console.log(`${today} は${slotLabel}の枠で投稿しない曜日です（計画書 18 の 3章）`);
     return { outcome: "no-slot" };
   }
   if (env.SNS_POST_ENABLED !== "true" && options.force !== true) {
@@ -355,18 +375,18 @@ export async function snsEveningPost(env: Bindings, deps: SnsPostDeps, options: 
       ...postParts(env, deps, origin),
     });
 
-    console.log(`夜の枠（${exam}）の結果：${JSON.stringify(result)}`);
-    const notice = noticeForEvening(result, exam, today);
+    console.log(`${slotLabel}の枠（${exam}）の結果：${JSON.stringify(result)}`);
+    const notice = noticeForEvening(result, exam, today, slotLabel);
     if (notice) await notifyAdmin(env, deps.mailer, notice.subject, notice.body);
     return { ...result, exam };
   } catch (e) {
     const message = (e as Error).message;
-    console.error(`夜の枠（${exam}）の投稿に失敗しました：${message}`);
+    console.error(`${slotLabel}の枠（${exam}）の投稿に失敗しました：${message}`);
     await notifyAdmin(
       env,
       deps.mailer,
-      `X の夜の1問（${SNS_EXAM_LABELS[exam]}）：${today} の投稿に失敗しました`,
-      `${today} の夜の枠（${exam}）の投稿に失敗しました。\n\n理由：${message}\n\n次のこの試験の曜日に、次の予定を投稿します（この日の分は、手で動かさない限り投稿されません）。`,
+      `X の${slotLabel}の1問（${SNS_EXAM_LABELS[exam]}）：${today} の投稿に失敗しました`,
+      `${today} の${slotLabel}の枠（${exam}）の投稿に失敗しました。\n\n理由：${message}\n\n次のこの試験の曜日に、次の予定を投稿します（この日の分は、手で動かさない限り投稿されません）。`,
     );
     throw e;
   }

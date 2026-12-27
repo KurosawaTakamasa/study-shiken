@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0001",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "戻り値を返さないデコレーター",
+  "level": "basic",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def log(func):\n    def inner(a, b):\n        func(a, b)\n    return inner\n\n@log\ndef add(a, b):\n    return a + b\n\nprint(add(2, 3))"
+  },
+  "choices": [
+    "5",
+    "None",
+    "(2, 3)",
+    "TypeError になる"
+  ],
+  "answerCount": 1
+}

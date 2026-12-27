@@ -1,0 +1,198 @@
+[
+  {
+    "date": "2027-01-10",
+    "questionId": "pyj-sns-0001",
+    "xText": "【今日の1問】デコレーターを付けた足し算の関数。呼び出すと、何が表示される？🎀\nPythonの言語仕様（基礎）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\ndef log(func):\n    def inner(a, b):\n        func(a, b)\n    return inner\n\n@log\ndef add(a, b):\n    return a + b\n\nprint(add(2, 3))\n A 5 B None C (2, 3) D TypeError になる",
+    "approved": false
+  },
+  {
+    "date": "2027-01-17",
+    "questionId": "pyj-sns-0006",
+    "xText": "【今日の1問】return したあとに、finally で変数を書きかえたら？戻り値はどれ？🚪\nPythonの言語仕様（基礎）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\ndef f():\n    n = 1\n    try:\n        return n\n    finally:\n        n = 5\n\nprint(f())\n A 1 B 5 C 6 D None",
+    "approved": false
+  },
+  {
+    "date": "2027-01-24",
+    "questionId": "pyj-sns-0011",
+    "xText": "【今日の1問】3つの例外をまとめて発生。except* の節は、それぞれ何個受け取る？🧺\nPythonの言語仕様（標準）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nlog = []\nerrs = [KeyError(), ValueError(), KeyError()]\ntry:\n    raise ExceptionGroup(\"errors\", errs)\nexcept* KeyError as g:\n    log.append(len(g.exceptions))\nexcept* ValueError as g:\n    log.append(len(g.exceptions))\nprint(log)\n A [2] B [3] C [1, 1, 1] D [2, 1]",
+    "approved": false
+  },
+  {
+    "date": "2027-01-31",
+    "questionId": "pyj-sns-0016",
+    "xText": "【今日の1問】コピーした辞書を2か所変更。もとの辞書は、どこまで変わる？👯\nデータ型とアルゴリズム（標準）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nimport copy\n\na = {\"x\": [1], \"y\": [2]}\nb = copy.copy(a)\nb[\"x\"].append(5)\nb[\"y\"] = [9]\nprint(a)\n A {'x': [1], 'y': [2]} B {'x': [1, 5], 'y': [9]} C {'x': [1, 5], 'y': [2]} D {'x': [1], 'y': [9]}",
+    "approved": false
+  },
+  {
+    "date": "2027-02-07",
+    "questionId": "pyj-sns-0021",
+    "xText": "【今日の1問】同じ名前でロガーを2回取得。それは同じもの、別のもの？📒\nデバッグ（基礎）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nimport logging\n\na = logging.getLogger(\"shop\")\nb = logging.getLogger(\"shop\")\na.setLevel(logging.ERROR)\nprint(a is b, b.level == logging.ERROR)\n A True False B True True C False True D False False",
+    "approved": false
+  },
+  {
+    "date": "2027-02-14",
+    "questionId": "pyj-sns-0026",
+    "xText": "【今日の1問】5月1日の朝を UTC に直すと、何日の何時になる？🌏\n日付と時刻の処理（標準）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nfrom datetime import datetime, timezone\n\na = datetime.fromisoformat(\"2027-05-01T08:30+09:00\")\nu = a.astimezone(timezone.utc)\nprint(u.day, u.hour)\n A 30 23 B 1 17 C 1 8 D 1 23",
+    "approved": false
+  },
+  {
+    "date": "2027-02-21",
+    "questionId": "pyj-sns-0003",
+    "xText": "【今日の1問】用意していない属性を読んでいるこのクラス。出力はどうなる？📦\nPythonのクラス（標準）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nclass Box:\n    def __init__(self):\n        self.a = 1\n\n    def __getattr__(self, name):\n        return name * 2\n\nb = Box()\nprint(b.a, b.hi)\n A 1 hihi B aa hihi C 1 hi D AttributeError になる",
+    "approved": false
+  },
+  {
+    "date": "2027-02-28",
+    "questionId": "pyj-sns-0008",
+    "xText": "【今日の1問】日付を1日にそろえてから、1日引く。さて、何月何日になる？📅\n日付と時刻の処理（基礎）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nfrom datetime import date, timedelta\n\nd = date(2028, 3, 15)\nprint(d.replace(day=1) - timedelta(days=1))\n A 2028-02-28 B 2028-02-29 C 2028-03-14 D 2028-02-01",
+    "approved": false
+  },
+  {
+    "date": "2027-03-07",
+    "questionId": "pyj-sns-0013",
+    "xText": "【今日の1問】f-string の !r。文字の7と数の7は、見た目が変わる？👀\nテキストの処理（基礎）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\ns = \"7\"\nn = 7\nprint(f\"{s} {s!r} {n!r}\")\n A 7 '7' 7 B 7 7 7 C '7' '7' 7 D 7 '7' '7'",
+    "approved": false
+  },
+  {
+    "date": "2027-03-14",
+    "questionId": "pyj-sns-0018",
+    "xText": "【今日の1問】ジェネレーター式を作ったあとで、変数を2つ変更。結果はどうなる？⏳\nPythonの言語仕様（標準）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nrate = 2\nprices = [1, 2, 3]\ng = (p * rate for p in prices)\nprices = [50]\nrate = 10\nprint(list(g))\n A [2, 4, 6] B [10, 20, 30] C [500] D [100]",
+    "approved": false
+  },
+  {
+    "date": "2027-03-21",
+    "questionId": "pyj-sns-0023",
+    "xText": "【今日の1問】同じパスワードを3回ハッシュ。結果は同じになる、ならない？🧂\n暗号関連（標準）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nfrom hashlib import pbkdf2_hmac\n\ndef h(salt):\n    return pbkdf2_hmac(\"sha256\", b\"pw\", salt, 1000)\n\na, b, c = h(b\"s1\"), h(b\"s1\"), h(b\"s2\")\nprint(a == b, a == c)\n A True False B True True C False True D False False",
+    "approved": false
+  },
+  {
+    "date": "2027-03-28",
+    "questionId": "pyj-sns-0028",
+    "xText": "【今日の1問】例外を受け取った変数を、except のあとで表示すると？👻\nPythonの言語仕様（標準）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの結果はどれですか。\ne = \"start\"\ntry:\n    int(\"x\")\nexcept ValueError as e:\n    pass\nprint(e)\n A start と表示される B NameError になる C None と表示される D ValueError になる",
+    "approved": false
+  },
+  {
+    "date": "2027-04-04",
+    "questionId": "pyj-sns-0005",
+    "xText": "【今日の1問】正規表現の置きかえに、文字列ではなく関数を渡すとどうなる？🔁\nテキストの処理（標準）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nimport re\n\ns = \"a9b19\"\nprint(re.sub(r\"\\d+\", lambda m: str(int(m[0]) + 1), s))\n A a10b210 B a10b19 C a10b20 D a91b191",
+    "approved": false
+  },
+  {
+    "date": "2027-04-11",
+    "questionId": "pyj-sns-0010",
+    "xText": "【今日の1問】動物の名前を並べかえ。長さが同じときは、どちらが先になる？🦊\nデータ型とアルゴリズム（基礎）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nwords = [\"fox\", \"rabbit\", \"wolf\", \"tiger\", \"bear\"]\nprint(sorted(words, key=lambda w: (-len(w), w)))\n A ['rabbit', 'tiger', 'wolf', 'bear', 'fox'] B ['rabbit', 'tiger', 'bear', 'wolf', 'fox'] C ['fox', 'bear', 'wolf', 'tiger', 'rabbit'] D ['bear', 'fox', 'rabbit', 'tiger', 'wolf']",
+    "approved": false
+  },
+  {
+    "date": "2027-04-18",
+    "questionId": "pyj-sns-0015",
+    "xText": "【今日の1問】値が空の項目と、2回出てくる名前。クエリ文字列を分けるとどうなる？🔗\nインターネット上のデータを扱う（標準）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nfrom urllib.parse import parse_qsl\n\nprint(parse_qsl(\"a=1&b=&a=2\"))\n A [('a', '1'), ('b', ''), ('a', '2')] B [('a', '1'), ('a', '2')] C [('a', '2')] D [('a', ['1', '2'])]",
+    "approved": false
+  },
+  {
+    "date": "2027-04-25",
+    "questionId": "pyj-sns-0020",
+    "xText": "【今日の1問】データクラスどうしの大小比較。いちばん小さい部屋はどれ？🏠\nPythonのクラス（基礎）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nfrom dataclasses import dataclass\n\n@dataclass(order=True)\nclass Room:\n    floor: int\n    name: str\n\nrooms = [Room(2, \"A\"), Room(1, \"C\"), Room(1, \"B\")]\nprint(min(rooms).name)\n A A B C C B D TypeError になる",
+    "approved": false
+  },
+  {
+    "date": "2027-05-02",
+    "questionId": "pyj-sns-0025",
+    "xText": "【今日の1問】並び順だけが違う2つのリスト。テストが通る比べ方はどれ？🧪\nテスト（基礎）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。【1】に入れたとき，テストが成功するものはどれですか。\nimport unittest\n\nclass T(unittest.TestCase):\n    def test_x(self):\n        a = [3, 1, 3]\n        b = [1, 3, 3]\n        self.【1】(a, b)\n A assertEqual B assertListEqual C assertCountEqual D assertIs",
+    "approved": false
+  },
+  {
+    "date": "2027-05-09",
+    "questionId": "pyj-sns-0002",
+    "xText": "【今日の1問】itertools の dropwhile は、どこまで捨てて、どこから残す？✂️\nデータ型とアルゴリズム（基礎）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nfrom itertools import dropwhile\n\ndata = [2, 4, 9, 3, 8, 1]\nprint(list(dropwhile(lambda x: x < 5, data)))\n A [9, 8] B [2, 4] C [2, 4, 3, 1] D [9, 3, 8, 1]",
+    "approved": false
+  },
+  {
+    "date": "2027-05-16",
+    "questionId": "pyj-sns-0007",
+    "xText": "【今日の1問】モックに戻り値と関数の両方を設定。呼び出すとどちらが使われる？🎭\nテスト（標準）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nfrom unittest.mock import Mock\n\nm = Mock(return_value=1, side_effect=lambda x: x * 3)\nprint(m(2))\n A 1 B 2 C 3 D 6",
+    "approved": false
+  },
+  {
+    "date": "2027-05-23",
+    "questionId": "pyj-sns-0012",
+    "xText": "【今日の1問】TOML の見出しが二重の角かっこ。Python で読むと、どんな形になる？🗂️\n特定のデータフォーマットを扱う（標準）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nimport tomllib\n\ntext = \"\"\"\n[[job]]\nid = 1\n[[job]]\nid = 2\n\"\"\"\nprint(tomllib.loads(text))\n A {'job': [{'id': 1}, {'id': 2}]} B {'job': {'id': 2}} C {'job': {'id': [1, 2]}} D TOMLDecodeError になる",
+    "approved": false
+  },
+  {
+    "date": "2027-05-30",
+    "questionId": "pyj-sns-0017",
+    "xText": "【今日の1問】ファイル名の末尾を調べる if 文。PEP 8 が勧める書き方は？📝\nコーディング規約（基礎）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。path が .csv で終わるかを調べます。PEP 8 の勧めに合う【1】はどれですか。\npath = \"sales.csv\"\nif 【1】:\n    print(\"CSV\")\n A path[-4:] == \".csv\" B path[-4:] is \".csv\" C \".csv\" in path D path.endswith(\".csv\")",
+    "approved": false
+  },
+  {
+    "date": "2027-06-06",
+    "questionId": "pyj-sns-0022",
+    "xText": "【今日の1問】文字を数えた Counter に、もう一度 update。数はいくつになる？🧮\nデータ型とアルゴリズム（基礎）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nfrom collections import Counter\n\nc = Counter(\"pop\")\nc.update(\"op\")\nprint(c[\"p\"], c[\"o\"], c[\"x\"])\n A 1 1 0 B 2 1 0 C 3 2 None D 3 2 0",
+    "approved": false
+  },
+  {
+    "date": "2027-06-13",
+    "questionId": "pyj-sns-0027",
+    "xText": "【今日の1問】pathlib の parents[1] が指すのは、どのフォルダ？📁\nファイルとディレクトリへのアクセス（基礎）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nfrom pathlib import PurePosixPath\n\np = PurePosixPath(\"data/2027/05/log.txt\")\nprint(p.parents[1])\n A data/2027/05 B data C data/2027 D 2027",
+    "approved": false
+  },
+  {
+    "date": "2027-06-20",
+    "questionId": "pyj-sns-0004",
+    "xText": "【今日の1問】パッケージの版の指定。条件が3つ並んだとき、入れてよいのはどれ？📌\nPythonの環境（基礎）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。pip に example-pkg>=1.4,<2,!=1.5.0 と指定しました。この条件を満たす版はどれですか。 A 1.5.0 B 1.3.9 C 1.12.1 D 2.0",
+    "approved": false
+  },
+  {
+    "date": "2027-06-27",
+    "questionId": "pyj-sns-0009",
+    "xText": "【今日の1問】まだ定義していないクラスを型ヒントに書いたら？Python 3.14 での結果は？📐\n型ヒント（標準）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。Python 3.14 で次のコードを実行したときの結果はどれですか。\ndef area(r: Rect) -> int:\n    return r.w * r.h\n\nclass Rect:\n    w = 3\n    h = 4\n\nprint(area(Rect()))\n A def の行で NameError になる B print の行で NameError になる C 12 と表示される D print の行で TypeError になる",
+    "approved": false
+  },
+  {
+    "date": "2027-07-04",
+    "questionId": "pyj-sns-0014",
+    "xText": "【今日の1問】属性を del で消したあと、もう一度読んだら？エラー、それとも？☕\nPythonのクラス（基礎）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nclass Cup:\n    size = 1\n\nc = Cup()\nc.size = 5\ndel c.size\nprint(c.size, Cup.size)\n A 5 1 B 5 5 C AttributeError になる D 1 1",
+    "approved": false
+  },
+  {
+    "date": "2027-07-11",
+    "questionId": "pyj-sns-0019",
+    "xText": "【今日の1問】登録していないオプションが渡されたとき、このコードの結果は？🧩\n汎用OS・ランタイムサービス（基礎）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\nimport argparse\n\np = argparse.ArgumentParser()\np.add_argument(\"--n\", type=int)\na, rest = p.parse_known_args([\"--n\", \"3\", \"--x\", \"5\"])\nprint(a.n, rest)\n A 3 ['--x', '5'] B 3 {'x': '5'} C 3 ['--x', 5] D エラーを表示して終わる",
+    "approved": false
+  },
+  {
+    "date": "2027-07-18",
+    "questionId": "pyj-sns-0024",
+    "xText": "【今日の1問】ない文字を探した結果を、そのまま添字に使うと何が起きる？🔎\nテキストの処理（標準）\n#Python #Python3エンジニア認定実践試験\n答えと解説はこちら👇",
+    "altText": "Python 3 エンジニア認定実践試験の問題。次のコードを実行したときの出力はどれですか。\ns = \"abcde\"\ni = s.find(\"z\")\nprint(i, s[i])\n A 0 a B ValueError になる C IndexError になる D -1 e",
+    "approved": false
+  }
+]

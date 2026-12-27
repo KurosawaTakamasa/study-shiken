@@ -1,0 +1,20 @@
+{
+  "id": "pyj-sns-0007",
+  "exam": "pyj",
+  "domain": 13,
+  "topic": "side_effect の関数と return_value の優先",
+  "level": "advanced",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力はどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from unittest.mock import Mock\n\nm = Mock(return_value=1, side_effect=lambda x: x * 3)\nprint(m(2))"
+  },
+  "choices": [
+    "1",
+    "2",
+    "3",
+    "6"
+  ],
+  "answerCount": 1
+}

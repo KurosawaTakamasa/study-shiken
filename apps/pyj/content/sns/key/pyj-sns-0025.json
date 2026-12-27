@@ -1,0 +1,94 @@
+{
+  "id": "pyj-sns-0025",
+  "answer": [
+    "C"
+  ],
+  "explanation": "`assertCountEqual` は，順番に関係なく，同じ要素が同じ数ずつあるかを調べます。a も b も 1 が1つ，3 が2つなので成功します。ほかのメソッドは，順番の違いや，別のオブジェクトであることで失敗します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`assertCountEqual` は，**順番に関係なく**，同じ要素が**同じ数ずつ**あるかを調べます。a も b も 1 が1つ，3 が2つなので成功します。ほかのメソッドは，順番の違いや，別のオブジェクトであることで失敗します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "a == b を調べる。リストは順番も比べるので，等しくならず失敗する。"
+        ],
+        [
+          "B",
+          "×",
+          "リストどうしを順番も含めて比べるので失敗する。"
+        ],
+        [
+          "C",
+          "◯",
+          "順番に関係なく，同じ要素が同じ数ずつあるかを調べるので成功する。"
+        ],
+        [
+          "D",
+          "×",
+          "同じオブジェクトかを調べる。a と b は別々に作ったリストなので失敗する。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "assertCountEqual は，要素の数だけではなく，中身とそれぞれの個数を比べる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "a == b を調べる。リストは順番も比べるので，等しくならず失敗する。"
+    ],
+    [
+      "B",
+      "リストどうしを順番も含めて比べるので失敗する。"
+    ],
+    [
+      "C",
+      "順番に関係なく，同じ要素が同じ数ずつあるかを調べるので成功する。"
+    ],
+    [
+      "D",
+      "同じオブジェクトかを調べる。a と b は別々に作ったリストなので失敗する。"
+    ]
+  ],
+  "syllabus": "pyj-16.2",
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.python.org/3.14/library/unittest.html#unittest.TestCase.assertCountEqual"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import unittest\n\nclass T(unittest.TestCase):\n    def test_x(self):\n        a = [3, 1, 3]\n        b = [1, 3, 3]\n        self.assertEqual(a, b)\n\nr = unittest.main(argv=[\"x\"], exit=False).result\nprint(r.wasSuccessful())",
+      "stdout": "False"
+    },
+    {
+      "label": "B",
+      "code": "import unittest\n\nclass T(unittest.TestCase):\n    def test_x(self):\n        a = [3, 1, 3]\n        b = [1, 3, 3]\n        self.assertListEqual(a, b)\n\nr = unittest.main(argv=[\"x\"], exit=False).result\nprint(r.wasSuccessful())",
+      "stdout": "False"
+    },
+    {
+      "label": "C",
+      "code": "import unittest\n\nclass T(unittest.TestCase):\n    def test_x(self):\n        a = [3, 1, 3]\n        b = [1, 3, 3]\n        self.assertCountEqual(a, b)\n\nr = unittest.main(argv=[\"x\"], exit=False).result\nprint(r.wasSuccessful())",
+      "stdout": "True"
+    },
+    {
+      "label": "D",
+      "code": "import unittest\n\nclass T(unittest.TestCase):\n    def test_x(self):\n        a = [3, 1, 3]\n        b = [1, 3, 3]\n        self.assertIs(a, b)\n\nr = unittest.main(argv=[\"x\"], exit=False).result\nprint(r.wasSuccessful())",
+      "stdout": "False"
+    }
+  ]
+}

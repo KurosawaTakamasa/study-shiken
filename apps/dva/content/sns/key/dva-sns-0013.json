@@ -1,0 +1,72 @@
+{
+  "id": "dva-sns-0013",
+  "answer": [
+    "D"
+  ],
+  "explanation": "GetParameter は，WithDecryption を true にしたときだけ SecureString を復号して返します。指定しないと，エラーにはならず，暗号化されたままの値が返ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "GetParameter は，**WithDecryption を true にしたときだけ** SecureString を復号して返します。指定しないと，エラーにはならず，暗号化されたままの値が返ります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（平文）",
+          "×",
+          "平文で受け取るには WithDecryption を true にする必要がある。"
+        ],
+        [
+          "B（空の文字列）",
+          "×",
+          "値は返るが，中身は暗号文である。"
+        ],
+        [
+          "C（隠された文字列）",
+          "×",
+          "GetParameter に，値を記号に置き換えて返す動きはない。"
+        ],
+        [
+          "D（暗号化されたまま）",
+          "◯",
+          "復号を指定していないので暗号文が返る。正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "エラーにならないので気づきにくい。「接続用の文字列が長い意味不明の文字になっている」ときは WithDecryption を確かめる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "平文で受け取るには WithDecryption を true にする必要がある。"
+    ],
+    [
+      "B",
+      "値は返るが，中身は暗号文である。"
+    ],
+    [
+      "C",
+      "GetParameter に，値を記号に置き換えて返す動きはない。"
+    ],
+    [
+      "D",
+      "復号を指定していないので暗号文が返る。正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-27",
+    "sources": [
+      "https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_GetParameter.html",
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html"
+    ]
+  }
+}
