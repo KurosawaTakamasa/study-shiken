@@ -143,3 +143,10 @@ test("履歴を待たずに会員分を1回で取得し、500問を表示する"
   await expect(page.locator("#setupNote")).toContainText("500問を収録");
   expect(urls).toEqual(["?subject=zaimu"]);
 });
+
+test("練習の画面は、更新前の古いものをブラウザに使わせない", async ({ request }) => {
+  const res = await request.get("/sme/study?subject=joho");
+  expect(res.status()).toBe(200);
+  // stale-while-revalidate が付くと、Safari が古い画面を先に出し、なくなった問題ファイルを読みに行ってしまう
+  expect(res.headers()["cache-control"]).toBe("no-cache");
+});
