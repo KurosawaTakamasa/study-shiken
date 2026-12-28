@@ -9,6 +9,8 @@
     <フォルダ>/<試験>/<問題ID>.mp4        … 動画
     <フォルダ>/<試験>/<問題ID>.log.json   … 動画を作ったときの記録。seconds（長さ・秒）と problems（見つかった問題点）を使う
     <試験> は fe・aif・clf・saa・dva・aib・gk・pyj・sc・joho1・bio・sme
+  青山龍星の声の動画は、うしろに「-ryusei」を付けた、となりのフォルダに同じ形で置く（例：movies と movies-ryusei）。
+  四国めたんの動画がある問題にだけ足し、ない間は、画面に声の切り替えが出ない。
 
   ■ 載せる動画・載せない動画
     載せるのは、mp4 と記録の両方があり、problems が空の動画だけです。記録がない動画は「作っている途中」、
@@ -24,12 +26,10 @@
   ■ R2 への送り方の例（このスクリプトは送らない。送るのは、開発者の確認をとってから）
     対応表の file が R2 での名前です。1本ずつ、対応表を読んで送ります（apps/api で。jq ＝ JSON を読む道具）。
       M=<動画のフォルダ>
-      jq -r 'to_entries[] | .key as $e | .value | to_entries[] | [$e, .key, .value.file] | @tsv' src/content/lesson-movies.json |
-      while IFS=$'\t' read -r exam id file; do
-        [ -f "$M/$exam/$id.mp4" ] || continue
+      jq -r 'to_entries[] | .key as $e | .value | to_entries[] | ["", $e, .key, .value.file], (.value.ryusei // empty | ["-ryusei", $e, .key, .file]) | join(" ")' src/content/lesson-movies.json
+      の出力を1行ずつ読み（1つめが空なら $M、-ryusei なら $M-ryusei のフォルダ）、次の命令で送る：
         npx wrangler r2 object put "study-shiken-movie/$file" --file "$M/$exam/$id.mp4" \
           --content-type video/mp4 --cache-control "public, max-age=86400" --remote < /dev/null
-      done
     ・cf ではなく wrangler を使うのは、cf の r2 objects put に Cache-Control を付ける指定がないためです（2026-12-28 に確かめた）。
     ・取っておく時間を1日にするのは、動画を直して同じ名前で送り直したときに、次の日には新しいものになるようにするためです。
     ・動画を先に送り、対応表を入れたアプリをあとで出します（逆にすると、開けない動画が画面に出るため）。
@@ -40,10 +40,26 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { LESSON_MOVIE_EXAMS, type LessonMovieTable } from "../../fe/shared/lesson-movie";
+import { LESSON_MOVIE_EXAMS, type LessonMovieEntry, type LessonMovieTable } from "../../fe/shared/lesson-movie";
 
 /** 対応表のファイル */
 const OUT = join(import.meta.dirname, "../src/content/lesson-movies.json");
+
+/** 推測できない名前を作る */
+const newName = (exam: string) => `${exam}/${randomBytes(16).toString("hex")}.mp4`;
+
+/**
+ * 青山龍星の声の動画の行を作る。載せてよいかの決まりは、四国めたんと同じ（mp4 と記録があり、problems が空）。
+ *
+ * @param base 動画の場所（.mp4 を付ける前まで）
+ * @param old 今の対応表の行。名前は変えない。今回のフォルダに動画がなければ、このまま残す
+ */
+function ryuseiOf(base: string, exam: string, old: LessonMovieEntry["ryusei"]): LessonMovieEntry["ryusei"] {
+  if (!existsSync(`${base}.mp4`) || !existsSync(`${base}.log.json`)) return old;
+  const log = JSON.parse(readFileSync(`${base}.log.json`, "utf8")) as { seconds?: unknown; problems?: unknown };
+  const ok = Array.isArray(log.problems) && log.problems.length === 0 && typeof log.seconds === "number" && log.seconds > 0;
+  return ok ? { file: old?.file ?? newName(exam), seconds: Math.round(log.seconds as number) } : old;
+}
 
 /** 作った結果：新しい対応表と、画面に出す報告 */
 export type BuildResult = { table: LessonMovieTable; added: string[]; skipped: string[]; warnings: string[] };
@@ -83,7 +99,8 @@ export function buildLessonMovies(dir: string, current: LessonMovieTable): Build
       }
       const old = Object.hasOwn(rows, id) ? rows[id] : undefined;
       if (!old) added.push(`${exam}/${id}`);
-      rows[id] = { file: old?.file ?? `${exam}/${randomBytes(16).toString("hex")}.mp4`, seconds: Math.round(log.seconds) };
+      const ryusei = ryuseiOf(join(`${dir.replace(/\/+$/, "")}-ryusei`, exam, id), exam, old?.ryusei);
+      rows[id] = { file: old?.file ?? newName(exam), seconds: Math.round(log.seconds), ...(ryusei && { ryusei }) };
     }
     const sorted = Object.entries(rows).sort(([a], [b]) => (a < b ? -1 : 1));
     if (sorted.length > 0) table[exam] = Object.fromEntries(sorted);

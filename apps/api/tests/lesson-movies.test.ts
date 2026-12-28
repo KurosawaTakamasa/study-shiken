@@ -137,6 +137,13 @@ describe("対応表の引き方", () => {
   it("ない問題・ない試験・もとから見える名前では undefined", () => {
     const table: LessonMovieTable = { clf: { "clf-0010": { file: "clf/x.mp4", seconds: 60 } } };
     expect(findLessonMovie(table, "https://m.example", "clf", "clf-0010")).toEqual({ src: "https://m.example/clf/x.mp4", seconds: 60 });
+    // 青山龍星の動画がある問題にだけ、ryusei が付く
+    const two: LessonMovieTable = { clf: { "clf-0010": { file: "clf/x.mp4", seconds: 60, ryusei: { file: "clf/y.mp4", seconds: 62 } } } };
+    expect(findLessonMovie(two, "https://m.example", "clf", "clf-0010")).toEqual({
+      src: "https://m.example/clf/x.mp4",
+      seconds: 60,
+      ryusei: { src: "https://m.example/clf/y.mp4", seconds: 62 },
+    });
     expect(findLessonMovie(table, "https://m.example", "clf", "clf-0011")).toBeUndefined();
     expect(findLessonMovie(table, "https://m.example", "saa", "clf-0010")).toBeUndefined();
     expect(findLessonMovie(table, "https://m.example", "clf", "__proto__")).toBeUndefined();
@@ -150,7 +157,7 @@ describe("対応表の引き方", () => {
     // 上の vi.mock は import にだけ効くので、本物はファイルとして読む
     const real = JSON.parse(readFileSync(join(import.meta.dirname, "../src/content/lesson-movies.json"), "utf8")) as LessonMovieTable;
     const files = Object.entries(real).flatMap(([exam, rows]) =>
-      Object.values(rows).map(({ file, seconds }) => {
+      Object.values(rows).flatMap((row) => [row, ...(row.ryusei ? [row.ryusei] : [])]).map(({ file, seconds }) => {
         expect(file).toMatch(new RegExp(`^${exam}/[0-9a-f]{32}\\.mp4$`));
         expect(seconds).toBeGreaterThan(0);
         return file;
@@ -189,6 +196,19 @@ describe("対応表を作るスクリプト", () => {
     expect(r.table.saa).toEqual({ "saa-0001": gone }); // フォルダになくても消さない
     expect(r.added).toEqual(["clf/clf-0002"]);
     expect(r.skipped).toHaveLength(3);
+
+    // となりの「-ryusei」のフォルダに、問題点のない動画があるときだけ、青山龍星が付く。名前は四国めたんとちがう
+    mkdirSync(join(`${dir}-ryusei`, "clf"), { recursive: true });
+    for (const [id, problems] of [["clf-0001", []], ["clf-0002", ["読み"]]] as const) {
+      writeFileSync(join(`${dir}-ryusei`, "clf", `${id}.mp4`), "");
+      writeFileSync(join(`${dir}-ryusei`, "clf", `${id}.log.json`), JSON.stringify({ seconds: 101.4, problems }));
+    }
+    const both = buildLessonMovies(dir, r.table).table;
+    expect(both.clf!["clf-0001"].ryusei).toEqual({ file: expect.stringMatching(/^clf\/[0-9a-f]{32}\.mp4$/), seconds: 101 });
+    expect(both.clf!["clf-0001"].ryusei!.file).not.toBe(kept.file);
+    expect(both.clf!["clf-0002"]).not.toHaveProperty("ryusei");
+    expect(buildLessonMovies(dir, both).table).toEqual(both);
+    rmSync(`${dir}-ryusei`, { recursive: true });
 
     // もう一度動かしても、何も変わらない
     expect(buildLessonMovies(dir, r.table).table).toEqual(r.table);

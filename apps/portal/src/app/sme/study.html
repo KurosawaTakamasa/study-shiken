@@ -195,6 +195,9 @@ legend{font-weight:700;padding:0;margin-bottom:8px}
 .anim svg .ak-hl{stroke:#d97706;stroke-width:3.5px}
 .anim svg text.ak-hl{stroke:none;fill:#b45309;font-weight:700}
 @media(max-width:600px){.anim-param{grid-template-columns:1fr auto auto}.anim-param span{grid-column:1/-1}}
+.voices{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--sub)}
+.voices button{min-height:44px;min-width:80px;padding:6px 12px;font-size:14px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.voices button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .movie video{display:block;width:100%;max-width:448px;aspect-ratio:1;background:#000;border-radius:8px;margin:8px 0 4px}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 
@@ -1307,15 +1310,49 @@ async function showMovie(q, host) {
     const movie = movies.get(q.id);
     if (!movie) return;   // 動画のない問題には、何も出さない
     // 待っている間に次の問題へ進んでいたら、host はもう画面から外れているので、足しても見えない（まちがった問題に出ることはない）
-    const title = `動画で解説（約${Math.max(1, Math.round(movie.seconds / 60))}分）`;
-    const h = document.createElement("h3"); h.textContent = title;
-    const v = document.createElement("video");
-    v.preload = "none";   // 押すまで読み込まない。src より先に決めておく
-    v.controls = true; v.playsInline = true; v.src = movie.src; v.setAttribute("aria-label", title);
-    // 音声ソフト VOICEVOX の利用規約で、使った声の名前を出すことになっている
-    const credit = document.createElement("small"); credit.textContent = "音声 VOICEVOX:四国めたん";
-    host.className = "box movie"; host.append(h, v, credit);
+    host.className = "box movie";
+    drawMovie(movie, host, null);
   } catch { /* 動画の情報が届かなくても、文章の解説はそのまま読めるので、何も出さない */ }
+}
+
+/* 動画の声。ほかの試験の部品（packages/ui/src/LessonMovie.tsx）と同じ決まりで、選んだ声は同じ名前で覚えておく。
+   声の名前は、音声ソフト VOICEVOX の利用規約で、動画の下に必ず出す */
+const VOICES = [["metan", "四国めたん", "めたん"], ["ryusei", "青山龍星", "青山"]];
+let lessonVoice = "metan";
+try { lessonVoice = localStorage.getItem("lesson-voice") || "metan"; } catch { /* 使えないときは、決まった声で始める */ }
+
+/** 動画を描く。from ＝ 声を切り替えたときに、続きから始める場所（全体に対する割合 at と、再生中だったか play） */
+function drawMovie(movie, host, from) {
+  const voice = lessonVoice === "ryusei" && movie.ryusei ? "ryusei" : "metan";   // 青山龍星がまだない問題では、めたんを出す
+  const file = voice === "ryusei" ? movie.ryusei : movie;
+  const title = `動画で解説（約${Math.max(1, Math.round(file.seconds / 60))}分）`;
+  const h = document.createElement("h3"); h.textContent = title;
+  const v = document.createElement("video");
+  v.preload = from ? "metadata" : "none";   // 押すまで読み込まない。src より先に決めておく
+  v.controls = true; v.playsInline = true; v.src = file.src; v.setAttribute("aria-label", title);
+  if (from) v.addEventListener("loadedmetadata", () => { v.currentTime = from.at * v.duration; if (from.play) v.play().catch(() => {}); }, { once: true });
+  const credit = document.createElement("small"); credit.textContent = "音声 VOICEVOX:" + VOICES.find((x) => x[0] === voice)[1];
+  const pick = document.createElement("div");
+  if (movie.ryusei) {
+    pick.className = "voices"; pick.setAttribute("role", "group"); pick.setAttribute("aria-label", "動画の声");
+    pick.append("声");
+    for (const [id, name, label] of VOICES) {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = label; b.setAttribute("aria-label", name); b.setAttribute("aria-pressed", String(id === voice));
+      b.addEventListener("click", () => {
+        if (id === voice) return;
+        lessonVoice = id;
+        try { localStorage.setItem("lesson-voice", id); } catch { /* 覚えられなくても、このページの間は切り替わる */ }
+        // 話す速さが声でちがうので、秒ではなく割合で場所を合わせる
+        const at = v.currentTime > 0 && !v.ended ? { at: v.currentTime / file.seconds, play: !v.paused } : null;
+        v.pause();   // 画面から外しただけでは、音が鳴り続けることがある
+        drawMovie(movie, host, at);
+        host.querySelector('[aria-pressed="true"]').focus();
+      });
+      pick.append(b);
+    }
+  }
+  host.replaceChildren(h, pick, v, credit);
 }
 
 // 答え合わせ：選択肢に色を付け、解説を表示する

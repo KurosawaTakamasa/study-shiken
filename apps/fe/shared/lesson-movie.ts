@@ -16,16 +16,33 @@
 export const LESSON_MOVIE_EXAMS = ["fe", "aif", "clf", "saa", "dva", "aib", "gk", "pyj", "sc", "joho1", "bio", "sme"] as const;
 export type LessonMovieExam = (typeof LESSON_MOVIE_EXAMS)[number];
 
-/** 画面に渡す動画の情報（採点したあとの応答にだけ入れる） */
-export type LessonMovie = {
+/**
+ * 動画の声。同じ台本から、声ごとに1本ずつ動画を作ってある。
+ * name は VOICEVOX の利用規約で必ず出すことになっている名前、label は切り替えのボタンに出す短い名前。
+ * 並び順はボタンの並び順で、先頭（metan）が、何も選んでいないときの声になる。
+ */
+export const LESSON_VOICES = [
+  { id: "metan", name: "四国めたん", label: "めたん" },
+  { id: "ryusei", name: "青山龍星", label: "青山" },
+] as const;
+export type LessonVoice = (typeof LESSON_VOICES)[number]["id"];
+
+/** 選んだ声を覚えておく場所（localStorage ＝ ブラウザの中の小さな保存場所）の名前。診断士の study.html も同じ名前を使う */
+export const LESSON_VOICE_KEY = "lesson-voice";
+
+/** 1つの声の動画 */
+export type LessonMovieFile = {
   /** 動画の URL（例："https://movie.study-shiken.com/clf/<推測できない名前>.mp4"） */
   src: string;
-  /** 長さ（秒） */
+  /** 長さ（秒）。話す速さが声でちがうので、声ごとに持つ */
   seconds: number;
 };
 
+/** 画面に渡す動画の情報（採点したあとの応答にだけ入れる）。四国めたんは必ずあり、青山龍星は、できている問題にだけ付く */
+export type LessonMovie = LessonMovieFile & { ryusei?: LessonMovieFile };
+
 /** 対応表の1行。file は R2 の中での名前（例："clf/<32けたの英数字>.mp4"） */
-export type LessonMovieEntry = { file: string; seconds: number };
+export type LessonMovieEntry = { file: string; seconds: number; ryusei?: { file: string; seconds: number } };
 
 /** 対応表：試験 → 問題 ID → 動画。試験で分けるのは、試験どうしで ID が重なっても取り違えないため */
 export type LessonMovieTable = Partial<Record<LessonMovieExam, Record<string, LessonMovieEntry>>>;
@@ -48,8 +65,12 @@ export function findLessonMovie(
   const ofExam = table[exam];
   // hasOwn ＝ その対応表に自分で書いた項目か。"__proto__" など、オブジェクトがもともと持つものを動画とまちがえないため
   if (!ofExam || !Object.hasOwn(ofExam, questionId)) return undefined;
-  const { file, seconds } = ofExam[questionId];
-  return { src: `${origin}/${file}`, seconds };
+  const { file, seconds, ryusei } = ofExam[questionId];
+  return {
+    src: `${origin}/${file}`,
+    seconds,
+    ...(ryusei && { ryusei: { src: `${origin}/${ryusei.file}`, seconds: ryusei.seconds } }),
+  };
 }
 
 /**

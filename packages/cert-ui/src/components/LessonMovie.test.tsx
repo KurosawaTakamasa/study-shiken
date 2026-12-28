@@ -34,4 +34,15 @@ it("動画のある問題では、見出し・動画・クレジットが出る�
   expect(video).toMatch(/ controls/);
   expect(video).toMatch(/ playsInline/i);
   expect(video).not.toMatch(/autoplay/i);
+  // 声が1つしかない問題では、切り替えを出さない
+  expect(html).not.toContain("動画の声");
+});
+
+it("青山龍星の動画もある問題では、声の切り替えが出る。何も選んでいなければ四国めたん", () => {
+  const html = renderToStaticMarkup(<LessonMovie movie={{ ...MOVIE, ryusei: { src: "https://movie.example/clf/y.mp4", seconds: 122 } }} />);
+  expect(html).toMatch(/aria-pressed="true"[^>]*aria-label="四国めたん"/);
+  expect(html).toMatch(/aria-pressed="false"[^>]*aria-label="青山龍星"/);
+  expect(html).toContain(`src="${MOVIE.src}"`);
+  expect(html).not.toContain("clf/y.mp4");
+  expect(html).toContain("音声 VOICEVOX:四国めたん");
 });
