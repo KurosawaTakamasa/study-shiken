@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { AUTHOR_TITLE, SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
 import { AUTHOR, OG_IMAGE, ORGANIZATION, faqJsonLd, publicPage } from "@/lib/seo";
 import { getSmeArticle, SME_ARTICLES, SME_ARTICLES_DATE } from "@/lib/sme-articles";
+import { subjects } from "@/lib/sme-catalog.json";
 import { Tile } from "../../Tile";
 import { BODIES } from "./bodies";
 import { LINK } from "./parts";
@@ -34,6 +35,12 @@ export default async function Page({ params }: Props) {
   if (!article) notFound();
   const { content, toc, sources, faq } = BODIES[article.slug];
   const path = `/sme/articles/${article.slug}`;
+  const date = article.date ?? SME_ARTICLES_DATE;
+  const day = date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日");
+  const subject = subjects.find((s) => s.id === article.subject);
+  // 同じ科目の記事を先に出す。論点の記事が増えても、続けて読むものを選びやすくするため
+  const others = SME_ARTICLES.filter((a) => a.slug !== article.slug);
+  const related = [...others.filter((a) => subject && a.subject === subject.id), ...others.filter((a) => !a.subject)].slice(0, 8);
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-10">
       {/* 「このページは記事で、題名・日付・書き手はこれです」と検索エンジンに伝える */}
@@ -43,8 +50,8 @@ export default async function Page({ params }: Props) {
           "@type": "Article",
           headline: article.heading,
           description: article.description,
-          datePublished: SME_ARTICLES_DATE,
-          dateModified: SME_ARTICLES_DATE,
+          datePublished: date,
+          dateModified: date,
           inLanguage: "ja",
           mainEntityOfPage: SITE_ORIGIN + path,
           image: OG_IMAGE.url,
@@ -65,7 +72,7 @@ export default async function Page({ params }: Props) {
       <article className="mt-6">
         <PageHeader eyebrow={"中小企業診断士 第1次試験・" + article.kind} title={article.heading}>
           <p className="text-sm text-sub">
-            公開日：<time dateTime={SME_ARTICLES_DATE}>2026年12月26日</time>
+            公開日：<time dateTime={date}>{day}</time>
           </p>
         </PageHeader>
         <Card>
@@ -107,7 +114,7 @@ export default async function Page({ params }: Props) {
                 出典
               </h2>
               <p className="mb-2 text-sm leading-6 text-sub">
-                2026年12月26日に確かめました。日程や制度は変わることがあるので、申し込む前に協会の最新の試験案内を確認してください。
+                {day}に確かめました。日程や制度は変わることがあるので、{subject ? "学習の前に最新の資料" : "申し込む前に協会の最新の試験案内"}を確認してください。
               </p>
               <ul className="list-disc space-y-1 pl-6 text-sm leading-6">
                 {sources.map(([label, url]) => (
@@ -129,18 +136,25 @@ export default async function Page({ params }: Props) {
         </Card>
       </article>
       <Card className="mt-6">
-        <p className="font-bold text-ink">読んだら、1科目だけ解いてみませんか</p>
+        <p className="font-bold text-ink">{subject ? `読んだら、${subject.name}の問題を解いてみませんか` : "読んだら、1科目だけ解いてみませんか"}</p>
         <p className="mt-1 leading-7 text-sub">各科目の練習50問は、登録しなくても解けます。全問に解説つきです。</p>
-        <Link href="/sme#practice" className={buttonClass("primary", "lg", "mt-4")}>
-          科目を選んで練習する
-        </Link>
+        {/* 練習の画面（/sme/study）は Route Handler なので、Link ではなく普通の a で開く */}
+        {subject ? (
+          <a href={"/sme/study?subject=" + subject.id} className={buttonClass("primary", "lg", "mt-4")}>
+            {subject.name}の練習を始める
+          </a>
+        ) : (
+          <Link href="/sme#practice" className={buttonClass("primary", "lg", "mt-4")}>
+            科目を選んで練習する
+          </Link>
+        )}
       </Card>
       <section aria-labelledby="others" className="mt-10">
         <h2 id="others" className="section-title mb-3">
           ほかの試験対策記事
         </h2>
         <div className="grid gap-3">
-          {SME_ARTICLES.filter((a) => a.slug !== article.slug).map((a) => (
+          {related.map((a) => (
             <Tile key={a.slug} href={"/sme/articles/" + a.slug} badge={<Icon name="article" size={20} />} title={a.heading} meta={a.kind} />
           ))}
         </div>

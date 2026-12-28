@@ -150,3 +150,10 @@ test("練習の画面は、更新前の古いものをブラウザに使わせ�
   // stale-while-revalidate が付くと、Safari が古い画面を先に出し、なくなった問題ファイルを読みに行ってしまう
   expect(res.headers()["cache-control"]).toBe("no-cache");
 });
+
+test("科目のページから論点の記事を開き、同じ科目の練習へ進める", async ({ page }) => {
+  await page.goto("/sme/zaimu");
+  await page.locator('a[href="/sme/articles/cvp"]').click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("損益分岐点");
+  await expect(page.getByRole("link", { name: "財務・会計の練習を始める" })).toHaveAttribute("href", "/sme/study?subject=zaimu");
+});

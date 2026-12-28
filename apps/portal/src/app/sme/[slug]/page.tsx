@@ -7,6 +7,7 @@ import { Tile } from "../Tile";
 import { TrendBars } from "../TrendBars";
 import { subjectTrend } from "@/lib/sme-trend";
 import { publicPage } from "@/lib/seo";
+import { SME_ARTICLES } from "@/lib/sme-articles";
 import { subjects } from "@/lib/sme-catalog.json";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -48,6 +49,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function Guide({ params }: Props) {
   const { id, name, minutes, topics } = lookup((await params).slug);
   const trend = subjectTrend(id);
+  const articles = SME_ARTICLES.filter((a) => a.subject === id);
   const chip = "rounded-full bg-brand-accent/15 px-3 py-1 text-brand-accent-ink";
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-10">
@@ -95,6 +97,18 @@ export default async function Guide({ params }: Props) {
           <TrendBars fields={trend.fields} max={trend.fields[0].share} />
         </Card>
       </section>
+      {articles.length > 0 && (
+        <section aria-labelledby="articles" className="mt-10">
+          <h2 id="articles" className="section-title mb-3">
+            {name}の論点を例題で学ぶ
+          </h2>
+          <div className="grid gap-3">
+            {articles.map((a) => (
+              <Tile key={a.slug} href={"/sme/articles/" + a.slug} badge={<Icon name="article" size={20} />} title={a.heading} meta={a.kind} />
+            ))}
+          </div>
+        </section>
+      )}
       <section aria-labelledby="others" className="mt-10">
         <h2 id="others" className="section-title mb-3">
           ほかの科目

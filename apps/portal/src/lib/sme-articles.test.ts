@@ -16,6 +16,13 @@ describe("診断士の記事", () => {
       expect(a.description.length, a.slug).toBeLessThanOrEqual(120);
     }
   });
+
+  it("論点の記事は、7科目に2本以上あり、名前が重ならない", () => {
+    expect(new Set(SME_ARTICLES.map((a) => a.slug)).size).toBe(SME_ARTICLES.length);
+    for (const s of subjects) {
+      expect(SME_ARTICLES.filter((a) => a.subject === s.id).length, s.id).toBeGreaterThanOrEqual(2);
+    }
+  });
 });
 
 describe("過去問の出題傾向", () => {

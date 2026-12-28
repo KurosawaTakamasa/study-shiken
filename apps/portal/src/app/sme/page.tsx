@@ -206,7 +206,8 @@ export default function Home() {
       <section className="mb-10">
         <h2 className="section-title mb-3">試験対策の記事</h2>
         <div className="grid gap-3">
-          {SME_ARTICLES.map((a) => (
+          {/* 論点の記事は数が多いので、ここには出さず、一覧と科目のページから開いてもらう */}
+          {SME_ARTICLES.filter((a) => !a.subject).map((a) => (
             <Tile
               key={a.slug}
               href={"/sme/articles/" + a.slug}
@@ -215,6 +216,12 @@ export default function Home() {
               meta={a.kind}
             />
           ))}
+          <Tile
+            href="/sme/articles"
+            badge={<Icon name="article" size={20} />}
+            title="科目ごとの論点の解説を読む"
+            meta="7科目の論点を例題で説明する記事の一覧"
+          />
         </div>
       </section>
       <p className="text-sm text-sub">

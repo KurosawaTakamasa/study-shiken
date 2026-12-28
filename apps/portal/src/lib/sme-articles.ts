@@ -7,6 +7,8 @@
   本文は src/app/sme/articles/[slug]/bodies.tsx にあります。
 */
 
+import { TOPIC_ARTICLES } from "../app/sme/articles/[slug]/topics";
+
 /** 記事1本の情報 */
 export type SmeArticle = {
   /** URL の最後の部分 */
@@ -19,9 +21,13 @@ export type SmeArticle = {
   description: string;
   /** 一覧に出す分類 */
   kind: string;
+  /** 科目の id（論点の記事だけ。科目のページからのリンクに使う） */
+  subject?: string;
+  /** 公開日（"YYYY-MM-DD"。書かなければ SME_ARTICLES_DATE） */
+  date?: string;
 };
 
-/** 公開日・更新日（どの記事も同じ日に、1本ずつのページにした） */
+/** 公開日・更新日（date を書いていない記事。この日に1本ずつのページにした） */
 export const SME_ARTICLES_DATE = "2026-12-26";
 
 /** 記事（一覧に出す順。はじめての人が読む順にしている） */
@@ -81,7 +87,10 @@ export const SME_ARTICLES: readonly SmeArticle[] = [
     description:
       "アンゾフの成長マトリクスの4つの戦略（市場浸透・市場開拓・製品開発・多角化）を、コーヒー豆の会社の例題で見分けます。企業経営理論の選択肢を読むときの着目点が分かります。",
     kind: "例題と解説",
+    subject: "keiei",
   },
+  // 科目ごとの論点の記事（題名も本文も topics/ のファイルにある）
+  ...TOPIC_ARTICLES,
 ];
 
 /**

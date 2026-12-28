@@ -7,18 +7,13 @@
       例題は、この記事のために作ったものを使う。
 */
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { subjects } from "@/lib/sme-catalog.json";
 import { risingField, subjectTrend, TREND_RECENT_FROM, TREND_TOTAL } from "@/lib/sme-trend";
 import { TrendBars } from "../../TrendBars";
 import { LINK, Section, Table } from "./parts";
+import { TOPIC_ARTICLES } from "./topics";
+import type { Body } from "./topics/types";
 
-type Body = {
-  content: ReactNode;
-  toc?: [id: string, title: string][];
-  sources?: [label: string, url: string][];
-  faq?: { q: string; a: string }[];
-};
 
 const JF = "https://www.jf-cmca.jp";
 const GUIDE: [string, string] = ["令和8年度 中小企業診断士第1次試験案内（PDF。日本中小企業診断士協会連合会）", JF + "/attach/test/r08/r08_1ji_annai.pdf"];
@@ -476,4 +471,6 @@ export const BODIES: Record<string, Body> = {
       </>
     ),
   },
+  // 科目ごとの論点の記事
+  ...Object.fromEntries(TOPIC_ARTICLES.map((a) => [a.slug, a.body])),
 };
