@@ -13,9 +13,8 @@
 */
 
 import type { ExamId } from "@study-shiken/roadmap/nodes";
-import type { Tag } from "@study-shiken/roadmap/topics";
 
-import { NO_PROMO_EXAMS, type Promo, type PromoPlacement, type PromoRole } from "./config";
+import { NO_PROMO_EXAMS, type Promo, type PromoPlacement, type PromoRole, type PromoTag } from "./config";
 
 /** 候補を集めるときに知りたい、ページのこと */
 export type PromoContext = {
@@ -23,8 +22,8 @@ export type PromoContext = {
   placement: PromoPlacement;
   /** このページの試験 */
   exam: ExamId;
-  /** このページの話題（記事のタグ。G-4）。なければ話題では重みを付けない */
-  tags?: readonly Tag[];
+  /** このページの話題（記事のタグ。G-4。診断士の記事では科目）。なければ話題では重みを付けない */
+  tags?: readonly PromoTag[];
   /**
    * 結果の画面で、このサイトの合格の目安に届いたか（届いた＝true。練習の回などで判定がないときは書かない）。
    * 届いていなければテキスト、届いていれば問題集・直前対策を先に出す（promoGroups）。

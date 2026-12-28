@@ -279,6 +279,11 @@ html.view-sp .hscroll-hint {
 }
 
 body:has([data-sme-header]) {
+  /*
+    紹介の枠（PromoSlot）の、表紙の代わりの絵柄の色。分野の色 cat-biz と同じ茶色。
+    cat-biz をそのまま使わないのは、暗い表示では明るい色に変わり、絵柄の上の白い文字が読みにくくなるため。
+  */
+  --color-exam-sme: #8a4a12;
   --color-brand-accent: var(--color-exam-fe);
   --color-brand-accent-ink: var(--color-exam-fe-ink);
 }

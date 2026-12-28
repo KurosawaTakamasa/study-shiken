@@ -8,6 +8,8 @@ import { notFound } from "next/navigation";
 import { buttonClass } from "@study-shiken/ui/Button";
 import { Card, PageHeader } from "@study-shiken/ui/Card";
 import { Icon } from "@study-shiken/ui/icons";
+import { PromoSlot } from "@study-shiken/ui/PromoSlot";
+import { smePromoTag } from "@study-shiken/ui/promo/config";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { AUTHOR_TITLE, SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
@@ -149,6 +151,12 @@ export default async function Page({ params }: Props) {
           </Link>
         )}
       </Card>
+      {/*
+        差し込む枠（docs/spec/17-growth.md 6章）：診断士の本の紹介（PR）。本文と練習への案内の後、ほかの記事の前に置く。
+        記事の科目に合う本だけを候補にし、科目をしぼらない記事では、全科目の本（入門・教科書・問題集）を出す。
+        どの本を見せるかは、開くたびにブラウザで決まる（この HTML はだれが見ても同じ）。
+      */}
+      <PromoSlot placement="article-end" exam="sme" tags={[smePromoTag(article.subject)]} className="mt-10" />
       <section aria-labelledby="others" className="mt-10">
         <h2 id="others" className="section-title mb-3">
           ほかの試験対策記事

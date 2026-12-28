@@ -43,6 +43,38 @@ export type PromoKind = "book" | "course" | "goods" | "feature";
  */
 export type PromoRole = "text" | "drill" | "cram";
 
+/**
+ * 診断士（sme）の、科目ごとの話題（2026-12-28）。"sme-all" は、科目をしぼらない記事（試験の概要・合格率など）。
+ * うしろの部分は、診断士の科目の id（apps/portal/src/lib/sme-catalog.json の subjects）と同じ。
+ *
+ * packages/roadmap の Tag（試験をまたぐ話題）に足さないのは、Tag が「次のステップ」の練習・記事を選ぶのにも使われ、
+ * ほかの試験の画面に影響するためです。ここだけの話題なら、影響するのは紹介の枠だけになります。
+ */
+export const SME_PROMO_TAGS = [
+  "sme-all",
+  "sme-keizai",
+  "sme-zaimu",
+  "sme-keiei",
+  "sme-unei",
+  "sme-houmu",
+  "sme-joho",
+  "sme-chusho",
+] as const;
+export type SmePromoTag = (typeof SME_PROMO_TAGS)[number];
+
+/** 紹介を選ぶのに使う話題：試験をまたぐ話題（Tag）と、診断士の科目 */
+export type PromoTag = Tag | SmePromoTag;
+
+/**
+ * 診断士の記事の科目から、紹介を選ぶ話題を返す。
+ *
+ * @param subject 科目の id（"zaimu" など）。科目をしぼらない記事では undefined
+ * @returns 話題。科目がないとき・知らない id のときは "sme-all"（全科目の本だけを出す）
+ */
+export function smePromoTag(subject?: string): SmePromoTag {
+  return SME_PROMO_TAGS.find((t) => t === `sme-${subject}`) ?? "sme-all";
+}
+
 /** 紹介1件 */
 export type Promo = {
   /** 目印（英小文字とハイフン。テストの目印や、選び方の並びに使う） */
@@ -55,7 +87,7 @@ export type Promo = {
   /** どの試験のページに出すか */
   exams: readonly ExamId[];
   /** 話題（記事のタグ〈G-4〉と合うものを先に出す）。書かなければ、話題では選ばない */
-  tags?: readonly Tag[];
+  tags?: readonly PromoTag[];
   /** 商品・機能の名前（短く正確に） */
   title: string;
   /** だれに向くかの1文（誇張しない） */
@@ -524,6 +556,66 @@ export const PROMOS: readonly Promo[] = [
     title: "セキュリティ技術の教科書 第4版",
     note: "情報処理安全確保支援士試験の範囲の、セキュリティ技術の本です。技術を深く学びたい人に。",
     href: "https://www.amazon.co.jp/dp/4865753516?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  /*
+    中小企業診断士 第1次試験の本（2026-12-28。開発者が承認した収益化の第1段階）。
+    書名・ISBN・日付は出版社の公式ページで確かめた。調べた記録は docs/research/promo/amazon-books-sme-2026-12-28.md。
+    年度版の本なので、2028年度版が出たら（例年、夏から冬に順に出る）入れかえる。
+    「最速合格のための」は、正式な書名の一部なので、そのまま書く。
+    Amazon の番号が検索結果でも一致した4冊だけを載せる（開発者の決定）。残りの6冊は、リンク先を確かめてから足す。
+  */
+  {
+    id: "book-sme-ippo-2027",
+    kind: "book",
+    role: "text",
+    placement: ["article-end", "result-below"],
+    exams: ["sme"],
+    // 全科目を扱う入門の本なので、その科目だけの本をまだ載せていない4科目の記事にも出す
+    tags: ["sme-all", "sme-keizai", "sme-joho", "sme-houmu", "sme-chusho"],
+    // 出典：出版社の公式ページ（2026-12-28 に確認。TAC出版 112356・奥付 2026-08-09）
+    title: "2027年度版 みんなが欲しかった！ 中小企業診断士合格へのはじめの一歩",
+    note: "中小企業診断士試験の入門の本です。試験の概要と、科目ごとの代表的な論点を先に見ておきたい人に。",
+    href: "https://www.amazon.co.jp/dp/430012356X?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-sme-kyokasho-jo-2027",
+    kind: "book",
+    role: "text",
+    placement: ["article-end", "result-below"],
+    exams: ["sme"],
+    tags: ["sme-all", "sme-keiei", "sme-zaimu", "sme-unei"],
+    // 出典：出版社の公式ページ（2026-12-28 に確認。TAC出版 112357・奥付 2026-10-23）
+    title: "2027年度版 みんなが欲しかった！ 中小企業診断士の教科書（上）",
+    note: "企業経営理論、財務・会計、運営管理の3科目の教科書です。3科目を1冊で学びたい人に。",
+    href: "https://www.amazon.co.jp/dp/4300123578?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-sme-speed-text-keiei-2027",
+    kind: "book",
+    role: "text",
+    placement: ["article-end", "result-below"],
+    exams: ["sme"],
+    tags: ["sme-keiei"],
+    // 出典：出版社の公式ページ（2026-12-28 に確認。TAC出版 112361・奥付 2026-09-20）
+    title: "中小企業診断士 2027年度版 最速合格のためのスピードテキスト 1 企業経営理論",
+    note: "企業経営理論だけのテキストです。この科目の要点を1冊で整理したい人に。",
+    href: "https://www.amazon.co.jp/dp/4300123616?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-sme-speed-text-zaimu-2027",
+    kind: "book",
+    role: "text",
+    placement: ["article-end", "result-below"],
+    exams: ["sme"],
+    tags: ["sme-zaimu"],
+    // 出典：出版社の公式ページ（2026-12-28 に確認。TAC出版 112362・奥付 2026-09-20）
+    title: "中小企業診断士 2027年度版 最速合格のためのスピードテキスト 2 財務・会計",
+    note: "財務・会計だけのテキストです。この科目の要点を1冊で整理したい人に。",
+    href: "https://www.amazon.co.jp/dp/4300123624?tag=kurosawataka0-22",
     affiliate: "amazon",
   },
   {

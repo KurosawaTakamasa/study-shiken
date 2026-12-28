@@ -2,6 +2,7 @@
   診断士の記事の一覧（sme-articles.ts）と、出題傾向の集計（sme-trend.json）の単体テスト。
   題名・説明が検索結果で切れない長さか、集計が問題の一覧と食い違っていないかを確かめる。
 */
+import { smePromoTag } from "@study-shiken/ui/promo/config";
 import { describe, expect, it } from "vitest";
 import { BODIES } from "../app/sme/articles/[slug]/bodies";
 import { SME_ARTICLES } from "./sme-articles";
@@ -22,6 +23,10 @@ describe("診断士の記事", () => {
     for (const s of subjects) {
       expect(SME_ARTICLES.filter((a) => a.subject === s.id).length, s.id).toBeGreaterThanOrEqual(2);
     }
+  });
+
+  it("本の紹介：7科目の id が、どれも紹介の枠の話題にある（科目の id が変わったら、話題も直す）", () => {
+    for (const s of subjects) expect(smePromoTag(s.id)).toBe(`sme-${s.id}`);
   });
 });
 

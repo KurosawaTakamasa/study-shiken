@@ -18,7 +18,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import { AMAZON_ASSOCIATE_NOTICE, PromoSlot } from "./PromoSlot";
-import { isAllowedRemoteImage, PROMO_USES_REMOTE_IMAGES, PROMOS, type Promo } from "./promo/config";
+import { isAllowedRemoteImage, PROMO_USES_REMOTE_IMAGES, PROMOS, SME_PROMO_TAGS, smePromoTag, type Promo } from "./promo/config";
 import { pickIndex, promoCandidates, promoGroups } from "./promo/pick";
 
 /** テスト用の設定を1件作る */
@@ -266,6 +266,60 @@ describe("promoGroups（本を種類ごとに並べる。2026-12-07）", () => {
     expect(keys(promoGroups(PROMOS, { placement: "article-end", exam: "aib" }))).toEqual(["single"]);
     // 結果の画面には、道具は出さない（AIB の結果の画面は何も出ない）
     expect(promoGroups(PROMOS, { placement: "result-below", exam: "aib", passed: false })).toEqual([]);
+  });
+});
+
+describe("診断士の本（2026-12-28）", () => {
+  const forSubject = (subject?: string) =>
+    ids(promoCandidates(PROMOS, { placement: "article-end", exam: "sme", tags: [smePromoTag(subject)] })).sort();
+
+  it("科目の id を話題に直す。科目がない・知らない id なら sme-all", () => {
+    expect(smePromoTag("zaimu")).toBe("sme-zaimu");
+    expect(smePromoTag(undefined)).toBe("sme-all");
+    expect(smePromoTag("zzz")).toBe("sme-all");
+  });
+
+  it("財務・会計の記事では、財務・会計が入っている本だけ", () => {
+    expect(forSubject("zaimu")).toEqual([
+      "book-sme-kyokasho-jo-2027",
+      "book-sme-speed-text-zaimu-2027",
+    ]);
+  });
+
+  it("科目をしぼらない記事では、1科目だけの本を出さない", () => {
+    expect(forSubject()).toEqual([
+      "book-sme-ippo-2027",
+      "book-sme-kyokasho-jo-2027",
+    ]);
+  });
+
+  it("どの科目の記事でも、テキストが並び、道具やほかの試験の本は入らない", () => {
+    for (const tag of SME_PROMO_TAGS) {
+      const groups = promoGroups(PROMOS, { placement: "article-end", exam: "sme", tags: [tag] });
+      expect(groups.map((g) => g.key), tag).toEqual(["text"]);
+      for (const p of groups.flatMap((g) => g.items)) expect(p.exams, p.id).toEqual(["sme"]);
+    }
+  });
+
+  it("PR の札は全部のカードに、Amazon の決まりの表示は1つ。画像・スクリプトは読み込まない", () => {
+    const html = renderToStaticMarkup(createElement(PromoSlot, { placement: "article-end", exam: "sme", tags: ["sme-zaimu"] }));
+    expect(html.match(/data-testid="promo-pr"/g)).toHaveLength(2);
+    expect(html.match(/rel="sponsored noopener"/g)).toHaveLength(2);
+    expect(html.match(/data-testid="promo-notice"/g)).toHaveLength(1);
+    expect(html).toContain(AMAZON_ASSOCIATE_NOTICE);
+    expect(html).not.toMatch(/<(img|script|iframe)/);
+  });
+
+  it("Amazon の商品番号（ISBN-10）は、最後のチェック数字が合っている（書きまちがいを見つける）", () => {
+    const books = PROMOS.filter((p) => p.exams.includes("sme") && p.kind === "book");
+    expect(books).toHaveLength(4);
+    for (const p of books) {
+      const isbn = /\/dp\/([0-9]{9}[0-9X])\?/.exec(p.href)?.[1] ?? "";
+      // 左から 10・9・…・1 を掛けて足すと、正しい ISBN-10 なら 11 で割り切れる（X は 10）
+      const sum = [...isbn].reduce((n, c, i) => n + (c === "X" ? 10 : Number(c)) * (10 - i), 0);
+      expect(isbn, p.id).toHaveLength(10);
+      expect(sum % 11, p.id).toBe(0);
+    }
   });
 });
 
