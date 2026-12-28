@@ -14,7 +14,7 @@
   "choices": [
     "Outputs に ap-southeast-2 の AMI ID を書き，Resources の ImageId から Fn::GetAtt でその値を参照する。",
     "Parameters に Region という引数を足し，ap-southeast-2 でも ap-northeast-1 の行の AMI ID を使わせる。",
-    "Fn::FindInMap の2つめのキーを，!Ref \"AWS::Region\" から ap-southeast-2 という固定の文字に書き換える。",
+    "Fn::FindInMap の1つめのキーを，!Ref \"AWS::Region\" から ap-southeast-2 という固定の文字に書き換える。",
     "Mappings の RegionMap に ap-southeast-2 のキーを足し，その下の AMI に，そのリージョンの AMI ID を書く。"
   ],
   "answerCount": 1

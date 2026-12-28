@@ -37,12 +37,12 @@
         [
           "B（Streams ＋ Lambda）",
           "×",
-          "動きますが，複製と再生のしくみを自分で作るので手間が大きいです。"
+          "変更の書き出しと，表を戻すための再生のしくみを自分で設計して作るので，手間が大きいです。"
         ],
         [
           "C（ポイントインタイムリカバリ）",
           "◯",
-          "予定を組まずに，過去の任意の秒に戻せます。"
+          "予定を組まずに，復元できる期間（既定で過去35日。直近は約5分前まで）の任意の秒に戻せます。"
         ],
         [
           "D（DAX）",
@@ -63,11 +63,11 @@
     ],
     [
       "B",
-      "動くが，変更の書き出しと再生のしくみを自分で作るので運用の手間が大きい。"
+      "変更の書き出しと，表を戻すための再生のしくみを自分で設計して作るので，運用の手間が大きい。"
     ],
     [
       "C",
-      "PITR は予定を組まずに連続してバックアップし，過去の任意の秒の状態に戻せる。"
+      "PITR は予定を組まずに連続してバックアップし，復元できる期間の任意の秒の状態に戻せる。"
     ],
     [
       "D",
@@ -75,9 +75,11 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-01",
+    "checkedOn": "2026-12-28",
     "sources": [
-      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Backup-and-Restore.html"
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Backup-and-Restore.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery_Howitworks.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html"
     ]
   }
 }

@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "SSE-C は，利用者が自分で管理する鍵をリクエストごとに S3 に渡し，S3 がその鍵で暗号化と復号を行う方式です。S3 は渡された鍵を保存せず，処理が終わるとメモリから消します。鍵を AWS に保存させずに，暗号化の処理は S3 に任せたいという要件に合います。SSE-S3 と SSE-KMS は鍵を AWS 側で管理し，クライアント側の暗号化は処理をアプリケーションで行う方式です。",
+  "explanation": "SSE-C は，利用者が自分で管理する鍵をリクエストごとに S3 に渡し，S3 がその鍵で暗号化と復号を行う方式です。S3 は渡された鍵を保存せず，処理が終わるとメモリから消します。鍵を AWS に保存させずに，暗号化の処理は S3 に任せたいという要件に合います。SSE-S3 と，標準の構成の SSE-KMS は鍵を AWS 側で保管し，クライアント側の暗号化は処理をアプリケーションで行う方式です。",
   "expl": [
     {
       "t": "p",
@@ -60,7 +60,7 @@
         [
           "C（SSE-KMS）",
           "×",
-          "鍵は AWS KMS の中で管理されるので，鍵を AWS に保存させないという規程を満たしません。"
+          "キーポリシーで使える人を限定しても，標準では鍵は AWS KMS の中に保管されるので，規程を満たしません（AWS の外に鍵を置くには，外部キーストアという別の構成が必要です）。"
         ],
         [
           "D（クライアント側の暗号化）",
@@ -85,7 +85,7 @@
     ],
     [
       "C",
-      "鍵は AWS KMS の中で管理されるので，鍵を AWS に保存させないという規程を満たしません。"
+      "キーポリシーで使える人を限定しても，標準では鍵は AWS KMS の中に保管されるので，規程を満たしません（AWS の外に鍵を置くには，外部キーストアという別の構成が必要です）。"
     ],
     [
       "D",
@@ -93,10 +93,11 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-01",
+    "checkedOn": "2026-12-28",
     "sources": [
       "https://docs.aws.amazon.com/AmazonS3/latest/userguide/serv-side-encryption.html",
-      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html"
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html",
+      "https://docs.aws.amazon.com/kms/latest/developerguide/key-store-overview.html"
     ]
   }
 }

@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "IAMユーザーがAWSを使う方法は大きく2つあります。 アクセスキーは長期的な認証情報なので，他人に教えない，ソースコードに書かない，定期的にローテーションする，といった管理が必要です。可能であれば，IAM Identity Center 経由の一時的な認証情報を使う方法がより安全です。 ※2025年11月から，aws login コマンドでコンソールのサインイン情報を使い，ブラウザでサインインして一時的な認証情報でCLIを使う方法も追加されました。この場合もパスワードをCLIの設定に登録するわけではありません。",
+  "explanation": "IAMユーザーがAWSを使う方法は大きく2つあります。 アクセスキーは長期的な認証情報なので，他人に教えない，ソースコードに書かない，必要なときに新しいキーへ替える，といった管理が必要です。可能であれば，IAM Identity Center 経由の一時的な認証情報を使う方法がより安全です。 ※2025年11月から，aws login コマンドでコンソールのサインイン情報を使い，ブラウザでサインインして一時的な認証情報でCLIを使う方法も追加されました。この場合もパスワードをCLIの設定に登録するわけではありません。",
   "expl": [
     {
       "t": "terms",
@@ -31,7 +31,7 @@
     },
     {
       "t": "p",
-      "text": "アクセスキーは長期的な認証情報なので，他人に教えない，ソースコードに書かない，定期的にローテーションする，といった管理が必要です。可能であれば，IAM Identity Center 経由の一時的な認証情報を使う方法がより安全です。"
+      "text": "アクセスキーは長期的な認証情報なので，他人に教えない，ソースコードに書かない，必要なときに新しいキーへ替える，といった管理が必要です。可能であれば，IAM Identity Center 経由の一時的な認証情報を使う方法がより安全です。"
     },
     {
       "t": "p",
@@ -90,10 +90,11 @@
     "clf-0092"
   ],
   "factCheck": {
-    "checkedOn": "2026-12-21",
+    "checkedOn": "2026-12-28",
     "sources": [
       "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html",
-      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html"
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html"
     ]
   }
 }

@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "アクセスキーは長期的な認証情報なので，漏えいのリスクを下げるため定期的なローテーションが推奨されます。IAMユーザーは最大2つのアクセスキーを持てるので，これを利用して止めずに切り替えます。 なお，EC2やLambdaで動くアプリなら，そもそもアクセスキーではなくIAMロールを使うのが望ましい方法です。",
+  "explanation": "アクセスキーは長期的な認証情報なので，使用状況を見直し，必要なときに新しいキーへ替えること（ローテーション）が推奨されます。IAMユーザーは最大2つのアクセスキーを持てるので，これを利用して止めずに切り替えます。 なお，EC2やLambdaで動くアプリなら，そもそもアクセスキーではなくIAMロールを使うのが望ましい方法です。",
   "expl": [
     {
       "t": "terms",
@@ -16,7 +16,7 @@
     },
     {
       "t": "p",
-      "text": "アクセスキーは長期的な認証情報なので，漏えいのリスクを下げるため**定期的なローテーション**が推奨されます。IAMユーザーは最大2つのアクセスキーを持てるので，これを利用して止めずに切り替えます。"
+      "text": "アクセスキーは長期的な認証情報なので，使用状況を見直し，**必要なときに新しいキーへ替えること（ローテーション）**が推奨されます。IAMユーザーは最大2つのアクセスキーを持てるので，これを利用して止めずに切り替えます。"
     },
     {
       "t": "ul",
@@ -89,10 +89,11 @@
     "clf-0092"
   ],
   "factCheck": {
-    "checkedOn": "2026-12-21",
+    "checkedOn": "2026-12-28",
     "sources": [
       "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
-      "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html"
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html"
     ]
   }
 }

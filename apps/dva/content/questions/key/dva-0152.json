@@ -63,7 +63,7 @@
           "IfExists はキーが存在しない場合に条件を true として扱うため，長期キーのリクエストにも拒否が適用されます。"
         ],
         [
-          "D（長期のアクセスキーはキーがないので tr…）",
+          "D（長期のアクセスキーには条件のキーがなく，…）",
           "◯",
           "拒否ステートメントでは BoolIfExists により「キーなし」も含めて拒否でき，意図どおりに動作します。"
         ]
@@ -79,7 +79,7 @@
     },
     {
       "t": "point",
-      "text": "IfExists は「キーがなければ true」。Allow で使うと抜け穴，Deny で使うと取りこぼし防止になる。"
+      "text": "IfExists は「キーがなければ条件を true とみなす」。この MFA の条件では，Deny に付けると長期アクセスキーも拒否できる。"
     }
   ],
   "choiceNotes": [
@@ -101,7 +101,7 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-21",
+    "checkedOn": "2026-12-28",
     "sources": [
       "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html",
       "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.html"

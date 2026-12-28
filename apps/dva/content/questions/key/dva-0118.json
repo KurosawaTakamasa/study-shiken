@@ -3,11 +3,11 @@
   "answer": [
     "C"
   ],
-  "explanation": "S3 Intelligent-Tiering は，アクセスパターンが不明・変化する・予測できないデータ向けのストレージクラスです。少額のモニタリング料金でアクセス状況を監視し，アクセスされていないオブジェクトを自動で低コストの階層へ移動します。取り出し料金はかかりません。",
+  "explanation": "S3 Intelligent-Tiering は，アクセスパターンが不明・変化する・予測できないデータ向けのストレージクラスです。少額のモニタリング料金でアクセス状況を監視し，一定期間アクセスされていないオブジェクトを自動で低コストの階層へ移動します（128 KB 未満のオブジェクトは，監視と移動の対象外です）。取り出し料金はかかりません。",
   "expl": [
     {
       "t": "p",
-      "text": "S3 Intelligent-Tiering は，アクセスパターンが不明・変化する・予測できないデータ向けのストレージクラスです。少額のモニタリング料金でアクセス状況を監視し，アクセスされていないオブジェクトを自動で低コストの階層へ移動します。取り出し料金はかかりません。"
+      "text": "S3 Intelligent-Tiering は，アクセスパターンが不明・変化する・予測できないデータ向けのストレージクラスです。少額のモニタリング料金でアクセス状況を監視し，一定期間アクセスされていないオブジェクトを自動で低コストの階層へ移動します（128 KB 未満のオブジェクトは，監視と移動の対象外です）。取り出し料金はかかりません。"
     },
     {
       "t": "table",
@@ -107,9 +107,10 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-21",
+    "checkedOn": "2026-12-28",
     "sources": [
-      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html"
     ]
   }
 }

@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "S3 Replication Time Control（S3 RTC）は，レプリケーションルールで有効にする機能で，ほとんどのオブジェクトを数秒で，公式の文書では99.9%を15分以内に複製します。RTC を有効にすると複製の遅れなどのメトリクスが出され，15分を過ぎたオブジェクトがあると S3 のイベント通知で知らせを受け取れます。今のクロスリージョンレプリケーションのルールに設定を加えるだけなので，構成を大きく変えずに済みます。",
+  "explanation": "S3 Replication Time Control（S3 RTC）は，レプリケーションルールで有効にする機能で，ほとんどのオブジェクトを数秒で，公式の文書では99.9%を15分以内に複製します。RTC を有効にすると複製の遅れなどのメトリクスが出され，バケットに S3 のイベント通知も設定しておくと，15分を過ぎたオブジェクトの知らせを受け取れます。今のクロスリージョンレプリケーションのルールで RTC を有効にし，通知の設定を足すだけなので，構成を大きく変えずに済みます。",
   "expl": [
     {
       "t": "p",
@@ -11,7 +11,7 @@
     },
     {
       "t": "p",
-      "text": "RTC を有効にすると **レプリケーションのメトリクス**（複製待ちの量や最大の遅れ）が出され，15分のしきい値を過ぎたオブジェクトがあると **S3 のイベント通知**（OperationMissedThreshold など）で知らせを受け取れます。"
+      "text": "RTC を有効にすると **レプリケーションのメトリクス**（複製待ちの量や最大の遅れ）が出されます。バケットに **S3 のイベント通知**（OperationMissedThreshold など）も設定しておくと，15分のしきい値を過ぎたオブジェクトの知らせを受け取れます。"
     },
     {
       "t": "table",
@@ -34,7 +34,7 @@
         [
           "C（S3 RTC）",
           "◯",
-          "今のルールに設定を加えるだけで，15分以内の複製と遅れの通知の両方を満たします。"
+          "今のルールで RTC を有効にし，イベント通知を設定すれば，15分以内の複製と遅れの通知の両方を満たします。"
         ],
         [
           "D（1日1回のバッチレプリケーション）",
@@ -59,7 +59,7 @@
     ],
     [
       "C",
-      "今のルールに設定を加えるだけで，15分以内の複製と遅れの通知を満たす。"
+      "今のルールで RTC を有効にし，イベント通知を設定すれば，15分以内の複製と遅れの通知を満たす。"
     ],
     [
       "D",
@@ -67,12 +67,13 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-01",
+    "checkedOn": "2026-12-28",
     "sources": [
       "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-time-control.html",
       "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
       "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html",
-      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-event-notifications.html"
     ]
   }
 }

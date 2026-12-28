@@ -3,11 +3,11 @@
   "answer": [
     "A"
   ],
-  "explanation": "Bedrock APIキーは認可ヘッダーとして渡され，CloudTrailには記録されません。しかしアプリが自分でヘッダーをログに出すと，ログを閲覧できる人にキーが漏れます。漏えいした長期キーは，UpdateServiceSpecificCredential（Inactive）での無効化，ResetServiceSpecificCredentialでのリセット，DeleteServiceSpecificCredentialでの削除で対処します。短期キーの場合は，生成元セッションを無効化するか，CallWithBearerToken を拒否するポリシーを付けます。",
+  "explanation": "Bedrock APIキーは認可ヘッダーとして渡され，CloudTrailには記録されません。しかしアプリが自分でヘッダーをログに出すと，ログを閲覧できる人にキーが漏れます。漏えいした長期キーは，UpdateServiceSpecificCredential（Inactive）での無効化，ResetServiceSpecificCredentialでのリセット，DeleteServiceSpecificCredentialでの削除で対処します。短期キーの場合は，生成元セッションを無効化するか，bedrock:CallWithBearerToken と bedrock-mantle:CallWithBearerToken の両方を拒否するポリシーを付けます。",
   "expl": [
     {
       "t": "p",
-      "text": "Bedrock APIキーは認可ヘッダーとして渡され，CloudTrailには記録されません。しかしアプリが自分でヘッダーをログに出すと，ログを閲覧できる人にキーが漏れます。漏えいした長期キーは，UpdateServiceSpecificCredential（Inactive）での無効化，ResetServiceSpecificCredentialでのリセット，DeleteServiceSpecificCredentialでの削除で対処します。短期キーの場合は，生成元セッションを無効化するか，CallWithBearerToken を拒否するポリシーを付けます。"
+      "text": "Bedrock APIキーは認可ヘッダーとして渡され，CloudTrailには記録されません。しかしアプリが自分でヘッダーをログに出すと，ログを閲覧できる人にキーが漏れます。漏えいした長期キーは，UpdateServiceSpecificCredential（Inactive）での無効化，ResetServiceSpecificCredentialでのリセット，DeleteServiceSpecificCredentialでの削除で対処します。短期キーの場合は，生成元セッションを無効化するか，bedrock:CallWithBearerToken と bedrock-mantle:CallWithBearerToken の両方を拒否するポリシーを付けます。"
     },
     {
       "t": "table",
@@ -34,7 +34,7 @@
         ],
         [
           "短期",
-          "セッション無効化 / CallWithBearerToken を Deny",
+          "セッション無効化 / bedrock と bedrock-mantle の CallWithBearerToken を両方 Deny",
           "—"
         ]
       ],
@@ -102,9 +102,10 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-21",
+    "checkedOn": "2026-12-28",
     "sources": [
-      "https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html"
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys-revoke.html"
     ]
   }
 }
