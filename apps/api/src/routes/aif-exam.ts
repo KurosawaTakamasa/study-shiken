@@ -69,6 +69,7 @@ import { userIdOf } from "../lib/auth";
 import { insertRow, nowIso, parseJson, toBool, toSql } from "../lib/db";
 import { ApiError } from "../lib/errors";
 import { listAifInProgress } from "../lib/in-progress";
+import { withLessonMovie, withLessonMovies } from "../lib/lesson-movies";
 import { readBody } from "../lib/request";
 import { readStreak, recordStudyDaySafely } from "../lib/streak";
 
@@ -256,7 +257,8 @@ aifRoutes.post("/submitAifAttempt", async (c) => {
   const alreadySubmitted = "このセッションは提出済みです";
   if (!decision.ok) throw new ApiError(409, alreadySubmitted);
 
-  const result = gradeSet(questions, decision.answers);
+  // 採点のあとで初めて、動画解説の情報も足す（lib/lesson-movies.ts）
+  const result = withLessonMovies("aif", gradeSet(questions, decision.answers));
   // 表に残す分野別の成績は、正解数と問題数だけ（正答率は読むときに計算できるので、今の Lambda と同じく入れない）
   const byDomain = result.byDomain.map(({ domain, correct, total }) => ({ domain, correct, total }));
   const spent = durationSec(session.startedAt, session.minutes, now);
@@ -462,7 +464,7 @@ aifRoutes.post("/getAifReview", async (c) => {
     durationSec: attempt.durationSec,
     late: toBool(attempt.late) ?? false,
     questions: questions.map(toPublicQuestion),
-    ...gradeSet(questions, answers),
+    ...withLessonMovies("aif", gradeSet(questions, answers)),
   });
 });
 
@@ -562,7 +564,7 @@ aifRoutes.post("/submitAifSingle", async (c) => {
   if (!answers[q.id] || answers[q.id].length !== q.answerCount) {
     throw new ApiError(400, `選択肢を${q.answerCount}つ選んでください`);
   }
-  const item = gradeSet([q], answers).items[0];
+  const item = withLessonMovie("aif", gradeSet([q], answers).items[0]);
 
   const now = new Date();
   const at = nowIso(now);

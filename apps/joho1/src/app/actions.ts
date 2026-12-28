@@ -31,6 +31,7 @@ import type { SetSection } from "@study-shiken/joho1-core/sets";
 import { toPublic, type PublicQuestion } from "@study-shiken/joho1-core/types";
 
 import { SINGLE_BATCH } from "@study-shiken/single-core/orders";
+import { withLessonMovie } from "@study-shiken/ui/lesson-movie.server";
 
 import { findSet, isSingleQuestion, loadBody, loadGradable, loadGradableOne, loadPublicQuestions } from "@/lib/questions.server";
 
@@ -65,7 +66,9 @@ export async function submitExam(setId: unknown, answers: unknown): Promise<Grad
   const set = findSet(setId);
   if (!set) return { ok: false, message: "回が見つかりません。" };
   const questions = loadGradable(set);
-  return { ok: true, ...gradeSet(set.sections, questions, parseAnswers(answers, questions)) };
+  const graded = gradeSet(set.sections, questions, parseAnswers(answers, questions));
+  // 動画解説の情報は、採点したこの応答にだけ足す（動画には正解が出るため）
+  return { ok: true, ...graded, questions: graded.questions.map((q) => withLessonMovie("joho1", q)) };
 }
 
 /** 1問ずつのモードで受け取る問題 */
@@ -99,5 +102,5 @@ export async function gradeSingle(id: unknown, answers: unknown): Promise<Graded
   const q = loadGradableOne(id);
   const parsed = parseAnswers({ [id]: answers }, [q]);
   const graded = gradeQuestion(q, parsed[id] ?? {});
-  return { ok: true, graded, correct: graded.items.every((i) => i.correct) };
+  return { ok: true, graded: withLessonMovie("joho1", graded), correct: graded.items.every((i) => i.correct) };
 }

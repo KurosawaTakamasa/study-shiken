@@ -20,6 +20,7 @@ import type { HistoryRow, QuestionMeta } from "../../../fe/shared/single-mode";
 import type { BuiltSet } from "../../../fe/shared/set-builder";
 import type { QuestionBody, QuestionKey } from "../../../fe/shared/types/question";
 import poolJson from "../content/fe-pool.json";
+import { withLessonMovie } from "./lesson-movies";
 
 /** セット（今の ExamSet の項目と同じ形） */
 export type ExamSetItem = BuiltSet;
@@ -84,7 +85,7 @@ export function getBodies(ids: readonly string[], allowMissing = false): Questio
 }
 
 /**
- * 正解・解説を、渡した順に返す。
+ * 正解・解説を、渡した順に返す。動画解説のある問題には、動画の情報（movie）も足す（lib/lesson-movies.ts）。
  * これを呼んでよいのは「採点が終わって、見てよいと分かったあと」だけです（CLAUDE.md の「絶対に守るルール」1）。
  *
  * @throws 1つでも見つからないとき（データの誤り）
@@ -93,7 +94,7 @@ export function getKeys(ids: readonly string[]): QuestionKey[] {
   return ids.map((id) => {
     const key = own(pool.keys, id);
     if (!key) throw new Error(`問題 ${id} の正解が見つかりません`);
-    return key;
+    return withLessonMovie("fe", key);
   });
 }
 

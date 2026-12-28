@@ -623,6 +623,7 @@ export function SingleView({ exam, allCounts, appliedCounts }: {
                 correct={graded.correct}
                 expl={graded.expl}
                 choiceNotes={graded.choiceNotes}
+                movie={graded.movie}
                 glossary={glossary}
               />
               <Button onClick={next} disabled={busy !== null} size="lg" className="max-sm:w-full">

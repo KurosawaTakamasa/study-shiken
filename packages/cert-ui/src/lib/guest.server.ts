@@ -31,6 +31,7 @@ import { canGuestTake, GUEST_LOGIN_REQUIRED_MESSAGE } from "@study-shiken/cert-c
 import type { CertSet } from "@study-shiken/cert-core/sets";
 import type { PublicQuestion } from "@study-shiken/cert-core/types";
 import type { PoolFile, PoolQuestion } from "@study-shiken/cert-core/build-files";
+import { withLessonMovies } from "@study-shiken/ui/lesson-movie.server";
 
 /** 始めた回（画面に返すもの） */
 export type StartedExam =
@@ -128,5 +129,6 @@ export function submitGuest(spec: ExamSpec, pool: PoolFile, setId: unknown, answ
     questions.map((q) => ({ id: q.id, choiceCount: q.choices.length })),
     spec.labels,
   );
-  return { ok: true, ...gradeSet(spec, questions, parsed) };
+  // 動画解説の情報は、採点したこの応答にだけ足す（startGuest には足さない。動画には正解が出るため）
+  return { ok: true, ...withLessonMovies(spec.id, gradeSet(spec, questions, parsed)) };
 }

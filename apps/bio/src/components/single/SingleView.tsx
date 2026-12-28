@@ -67,6 +67,7 @@ import { UnansweredOrderChoice } from "@study-shiken/ui/UnansweredOrderChoice";
 
 import { getSingleQuestions, gradeSingle } from "@/app/actions";
 import { BlockView } from "@/components/BlockView";
+import { LessonMovie } from "@study-shiken/ui/LessonMovie";
 import { PartView } from "@/components/ExamRunner";
 import { PartResult, QuestionClassify } from "@/components/ResultView";
 import { Button, LinkButton } from "@/components/ui/Button";
@@ -581,6 +582,8 @@ export function SingleView({ catalog }: { catalog: CatalogItem<FieldId>[] }) {
                 const g = graded.result.parts.find((x) => x.no === p.no);
                 return g ? <PartResult key={p.no} part={p} graded={g} numbers={numbers} questionId={q.id} /> : null;
               })}
+              {/* 動画解説（ある問題だけ。小問ごとではなく、問題〈中問〉全体で1本） */}
+              <LessonMovie movie={graded.result.movie} headingLevel={3} />
               {/* 関係する用語へのリンク（回の結果の画面と同じ。問題のレクチャーの用語の一覧へ） */}
               {LECTURES[q.lec] && (
                 <p className="rounded-md bg-bg p-3">

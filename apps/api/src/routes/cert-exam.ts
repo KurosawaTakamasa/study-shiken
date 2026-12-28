@@ -82,6 +82,7 @@ import {
 import { insertRow, nowIso, parseJson, toBool, toSql } from "../lib/db";
 import { ApiError } from "../lib/errors";
 import { listCertInProgress } from "../lib/in-progress";
+import { withLessonMovie, withLessonMovies } from "../lib/lesson-movies";
 import { readBody } from "../lib/request";
 import { readStreak, recordStudyDaySafely } from "../lib/streak";
 
@@ -302,7 +303,8 @@ certRoutes.post("/submitCertAttempt", async (c) => {
   if (!decision.ok) throw new ApiError(409, alreadySubmitted);
 
   // ここで初めて正解・解説を使う（採点のため。返すのは採点のあと）
-  const result = gradeSet(getExamSpec(exam), questions, decision.answers);
+  // 動画解説の情報も、ここで初めて足す（lib/lesson-movies.ts）
+  const result = withLessonMovies(exam, gradeSet(getExamSpec(exam), questions, decision.answers));
   // 表に残す分野別の成績は、正答率（rate）を除いた3つ（正答率は読むときに計算し直せるため。今の Lambda と同じ）
   const byDomain = result.byDomain.map(({ domain, correct, total }) => ({ domain, correct, total }));
   const spent = durationSec(session.startedAt, session.minutes, now);
@@ -521,7 +523,7 @@ certRoutes.post("/getCertReview", async (c) => {
     durationSec: attempt.durationSec,
     late: toBool(attempt.late) ?? false,
     questions: questions.map(toPublicQuestion),
-    ...gradeSet(getExamSpec(exam), questions, answers),
+    ...withLessonMovies(exam, gradeSet(getExamSpec(exam), questions, answers)),
   });
 });
 
@@ -624,7 +626,7 @@ certRoutes.post("/submitCertSingle", async (c) => {
   if (!answers[q.id] || answers[q.id].length !== q.answerCount) {
     throw new ApiError(400, `選択肢を${q.answerCount}つ選んでください`);
   }
-  const item = gradeSet(getExamSpec(exam), [q], answers).items[0];
+  const item = withLessonMovie(exam, gradeSet(getExamSpec(exam), [q], answers).items[0]);
 
   const now = new Date();
   const at = nowIso(now);

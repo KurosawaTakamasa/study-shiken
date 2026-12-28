@@ -57,6 +57,7 @@ import { markKey, type PublicQuestion } from "@study-shiken/bio-core/types";
 
 import type { SetView } from "@/app/actions";
 import { BlockView } from "@/components/BlockView";
+import { LessonMovie } from "@study-shiken/ui/LessonMovie";
 import { ChoicesView } from "@/components/ChoicesView";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -425,6 +426,8 @@ export function ResultView({
                       const g = item.parts.find((x) => x.no === p.no);
                       return g ? <PartResult key={p.no} part={p} graded={g} numbers={numbers} questionId={q.id} /> : null;
                     })}
+                    {/* 動画解説（ある問題だけ。小問ごとではなく、問題〈中問〉全体で1本） */}
+                    <LessonMovie movie={item.movie} headingLevel={3} />
                     {/*
                       関係する用語へのリンク（2026-11-29）。問題のレクチャーの用語の一覧（章の用語のページの、そのレクチャーの見出し）へ飛ぶ。
                       まちがえた問題の用語を、すぐ覚え直せるようにするため。

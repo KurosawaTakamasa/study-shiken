@@ -17,6 +17,8 @@
     「実行時に読み込むデータ」は、別に question-schema.ts で確かめます。
 */
 
+import type { LessonMovie } from "../lesson-movie";
+
 // ----------------------------------------------------------------
 // 1. 分類（分野・細かい分野・難易度）
 // ----------------------------------------------------------------
@@ -276,4 +278,5 @@ export type QuestionKey = {
   expl: ExplBlock[]; //                  解説
   choiceNotes: [Choice, string][]; //    すべての選択肢の解説。例：[["ア", "…"], ["イ", "…"]]
   traceTable?: TraceTable; //            アルゴリズムのトレース表（M8 で付け、M11 で表示する）
+  movie?: LessonMovie; //                動画解説。問題のファイルには書かず、採点のあとに API が足す（docs/spec/26-lesson-movies.md）
 };

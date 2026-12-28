@@ -4,6 +4,8 @@ import { GET } from "./route";
 import index from "@/lib/sme-index.json";
 
 const { session, get } = vi.hoisted(() => ({ session: vi.fn(), get: vi.fn() }));
+// "server-only" は Next.js のビルドの中だけの印なので、テストでは空のものに置きかえる
+vi.mock("server-only", () => ({}));
 vi.mock("@study-shiken/ui/api/proxy", () => ({ proxyToApi: session }));
 vi.mock("@opennextjs/cloudflare", () => ({
   getCloudflareContext: async () => ({

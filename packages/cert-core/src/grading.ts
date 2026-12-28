@@ -14,6 +14,8 @@
   決まりは AWS AI（packages/aif-core/src/grading.ts）と同じで、分野の一覧を試験の設定から受け取るところだけが違います。
 */
 
+import type { LessonMovie } from "../../../apps/fe/shared/lesson-movie";
+
 import type { DomainId, ExamSpec } from "./exam-spec";
 import { explBlocksOf, type CertExplBlock } from "./explanation";
 import { LABELS, type Label } from "./types";
@@ -159,6 +161,8 @@ export type GradedItem = {
   /** 画面に出す解説の部品（expl がない問題は、explanation を1つの段落にしたもの） */
   expl: CertExplBlock[];
   choiceNotes: [Label, string][];
+  /** 動画解説（ある問題だけ。採点したあとに、サーバーが apps/api/src/lib/lesson-movies.ts で足す） */
+  movie?: LessonMovie;
 };
 
 /** 1回分の採点の結果 */

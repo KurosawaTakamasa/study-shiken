@@ -12,6 +12,8 @@
   この関数そのものは純粋な関数（同じ入力なら必ず同じ結果を返し、DB や画面に触れない関数）なので、単体テストで確かめます。
 */
 
+import type { LessonMovie } from "../../../apps/fe/shared/lesson-movie";
+
 import { DOMAINS } from "./domains";
 import { explBlocksOf, type ExplBlock } from "./explanation";
 import { LABELS, type DomainId, type Label } from "./types";
@@ -122,6 +124,8 @@ export type GradedItem = {
   /** 画面に出す解説の部品（expl がない問題は、explanation を1つの段落にしたもの。explBlocksOf） */
   expl: ExplBlock[];
   choiceNotes: [Label, string][];
+  /** 動画解説（ある問題だけ。採点したあとに、サーバーが apps/api/src/lib/lesson-movies.ts で足す） */
+  movie?: LessonMovie;
 };
 
 /** 1回分の採点の結果 */

@@ -23,6 +23,7 @@ import { areaName, findTopic } from "@study-shiken/joho1-core/topics";
 import { markLabel, type PublicQuestion } from "@study-shiken/joho1-core/types";
 
 import { ExplanationView } from "@/components/ExplanationView";
+import { LessonMovie } from "@study-shiken/ui/LessonMovie";
 
 /**
  * 採点の単位の、答え方の注記（完答・順不同・部分点）。
@@ -163,6 +164,8 @@ export function GradedDetail({
           画面の端・カード・この枠の余白が重なって、文の幅が狭くなっていたため（2026-12-12）
         */}
         <div className="space-y-3 rounded-md border-l-4 border-navy/40 bg-[#f6f8fb] p-3 max-sm:px-2 sm:p-4" data-testid="explanation-box">
+          {/* 動画解説（ある問題だけ。採点の応答に入っている） */}
+          <LessonMovie movie={graded.movie} />
           {Object.keys(graded.blankNotes).length > 0 && (
             <ul className="space-y-1 leading-relaxed">
               {Object.entries(graded.blankNotes).map(([b, note]) => (

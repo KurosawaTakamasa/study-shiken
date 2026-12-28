@@ -61,6 +61,8 @@ import {
 } from "@study-shiken/cert-core/explanation";
 import type { PastSource, QuestionBlock } from "@study-shiken/cert-core/types";
 import { withBasePath } from "@study-shiken/ui/base-path";
+import type { GradedItem } from "@study-shiken/cert-core/grading";
+import { LessonMovie } from "@study-shiken/ui/LessonMovie";
 import { analyzeTable, bodyCellClass, headCellClass } from "@study-shiken/ui/table-layout";
 
 import { planExplLinks, type ExplLinkPlan, type LinkedPiece } from "../lib/glossary-link";
@@ -588,6 +590,7 @@ export function PastSourceNote({ source }: { source: PastSource }) {
  * @param props.correct 正解だったか
  * @param props.expl 解説の部品の並び
  * @param props.choiceNotes 選択肢ごとの説明（ない問題は空）
+ * @param props.movie 動画解説（採点の応答に入っている問題だけ。なければ何も出さない）
  * @param props.glossary 用語のリンクの設定（SC のページだけが渡す。GlossaryLinks.tsx。省略すると、リンクにしない）
  */
 export function AnswerSections({
@@ -598,6 +601,7 @@ export function AnswerSections({
   correct,
   expl,
   choiceNotes,
+  movie,
   glossary,
 }: {
   domainLabel: string;
@@ -607,6 +611,7 @@ export function AnswerSections({
   correct: boolean;
   expl: CertExplBlock[];
   choiceNotes: readonly (readonly [string, string])[];
+  movie?: GradedItem["movie"];
   glossary?: GlossaryLinkConfig | null;
 }) {
   // 3つの見出しの見た目（下に線を引いて区切る。中の見出し h4 より一段大きな区切り）
@@ -647,6 +652,7 @@ export function AnswerSections({
           画面の端・カード・この枠の余白が重なって、390px の画面で文の幅が 296px まで細くなっていたため（2026-12-12）
         */}
         <div className="space-y-3 rounded-r-md border-l-4 border-navy/45 bg-[#f6f8fb] px-3 py-3 max-sm:px-2 sm:px-4">
+          <LessonMovie movie={movie} />
           <ExplanationView expl={expl} glossary={glossary} />
           {choiceNotes.length > 0 && (
             <>

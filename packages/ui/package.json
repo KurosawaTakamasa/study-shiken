@@ -53,6 +53,8 @@
     "./AccountSyncPanel": "./src/AccountSyncPanel.tsx",
     "./use-section-spy": "./src/use-section-spy.ts",
     "./NextSteps": "./src/NextSteps.tsx",
+    "./LessonMovie": "./src/LessonMovie.tsx",
+    "./lesson-movie.server": "./src/lesson-movie.server.ts",
     "./CoverageBadge": "./src/CoverageBadge.tsx",
     "./ReviewArticles": "./src/ReviewArticles.tsx",
     "./PromoSlot": "./src/PromoSlot.tsx",

@@ -560,6 +560,7 @@ export function SingleView({ domainCounts }: { domainCounts: Record<DomainId, nu
                 correct={graded.correct}
                 expl={graded.expl}
                 choiceNotes={graded.choiceNotes}
+                movie={graded.movie}
               />
               <Button onClick={next} disabled={busy !== null} size="lg" className="max-sm:w-full">
                 次の問題へ

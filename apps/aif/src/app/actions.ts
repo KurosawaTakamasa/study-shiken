@@ -25,6 +25,7 @@
 import { gradeSet, parseAnswerMap, type GradedSet } from "@study-shiken/aif-core/grading";
 import { canGuestTake, GUEST_LOGIN_REQUIRED_MESSAGE } from "@study-shiken/aif-core/guest-access";
 import type { PublicQuestion } from "@study-shiken/aif-core/types";
+import { withLessonMovies } from "@study-shiken/ui/lesson-movie.server";
 
 import { findSet, loadBody, loadKey } from "@/lib/questions.server";
 
@@ -81,5 +82,5 @@ export async function submitGuestExam(setId: unknown, answers: unknown): Promise
     };
   });
   const parsed = parseAnswerMap(answers, questions);
-  return { ok: true, ...gradeSet(questions, parsed) };
+  return { ok: true, ...withLessonMovies("aif", gradeSet(questions, parsed)) };
 }

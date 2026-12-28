@@ -1,0 +1,60 @@
+# 26 採点のあとの動画解説
+
+> 2026-12-28 作成。無料で、解説を見てよい人に、文章の解説といっしょに見せる。動画そのものの作り方は、この文書では扱わない。
+
+## 1. 決まり
+
+- 動画は mp4（正方形 1080×1080・2分前後・約2.5MB）。R2 のバケット `study-shiken-movie` に、`<試験>/<32けたの乱数>.mp4` の名前で置く。
+- **動画には正解が出る。** 問題 ID と動画の対応表（`apps/api/src/content/lesson-movies.json`）はサーバー側だけが読み、採点したあとの応答にだけ `movie: { src, seconds }` を足す。問題文を返す応答・HTML・ブラウザ用の JavaScript には入れない。
+- 見てよい人の判定は新しく作らない。正解・解説を返すところで足すので、解説を見られる人とちょうど同じになる。
+- 動画のない問題では、`movie` の項目を付けず、画面にも何も出さない。
+- 声のクレジット「音声 VOICEVOX:四国めたん」を、動画の下に必ず出す。
+
+## 2. 配り方：R2 の独自ドメイン（`movie.study-shiken.com`）
+
+| | R2 の独自ドメイン（採用） | Worker を通して配る |
+| --- | --- | --- |
+| 途中からの再生（Range） | Cloudflare が答える（プログラムは要らない） | 自分で書いて、テストも要る |
+| 費用 | mp4 は初めから CDN のキャッシュの対象。R2 を読むのはキャッシュにないときだけ。Worker の回数はふえない | 再生・早送りのたびに Worker の回数がふえる |
+| 見られる人の制限 | URL を知っていればだれでも | ログインなどで絞れる |
+
+解説はゲストにも見せているので、動画だけを厳しく絞る意味は小さい。名前は 128ビットの乱数で推測できず、公開のバケットでも一覧は出ない。`r2.dev` の URL は、回数の制限があり本番向けでないので使わない。
+
+出典（2026-12-28 確認）：[Public buckets](https://developers.cloudflare.com/r2/buckets/public-buckets/)・[Default cache behavior](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/)
+
+配信元の URL は `apps/api/src/lib/lesson-movies.ts` の `DEFAULT_ORIGIN` の1か所。手元の確認では環境変数 `LESSON_MOVIE_ORIGIN` で差しかえられる。
+
+## 3. 足す場所と、見せる場所
+
+| 試験 | サーバーで足す場所 | 画面 |
+| --- | --- | --- |
+| clf・saa・dva・aib・gk・pyj・sc | API の `cert-exam.ts`（提出・見直し・1問ずつ）と、ゲストの `cert-ui/src/lib/guest.server.ts` | `cert-ui` の `AnswerSections` |
+| aif | API の `aif-exam.ts` と、ゲストの `apps/aif/src/app/actions.ts` | `apps/aif` の `AnswerSections` |
+| fe | API の `fe-content.ts` の `getKeys`（採点・見直しだけが呼ぶ） | `apps/fe` の `ExplanationView` |
+| joho1・bio | 各アプリの `src/app/actions.ts` | `GradedDetail`／`ResultView`・`SingleView` |
+| sme | `GET /api/sme/movie?id=…`（下の4章） | `study.html` の `showAnswer` |
+
+- 部品は `packages/ui/src/LessonMovie.tsx` の1つ（sme だけは React でないので、同じ見た目を study.html に書いた）。`preload="none"` なので、押すまで読み込まない。
+- `ExplanationView` ではなく `AnswerSections` に置くのは、`ExplanationView` が用語集や、配信の問題の公開ページでも使われているため。
+- X の配信専用の問題（`/q/…`）は対象外。
+
+## 4. 診断士（sme）の例外
+
+診断士は、今の作りでは正解・解説が採点の前にブラウザへ届く。作りは変えず、動画だけを、答え合わせのあとに1問ずつ聞きに行く。サーバーは採点が済んだかを確かめられないので、この入口を直接呼べば、解く前でも URL は分かる。
+会員だけの問題（各科目の 051 から）の動画は、問題と同じ判定（`isSmeMember`）で、ログインした人にだけ返す。
+
+## 5. 公開の手順（外のサービスを変えるので、開発者の確認をとってから）
+
+`apps/api` で動かす。
+
+1. バケットを作る：`npx cf r2 buckets create --name study-shiken-movie --location-hint apac`
+2. 独自ドメインをつなぐ：`npx cf r2 buckets domains custom create study-shiken-movie --domain movie.study-shiken.com --zone-id <study-shiken.com のゾーンID> --enabled true --min-tls 1.2`
+3. 対応表を作る：`npm run content:build-lesson-movies -- <動画のフォルダ>`
+4. 動画を R2 に送る（命令は `scripts/build-lesson-movies.ts` の先頭の説明）。
+5. `curl -sD - -o /dev/null -H 'Range: bytes=100-199' https://movie.study-shiken.com/<file>` で、206 と `content-range` が返ることを確かめる。
+6. iPhone の Safari で、再生と早送りを確かめる。うまくいかないときは [Cloudflare の説明](https://developers.cloudflare.com/cache/troubleshooting/mp4-videos-on-ios-and-safari/) のとおりに Cache Rules を直す。
+7. お知らせを1件足し、対応表をコミットして出す。`apps/api/src/content/` が変わると、API と全部の画面が出し直される。
+
+動画を直したときは、同じ名前で送り直す。キャッシュは1日なので、急ぐときは Cloudflare でその URL のキャッシュを消す。
+
+GitHub のリポジトリは公開なので、**対応表をコミットすると、問題 ID と動画の名前の組をだれでも読める**（問題の正解・解説のファイルも、すでに同じ状態）。ブラウザから自然に見えることは防げるが、リポジトリを読む人には隠せない。隠すなら、対応表を R2 などに置いて、サーバーが読む形に変える。

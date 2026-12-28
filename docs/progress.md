@@ -1682,3 +1682,9 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 
 - [x] 原因：サイトを study-shiken.com/sc/ の下へ移したとき（2026-12-21）、解説の用語のリンク（cert-ui の ExplanationView）がふつうの `<a>` で、住所の頭 `/sc` が付いていなかった。E2E も頭のない住所を正しいものとしていた
 - [x] 同じ誤りを全アプリの `<a>` で調べ、cert-ui の ExamRunner の「ログインして解く」も見つけた（入口のログイン画面に飛び、元の回に戻れない）。どちらも `withBasePath` で直し、単体テストを足し、E2E の期待値を直した
+
+## 2026-12-28 採点のあとの動画解説のしくみ（docs/spec/26-lesson-movies.md）
+
+- 採点したあとの応答にだけ動画の情報を足し、解説のところに共通の部品（`packages/ui/src/LessonMovie.tsx`）で見せるようにした。全12試験が対象。診断士だけは、答え合わせのあとに1問ずつ聞きに行く（`/api/sme/movie`）。
+- 配り方は R2 の独自ドメイン（`movie.study-shiken.com`）に決めた。対応表は `npm run content:build-lesson-movies`（apps/api）で作る。
+- 対応表はまだ空なので、画面は変わらない。残り：バケットとドメインを作る（開発者の確認が要る）→ 動画を送る → iPhone で確かめる → お知らせを足して公開。

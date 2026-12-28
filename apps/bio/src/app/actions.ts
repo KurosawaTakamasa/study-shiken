@@ -31,6 +31,7 @@ import { setQuestionIds, type BioSet } from "@study-shiken/bio-core/sets";
 import type { PublicQuestion, QuestionBody } from "@study-shiken/bio-core/types";
 
 import { SINGLE_BATCH } from "@study-shiken/single-core/orders";
+import { withLessonMovie, withLessonMovies } from "@study-shiken/ui/lesson-movie.server";
 
 import { findSet, isSingleQuestion, loadBody, loadKey } from "@/lib/questions.server";
 
@@ -95,7 +96,7 @@ export async function submitExam(setId: unknown, answers: unknown): Promise<Grad
     return { id, field: body.field, parts: body.parts, keys: loadKey(id).parts };
   });
   const parsed = parseAnswers(answers, questions);
-  return { ok: true, ...gradeSet(questions, parsed) };
+  return { ok: true, ...withLessonMovies("bio", gradeSet(questions, parsed)) };
 }
 
 /** 1問ずつのモードで受け取る問題 */
@@ -132,5 +133,5 @@ export async function gradeSingle(id: unknown, answers: unknown): Promise<Graded
   const body = loadBody(id);
   // 回の採点と同じ関数（gradeSet）に、この1問だけを渡して採点する
   const graded = gradeSet([{ id, field: body.field, parts: body.parts, keys: loadKey(id).parts }], parseAnswers(answers, [body])).items[0];
-  return { ok: true, graded, correct: graded.earned === graded.max };
+  return { ok: true, graded: withLessonMovie("bio", graded), correct: graded.earned === graded.max };
 }

@@ -301,6 +301,7 @@ export function ResultView({
                       correct={item.correct}
                       expl={item.expl}
                       choiceNotes={item.choiceNotes}
+                      movie={item.movie}
                     />
                   </div>
                 </Card>

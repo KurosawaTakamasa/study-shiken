@@ -20,6 +20,8 @@
     届いた解答は、回にある問題・その問題にある空欄・その空欄で選べる値だけを残し、ほかは捨ててから採点します。
 */
 
+import type { LessonMovie } from "../../../apps/fe/shared/lesson-movie";
+
 import type { ExplBlock } from "./explanation";
 import type { AnswerMap, BlankAnswers, BlankSpec, DaimonSlot, KeyItem, QuestionKey, Source } from "./types";
 import type { AreaId } from "./topics";
@@ -45,6 +47,8 @@ export type GradedQuestion = {
   expl: ExplBlock[];
   blankNotes: Record<string, string>;
   sources: Source[];
+  /** 動画解説（ある問題だけ。採点したあとに、サーバーが apps/api/src/lib/lesson-movies.ts で足す） */
+  movie?: LessonMovie;
 };
 
 /** 区切り（模擬試験の第1問・第2問A…）ごとの得点 */

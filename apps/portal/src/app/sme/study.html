@@ -195,6 +195,7 @@ legend{font-weight:700;padding:0;margin-bottom:8px}
 .anim svg .ak-hl{stroke:#d97706;stroke-width:3.5px}
 .anim svg text.ak-hl{stroke:none;fill:#b45309;font-weight:700}
 @media(max-width:600px){.anim-param{grid-template-columns:1fr auto auto}.anim-param span{grid-column:1/-1}}
+.movie video{display:block;width:100%;max-width:448px;aspect-ratio:1;background:#000;border-radius:8px;margin:8px 0 4px}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 
 /* ---- 結果画面 ---- */
@@ -1291,6 +1292,32 @@ function formatQ(text, labelSource) {
   return h;
 }
 
+/* 動画解説（docs/spec/26-lesson-movies.md）
+   どの問題に動画があるかは、答え合わせのあとに、その1問の分だけサーバーへ聞く（/api/sme/movie）。
+   動画では正解を説明しているので、一覧を先に受け取ると、解く前に動画を開けてしまうため。
+   movies ＝ 一度聞いた答えの控え（問題 ID → 動画か null）。同じ問題をもう一度見るときは、聞き直さない。 */
+const movies = new Map();
+async function showMovie(q, host) {
+  try {
+    if (!movies.has(q.id)) {
+      const res = await fetch("/api/sme/movie?id=" + encodeURIComponent(q.id), { cache: "no-store", signal: AbortSignal.timeout(10000) });
+      if (!res.ok) return;
+      movies.set(q.id, (await res.json()).movie);
+    }
+    const movie = movies.get(q.id);
+    if (!movie) return;   // 動画のない問題には、何も出さない
+    // 待っている間に次の問題へ進んでいたら、host はもう画面から外れているので、足しても見えない（まちがった問題に出ることはない）
+    const title = `動画で解説（約${Math.max(1, Math.round(movie.seconds / 60))}分）`;
+    const h = document.createElement("h3"); h.textContent = title;
+    const v = document.createElement("video");
+    v.preload = "none";   // 押すまで読み込まない。src より先に決めておく
+    v.controls = true; v.playsInline = true; v.src = movie.src; v.setAttribute("aria-label", title);
+    // 音声ソフト VOICEVOX の利用規約で、使った声の名前を出すことになっている
+    const credit = document.createElement("small"); credit.textContent = "音声 VOICEVOX:四国めたん";
+    host.className = "box movie"; host.append(h, v, credit);
+  } catch { /* 動画の情報が届かなくても、文章の解説はそのまま読めるので、何も出さない */ }
+}
+
 // 答え合わせ：選択肢に色を付け、解説を表示する
 function showAnswer(q, k, quiet) {
   const ok = isRight(q, k);
@@ -1333,6 +1360,10 @@ function showAnswer(q, k, quiet) {
       ${q.background ? `<div class="box rich"><details open><summary>前提知識</summary>${clean(q.background)}</details></div>` : ""}
       ${tail}`;
   }
+  // 動画解説の場所を、正誤のすぐ下に作っておき、あとから入れる（動画がなければ空のまま。見た目には出ない）
+  const movieHost = document.createElement("div");
+  $("explain").querySelector(".verdict").after(movieHost);
+  showMovie(q, movieHost);
   // 動く図を描く（anim.js の Anim.render。設計書の誤りでページが止まらないよう中で守っている）
   const host = $("explain").querySelector(".animhost");
   if (host && window.Anim) for (const spec of q.anim || []) Anim.render(host, spec, clean);

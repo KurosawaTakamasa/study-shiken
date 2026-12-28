@@ -21,6 +21,8 @@
     3つの見出しは headingLevel の段（h3 か h4）、その中の「出題のねらい」などの見出しは1段下（h4 か h5）にします。
 */
 
+import { LessonMovie } from "@study-shiken/ui/LessonMovie";
+
 import { traceTableToBlock } from "@/lib/trace-table";
 import {
   CATEGORY_LABELS,
@@ -79,7 +81,7 @@ export function ExplanationView({
   hideAim?: boolean;
   program?: Pick<QuestionBody, "id" | "blocks">;
 }) {
-  const { answer, aim, expl, choiceNotes, traceTable } = questionKey; // 分割代入＝オブジェクトの項目を、同じ名前の変数に取り出す書き方
+  const { answer, aim, expl, choiceNotes, traceTable, movie } = questionKey; // 分割代入＝オブジェクトの項目を、同じ名前の変数に取り出す書き方
   // Heading は "h3" か "h4" という文字。<Heading> と書くと、そのタグになる（BlockView と同じ）
   const Heading = `h${headingLevel}` as const;
   // 「解説」の中の見出しは、1段下にする（h3 の下なら h4、h4 の下なら h5）
@@ -122,6 +124,8 @@ export function ExplanationView({
         <Heading className={styles.explSection}>解説</Heading>
         {/* 薄い色の付いた枠。問題文（白い紙）と見分けやすくし、長い解説を読みやすくする */}
         <div className={styles.explBox}>
+          {/* 動画解説（ある問題だけ。採点のあとに API が足す）。見出しの見た目は .expl の決まり（■）に合わせるので、部品のクラスは付けない */}
+          <LessonMovie movie={movie} headingLevel={subLevel} headingClassName="" />
           {!hideAim && (
             <>
               <SubHeading>出題のねらい</SubHeading>

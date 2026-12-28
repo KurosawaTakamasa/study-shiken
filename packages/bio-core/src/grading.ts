@@ -16,6 +16,8 @@
     （平均点が年によって大きく動くため。11-biology.md 2-2）。
 */
 
+import type { LessonMovie } from "../../../apps/fe/shared/lesson-movie";
+
 import type { Block } from "./blocks";
 import { FIELDS, SKILL_ORDER, type FieldId, type Skill } from "./fields";
 import { markKey, type AnswerMap, type PartKey, type PublicQuestion, type Scoring } from "./types";
@@ -142,7 +144,15 @@ export function choiceCount(choices: PublicQuestion["parts"][number]["choices"])
 }
 
 /** 1問分の採点の結果 */
-export type GradedQuestion = { id: string; field: FieldId; earned: number; max: number; parts: GradedPart[] };
+export type GradedQuestion = {
+  id: string;
+  field: FieldId;
+  earned: number;
+  max: number;
+  parts: GradedPart[];
+  /** 動画解説（ある問題だけ。採点したあとに、サーバーが apps/api/src/lib/lesson-movies.ts で足す） */
+  movie?: LessonMovie;
+};
 
 /** 分野・問う力ごとの点 */
 export type ScoreRow<K> = { key: K; earned: number; max: number; rate: number };
