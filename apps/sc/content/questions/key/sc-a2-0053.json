@@ -42,7 +42,7 @@
         {
           "from": 0,
           "to": 0,
-          "text": "乱数 code_verifier を作り，その SHA-256 ハッシュを code_challenge にする"
+          "text": "乱数 code_verifier を作り，その SHA-256 ハッシュを Base64url で表して code_challenge にする"
         },
         {
           "from": 0,
@@ -62,7 +62,7 @@
         {
           "from": 1,
           "to": 1,
-          "text": "code_verifier のハッシュが code_challenge と一致するか確かめる"
+          "text": "code_verifier を同じ方法で変換し，code_challenge と一致するか確かめる"
         },
         {
           "from": 1,
