@@ -136,9 +136,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2022R2，最終更新 2026年3月30日）",
-          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf",
-          "checked": "2026-12-06"
+          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2026，2026年12月25日）",
+          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2026.pdf",
+          "checked": "2026-12-28"
         },
         {
           "title": "NIST SP 800-131A Rev. 3（初期公開ドラフト）",
@@ -325,9 +325,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2022R2，令和8年3月30日更新）",
+          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2026，令和8年12月25日）",
           "url": "https://www.cryptrec.go.jp/list.html",
-          "checked": "2026-12-06"
+          "checked": "2026-12-28"
         },
         {
           "title": "RFC 8446 The Transport Layer Security (TLS) Protocol Version 1.3",
@@ -476,9 +476,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2022R2，最終更新 2026年3月30日）",
-          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf",
-          "checked": "2026-12-06"
+          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2026，2026年12月25日）",
+          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2026.pdf",
+          "checked": "2026-12-28"
         }
       ],
       "domains": [
@@ -572,7 +572,7 @@
               "載っている（Category 5）"
             ]
           ],
-          "caption": "大きさは FIPS 203 の Table 3，リストは CRYPTREC LS-0001-2022R2（2026年3月30日）の表２による。共有鍵はどれも32バイト"
+          "caption": "大きさは FIPS 203 の Table 3，リストは CRYPTREC LS-0001-2026（2026年12月25日）の表２による。共有鍵はどれも32バイト"
         },
         {
           "t": "h",
@@ -627,9 +627,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2022R2，最終更新 2026年3月30日）",
-          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf",
-          "checked": "2026-12-06"
+          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2026，2026年12月25日）",
+          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2026.pdf",
+          "checked": "2026-12-28"
         },
         {
           "title": "NIST IR 8547 Transition to Post-Quantum Cryptography Standards（最終版）",
@@ -758,7 +758,7 @@
             "AES-256 の「256」は**鍵長**。ブロック長は 256 ビットにならず，いつも 128 ビット。",
             "AES は共通鍵暗号で，公開鍵暗号ではない。鍵の受け渡しには，鍵交換（ECDHE など）や鍵カプセル化を別に使う。",
             "「AES を使っているから安全」とは限らない。モードの選び方（ECB を使わない），ナンスの使い回し，鍵の管理で安全性が決まる。",
-            "量子計算機（グローバーのアルゴリズム）の影響は限られ，NIST は AES-128 も長く安全とみている。CRYPTREC の耐量子計算機暗号リストには AES-192・AES-256 が載っている。"
+            "量子計算機（グローバーのアルゴリズム）の影響は限られ，NIST は AES-128 も長く安全とみている。CRYPTREC の耐量子計算機暗号リストには，鍵長の長い AES-192・AES-256 が載っている。"
           ]
         },
         {
@@ -795,9 +795,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2022R2，令和8年3月30日更新）",
+          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2026，令和8年12月25日）",
           "url": "https://www.cryptrec.go.jp/list.html",
-          "checked": "2026-12-06"
+          "checked": "2026-12-28"
         },
         {
           "title": "NIST Post-Quantum Cryptography FAQs",
@@ -1309,9 +1309,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2022R2，最終更新 2026年3月30日）",
-          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf",
-          "checked": "2026-12-06"
+          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2026，2026年12月25日）",
+          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2026.pdf",
+          "checked": "2026-12-28"
         }
       ],
       "domains": [
@@ -1395,7 +1395,7 @@
               "運用監視暗号リスト（互換性のためだけ）。新しく使わない"
             ]
           ],
-          "caption": "CRYPTREC 暗号リスト（令和8年3月30日更新の版）による"
+          "caption": "CRYPTREC 暗号リスト（令和8年12月25日の版）による"
         },
         {
           "t": "h",
@@ -1468,9 +1468,9 @@
       ],
       "sources": [
         {
-          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2022R2，令和8年3月30日更新）",
+          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2026，令和8年12月25日）",
           "url": "https://www.cryptrec.go.jp/list.html",
-          "checked": "2026-12-06"
+          "checked": "2026-12-28"
         },
         {
           "title": "NIST FIPS 197 Advanced Encryption Standard (AES)",
@@ -1640,7 +1640,7 @@
               "3-key Triple DES，SHA-1，RSAES-PKCS1-v1_5，CBC-MAC など"
             ]
           ],
-          "caption": "CRYPTREC LS-0001-2022R2（最終更新 2026年3月30日）による"
+          "caption": "CRYPTREC LS-0001-2026（2026年12月25日）による"
         },
         {
           "t": "h",
@@ -1651,9 +1651,9 @@
           "items": [
             "電子政府推奨暗号リスト",
             "表１ 現行暗号リスト：署名・守秘・鍵共有・ブロック暗号・ストリーム暗号・ハッシュ関数・暗号利用モード・MAC・認証暗号・エンティティ認証",
-            "表２ 耐量子計算機暗号（PQC）リスト：ML-KEM（768・1024），AES（192・256），SHA-2・SHA-3（384・512）"
+            "表２ 耐量子計算機暗号（PQC）リスト：ML-KEM，ML-DSA，SLH-DSA，AES・Camellia（192・256），SHA-2・SHA-3（384・512）など"
           ],
-          "caption": "表２は 2026年3月30日の改定で新しく設けられた"
+          "caption": "表２は 2026年3月30日の改定で設けられ，12月25日の改定で署名（ML-DSA・SLH-DSA）などが加わった"
         },
         {
           "t": "h",
@@ -1678,7 +1678,7 @@
           "items": [
             "3つのリストの意味のちがい，特に運用監視暗号リストの位置づけ。",
             "古い方式（Triple DES・SHA-1 など）から推奨の方式への移行を考える場面。",
-            "耐量子計算機暗号のリストに何が載っているか（鍵共有は ML-KEM）。"
+            "耐量子計算機暗号のリストに何が載っているか（鍵共有は ML-KEM，署名は ML-DSA・SLH-DSA）。"
           ]
         },
         {
@@ -1703,9 +1703,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2022R2，最終更新 2026年3月30日）",
-          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf",
-          "checked": "2026-12-06"
+          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2026，2026年12月25日）",
+          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2026.pdf",
+          "checked": "2026-12-28"
         },
         {
           "title": "CRYPTREC 暗号強度要件（アルゴリズム及び鍵長選択）に関する設定基準（LS-0003-2022R1）",
@@ -1907,9 +1907,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2022R2，令和8年3月30日更新）",
+          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2026，令和8年12月25日）",
           "url": "https://www.cryptrec.go.jp/list.html",
-          "checked": "2026-12-06"
+          "checked": "2026-12-28"
         }
       ],
       "domains": [
@@ -1982,7 +1982,7 @@
               "電子政府推奨暗号リストに載っている"
             ]
           ],
-          "caption": "CRYPTREC 暗号リスト（令和8年3月30日更新の版）による"
+          "caption": "CRYPTREC 暗号リスト（令和8年12月25日の版）による"
         },
         {
           "t": "h",
@@ -2072,9 +2072,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2022R2，令和8年3月30日更新）",
+          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2026，令和8年12月25日）",
           "url": "https://www.cryptrec.go.jp/list.html",
-          "checked": "2026-12-06"
+          "checked": "2026-12-28"
         },
         {
           "title": "RFC 6151 Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms",
@@ -2238,9 +2238,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2022R2，最終更新 2026年3月30日）",
-          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf",
-          "checked": "2026-12-06"
+          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2026，2026年12月25日）",
+          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2026.pdf",
+          "checked": "2026-12-28"
         }
       ],
       "domains": [
@@ -2547,9 +2547,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2022R2，令和8年3月30日更新）",
+          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2026，令和8年12月25日）",
           "url": "https://www.cryptrec.go.jp/list.html",
-          "checked": "2026-12-06"
+          "checked": "2026-12-28"
         },
         {
           "title": "IPA 暗号利用に関するガイドライン・ガイダンス",
@@ -2855,7 +2855,7 @@
         },
         {
           "t": "p",
-          "text": "NIST IR 8547 は，鍵の共有には ML-KEM-768 を基本にすることを勧めている。CRYPTREC 暗号リスト（令和8年3月30日更新の版）の「耐量子計算機暗号（PQC）リスト」には，鍵共有として ML-KEM-768・ML-KEM-1024 が載り，署名の欄はまだ空（「－」）である。"
+          "text": "NIST IR 8547 は，鍵の共有には ML-KEM-768 を基本にすることを勧めている。CRYPTREC 暗号リスト（令和8年12月25日の版）の「耐量子計算機暗号（PQC）リスト」には，鍵共有として ML-KEM-768・ML-KEM-1024 ，署名として ML-DSA・SLH-DSA が載っている。"
         },
         {
           "t": "h",
@@ -2961,9 +2961,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2022R2，令和8年3月30日更新）",
+          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2026，令和8年12月25日）",
           "url": "https://www.cryptrec.go.jp/list.html",
-          "checked": "2026-12-06"
+          "checked": "2026-12-28"
         }
       ],
       "domains": [
@@ -3112,9 +3112,9 @@
       ],
       "sources": [
         {
-          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2022R2，最終更新 2026年3月30日）",
-          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf",
-          "checked": "2026-12-06"
+          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2026，2026年12月25日）",
+          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2026.pdf",
+          "checked": "2026-12-28"
         },
         {
           "title": "CRYPTREC 暗号強度要件（アルゴリズム及び鍵長選択）に関する設定基準（LS-0003-2022R1）",
@@ -3325,9 +3325,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2022R2，令和8年3月30日更新）",
+          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2026，令和8年12月25日）",
           "url": "https://www.cryptrec.go.jp/list.html",
-          "checked": "2026-12-06"
+          "checked": "2026-12-28"
         }
       ],
       "domains": [
@@ -3622,7 +3622,7 @@
               "NIST は 2023年末までで暗号化への使用を終え（以後は使用不可），復号は過去のデータのためだけ。CRYPTREC は運用監視暗号リスト"
             ]
           ],
-          "caption": "NIST SP 800-131A Rev. 2，CRYPTREC LS-0001-2022R2 による。Triple DES を定めた NIST SP 800-67 Rev. 2 は取り下げられている"
+          "caption": "NIST SP 800-131A Rev. 2，CRYPTREC LS-0001-2026 による。Triple DES を定めた NIST SP 800-67 Rev. 2 は取り下げられている"
         },
         {
           "t": "h",
@@ -3674,9 +3674,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2022R2，最終更新 2026年3月30日）",
-          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf",
-          "checked": "2026-12-06"
+          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2026，2026年12月25日）",
+          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2026.pdf",
+          "checked": "2026-12-28"
         },
         {
           "title": "CRYPTREC 暗号強度要件（アルゴリズム及び鍵長選択）に関する設定基準（LS-0003-2022R1）",
@@ -3873,9 +3873,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2022R2，令和8年3月30日更新）",
+          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2026，令和8年12月25日）",
           "url": "https://www.cryptrec.go.jp/list.html",
-          "checked": "2026-12-06"
+          "checked": "2026-12-28"
         }
       ],
       "domains": [
@@ -4024,9 +4024,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2022R2，最終更新 2026年3月30日）",
-          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf",
-          "checked": "2026-12-06"
+          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2026，2026年12月25日）",
+          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2026.pdf",
+          "checked": "2026-12-28"
         }
       ],
       "domains": [
@@ -4570,7 +4570,7 @@
               "鍵が短すぎて使えない"
             ]
           ],
-          "caption": "CRYPTREC LS-0001-2022R2・FIPS 197 による"
+          "caption": "CRYPTREC LS-0001-2026・FIPS 197 による"
         },
         {
           "t": "h",
@@ -4648,9 +4648,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2022R2，最終更新 2026年3月30日）",
-          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf",
-          "checked": "2026-12-06"
+          "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2026，2026年12月25日）",
+          "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2026.pdf",
+          "checked": "2026-12-28"
         },
         {
           "title": "CRYPTREC 暗号強度要件（アルゴリズム及び鍵長選択）に関する設定基準（LS-0003-2022R1）",
@@ -4815,9 +4815,9 @@
           "checked": "2026-12-06"
         },
         {
-          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2022R2，令和8年3月30日更新）",
+          "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2026，令和8年12月25日）",
           "url": "https://www.cryptrec.go.jp/list.html",
-          "checked": "2026-12-06"
+          "checked": "2026-12-28"
         }
       ],
       "domains": [

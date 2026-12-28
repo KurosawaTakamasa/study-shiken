@@ -42,7 +42,7 @@
           "3-key Triple DES，SHA-1，RSAES-PKCS1-v1_5，CBC-MAC など"
         ]
       ],
-      "caption": "CRYPTREC LS-0001-2022R2（最終更新 2026年3月30日）による"
+      "caption": "CRYPTREC LS-0001-2026（2026年12月25日）による"
     },
     {
       "t": "h",
@@ -53,9 +53,9 @@
       "items": [
         "電子政府推奨暗号リスト",
         "表１ 現行暗号リスト：署名・守秘・鍵共有・ブロック暗号・ストリーム暗号・ハッシュ関数・暗号利用モード・MAC・認証暗号・エンティティ認証",
-        "表２ 耐量子計算機暗号（PQC）リスト：ML-KEM（768・1024），AES（192・256），SHA-2・SHA-3（384・512）"
+        "表２ 耐量子計算機暗号（PQC）リスト：ML-KEM，ML-DSA，SLH-DSA，AES・Camellia（192・256），SHA-2・SHA-3（384・512）など"
       ],
-      "caption": "表２は 2026年3月30日の改定で新しく設けられた"
+      "caption": "表２は 2026年3月30日の改定で設けられ，12月25日の改定で署名（ML-DSA・SLH-DSA）などが加わった"
     },
     {
       "t": "h",
@@ -80,7 +80,7 @@
       "items": [
         "3つのリストの意味のちがい，特に運用監視暗号リストの位置づけ。",
         "古い方式（Triple DES・SHA-1 など）から推奨の方式への移行を考える場面。",
-        "耐量子計算機暗号のリストに何が載っているか（鍵共有は ML-KEM）。"
+        "耐量子計算機暗号のリストに何が載っているか（鍵共有は ML-KEM，署名は ML-DSA・SLH-DSA）。"
       ]
     },
     {
@@ -105,9 +105,9 @@
       "checked": "2026-12-06"
     },
     {
-      "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2022R2，最終更新 2026年3月30日）",
-      "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf",
-      "checked": "2026-12-06"
+      "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2026，2026年12月25日）",
+      "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2026.pdf",
+      "checked": "2026-12-28"
     },
     {
       "title": "CRYPTREC 暗号強度要件（アルゴリズム及び鍵長選択）に関する設定基準（LS-0003-2022R1）",

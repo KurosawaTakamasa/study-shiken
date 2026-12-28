@@ -171,7 +171,7 @@
     "checkedOn": "2026-12-06",
     "sources": [
       "https://csrc.nist.gov/projects/post-quantum-cryptography/faqs",
-      "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf",
+      "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2026.pdf",
       "https://csrc.nist.gov/pubs/fips/203/final"
     ]
   },

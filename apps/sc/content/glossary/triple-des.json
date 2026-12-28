@@ -58,7 +58,7 @@
           "NIST は 2023年末までで暗号化への使用を終え（以後は使用不可），復号は過去のデータのためだけ。CRYPTREC は運用監視暗号リスト"
         ]
       ],
-      "caption": "NIST SP 800-131A Rev. 2，CRYPTREC LS-0001-2022R2 による。Triple DES を定めた NIST SP 800-67 Rev. 2 は取り下げられている"
+      "caption": "NIST SP 800-131A Rev. 2，CRYPTREC LS-0001-2026 による。Triple DES を定めた NIST SP 800-67 Rev. 2 は取り下げられている"
     },
     {
       "t": "h",
@@ -110,9 +110,9 @@
       "checked": "2026-12-06"
     },
     {
-      "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2022R2，最終更新 2026年3月30日）",
-      "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf",
-      "checked": "2026-12-06"
+      "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2026，2026年12月25日）",
+      "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2026.pdf",
+      "checked": "2026-12-28"
     },
     {
       "title": "CRYPTREC 暗号強度要件（アルゴリズム及び鍵長選択）に関する設定基準（LS-0003-2022R1）",

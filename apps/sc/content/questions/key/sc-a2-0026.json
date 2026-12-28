@@ -3,7 +3,7 @@
   "answer": [
     "エ"
   ],
-  "explanation": "CRYPTREC 暗号リストは，電子政府推奨暗号リスト・推奨候補暗号リスト・運用監視暗号リストの3つでできている。**運用監視暗号リスト**は，実際に解読されるリスクが高まるなどして推奨すべき状態ではなくなった暗号技術のうち，互換性維持のために継続利用を容認するもののリストであり，互換性維持（既に稼働中のシステムなどとの相互運用を続けること）以外の目的での利用は推奨しない。令和8年3月30日の版では，SHA-1・RIPEMD-160・3-key Triple DES・RSAES-PKCS1-v1_5・CBC-MAC が載っている。新しいシステムでは，電子政府推奨暗号リストの暗号技術を選ぶ。",
+  "explanation": "CRYPTREC 暗号リストは，電子政府推奨暗号リスト・推奨候補暗号リスト・運用監視暗号リストの3つでできている。**運用監視暗号リスト**は，実際に解読されるリスクが高まるなどして推奨すべき状態ではなくなった暗号技術のうち，互換性維持のために継続利用を容認するもののリストであり，互換性維持（既に稼働中のシステムなどとの相互運用を続けること）以外の目的での利用は推奨しない。令和8年12月25日の版では，SHA-1・RIPEMD-160・3-key Triple DES・RSAES-PKCS1-v1_5・CBC-MAC が載っている。新しいシステムでは，電子政府推奨暗号リストの暗号技術を選ぶ。",
   "expl": [
     {
       "t": "terms",
@@ -38,7 +38,7 @@
         [
           "電子政府推奨暗号リスト",
           "安全性と実装性能が確認され，利用実績が十分か今後の普及が見込まれるので，**利用を推奨**する",
-          "AES・Camellia・RSA-OAEP・ECDSA・SHA-256（表1），ML-KEM（表2 PQC リスト）"
+          "AES・Camellia・RSA-OAEP・ECDSA・SHA-256（表1），ML-KEM・ML-DSA（表2 PQC リスト）"
         ],
         [
           "推奨候補暗号リスト",
@@ -51,7 +51,7 @@
           "SHA-1・RIPEMD-160・3-key Triple DES・RSAES-PKCS1-v1_5"
         ]
       ],
-      "caption": "CRYPTREC 暗号リスト（LS-0001-2022R2，最終更新：令和8年3月30日）"
+      "caption": "CRYPTREC 暗号リスト（LS-0001-2026，令和8年12月25日）"
     },
     {
       "t": "h",
@@ -123,10 +123,10 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-06",
+    "checkedOn": "2026-12-28",
     "sources": [
       "https://www.cryptrec.go.jp/list.html",
-      "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf"
+      "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2026.pdf"
     ]
   },
   "topicIds": [

@@ -140,7 +140,7 @@ export const ARTICLES: ArticleMeta[] = [
     description:
       "情報処理安全確保支援士の科目A-2（午前Ⅱ）でいちばん出る暗号・認証・PKI の論点を、SAML と OAuth の違い、CRL と OCSP、CRYPTREC 暗号リスト、ハッシュと MAC の順に、取り違えやすい点と例題で整理します。",
     published: "2026-12-06",
-    updated: "2026-12-06",
+    updated: "2026-12-28",
     tags: ["security"],
     relatedDomains: [1],
   },
