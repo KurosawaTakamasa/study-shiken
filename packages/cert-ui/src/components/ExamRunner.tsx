@@ -47,6 +47,7 @@ import { domainName, getExamSpec, type ExamId } from "@study-shiken/cert-core/ex
 import type { AnswerMap, GradedSet } from "@study-shiken/cert-core/grading";
 import { nextSetFor, type SetRef } from "@study-shiken/cert-core/next-set";
 import type { Label, PublicQuestion } from "@study-shiken/cert-core/types";
+import { withBasePath } from "@study-shiken/ui/base-path";
 import { AnnotatedChoice, AnnotatedText, CbtColorArea, CbtToolbar, useCbtTools } from "@study-shiken/ui/cbt/CbtTools";
 import { STANDARD_COLORS_STYLE } from "@study-shiken/ui/cbt/color-scheme";
 import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
@@ -433,7 +434,8 @@ export function ExamRunner({
           ) : authStatus === "unauthenticated" ? (
             <>
               ログインしないで解くと、結果は記録に残りません。{" "}
-              <a href={loginHref} className="font-bold text-navy underline underline-offset-4">
+              {/* ふつうの <a> には、Next.js が住所の頭（例 "/sc"）を付けないので、withBasePath で付ける */}
+              <a href={withBasePath(loginHref)} className="font-bold text-navy underline underline-offset-4">
                 ログインして解く
               </a>
             </>

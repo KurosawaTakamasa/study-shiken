@@ -75,7 +75,7 @@ test("ゲストで分野1の練習 第1回を解くと、解説の中の用語�
   await expect(links.first()).toBeVisible();
   // 結果は画面の中にだけあるので、新しいタブで開くリンク
   await expect(links.first()).toHaveAttribute("target", "_blank");
-  await expect(links.first()).toHaveAttribute("href", /^\/glossary\/[a-z0-9-]+$/);
+  await expect(links.first()).toHaveAttribute("href", /^\/sc\/glossary\/[a-z0-9-]+$/);
   // 行き先のページが開ける
   const href = await links.first().getAttribute("href");
   const res = await page.request.get(href!);

@@ -78,6 +78,8 @@ const TERM_LINK_CLASS =
  * 用語のページへのリンク1つ。
  * Next.js の Link ではなく、ふつうの <a> にしています。新しいタブで開くときは、どちらでも同じ動きで、
  * この部品は Next.js のないところ（記事のページの写しなど）でも使えるようにしておきたいためです。
+ * ふつうの <a> には、Next.js が住所の頭（例 "/sc"）を自動で付けないので、withBasePath で付けます。
+ * 付け忘れると study-shiken.com/glossary/… になり、「ページが見つかりません」になります（2026-12-29 に直した）。
  *
  * @param props.piece リンクにする切れ（slug がある）
  * @param props.config 用語のリンクの設定
@@ -87,7 +89,7 @@ function TermLink({ piece, config }: { piece: LinkedPiece; config: GlossaryLinkC
   return (
     // （コードの切れは planExplLinks でリンクにしないので、ここに来るのはふつうの字か太字だけ）
     <a
-      href={`${config.basePath}/${piece.slug}`}
+      href={withBasePath(`${config.basePath}/${piece.slug}`)}
       className={TERM_LINK_CLASS}
       data-glossary-link={piece.slug}
       // 新しいタブで開くとき：rel="noopener" で、開いたページから元のページを操作できないようにする（安全のための決まり文句）

@@ -6,12 +6,15 @@
     2. 住所の頭（basePath。例 /gkentei）があるサイトでは、src の頭に付く
     3. 決まりの形でない src（ほかのサイトの画像など）は読み込まず、代わりの文だけを出す
     4. alt・caption の中の < > は、HTML として読まれず、ただの文字になる
+  用語集へのリンク（ふつうの <a>）にも、住所の頭が付くことを確かめます（2026-12-29。付かずに 404 になっていた）。
   packages/cert-ui には Vitest の設定がないので、apps/gk などのアプリのテスト（vitest.config.ts の include）から一緒に動きます。
 */
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { CertExplBlock } from "@study-shiken/cert-core/explanation";
+
+import { buildGlossaryMatcher } from "../lib/glossary-link";
 
 /**
  * 解説の部品の並びを HTML の文字にする。
@@ -69,5 +72,18 @@ describe("ExplanationView：画像の図（figure）", () => {
     expect(html).not.toContain("<script>");
     expect(html).not.toContain("<b>");
     expect(html).toContain("&lt;b&gt;太&lt;/b&gt;");
+  });
+});
+
+describe("ExplanationView：用語集へのリンク", () => {
+  it("住所の頭があるサイトでは、リンク先の頭に付く（付かないと入口のサイトの 404 になる）", async () => {
+    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/sc");
+    vi.resetModules();
+    const { ExplanationView } = await import("./ExplanationView");
+    const matcher = buildGlossaryMatcher([{ slug: "session-management", term: "セッション管理", aliases: [] }]);
+    const html = renderToStaticMarkup(
+      <ExplanationView expl={[{ t: "p", text: "セッション管理の不備を突く攻撃です。" }]} glossary={{ matcher, basePath: "/glossary", newTab: true }} />,
+    );
+    expect(html).toContain('href="/sc/glossary/session-management"');
   });
 });
