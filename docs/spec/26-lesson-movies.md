@@ -33,16 +33,19 @@
 | aif | API の `aif-exam.ts` と、ゲストの `apps/aif/src/app/actions.ts` | `apps/aif` の `AnswerSections` |
 | fe | API の `fe-content.ts` の `getKeys`（採点・見直しだけが呼ぶ） | `apps/fe` の `ExplanationView` |
 | joho1・bio | 各アプリの `src/app/actions.ts` | `GradedDetail`／`ResultView`・`SingleView` |
-| sme | `GET /api/sme/movie?id=…`（下の4章） | `study.html` の `showAnswer` |
+| sme | `POST /api/sme/grade` の応答（下の4章） | `study.html` の `showAnswer` |
 
 - 部品は `packages/ui/src/LessonMovie.tsx` の1つ（sme だけは React でないので、同じ見た目を study.html に書いた）。`preload="none"` なので、押すまで読み込まない。
 - `ExplanationView` ではなく `AnswerSections` に置くのは、`ExplanationView` が用語集や、配信の問題の公開ページでも使われているため。
 - X の配信専用の問題（`/q/…`）は対象外。
 
-## 4. 診断士（sme）の例外
+## 4. 診断士（sme）の採点と動画
 
-診断士は、今の作りでは正解・解説が採点の前にブラウザへ届く。作りは変えず、動画だけを、答え合わせのあとに1問ずつ聞きに行く。サーバーは採点が済んだかを確かめられないので、この入口を直接呼べば、解く前でも URL は分かる。
-会員だけの問題（各科目の 051 から）の動画は、問題と同じ判定（`isSmeMember`）で、ログインした人にだけ返す。
+画面（`study.html`）は React ではないが、決まりはほかの試験と同じ。正解・解説・動画の場所は、採点の応答で初めて届く（2027-01-02 に直した。それまでは正解・解説が問題といっしょにブラウザへ届き、採点もブラウザで行っていた）。
+
+- 問題の本文：最初の50問は `public/sme/body/<科目>_01.json`（だれでも）、051 からは `GET /api/sme/questions?subject=…`（ログインした人だけ）。
+- 採点：`POST /api/sme/grade`。1問なら解説と動画も返す。まとめての採点は正誤だけを返し、解説は見返すときに1問ずつ取る。会員だけの問題は、本文と同じ判定（`isSmeMember`）を通った人にだけ返す。
+- 元のデータは `apps/portal/content/sme/`（全3,500問）。直したら `cd apps/portal && node sme-pack.mjs` を実行し、変わったファイルもコミットする。忘れると、テストとデプロイが止まる。
 
 ## 5. 公開の手順（外のサービスを変えるので、開発者の確認をとってから）
 

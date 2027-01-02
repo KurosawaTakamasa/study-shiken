@@ -9,9 +9,15 @@ test("中小企業診断士の練習問題を解く", async ({ page }) => {
   await expect(page.locator("#subjects .subj")).toHaveCount(7);
   await page.locator("#subjects .subj").first().click();
   await page.locator("#startBtn").click();
+  // 採点の前に届いたデータに、正解・解説が入っていないこと（解く前に開発者ツールで見えないこと）も確かめる
+  const bodies = (await (await page.request.get("/sme/body/keizai_01.json")).json()) as object[];
+  expect(bodies).toHaveLength(50);
+  for (const q of bodies) for (const name of ["answer", "explanation", "choice_notes", "lecture", "figure"]) expect(q).not.toHaveProperty(name);
   await page.locator("#choices .choice").first().click();
   await page.locator("#answerBtn").click();
   await expect(page.locator("#explain .verdict")).toBeVisible();
+  await expect(page.locator("#choices .choice.right")).toHaveCount(1);
+  await expect(page.locator("#explain")).toContainText("結論");
   await expect(page.getByRole("link", { name: "スタディしけん" })).toHaveAttribute("href", "/");
 });
 
@@ -23,8 +29,18 @@ test("模擬試験は、本試験に近い問題数をまとめて採点する",
   await expect(page.locator("#pal button")).toHaveCount(25);
   await page.locator("#choices .choice").first().click();
   await page.locator("#pal button").last().click();
+  // 通信に失敗しても、選んだ答えは消えず、もう一度採点できる
+  await page.route("**/api/sme/grade", (r) => r.abort(), { times: 1 });
+  await page.locator("#gradeBtn").click();
+  await expect(page.locator("#explain")).toContainText("採点できませんでした");
   await page.locator("#gradeBtn").click();
   await expect(page.locator("#result")).toBeVisible();
+  await expect(page.locator("#result")).toContainText("1問中");
+  // 見返しでは、答えた問題にも、答えていない問題にも、解説が出る
+  await page.locator("#reviewBtn").click();
+  await expect(page.locator("#explain .verdict")).toContainText("正解は");
+  await page.locator("#nextBtn").click();
+  await expect(page.locator("#explain .verdict")).toContainText("未回答");
 });
 
 test("過去問は載せていない（年度別のページはトップへ送り、データも返さない）", async ({ page, request }) => {
@@ -32,7 +48,7 @@ test("過去問は載せていない（年度別のページはトップへ送�
     await page.goto("/sme/" + year);
     await expect(page).toHaveURL(/\/sme$/);
   }
-  for (const url of ["/sme/data/kakomon/2026_zaimu.json", "/api/sme?file=kakomon/2025_zaimu.json"]) {
+  for (const url of ["/sme/data/kakomon/2026_zaimu.json", "/api/sme/questions?subject=kakomon"]) {
     expect((await request.get(url)).status(), url).toBe(404);
   }
 });
@@ -52,10 +68,10 @@ test("科目ページから第1回を開き、限定ファイルはゲストに�
   await page.goto("/sme/zaimu");
   await page.getByRole("link", { name: "財務・会計の練習を始める" }).click();
   await expect(page.locator("#setupNote")).toContainText("50問を収録");
-  for (const file of ["zaimu_02.json"]) {
-    expect((await request.get("/sme/data/" + file)).status()).toBe(404);
-    expect((await request.get("/api/sme?file=" + file)).status()).toBe(401);
-  }
+  expect((await request.get("/sme/body/zaimu_02.json")).status()).toBe(404);
+  expect((await request.get("/sme/data/zaimu_01.json")).status()).toBe(404); // 正解が入っていた、前の住所
+  expect((await request.get("/api/sme/questions?subject=zaimu")).status()).toBe(401);
+  expect((await request.post("/api/sme/grade", { data: { answers: [{ id: "zaimu-051", choice: 0 }] } })).status()).toBe(401);
 });
 
 test("ログイン時の解答を保存し、再訪時に復元する", async ({ page }) => {
@@ -65,7 +81,7 @@ test("ログイン時の解答を保存し、再訪時に復元する", async ({
   await page.route("**/api/auth/get-session", (r) =>
     r.fulfill({ json: { user: { id: account } } }),
   );
-  await page.route("**/api/sme?*", (r) => r.fulfill({ json: [] }));
+  await page.route("**/api/sme/questions?*", (r) => r.fulfill({ json: [] }));
   await page.route("**/api/v1/getSmeHistory", (r) =>
     r.fulfill({ json: { account, results } }),
   );
@@ -123,7 +139,7 @@ test("1問ずつと模擬試験の設定を切り替える", async ({ page }) =>
 
 test("履歴を待たずに会員分を1回で取得し、500問を表示する", async ({ page }) => {
   const { readFileSync } = await import("node:fs");
-  const parts = Array.from({ length: 9 }, (_, i) =>
+  const parts = Array.from({ length: 9 }, (_, i) => i).flatMap((i) =>
     JSON.parse(readFileSync("content/sme/zaimu_" + String(i + 2).padStart(2, "0") + ".json", "utf8")),
   );
   const urls: string[] = [];
@@ -134,7 +150,7 @@ test("履歴を待たずに会員分を1回で取得し、500問を表示する"
     await questionsRequested;
     await r.fulfill({ json: { account: "test", results: [] } });
   });
-  await page.route("**/api/sme?*", r => {
+  await page.route("**/api/sme/questions?*", r => {
     urls.push(new URL(r.request().url()).search);
     release();
     return r.fulfill({ json: parts });

@@ -7,7 +7,7 @@ import { recordStudyDaySafely } from "../lib/streak";
 
 export const smeRoutes = new Hono<AppEnv>();
 
-// 正誤は既存のブラウザ採点結果。成績証明や権限の判定には使わない。
+// 採点は入口のアプリのサーバー（/api/sme/grade）で行うが、正誤はブラウザを通って届くので書き換えられる。成績証明や権限の判定には使わない。
 const question =
   /^(?:k(?:20(?:0[7-9]|1\d|2[0-6])|2023r)-)?(?:keizai|zaimu|keiei|unei|houmu|joho|chusho)-(?:\d{3}|\d{2}-\d+)$/;
 smeRoutes.post("/saveSmeHistory", async (c) => {

@@ -973,26 +973,31 @@ function clean(html) {
    4. データの読み込み（科目を選んだときだけ）
    ------------------------------------------------------------
    公開分は認証と並行して読み込み、会員分は科目ごとに一括取得する。
+   ここで届くのは問題文と選択肢だけ。正解と解説は、採点したあとにサーバーから届く（8 の grade）。
    ============================================================ */
 let member = false;
 const selection = new URLSearchParams(location.search);
 async function questions(url) {
-  const res = await fetch(url, {cache:"no-store"});
+  return api(url, {cache:"no-store"}, "問題を読み込めませんでした");
+}
+// サーバーと通信して、JSON を受け取る。ログインが切れていたら、画面の上にログインの案内を出す
+async function api(url, options, message) {
+  const res = await fetch(url, options);
   if (res.status === 401) {
     member = false;
     $("access").innerHTML = 'ログインの有効期限が切れました。<a href="/login?next=/sme">ログイン</a>';
     throw new Error("再度ログインしてください");
   }
-  if (!res.ok) throw new Error("問題を読み込めませんでした");
+  if (!res.ok) throw new Error(message);
   return res.json();
 }
 async function loadSubject(sub, ready = Promise.resolve()) {
   if (cache[sub.id]) return cache[sub.id];
   const [first, rest] = await Promise.all([
-    questions("/sme/data/" + sub.files[0]),
-    ready.then(() => member ? questions("/api/sme?subject=" + encodeURIComponent(sub.id)) : []),
+    questions("/sme/body/" + sub.files[0]),
+    ready.then(() => member ? questions("/api/sme/questions?subject=" + encodeURIComponent(sub.id)) : []),
   ]);
-  const qs = first.concat(rest.flat()).sort((a, b) => a.id.localeCompare(b.id));
+  const qs = first.concat(rest).sort((a, b) => a.id.localeCompare(b.id));
   cache[sub.id] = qs;
   return qs;
 }
@@ -1116,18 +1121,18 @@ function shuffle(a) {
      sub:科目id, ids:[出題する問題idの並び], i:今何問目,
      mode:"one"（1問ずつ採点）/"all"（まとめて採点）,
      picks:{id: 選んでいる番号（まだ採点していない）},
-     answers:{id: 採点した番号}, strikes:{id: [打ち消し線を引いた番号…]},
+     answers:{id: 採点した番号}, results:{id: 正解の番号（採点したあとにサーバーから届く）}, strikes:{id: [打ち消し線を引いた番号…]},
      review:true（採点後に解説を見返している）
    }
    問題そのものではなく id だけを持つので、保存しても小さい。
    ============================================================ */
 let session = null;
 function newSession(sub, ids, mode) {
-  return { sub, ids, i: 0, mode: mode || "one", picks: {}, answers: {}, strikes: {}, review: false };
+  return { sub, ids, i: 0, mode: mode || "one", picks: {}, answers: {}, results: {}, strikes: {}, review: false };
 }
 // 古い形のセッション（ページ更新前に保存されたもの）にも、足りない項目を補う
 function fixSession(s) {
-  s.mode = s.mode || "one"; s.picks = s.picks || {}; s.strikes = s.strikes || {}; s.answers = s.answers || {};
+  s.mode = s.mode || "one"; s.picks = s.picks || {}; s.strikes = s.strikes || {}; s.answers = s.answers || {}; s.results = s.results || {};
   return s;
 }
 function startSession(qs) {
@@ -1141,6 +1146,35 @@ function startSession(qs) {
   show("quiz");
 }
 function qById(id) { return cache[session.sub].find((q) => q.id === id); }
+
+/* 採点（サーバー側で行う。/api/sme/grade）
+   正解を先に受け取ってブラウザで採点すると、解く前に開発者ツールで正解が見えてしまうため、答えを送って、結果を受け取る。
+   answers ＝ [{id, choice}]。答えなかった問題は choice を null にする。
+   1問だけ送ると、その問題の解説と動画の場所（detail）も届くので、details に覚えておき、見返すときは通信しない。 */
+const details = new Map();
+async function grade(answers) {
+  const s = session;
+  const { results, detail } = await api("/api/sme/grade", {
+    method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ answers }), signal: AbortSignal.timeout(20000),
+  }, "採点できませんでした");
+  for (const x of results) s.results[x.id] = x.answer;
+  if (detail) details.set(results[0].id, detail);
+}
+// 採点ボタンを押したとき：通信が終わるまで問題の欄を操作できないようにし（inert）、失敗したら、選んだ答えを残したまま知らせる
+async function submitAnswers(button, answers, done) {
+  const label = button.textContent;
+  $("quiz").inert = true;
+  button.textContent = "採点中…";
+  try {
+    if (answers.length) await grade(answers);
+  } catch {
+    button.textContent = label;
+    $("explain").innerHTML = `<p class="note" role="alert">採点できませんでした。通信とログインを確かめて、もう一度「${esc(label)}」を押してください。</p>`;
+    return;
+  } finally { $("quiz").inert = false; }
+  done();
+}
 
 function renderQuestion() {
   fixSession(session);
@@ -1232,10 +1266,12 @@ function renderQuestion() {
   $("answerBtn")?.addEventListener("click", () => {   // 1問ずつ：ここで初めて採点する
     const k = session.picks[q.id];
     if (k === undefined) return;
-    session.answers[q.id] = k;
-    record(q.id, isRight(q, k));
-    snapshot(); renderQuestion();
-    $("explain").scrollIntoView({ behavior: "smooth", block: "start" });
+    submitAnswers($("answerBtn"), [{ id: q.id, choice: k }], () => {
+      session.answers[q.id] = k;
+      record(q.id, isRight(q, k));
+      snapshot(); renderQuestion();
+      $("explain").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   });
   $("nextBtn")?.addEventListener("click", () => {
     if (!last) go(session.i + 1);
@@ -1247,17 +1283,19 @@ function renderQuestion() {
   $("pal")?.addEventListener("click", (e) => { const b = e.target.closest("button[data-i]"); if (b) go(+b.dataset.i); });
 }
 
-// まとめて採点：選んでいる答えを全部「採点ずみ」にして記録し、結果画面へ
+// まとめて採点：選んでいる答えを全部サーバーへ送り、「採点ずみ」にして記録し、結果画面へ
 function gradeAll() {
-  for (const id of session.ids) {
-    const k = session.picks[id];
-    if (k === undefined || session.answers[id] !== undefined) continue;
-    session.answers[id] = k;
-    record(id, isRight(qById(id), k));
-  }
-  session.graded = true;
-  snapshot();
-  finish();
+  const answers = session.ids.filter((id) => session.picks[id] !== undefined && session.answers[id] === undefined)
+    .map((id) => ({ id, choice: session.picks[id] }));
+  submitAnswers($("gradeBtn"), answers, () => {
+    for (const { id, choice } of answers) {
+      session.answers[id] = choice;
+      record(id, isRight(qById(id), choice));
+    }
+    session.graded = true;
+    snapshot();
+    finish();
+  });
 }
 
 /* 問題文の書式
@@ -1296,25 +1334,7 @@ function formatQ(text, labelSource) {
 }
 
 /* 動画解説（docs/spec/26-lesson-movies.md）
-   どの問題に動画があるかは、答え合わせのあとに、その1問の分だけサーバーへ聞く（/api/sme/movie）。
-   動画では正解を説明しているので、一覧を先に受け取ると、解く前に動画を開けてしまうため。
-   movies ＝ 一度聞いた答えの控え（問題 ID → 動画か null）。同じ問題をもう一度見るときは、聞き直さない。 */
-const movies = new Map();
-async function showMovie(q, host) {
-  try {
-    if (!movies.has(q.id)) {
-      const res = await fetch("/api/sme/movie?id=" + encodeURIComponent(q.id), { cache: "no-store", signal: AbortSignal.timeout(10000) });
-      if (!res.ok) return;
-      movies.set(q.id, (await res.json()).movie);
-    }
-    const movie = movies.get(q.id);
-    if (!movie) return;   // 動画のない問題には、何も出さない
-    // 待っている間に次の問題へ進んでいたら、host はもう画面から外れているので、足しても見えない（まちがった問題に出ることはない）
-    host.className = "box movie";
-    drawMovie(movie, host, null);
-  } catch { /* 動画の情報が届かなくても、文章の解説はそのまま読めるので、何も出さない */ }
-}
-
+   動画では正解を説明しているので、動画の場所は、採点の応答（grade の detail.movie）で初めて届く。 */
 /* 動画の声。ほかの試験の部品（packages/ui/src/LessonMovie.tsx）と同じ決まりで、選んだ声は同じ名前で覚えておく。
    声の名前は、音声ソフト VOICEVOX の利用規約で、動画の下に必ず出す */
 const VOICES = [["metan", "四国めたん", "めたん"], ["ryusei", "青山龍星", "青山"]];
@@ -1355,9 +1375,22 @@ function drawMovie(movie, host, from) {
   host.replaceChildren(h, pick, v, credit);
 }
 
-// 答え合わせ：選択肢に色を付け、解説を表示する
-function showAnswer(q, k, quiet) {
-  const ok = isRight(q, k);
+// 答え合わせ：選択肢に色を付け、解説を表示する。まとめて採点したあとの見返しでは、解説をここで1問ずつ取りに行く
+async function showAnswer(body, k, quiet) {
+  const host0 = $("explain");   // 待っている間に別の問題へ進むと、この欄は画面から外れる（isConnected が false になる）
+  if (!details.has(body.id)) {
+    host0.innerHTML = `<p class="note" role="status">解説を読み込み中…</p>`;
+    try { await grade([{ id: body.id, choice: k ?? null }]); }
+    catch {
+      if (!host0.isConnected) return;
+      host0.innerHTML = `<p class="note" role="alert">解説を読み込めませんでした。</p><button class="ghost" type="button">もう一度読み込む</button>`;
+      host0.querySelector("button").onclick = () => showAnswer(body, k, quiet);
+      return;
+    }
+    if (!host0.isConnected) return;
+  }
+  const q = { ...body, ...details.get(body.id) };   // 本文に、採点のあとに届いた正解・解説を足す
+  const ok = k === q.answer;
   document.querySelectorAll(".choice").forEach((b) => {
     b.disabled = true;
     const i = +b.dataset.k;
@@ -1397,10 +1430,13 @@ function showAnswer(q, k, quiet) {
       ${q.background ? `<div class="box rich"><details open><summary>前提知識</summary>${clean(q.background)}</details></div>` : ""}
       ${tail}`;
   }
-  // 動画解説の場所を、正誤のすぐ下に作っておき、あとから入れる（動画がなければ空のまま。見た目には出ない）
-  const movieHost = document.createElement("div");
-  $("explain").querySelector(".verdict").after(movieHost);
-  showMovie(q, movieHost);
+  // 動画解説は、正誤のすぐ下に出す（動画のない問題には、何も出さない）
+  if (q.movie) {
+    const movieHost = document.createElement("div");
+    movieHost.className = "box movie";
+    $("explain").querySelector(".verdict").after(movieHost);
+    drawMovie(q.movie, movieHost, null);
+  }
   // 動く図を描く（anim.js の Anim.render。設計書の誤りでページが止まらないよう中で守っている）
   const host = $("explain").querySelector(".animhost");
   if (host && window.Anim) for (const spec of q.anim || []) Anim.render(host, spec, clean);
@@ -1464,8 +1500,8 @@ function finish() {
   show("result");
 }
 
-// 正解かどうか（まちがいなら false）
-function isRight(q, k) { return k === q.answer; }
+// 正解かどうか（まちがいなら false）。採点が済んだ問題にだけ使う
+function isRight(q, k) { return k !== undefined && k === session.results[q.id]; }
 
 /* ============================================================
    10. ページが更新されても、解いている途中の状態を戻す
