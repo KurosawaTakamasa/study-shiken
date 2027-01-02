@@ -5938,12 +5938,148 @@
         "seconds": 139
       }
     },
+    "aif-0365": {
+      "file": "aif/6dbf3142f6e1b3428b4afd6acbd10e47.mp4",
+      "seconds": 102,
+      "ryusei": {
+        "file": "aif/153820121741cf061627d265f5396512.mp4",
+        "seconds": 102
+      }
+    },
+    "aif-0366": {
+      "file": "aif/44736d13bc8553044e3d8c4a1b813897.mp4",
+      "seconds": 108,
+      "ryusei": {
+        "file": "aif/dd47f92a5318055db86e6c6f2f00e7f1.mp4",
+        "seconds": 108
+      }
+    },
+    "aif-0367": {
+      "file": "aif/c1744d14de62849360924a0661fe79af.mp4",
+      "seconds": 103,
+      "ryusei": {
+        "file": "aif/10a67c11504b5418e6551de8f0e4db28.mp4",
+        "seconds": 103
+      }
+    },
+    "aif-0368": {
+      "file": "aif/8e3a3644caef7de48ee5d0bc38f8087e.mp4",
+      "seconds": 106,
+      "ryusei": {
+        "file": "aif/6cec7303978874cddba1ecf494c3488d.mp4",
+        "seconds": 106
+      }
+    },
+    "aif-0370": {
+      "file": "aif/459cedd8c185ce1d625b65b4f43e5216.mp4",
+      "seconds": 103,
+      "ryusei": {
+        "file": "aif/b8cd1a5751bd04d12a752bc11405d05d.mp4",
+        "seconds": 103
+      }
+    },
+    "aif-0371": {
+      "file": "aif/c991b0d8b9704bcde3f40e00e31f3daa.mp4",
+      "seconds": 109,
+      "ryusei": {
+        "file": "aif/eafde1d277fbe73292b3caac3b51fd2b.mp4",
+        "seconds": 109
+      }
+    },
+    "aif-0372": {
+      "file": "aif/60b42f62bb72a193251e70bb6d53287a.mp4",
+      "seconds": 102,
+      "ryusei": {
+        "file": "aif/52cea95eeec0d8623f046f029d143eb3.mp4",
+        "seconds": 102
+      }
+    },
+    "aif-0373": {
+      "file": "aif/798b986772baec180160d9d7151c5570.mp4",
+      "seconds": 118,
+      "ryusei": {
+        "file": "aif/e8a307dca54ee5aba9e2203562f1a7eb.mp4",
+        "seconds": 118
+      }
+    },
+    "aif-0374": {
+      "file": "aif/6a4f615249d081e132c3888eba34c665.mp4",
+      "seconds": 117,
+      "ryusei": {
+        "file": "aif/8066e6781c761c05afb08cf2abae9590.mp4",
+        "seconds": 116
+      }
+    },
+    "aif-0375": {
+      "file": "aif/61c20b65104b01c3a92d78b56cf35e28.mp4",
+      "seconds": 109,
+      "ryusei": {
+        "file": "aif/68c5b86b2b4a2b2f6d1deb30b4411c24.mp4",
+        "seconds": 110
+      }
+    },
+    "aif-0376": {
+      "file": "aif/c9be63e3d17b7ca90bb853ed6211b42f.mp4",
+      "seconds": 109,
+      "ryusei": {
+        "file": "aif/a62a0d002d9deb660f0f0d969778ddfb.mp4",
+        "seconds": 109
+      }
+    },
+    "aif-0377": {
+      "file": "aif/34af5224db9c211dfd2fc9dfc0813b64.mp4",
+      "seconds": 116,
+      "ryusei": {
+        "file": "aif/d41e52196b6583479ddd210acdbb22a9.mp4",
+        "seconds": 115
+      }
+    },
+    "aif-0379": {
+      "file": "aif/57cdede889da7310c5ee9a43f70d3e07.mp4",
+      "seconds": 103,
+      "ryusei": {
+        "file": "aif/c063cde2685e1d5d18d69b8147d482ec.mp4",
+        "seconds": 102
+      }
+    },
+    "aif-0380": {
+      "file": "aif/c7a0053378442e0af3f1cb8df06d181d.mp4",
+      "seconds": 112,
+      "ryusei": {
+        "file": "aif/4ea40b62405004e92f635bc918442d2d.mp4",
+        "seconds": 112
+      }
+    },
+    "aif-0381": {
+      "file": "aif/5fc2eef9f3f5d36635fc9808238d2394.mp4",
+      "seconds": 113,
+      "ryusei": {
+        "file": "aif/8608ffbeba50d44b6bf8eb05802f50b1.mp4",
+        "seconds": 113
+      }
+    },
     "aif-0382": {
       "file": "aif/03295063a8f568bc6bd91796df858ebf.mp4",
       "seconds": 154,
       "ryusei": {
         "file": "aif/f811486e772f5b56c63f44609ac42574.mp4",
         "seconds": 156
+      }
+    },
+    "aif-0383": {
+      "file": "aif/3f89b8a1fbf8a661a8a0c77f13e8f9be.mp4",
+      "seconds": 118,
+      "ryusei": {
+        "file": "aif/b98e6a09dfb958deb578b51295c1adb5.mp4",
+        "seconds": 119
+      }
+    },
+    "aif-0384": {
+      "file": "aif/d79f823cdac359df562a44fe3483a353.mp4",
+      "seconds": 120,
+      "ryusei": {
+        "file": "aif/ee4a6e0552dabce98db1bfd45e3dae63.mp4",
+        "seconds": 120
       }
     },
     "aif-0385": {
@@ -5960,6 +6096,14 @@
       "ryusei": {
         "file": "aif/6bae5d3489cae0cb4f0e9290870f1974.mp4",
         "seconds": 149
+      }
+    },
+    "aif-0387": {
+      "file": "aif/8874856788d9766d531db78f25645a87.mp4",
+      "seconds": 120,
+      "ryusei": {
+        "file": "aif/676a83a6efd204c56a7e31db585dbb2a.mp4",
+        "seconds": 119
       }
     },
     "aif-0389": {
@@ -6636,6 +6780,14 @@
         "seconds": 147
       }
     },
+    "clf-0082": {
+      "file": "clf/4f1b24090898141832855768b132d7b2.mp4",
+      "seconds": 143,
+      "ryusei": {
+        "file": "clf/eb539d791475f5c7f85191b3550cfddc.mp4",
+        "seconds": 145
+      }
+    },
     "clf-0083": {
       "file": "clf/fc31c3830b309119e37ff551688c9752.mp4",
       "seconds": 132,
@@ -6706,6 +6858,14 @@
       "ryusei": {
         "file": "clf/c0cabecfdc5e3ab06cacc2379e48ff0e.mp4",
         "seconds": 127
+      }
+    },
+    "clf-0092": {
+      "file": "clf/e3215b9c1be5552c44aa7a1702548369.mp4",
+      "seconds": 137,
+      "ryusei": {
+        "file": "clf/db9f55e621835c02632f50eddf5cad70.mp4",
+        "seconds": 138
       }
     },
     "clf-0093": {
@@ -6858,6 +7018,14 @@
       "ryusei": {
         "file": "clf/3e54c01941c128e7198fcc3a2e68082c.mp4",
         "seconds": 141
+      }
+    },
+    "clf-0112": {
+      "file": "clf/4802da7aa614cb94f2dbd9b8cf73748f.mp4",
+      "seconds": 120,
+      "ryusei": {
+        "file": "clf/fcb7d97f4bfaffe87bfd9bad5c940ae7.mp4",
+        "seconds": 122
       }
     },
     "clf-0113": {
@@ -8842,6 +9010,166 @@
       "ryusei": {
         "file": "clf/4277eb039edf1dd34c1040a02b41e5ef.mp4",
         "seconds": 140
+      }
+    },
+    "clf-0361": {
+      "file": "clf/566ae04af81e3789d0ee4e140022a929.mp4",
+      "seconds": 104,
+      "ryusei": {
+        "file": "clf/114f23b4b918af9460a8d4a4bfedd1b2.mp4",
+        "seconds": 104
+      }
+    },
+    "clf-0362": {
+      "file": "clf/7acb04e90cc5b3062ce07a240b5070b6.mp4",
+      "seconds": 110,
+      "ryusei": {
+        "file": "clf/c174c03c7b4c535281ec1da89385ea31.mp4",
+        "seconds": 109
+      }
+    },
+    "clf-0363": {
+      "file": "clf/4adadb1d7728a2e8b9eaf17a8c299ce8.mp4",
+      "seconds": 97,
+      "ryusei": {
+        "file": "clf/c892eb9cf9e9fb473f8f3647fb32f409.mp4",
+        "seconds": 96
+      }
+    },
+    "clf-0364": {
+      "file": "clf/2753dece93c422b7604b19b905f16ad5.mp4",
+      "seconds": 105,
+      "ryusei": {
+        "file": "clf/8d4ce14a89c252365150f580c82d2270.mp4",
+        "seconds": 105
+      }
+    },
+    "clf-0365": {
+      "file": "clf/46392dfca7d51e3bddb36decf59fe77b.mp4",
+      "seconds": 107,
+      "ryusei": {
+        "file": "clf/b349d46cffa08a935138ce9e4b420313.mp4",
+        "seconds": 108
+      }
+    },
+    "clf-0366": {
+      "file": "clf/f441275eeeb13fa6c116020bde166266.mp4",
+      "seconds": 110,
+      "ryusei": {
+        "file": "clf/bfd0d238eeb26a773a8f547264788712.mp4",
+        "seconds": 110
+      }
+    },
+    "clf-0367": {
+      "file": "clf/6fa0135bd16000db77315474d874d4e6.mp4",
+      "seconds": 105,
+      "ryusei": {
+        "file": "clf/bd15af7b35c23e55c8f01ead4746fc43.mp4",
+        "seconds": 105
+      }
+    },
+    "clf-0368": {
+      "file": "clf/11d61db9be9b3bbef78973ef2038d717.mp4",
+      "seconds": 111,
+      "ryusei": {
+        "file": "clf/286b47c683851cbe1875ad231e59ed8f.mp4",
+        "seconds": 110
+      }
+    },
+    "clf-0369": {
+      "file": "clf/013a10c124035f1c0e8e1aeea76db272.mp4",
+      "seconds": 110,
+      "ryusei": {
+        "file": "clf/94a75a70618713b261bb6081f07c5950.mp4",
+        "seconds": 110
+      }
+    },
+    "clf-0370": {
+      "file": "clf/cd8172d17e5dd00470a9d11c34c24467.mp4",
+      "seconds": 112,
+      "ryusei": {
+        "file": "clf/0958bb89a2c040314cad650dbcad77b1.mp4",
+        "seconds": 111
+      }
+    },
+    "clf-0371": {
+      "file": "clf/19d9ee393e2137bd86b3a1520b35b554.mp4",
+      "seconds": 113,
+      "ryusei": {
+        "file": "clf/1a2a5a00cb463e0279fe57ea0a2af228.mp4",
+        "seconds": 112
+      }
+    },
+    "clf-0372": {
+      "file": "clf/be29820deadc18c237b495c48ec7cb88.mp4",
+      "seconds": 98,
+      "ryusei": {
+        "file": "clf/9c9a4965b0edd5c42a58c215c63f5586.mp4",
+        "seconds": 98
+      }
+    },
+    "clf-0373": {
+      "file": "clf/4eb6857e811310337902f233418a3f42.mp4",
+      "seconds": 115,
+      "ryusei": {
+        "file": "clf/acbd4c743d14f813abf69fced34c5290.mp4",
+        "seconds": 115
+      }
+    },
+    "clf-0374": {
+      "file": "clf/80600aebcb6316a1fc17b6f9f6657223.mp4",
+      "seconds": 110,
+      "ryusei": {
+        "file": "clf/5996e925b45d58570436da35a92545b5.mp4",
+        "seconds": 109
+      }
+    },
+    "clf-0375": {
+      "file": "clf/de241e0348fef39e6164de5db0607726.mp4",
+      "seconds": 107,
+      "ryusei": {
+        "file": "clf/f2a6f76074c7adaeb7d1d26592705fbb.mp4",
+        "seconds": 107
+      }
+    },
+    "clf-0376": {
+      "file": "clf/b3484fab736a45cd0f9396e774930604.mp4",
+      "seconds": 114,
+      "ryusei": {
+        "file": "clf/365f844523851a35308ac0d0bda41f2e.mp4",
+        "seconds": 114
+      }
+    },
+    "clf-0377": {
+      "file": "clf/53770dca17211fd786c7d2b24672110e.mp4",
+      "seconds": 113,
+      "ryusei": {
+        "file": "clf/4b232fa3c50eff1e1d60c797f682b381.mp4",
+        "seconds": 112
+      }
+    },
+    "clf-0378": {
+      "file": "clf/280a196315b6ac29e3c24b0849587143.mp4",
+      "seconds": 111,
+      "ryusei": {
+        "file": "clf/b45075d4153a1e550d37d905f08c5744.mp4",
+        "seconds": 112
+      }
+    },
+    "clf-0379": {
+      "file": "clf/e2431116c19254c2fae43e5b1c2edcc6.mp4",
+      "seconds": 104,
+      "ryusei": {
+        "file": "clf/89f18efbc08be20ca5bec08017ff307a.mp4",
+        "seconds": 103
+      }
+    },
+    "clf-0380": {
+      "file": "clf/ccaa2b173ca2190c5e29cd5d716accfc.mp4",
+      "seconds": 110,
+      "ryusei": {
+        "file": "clf/a32db2abc05711f4adfb343625cc434b.mp4",
+        "seconds": 110
       }
     }
   },
@@ -11573,6 +11901,158 @@
         "file": "saa/932c3082d3b2b2369a24988ffe06b9cf.mp4",
         "seconds": 136
       }
+    },
+    "saa-0343": {
+      "file": "saa/ad588bc0f1423e1955d16fb17f1534b5.mp4",
+      "seconds": 110,
+      "ryusei": {
+        "file": "saa/85f411a9d10e69c66d2888c5a08e1995.mp4",
+        "seconds": 110
+      }
+    },
+    "saa-0344": {
+      "file": "saa/6b31d062687205fc9151f7ab2bbe46f3.mp4",
+      "seconds": 116,
+      "ryusei": {
+        "file": "saa/1a63f68a9a6ca2b02b71e8411036faa4.mp4",
+        "seconds": 115
+      }
+    },
+    "saa-0345": {
+      "file": "saa/5cee363e3eb456b4a7053e53829c6b20.mp4",
+      "seconds": 110,
+      "ryusei": {
+        "file": "saa/2c676f9deea81f66257becd94d9ca0eb.mp4",
+        "seconds": 110
+      }
+    },
+    "saa-0346": {
+      "file": "saa/f5fdb3918cd308e5e2ed55037a832b3d.mp4",
+      "seconds": 116,
+      "ryusei": {
+        "file": "saa/7b9d251580e624a55be56e46a7994cad.mp4",
+        "seconds": 115
+      }
+    },
+    "saa-0347": {
+      "file": "saa/34a42bc98aca060dd8e5349046674704.mp4",
+      "seconds": 112,
+      "ryusei": {
+        "file": "saa/85320790eca920638799bf1e941b267a.mp4",
+        "seconds": 111
+      }
+    },
+    "saa-0348": {
+      "file": "saa/a4f07e595fdd528ce0de264a7e438766.mp4",
+      "seconds": 119,
+      "ryusei": {
+        "file": "saa/4595b3be957c4407fb5503b4d713e276.mp4",
+        "seconds": 118
+      }
+    },
+    "saa-0349": {
+      "file": "saa/9b44b2495a684f0c80c4979f8f855bd2.mp4",
+      "seconds": 115,
+      "ryusei": {
+        "file": "saa/430405df5eadf44509a9e41952b64425.mp4",
+        "seconds": 114
+      }
+    },
+    "saa-0350": {
+      "file": "saa/81a842dbf72d7bcf1a63621bd2586717.mp4",
+      "seconds": 106,
+      "ryusei": {
+        "file": "saa/a00f99f64cc9fa8859b63256e155ff54.mp4",
+        "seconds": 106
+      }
+    },
+    "saa-0351": {
+      "file": "saa/0bbe3d66df65ebc7203ff737609539b8.mp4",
+      "seconds": 118,
+      "ryusei": {
+        "file": "saa/5278749b3547d11ee3e3c5393bc6e0b7.mp4",
+        "seconds": 116
+      }
+    },
+    "saa-0352": {
+      "file": "saa/b7c9400b1d0a6c29ff45d434f80d0e11.mp4",
+      "seconds": 121,
+      "ryusei": {
+        "file": "saa/0fda8ba23cc2dc7d594fb5df66e7da12.mp4",
+        "seconds": 120
+      }
+    },
+    "saa-0354": {
+      "file": "saa/08d6a9b3b8dda0e58e36e9c440220164.mp4",
+      "seconds": 116,
+      "ryusei": {
+        "file": "saa/909e5c2f119b5280cac6e5ba582e89a8.mp4",
+        "seconds": 115
+      }
+    },
+    "saa-0355": {
+      "file": "saa/a826d63055583d79544fc88c4b8b52d8.mp4",
+      "seconds": 112,
+      "ryusei": {
+        "file": "saa/276419eb678b7c59ac43b52af01bf49e.mp4",
+        "seconds": 111
+      }
+    },
+    "saa-0356": {
+      "file": "saa/81ced314b8fafe128039946142f7112e.mp4",
+      "seconds": 110,
+      "ryusei": {
+        "file": "saa/ee7f2d023c06688489c61c56980bbbd2.mp4",
+        "seconds": 110
+      }
+    },
+    "saa-0357": {
+      "file": "saa/f11f0c05c7503692e0f9673ee9569de0.mp4",
+      "seconds": 125,
+      "ryusei": {
+        "file": "saa/6dfc0323f5acc0d2fd14544d2426086d.mp4",
+        "seconds": 123
+      }
+    },
+    "saa-0358": {
+      "file": "saa/f5b01a5d7c8b223c97aa9a5ea516acc8.mp4",
+      "seconds": 122,
+      "ryusei": {
+        "file": "saa/c178eede4f6ac414ed5a85a527fa3398.mp4",
+        "seconds": 121
+      }
+    },
+    "saa-0359": {
+      "file": "saa/b32123b91720e8c86a64bc4707a984b5.mp4",
+      "seconds": 120,
+      "ryusei": {
+        "file": "saa/1339ff43e91362f56f87fab44b5dcca8.mp4",
+        "seconds": 118
+      }
+    },
+    "saa-0360": {
+      "file": "saa/80e97a813b45e9ffda4c0441b373a362.mp4",
+      "seconds": 130,
+      "ryusei": {
+        "file": "saa/ccd21bdf6db5b67f4c7fec5b849c1539.mp4",
+        "seconds": 128
+      }
+    },
+    "saa-0361": {
+      "file": "saa/c9e4073861ce112d802439914d87b7e8.mp4",
+      "seconds": 126,
+      "ryusei": {
+        "file": "saa/5345cb7a333b1240b188982aaf3b8c9e.mp4",
+        "seconds": 126
+      }
+    },
+    "saa-0362": {
+      "file": "saa/5d65bdf5fc76b9e8a46bf7092db91d8f.mp4",
+      "seconds": 123,
+      "ryusei": {
+        "file": "saa/6076a911ed0c15082a8b03ba8a7fcd60.mp4",
+        "seconds": 123
+      }
     }
   },
   "dva": {
@@ -13750,6 +14230,158 @@
       "ryusei": {
         "file": "dva/110d0b8e56f122ef851b1bc6f0d9c03a.mp4",
         "seconds": 143
+      }
+    },
+    "dva-0273": {
+      "file": "dva/7a82da070a70c048ee33f41d625d6e45.mp4",
+      "seconds": 134,
+      "ryusei": {
+        "file": "dva/b5951ad212b59061fb14c9796840118e.mp4",
+        "seconds": 137
+      }
+    },
+    "dva-0274": {
+      "file": "dva/63f48fda2f89bd5642815e9fdb0048c1.mp4",
+      "seconds": 138,
+      "ryusei": {
+        "file": "dva/f9fdad420673427b6376ecfd5e00735b.mp4",
+        "seconds": 141
+      }
+    },
+    "dva-0275": {
+      "file": "dva/849a74e823a8b5a1247fc87d22f7bd34.mp4",
+      "seconds": 132,
+      "ryusei": {
+        "file": "dva/018d7d9775a3431ade7f963b2e229e29.mp4",
+        "seconds": 133
+      }
+    },
+    "dva-0276": {
+      "file": "dva/438a8a5982f5d54c378d89260297f12f.mp4",
+      "seconds": 131,
+      "ryusei": {
+        "file": "dva/0cffb81d3d4d0f9d2347d0458924b740.mp4",
+        "seconds": 132
+      }
+    },
+    "dva-0277": {
+      "file": "dva/61476ace7e2abec902734b12f67d1464.mp4",
+      "seconds": 126,
+      "ryusei": {
+        "file": "dva/ed8c95d27c1f72a6bd24769fd1bb0886.mp4",
+        "seconds": 127
+      }
+    },
+    "dva-0278": {
+      "file": "dva/1e569667f8cc4c8d7159257164c0cd15.mp4",
+      "seconds": 132,
+      "ryusei": {
+        "file": "dva/5615a8da7dda81ec1d807d6d85dfd7e0.mp4",
+        "seconds": 134
+      }
+    },
+    "dva-0279": {
+      "file": "dva/702e06a181267d903b196bd9752f058d.mp4",
+      "seconds": 131,
+      "ryusei": {
+        "file": "dva/30a5d4848a48979fefe8593ebb7d22a5.mp4",
+        "seconds": 133
+      }
+    },
+    "dva-0280": {
+      "file": "dva/e5f0f9d86bf3a780afff31e2dc7d24a6.mp4",
+      "seconds": 135,
+      "ryusei": {
+        "file": "dva/09cbb2e3ff01dc3b950fa8e053e54d74.mp4",
+        "seconds": 136
+      }
+    },
+    "dva-0281": {
+      "file": "dva/36c48d08c8e862a46ddbf38291fc1705.mp4",
+      "seconds": 142,
+      "ryusei": {
+        "file": "dva/fdaf4f9f19da2f9cfab13fdbd089d245.mp4",
+        "seconds": 144
+      }
+    },
+    "dva-0282": {
+      "file": "dva/89e6aa9d3f735d99a2b4ad27f7072360.mp4",
+      "seconds": 129,
+      "ryusei": {
+        "file": "dva/15d912b771d3d1dfa3797afedb5238a6.mp4",
+        "seconds": 129
+      }
+    },
+    "dva-0283": {
+      "file": "dva/944466f686b3188a0dc64d0467b41790.mp4",
+      "seconds": 112,
+      "ryusei": {
+        "file": "dva/1d343727af5288bf0bed9c999198110a.mp4",
+        "seconds": 113
+      }
+    },
+    "dva-0284": {
+      "file": "dva/9c3278f1656ea41f512b66019e84ebcc.mp4",
+      "seconds": 122,
+      "ryusei": {
+        "file": "dva/54ec867146932cf945bc04c063c666a9.mp4",
+        "seconds": 123
+      }
+    },
+    "dva-0285": {
+      "file": "dva/30d6a02f82213c86b7d24d9fc94a4af4.mp4",
+      "seconds": 126,
+      "ryusei": {
+        "file": "dva/712b49d8af2b5833f126f9f86d9c9bfb.mp4",
+        "seconds": 127
+      }
+    },
+    "dva-0286": {
+      "file": "dva/c517e0e847090e7739c08c58c7453555.mp4",
+      "seconds": 133,
+      "ryusei": {
+        "file": "dva/e01a6adc8fab108ca7b2fb76dfdcc2d0.mp4",
+        "seconds": 134
+      }
+    },
+    "dva-0287": {
+      "file": "dva/e706d452524327a83ca30b5330348a12.mp4",
+      "seconds": 141,
+      "ryusei": {
+        "file": "dva/eb0488ea6d77b2b6ca1c0c348a3c5681.mp4",
+        "seconds": 142
+      }
+    },
+    "dva-0288": {
+      "file": "dva/3b15e32af169efac7f1514dc16bedf71.mp4",
+      "seconds": 120,
+      "ryusei": {
+        "file": "dva/e905c6d9a3bc9367bbcc89dccc944001.mp4",
+        "seconds": 122
+      }
+    },
+    "dva-0289": {
+      "file": "dva/6f2d707a99db18c9b3f475f9886a0363.mp4",
+      "seconds": 133,
+      "ryusei": {
+        "file": "dva/2f2195686af85fdba23fe8fb3caa545a.mp4",
+        "seconds": 133
+      }
+    },
+    "dva-0290": {
+      "file": "dva/b83aa096821ba5a7c9194b6d1de585fc.mp4",
+      "seconds": 119,
+      "ryusei": {
+        "file": "dva/cc7ca5282fc9dbe2e91271dcb61b8097.mp4",
+        "seconds": 119
+      }
+    },
+    "dva-0291": {
+      "file": "dva/eb14a8c90830156cfb2dffc5924e68a1.mp4",
+      "seconds": 132,
+      "ryusei": {
+        "file": "dva/7229fa02cc80557471fc823a06aa4cce.mp4",
+        "seconds": 134
       }
     },
     "dva-0293": {
@@ -18994,6 +19626,158 @@
       "ryusei": {
         "file": "gk/10b11a982cc42ff64747a5ab8c92788a.mp4",
         "seconds": 146
+      }
+    },
+    "gk-0311": {
+      "file": "gk/333e8b214b0c1b4223f562c2d8238e26.mp4",
+      "seconds": 142,
+      "ryusei": {
+        "file": "gk/a8f1a808adc575da766a299ebcf4069c.mp4",
+        "seconds": 143
+      }
+    },
+    "gk-0312": {
+      "file": "gk/dc3024f623a4f39e0002f7f82cd154db.mp4",
+      "seconds": 151,
+      "ryusei": {
+        "file": "gk/6762ad7535d65a711bca1beb06347b6d.mp4",
+        "seconds": 154
+      }
+    },
+    "gk-0313": {
+      "file": "gk/0f86e9efbaa98cd2fb63b8c395de9ddf.mp4",
+      "seconds": 140,
+      "ryusei": {
+        "file": "gk/05207dba52217646cc37fa2f256d6c3c.mp4",
+        "seconds": 142
+      }
+    },
+    "gk-0314": {
+      "file": "gk/8de7653d1e1b140d91f4b25cd8c2ab86.mp4",
+      "seconds": 145,
+      "ryusei": {
+        "file": "gk/081ed2dee7a131b570671426ae45ad8c.mp4",
+        "seconds": 146
+      }
+    },
+    "gk-0315": {
+      "file": "gk/15e0762efe7c0101a4dd1b64f1d45df9.mp4",
+      "seconds": 140,
+      "ryusei": {
+        "file": "gk/f587108bc9d6a55073b2407b476ab99f.mp4",
+        "seconds": 140
+      }
+    },
+    "gk-0316": {
+      "file": "gk/3c25451122adc3a90622f17899cdacb8.mp4",
+      "seconds": 146,
+      "ryusei": {
+        "file": "gk/a6e46ffa0ec2eaf86ded49216a77b3bf.mp4",
+        "seconds": 147
+      }
+    },
+    "gk-0317": {
+      "file": "gk/a43d8c7fc80639979706d544ad8d9498.mp4",
+      "seconds": 120,
+      "ryusei": {
+        "file": "gk/f93dd6fa80377d2f02d81c3b9b0fb4f7.mp4",
+        "seconds": 123
+      }
+    },
+    "gk-0318": {
+      "file": "gk/2e3f4211fed3e58f991fac2ac404e07f.mp4",
+      "seconds": 127,
+      "ryusei": {
+        "file": "gk/0313a56bfa5480c479443f45f7aaf493.mp4",
+        "seconds": 128
+      }
+    },
+    "gk-0320": {
+      "file": "gk/a3d28bfabe126e387dbe03f69edb0bf2.mp4",
+      "seconds": 141,
+      "ryusei": {
+        "file": "gk/34fd0d636ee40e16293b8f396af1cb44.mp4",
+        "seconds": 143
+      }
+    },
+    "gk-0321": {
+      "file": "gk/8aa11f9e6b30dbc0cee3417bfd649c40.mp4",
+      "seconds": 138,
+      "ryusei": {
+        "file": "gk/177c2225a9f10fda6532c225c3ece502.mp4",
+        "seconds": 140
+      }
+    },
+    "gk-0322": {
+      "file": "gk/707d5fb1f57c03a9a0b7659c26ce81fc.mp4",
+      "seconds": 141,
+      "ryusei": {
+        "file": "gk/0efc43c48e1da2ef1b612a8fbc75f22e.mp4",
+        "seconds": 143
+      }
+    },
+    "gk-0323": {
+      "file": "gk/fff058d3ddf94bb0aa55027a07e54847.mp4",
+      "seconds": 139,
+      "ryusei": {
+        "file": "gk/b3746ac3a983a530a19b250eacac05ce.mp4",
+        "seconds": 139
+      }
+    },
+    "gk-0324": {
+      "file": "gk/14fcd2c26f4a9356ce54c6559a409a07.mp4",
+      "seconds": 131,
+      "ryusei": {
+        "file": "gk/b3750b16a69813f9a24e4211e5b2fa27.mp4",
+        "seconds": 133
+      }
+    },
+    "gk-0325": {
+      "file": "gk/f9d8f15df6f7d745fbaf6ded104a8d33.mp4",
+      "seconds": 137,
+      "ryusei": {
+        "file": "gk/e537a0f1cd3c32cc52725db5ec490c1b.mp4",
+        "seconds": 138
+      }
+    },
+    "gk-0326": {
+      "file": "gk/7ea844256d3c86c5326fe695d440ab9d.mp4",
+      "seconds": 143,
+      "ryusei": {
+        "file": "gk/522c1275d8bafacce9a16347d172f25f.mp4",
+        "seconds": 145
+      }
+    },
+    "gk-0327": {
+      "file": "gk/b5af04c09a2ccf43d0144392deb91827.mp4",
+      "seconds": 131,
+      "ryusei": {
+        "file": "gk/a951fb7d9a1c3c189f6b1d2697ec19f0.mp4",
+        "seconds": 133
+      }
+    },
+    "gk-0328": {
+      "file": "gk/27b4671c999d06b94e82b2eab32672b6.mp4",
+      "seconds": 136,
+      "ryusei": {
+        "file": "gk/fdd6e6f35b33ae8e4da7ff577ee8559b.mp4",
+        "seconds": 136
+      }
+    },
+    "gk-0329": {
+      "file": "gk/cb8345b838a0f39fc5307391b7e00ae8.mp4",
+      "seconds": 139,
+      "ryusei": {
+        "file": "gk/91ae5796a036ead1a02b15f65ec1b272.mp4",
+        "seconds": 140
+      }
+    },
+    "gk-0330": {
+      "file": "gk/d2d014d1deb84652f8309dead2552df0.mp4",
+      "seconds": 137,
+      "ryusei": {
+        "file": "gk/1a8d38cde2946a1cbe16901bfe67b6e2.mp4",
+        "seconds": 137
       }
     },
     "gk-0331": {
@@ -26274,6 +27058,70 @@
       "ryusei": {
         "file": "bio/e50d42b60a8a106e1f0bb4d0db4fb0a2.mp4",
         "seconds": 156
+      }
+    },
+    "bio-0418": {
+      "file": "bio/408b8902ed21d3b24007a0147ecd9e5d.mp4",
+      "seconds": 135,
+      "ryusei": {
+        "file": "bio/95bc8314f420a5efaf6d3f7e32ab33de.mp4",
+        "seconds": 135
+      }
+    },
+    "bio-0419": {
+      "file": "bio/3eb8c4e69e9e131851800e8ad75f9916.mp4",
+      "seconds": 140,
+      "ryusei": {
+        "file": "bio/18a4424c728a5e1e694ee8bf39fec9cb.mp4",
+        "seconds": 139
+      }
+    },
+    "bio-0420": {
+      "file": "bio/31a68e7fb9bd1acbe69850764a954861.mp4",
+      "seconds": 144,
+      "ryusei": {
+        "file": "bio/f786d98d56990e0f3846487c87c9cfbc.mp4",
+        "seconds": 143
+      }
+    },
+    "bio-0421": {
+      "file": "bio/652688edbd0da4773b5567c727daddd5.mp4",
+      "seconds": 132,
+      "ryusei": {
+        "file": "bio/7ff2192999b5ad1215fd5829fd75f119.mp4",
+        "seconds": 132
+      }
+    },
+    "bio-0422": {
+      "file": "bio/a941c83654487134fda9894b2efba197.mp4",
+      "seconds": 165,
+      "ryusei": {
+        "file": "bio/a025010b2b6dd5de62c137dcdf869171.mp4",
+        "seconds": 164
+      }
+    },
+    "bio-0423": {
+      "file": "bio/f9075c6e128fa514cc635590add5844c.mp4",
+      "seconds": 131,
+      "ryusei": {
+        "file": "bio/9fd4f6573d4ef91739537440cc80ccfe.mp4",
+        "seconds": 131
+      }
+    },
+    "bio-0424": {
+      "file": "bio/13a93968bc82298ec58154e0a6668651.mp4",
+      "seconds": 135,
+      "ryusei": {
+        "file": "bio/7b9add426d3e8c96873a7d8ba0f6ea08.mp4",
+        "seconds": 136
+      }
+    },
+    "bio-0425": {
+      "file": "bio/f61a437d6355e5c841d6d8bc8caf64ea.mp4",
+      "seconds": 136,
+      "ryusei": {
+        "file": "bio/93f13c95c0ee80d8f2c055d29b58c616.mp4",
+        "seconds": 135
       }
     }
   },
